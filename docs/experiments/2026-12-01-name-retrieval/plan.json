@@ -1,0 +1,68 @@
+{
+  "sdk": "1.0.5",
+  "names": {
+    "baseline": [
+      "probeValue"
+    ],
+    "ordinary": [
+      "score",
+      "total"
+    ],
+    "glossary": [
+      "argument",
+      "scope",
+      "conversion",
+      "integer"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "missing",
+      "label": "未声明的变量",
+      "target": "variables-initialization",
+      "source": "main() {\n    println(NAME)\n}\n",
+      "replace": "    println(NAME)",
+      "with": "    let NAME = 1\n    println(NAME)"
+    },
+    {
+      "id": "block",
+      "label": "块外引用局部变量",
+      "target": "lexical-scope",
+      "source": "main() {\n    if (true) {\n        let NAME = 1\n        println(NAME)\n    }\n    println(NAME)\n}\n",
+      "replace": "    }\n    println(NAME)",
+      "with": "        println(NAME)\n    }"
+    },
+    {
+      "id": "immutable",
+      "label": "给不可变变量重新赋值",
+      "target": "immutable-variable",
+      "source": "main() {\n    let NAME = 1\n    NAME = 2\n    println(NAME)\n}\n",
+      "replace": "let NAME",
+      "with": "var NAME"
+    },
+    {
+      "id": "arity",
+      "label": "少传一个实参",
+      "target": "function-call",
+      "source": "func NAME(a: Int64, b: Int64): Int64 { a + b }\nmain() {\n    println(NAME(2))\n}\n",
+      "replace": "NAME(2)",
+      "with": "NAME(2, 3)"
+    },
+    {
+      "id": "narrow",
+      "label": "不同数值类型间赋值",
+      "target": "numeric-conversion",
+      "source": "func narrow(v: Int64): Int32 {\n    let NAME: Int32 = v\n    NAME\n}\nmain() { println(narrow(3)) }\n",
+      "replace": "Int32 = v",
+      "with": "Int32 = Int32(v)"
+    },
+    {
+      "id": "returns",
+      "label": "返回值与声明不一致",
+      "target": "function-return-types",
+      "source": "func NAME(): Int64 {\n    return \"three\"\n}\nmain() { println(NAME()) }\n",
+      "replace": "return \"three\"",
+      "with": "return 3"
+    }
+  ]
+}
