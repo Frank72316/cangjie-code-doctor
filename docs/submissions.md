@@ -625,3 +625,7 @@
 ## 第一百一十四轮　归档选例实验的隔离评分与补充发现
 
 候选提交 d02fb71cecbce9bc2ffb470c44571b07ff76b308 于北京时间 16:25:38 提交，GitCode 与 GitHub 同步，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46125768536) 成功。[隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46125781179) 于北京时间 16:25:54 创建，16:39:11 更新为成功。本节归档全部 96 次调用的成绩、按需调用回放、补充输入的真实观测和独立复算。
+
+## 第一百一十五轮　归档正式实验的分轮逐题复算
+
+上一轮最终提交 b18f96311e9ccba9816f2ee1229b9aab7d23245f 于北京时间 2026-11-28 16:41:14 提交，两端 SHA 一致，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46127055174) 成功。本次在既有正式研究报告内补充分轮差异、反向案例和单题敏感性，数据沿用[正式隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/45813407248)。
