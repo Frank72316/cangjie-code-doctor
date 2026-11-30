@@ -1,0 +1,462 @@
+{
+  "sdk": "1.0.5",
+  "names": [
+    "score",
+    "total",
+    "conversion",
+    "argument",
+    "scope"
+  ],
+  "cases": [
+    {
+      "id": "branch-absent",
+      "scenario": "branch",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 3\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "branch-closed",
+      "scenario": "branch",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let NAME = 3\n        println(NAME)\n    }\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let NAME = 3\n        println(NAME)\n        println(NAME)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "branch-later",
+      "scenario": "branch",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME)\n    let NAME = 3\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 3\n    println(NAME)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "branch-ambiguous",
+      "scenario": "branch",
+      "panel": "ambiguous",
+      "cause": "closed+later",
+      "targets": [
+        "lexical-scope",
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let NAME = 3\n        println(NAME)\n    }\n    println(NAME)\n    let NAME = 3\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let NAME = 3\n        println(NAME)\n        println(NAME)\n    }\n    let NAME = 3\n    println(NAME)\n}\n",
+        "main() {\n    if (true) {\n        let NAME = 3\n        println(NAME)\n    }\n    let NAME = 3\n    println(NAME)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "sibling-absent",
+      "scenario": "sibling",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    if (1 < 2) { println(0) }\n    if (true) {\n        println(NAME + 1)\n    }\n}\n",
+      "controls": [
+        "main() {\n    if (1 < 2) { println(0) }\n    var NAME = 4\n    if (true) {\n        println(NAME + 1)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "sibling-closed",
+      "scenario": "sibling",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    if (2 > 1) {\n        var NAME = 4\n        println(NAME)\n    }\n    if (true) {\n        println(NAME + 1)\n    }\n}\n",
+      "controls": [
+        "main() {\n    if (2 > 1) {\n        var NAME = 4\n        println(NAME)\n        if (true) {\n            println(NAME + 1)\n        }\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "sibling-later",
+      "scenario": "sibling",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    if (1 < 2) { println(0) }\n    if (true) {\n        println(NAME + 1)\n    }\n    var NAME = 4\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    if (1 < 2) { println(0) }\n    var NAME = 4\n    if (true) {\n        println(NAME + 1)\n    }\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "while_block-absent",
+      "scenario": "while_block",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(NAME + 2)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 0\n    println(NAME + 2)\n}\n"
+      ]
+    },
+    {
+      "id": "while_block-closed",
+      "scenario": "while_block",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    var tick = 0\n    while (tick < 1) {\n        let NAME = tick\n        println(NAME)\n        tick += 1\n    }\n    println(NAME + 2)\n}\n",
+      "controls": [
+        "main() {\n    var tick = 0\n    while (tick < 1) {\n        let NAME = tick\n        println(NAME)\n        tick += 1\n        println(NAME + 2)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "while_block-later",
+      "scenario": "while_block",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME + 2)\n    let NAME = 0\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 0\n    println(NAME + 2)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "for_binding-absent",
+      "scenario": "for_binding",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(10 + NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 0\n    println(10 + NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "for_binding-closed",
+      "scenario": "for_binding",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    for (NAME in 0..2) {\n        println(NAME)\n    }\n    println(10 + NAME)\n}\n",
+      "controls": [
+        "main() {\n    for (NAME in 0..2) {\n        println(NAME)\n        println(10 + NAME)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "for_binding-later",
+      "scenario": "for_binding",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(10 + NAME)\n    let NAME = 0\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 0\n    println(10 + NAME)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "for_binding-ambiguous",
+      "scenario": "for_binding",
+      "panel": "ambiguous",
+      "cause": "closed+later",
+      "targets": [
+        "lexical-scope",
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    for (NAME in 0..2) {\n        println(NAME)\n    }\n    println(10 + NAME)\n    let NAME = 0\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    for (NAME in 0..2) {\n        println(NAME)\n        println(10 + NAME)\n    }\n    let NAME = 0\n    println(NAME)\n}\n",
+        "main() {\n    for (NAME in 0..2) {\n        println(NAME)\n    }\n    let NAME = 0\n    println(10 + NAME)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "tuple_binding-absent",
+      "scenario": "tuple_binding",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(NAME * 2)\n}\n",
+      "controls": [
+        "main() {\n    let (side, NAME) = (1, 2)\n    println(side)\n    println(NAME * 2)\n}\n"
+      ]
+    },
+    {
+      "id": "tuple_binding-closed",
+      "scenario": "tuple_binding",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let (side, NAME) = (1, 2)\n        println(side + NAME)\n    }\n    println(NAME * 2)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let (side, NAME) = (1, 2)\n        println(side + NAME)\n        println(NAME * 2)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "tuple_binding-later",
+      "scenario": "tuple_binding",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME * 2)\n    let (side, NAME) = (1, 2)\n    println(side)\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let (side, NAME) = (1, 2)\n    println(side)\n    println(NAME * 2)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "tuple_binding-ambiguous",
+      "scenario": "tuple_binding",
+      "panel": "ambiguous",
+      "cause": "closed+later",
+      "targets": [
+        "lexical-scope",
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let (side, NAME) = (1, 2)\n        println(side + NAME)\n    }\n    println(NAME * 2)\n    let (side, NAME) = (1, 2)\n    println(side)\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let (side, NAME) = (1, 2)\n        println(side + NAME)\n        println(NAME * 2)\n    }\n    let (side, NAME) = (1, 2)\n    println(side)\n    println(NAME)\n}\n",
+        "main() {\n    if (true) {\n        let (side, NAME) = (1, 2)\n        println(side + NAME)\n    }\n    let (side, NAME) = (1, 2)\n    println(side)\n    println(NAME * 2)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "nested-absent",
+      "scenario": "nested",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(NAME - 1)\n}\n",
+      "controls": [
+        "main() {\n    let NAME: Int64 = 5\n    println(NAME - 1)\n}\n"
+      ]
+    },
+    {
+      "id": "nested-closed",
+      "scenario": "nested",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        if (true) {\n            let NAME: Int64 = 5\n            println(NAME)\n        }\n    }\n    println(NAME - 1)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        if (true) {\n            let NAME: Int64 = 5\n            println(NAME)\n            println(NAME - 1)\n        }\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "nested-later",
+      "scenario": "nested",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME - 1)\n    let NAME: Int64 = 5\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME: Int64 = 5\n    println(NAME - 1)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "literal_bait-absent",
+      "scenario": "literal_bait",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(\"let NAME = 17 }\")\n    println(NAME + 3)\n}\n",
+      "controls": [
+        "main() {\n    println(\"let NAME = 17 }\")\n    let NAME = 9\n    println(NAME + 3)\n}\n"
+      ]
+    },
+    {
+      "id": "literal_bait-closed",
+      "scenario": "literal_bait",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    println(\"let NAME = 17 }\")\n    if (true) {\n        let NAME = 9\n        println(NAME)\n    }\n    println(NAME + 3)\n}\n",
+      "controls": [
+        "main() {\n    println(\"let NAME = 17 }\")\n    if (true) {\n        let NAME = 9\n        println(NAME)\n        println(NAME + 3)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "literal_bait-later",
+      "scenario": "literal_bait",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(\"let NAME = 17 }\")\n    println(NAME + 3)\n    let NAME = 9\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    println(\"let NAME = 17 }\")\n    let NAME = 9\n    println(NAME + 3)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "comment_bait-absent",
+      "scenario": "comment_bait",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    /* outer { /* let NAME = 9 */ } */\n    println(3 * NAME)\n}\n",
+      "controls": [
+        "main() {\n    /* outer { /* let NAME = 9 */ } */\n    let NAME = 1\n    println(3 * NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "comment_bait-closed",
+      "scenario": "comment_bait",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    /* outer { /* let NAME = 9 */ } */\n    if (true) {\n        let NAME = 1\n        println(NAME)\n    }\n    println(3 * NAME)\n}\n",
+      "controls": [
+        "main() {\n    /* outer { /* let NAME = 9 */ } */\n    if (true) {\n        let NAME = 1\n        println(NAME)\n        println(3 * NAME)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "comment_bait-later",
+      "scenario": "comment_bait",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    /* outer { /* let NAME = 9 */ } */\n    println(3 * NAME)\n    let NAME = 1\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    /* outer { /* let NAME = 9 */ } */\n    let NAME = 1\n    println(3 * NAME)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "other_function-absent",
+      "scenario": "other_function",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "func irrelevant(): Int64 {\n    let NAME = 99\n    NAME\n}\n\nmain() {\n    println(irrelevant())\n    println(2 + NAME)\n}\n",
+      "controls": [
+        "func irrelevant(): Int64 {\n    let NAME = 99\n    NAME\n}\n\nmain() {\n    println(irrelevant())\n    let NAME = 4\n    println(2 + NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "other_function-closed",
+      "scenario": "other_function",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "func irrelevant(): Int64 {\n    let NAME = 99\n    NAME\n}\n\nmain() {\n    println(irrelevant())\n    if (true) {\n        let NAME = 4\n        println(NAME)\n    }\n    println(2 + NAME)\n}\n",
+      "controls": [
+        "func irrelevant(): Int64 {\n    let NAME = 99\n    NAME\n}\n\nmain() {\n    println(irrelevant())\n    if (true) {\n        let NAME = 4\n        println(NAME)\n        println(2 + NAME)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "other_function-later",
+      "scenario": "other_function",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "func irrelevant(): Int64 {\n    let NAME = 99\n    NAME\n}\n\nmain() {\n    println(irrelevant())\n    println(2 + NAME)\n    let NAME = 4\n    println(NAME)\n}\n",
+      "controls": [
+        "func irrelevant(): Int64 {\n    let NAME = 99\n    NAME\n}\n\nmain() {\n    println(irrelevant())\n    let NAME = 4\n    println(2 + NAME)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "long_gap-absent",
+      "scenario": "long_gap",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    println(NAME * 3)\n}\n",
+      "controls": [
+        "main() {\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    let NAME = 2\n    println(NAME * 3)\n}\n"
+      ]
+    },
+    {
+      "id": "long_gap-closed",
+      "scenario": "long_gap",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let NAME = 2\n        println(NAME)\n    }\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    println(NAME * 3)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let NAME = 2\n        println(NAME)\n        println(NAME * 3)\n    }\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n}\n"
+      ]
+    },
+    {
+      "id": "long_gap-later",
+      "scenario": "long_gap",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME * 3)\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    let NAME = 2\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = 2\n    println(NAME * 3)\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    println(NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "long_gap-ambiguous",
+      "scenario": "long_gap",
+      "panel": "ambiguous",
+      "cause": "closed+later",
+      "targets": [
+        "lexical-scope",
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let NAME = 2\n        println(NAME)\n    }\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    println(NAME * 3)\n    let NAME = 2\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let NAME = 2\n        println(NAME)\n        println(NAME * 3)\n    }\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    let NAME = 2\n    println(NAME)\n}\n",
+        "main() {\n    if (true) {\n        let NAME = 2\n        println(NAME)\n    }\n    println(0)\n    println(1)\n    println(2)\n    println(3)\n    println(4)\n    println(5)\n    println(6)\n    println(7)\n    let NAME = 2\n    println(NAME * 3)\n    println(NAME)\n}\n"
+      ]
+    }
+  ]
+}
