@@ -633,3 +633,7 @@
 ## 第一百一十六轮　工作台检索实验材料冻结
 
 上一轮提交 b16ee97a7c0d90f8af156146744d5cb3990efb12 在 GitHub 与 GitCode 一致。[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46472439352) 成功。本次提交固定选题、命名和评价方式，尚无本轮排名成绩。
+
+## 第一百一十七轮　工作台检索改名实验结果
+
+方法和模板提交 2a31b196fb2870187492b08149d8115d8cf683e2 于北京时间 2026-12-01 01:28:13 提交。GitHub 与 GitCode 已核对同一 SHA，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46473711561) 成功。上节所述 b16ee97 的本地提交时间为北京时间 2026-12-01 01:21:07。本节归档实测结果和可重跑脚本，凭包含本节的提交及其推送检查核对。

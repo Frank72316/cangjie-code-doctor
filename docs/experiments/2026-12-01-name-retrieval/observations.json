@@ -1,0 +1,1869 @@
+{
+  "planSha256": "bc5cfe2afd93196a46adfa26120bbd0fc6f1b33dd6b03cdd12cf3413cef3ff26",
+  "snapshotId": "cangjie-1.0.5-f8f8cd75a336-zh-cn-core-01",
+  "corpusSha256": "aea5e1dd984f73f607a41555ac590ffc4d1ce6627149b660f03fd449c40325c2",
+  "sdk": "1.0.5",
+  "core": "Cangjie Code Doctor 0.3.0",
+  "totals": {
+    "baseline": {
+      "variants": 6,
+      "firstChanged": 0,
+      "targetTop1": 1,
+      "targetTop3": 5,
+      "gainedTop3": 0,
+      "lostTop3": 0
+    },
+    "ordinary": {
+      "variants": 12,
+      "firstChanged": 0,
+      "targetTop1": 2,
+      "targetTop3": 10,
+      "gainedTop3": 0,
+      "lostTop3": 0
+    },
+    "glossary": {
+      "variants": 24,
+      "firstChanged": 2,
+      "targetTop1": 5,
+      "targetTop3": 17,
+      "gainedTop3": 0,
+      "lostTop3": 3
+    }
+  },
+  "rows": [
+    {
+      "task": "missing",
+      "name": "probeValue",
+      "group": "baseline",
+      "target": "variables-initialization",
+      "sourceSha256": "d5269feff664b17eb79791be486c6e176155bc85175262f52ce0bd7f4027df70",
+      "controlSha256": "bf39f873156e38577ea9d59a6b47fbc153f22ec809b0b8d571cf125f7ccc4c2c",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'probeValue'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'probeValue'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'probeValue'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "missing",
+      "name": "score",
+      "group": "ordinary",
+      "target": "variables-initialization",
+      "sourceSha256": "d1f134be07ed9dfe3a1c3925d14ed505e3c3a708e4a3651762dfcef82cf98aa2",
+      "controlSha256": "7c7eee1ea602b36f284a98e5c339318f0e51fc6b10e624722e33ae83127b8c01",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'score'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'score'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'score'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "missing",
+      "name": "total",
+      "group": "ordinary",
+      "target": "variables-initialization",
+      "sourceSha256": "3a26df5460afd866ab9c6d13c60c13c596eda4a088036cc8c17a366aa703bddb",
+      "controlSha256": "8184ad746dde80d411671b9d2fbc1391bea278b7cbe715a016eccf8ce8374956",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'total'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'total'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'total'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "missing",
+      "name": "argument",
+      "group": "glossary",
+      "target": "variables-initialization",
+      "sourceSha256": "9d40371b305d30eeda29e7c9ed2c88ab95eda6e6946a7cc1266953adbca654a8",
+      "controlSha256": "74ed820f8bbf3cc337a62a986d78557c003a3cbe99ae3069940cef46a7590ddf",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'argument'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'argument'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'argument'\n标识符 作用域 声明\n函数 参数 调用",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 17.635450378981158
+          },
+          {
+            "id": "function-definition",
+            "score": 14.800086255557883
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.74194233080934
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "missing",
+      "name": "scope",
+      "group": "glossary",
+      "target": "variables-initialization",
+      "sourceSha256": "a8b9e4b1dc1ac510f5e11ad5d404483e5a1b43cb30ec77c110e39a2bb226560b",
+      "controlSha256": "1b6748807d34e994dc3890e40bbffc9c8630bde88da835090ede74a88462a358",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'scope'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'scope'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'scope'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "missing",
+      "name": "conversion",
+      "group": "glossary",
+      "target": "variables-initialization",
+      "sourceSha256": "383498d878f674731222767ab971d369962eea4c3f257bdf833c06a3ec0d9560",
+      "controlSha256": "bb4fb2085ecaf04b6dca39fc5cc3d82ff5a5f9c9c4f1d07eedf376d82b4497c3",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'conversion'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'conversion'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'conversion'\n类型 初始化 转换\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 33.099799976214115
+          },
+          {
+            "id": "identifier-rules",
+            "score": 18.3465598212772
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 13.000464268945688
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "missing",
+      "name": "integer",
+      "group": "glossary",
+      "target": "variables-initialization",
+      "sourceSha256": "e2448bedcd115b57ab445a893d9a9635092bac048213ea67344052f6c30c7fc0",
+      "controlSha256": "a9c932f81e714fd1388c5f9bbfc101d6d084c2c6ac5bd8856e63b1e31125ab05",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'integer'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 2,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'integer'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'integer'\n标识符 作用域 声明\n整数 类型",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.926642997391316
+          },
+          {
+            "id": "variables-initialization",
+            "score": 16.000568398419013
+          },
+          {
+            "id": "integer-literals",
+            "score": 12.957066664191357
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "probeValue",
+      "group": "baseline",
+      "target": "lexical-scope",
+      "sourceSha256": "5292381388854caeeb6704d1fac38ff71179404dc32415fd06a018cc5f59e7de",
+      "controlSha256": "bd0fc1030f54ce4c80cb6d4b2739d16961e691392fcb2cc4b00595c46c9f3402",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'probeValue'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'probeValue'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'probeValue'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "score",
+      "group": "ordinary",
+      "target": "lexical-scope",
+      "sourceSha256": "611bc7ee618b56b994bf459c1d2d6297c5d75633272a2df832abb9ceefdcb4f9",
+      "controlSha256": "385b72e6ba21940fc26198a1ddee1564e1d5ab6ea20464d1d0c548e6033c2e40",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'score'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'score'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'score'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "total",
+      "group": "ordinary",
+      "target": "lexical-scope",
+      "sourceSha256": "be1cce7eead96f8bc8fdd6e82208e26636727f16271028066488acf2646a2f16",
+      "controlSha256": "ee43fe879e18eab14c79cc07c0e272c8479cae93cda3e216faa86141a47d561f",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'total'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'total'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'total'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "argument",
+      "group": "glossary",
+      "target": "lexical-scope",
+      "sourceSha256": "79a17e294e02c35f4d58bbf46f49b55f63ebdfd97933111466d47ed26c8b8a3f",
+      "controlSha256": "4b49522c2aa8e5e2a8331c12cc64f669b925bb4f7ddd6fe50c8d262d71c4fef9",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'argument'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'argument'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'argument'\n标识符 作用域 声明\n函数 参数 调用",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 17.635450378981158
+          },
+          {
+            "id": "function-definition",
+            "score": 14.800086255557883
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.74194233080934
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "scope",
+      "group": "glossary",
+      "target": "lexical-scope",
+      "sourceSha256": "bd432d51200ae14e1bb2c5e4d9631f6ca67ba9cda044e449c4c6ef3765a70181",
+      "controlSha256": "a8a05d6ac834bacd1faa3d9e76331a53d148c234ad9f5308e411ae18c9022c50",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'scope'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'scope'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'scope'\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "conversion",
+      "group": "glossary",
+      "target": "lexical-scope",
+      "sourceSha256": "cc5f20a6864e494503c86051a19983af8bc621476bbcb49c6035b05b6fa0ef3a",
+      "controlSha256": "678909c7872dfd450db1f72dba5234a2c80301cdc9023cf029cdf28ee741e39c",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'conversion'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'conversion'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'conversion'\n类型 初始化 转换\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 33.099799976214115
+          },
+          {
+            "id": "identifier-rules",
+            "score": 18.3465598212772
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 13.000464268945688
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "block",
+      "name": "integer",
+      "group": "glossary",
+      "target": "lexical-scope",
+      "sourceSha256": "72944f027012c8eea9d18f28906171953294af4125ce569438a000491d506bb4",
+      "controlSha256": "62cca6339fe5c1caa7c75154bb7ed95964524dc2935a805eee924dd85e1efe8b",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_undeclared_identifier",
+          "severity": "error",
+          "message": "undeclared identifier 'integer'",
+          "hint": "",
+          "file": "input.cj",
+          "line": 6,
+          "column": 13
+        }
+      ],
+      "original": {
+        "query": "sema_undeclared_identifier undeclared identifier 'integer'",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier 'integer'\n标识符 作用域 声明\n整数 类型",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.926642997391316
+          },
+          {
+            "id": "variables-initialization",
+            "score": 16.000568398419013
+          },
+          {
+            "id": "integer-literals",
+            "score": 12.957066664191357
+          }
+        ]
+      },
+      "masked": {
+        "query": "sema_undeclared_identifier undeclared identifier",
+        "effectiveQuery": "sema_undeclared_identifier undeclared identifier\n标识符 作用域 声明",
+        "hits": [
+          {
+            "id": "identifier-rules",
+            "score": 16.580230477058915
+          },
+          {
+            "id": "variables-initialization",
+            "score": 14.598176364375881
+          },
+          {
+            "id": "lexical-scope",
+            "score": 10.365144645988117
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "probeValue",
+      "group": "baseline",
+      "target": "immutable-variable",
+      "sourceSha256": "7675c8c43139e9790689b88171d1a5d8360318d411ea0e38dd3ce1aee0ebf76a",
+      "controlSha256": "94d373ff7769488bc05bfd5f6bb9604855e4da30dffaea03b19b5b534cb98298",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "score",
+      "group": "ordinary",
+      "target": "immutable-variable",
+      "sourceSha256": "8a6b99e71f6a47990805a881debfdbc2003127de9e57fcde310a7d85e1bf9ba7",
+      "controlSha256": "122ebbc666784ea7b894de37da11d8239ddbea1a018210ac4c7f539e7c41f7ab",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "total",
+      "group": "ordinary",
+      "target": "immutable-variable",
+      "sourceSha256": "7acf7485bb2776d1a6b7ae249b9ba0789386b83998a260d0772e3afdf68a94fe",
+      "controlSha256": "2d5f62b5b0d8b81e531c5c9c57fc37e83c58e79e4a9dba2c52d6c3519ef4e8e6",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "argument",
+      "group": "glossary",
+      "target": "immutable-variable",
+      "sourceSha256": "1d8b4a42da4f2ecae49f555986c79e9901323f72767c01a391ffb7973486c4a6",
+      "controlSha256": "445bd340b3c6b8f9c3f1e2e15a51244807fcca0ab07d594e83cbd48fbe1cdc19",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "scope",
+      "group": "glossary",
+      "target": "immutable-variable",
+      "sourceSha256": "48c38c88c3c19b10c23b619476f7add39a8318aa549d8e3d8d0023dca1cb8bde",
+      "controlSha256": "849adfb4426a7c0b641423b98cdaa383b341dd3a68a3115624c6998d0191b946",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "conversion",
+      "group": "glossary",
+      "target": "immutable-variable",
+      "sourceSha256": "dce766a2f72c624d3b5f11ea9796b7e29920085446166ca33f4ee1268cd2081e",
+      "controlSha256": "6f6338463b14de70dc78e06efc98f6ddab93e02c019ef8f04e5f1c4e0d4385ab",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "immutable",
+      "name": "integer",
+      "group": "glossary",
+      "target": "immutable-variable",
+      "sourceSha256": "70c199d812593ec328117301deefd894ebc15e8703173c7fcc37981b85f78e6b",
+      "controlSha256": "ca248e40c0a97d03402c2561b96efde53796734e140daad4c4582ef10a19702c",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_cannot_assign_to_immutable",
+          "severity": "error",
+          "message": "cannot assign to immutable value",
+          "hint": "",
+          "file": "input.cj",
+          "line": 3,
+          "column": 5
+        }
+      ],
+      "original": {
+        "query": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "effectiveQuery": "sema_cannot_assign_to_immutable cannot assign to immutable value",
+        "hits": [
+          {
+            "id": "immutable-variable",
+            "score": 18.67176149074361
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "probeValue",
+      "group": "baseline",
+      "target": "function-call",
+      "sourceSha256": "c50fe253a569b99d85cbbcc308e13d48c5677baf65f0a3d70f4a50866a43a74c",
+      "controlSha256": "a6d1b282d4d2d3a923b008415b3611497b5ce0c2ecc0257d8f838f7bba3ca40f",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 23
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "score",
+      "group": "ordinary",
+      "target": "function-call",
+      "sourceSha256": "00a58359e5a8efa656f2aae06d8012c25f734da86955c8da64e469bf3dfee89c",
+      "controlSha256": "0ab098b9f1399337bf7b7f7d1a0a09493cb8db5ad105428a394547f7ed6151f5",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 18
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "total",
+      "group": "ordinary",
+      "target": "function-call",
+      "sourceSha256": "cc344903826cacb3cd82f6e2faa04e86ae69145501246bba11520ddd4f825ef0",
+      "controlSha256": "e3aa8b4d4262261cdbbb009adbd41a1268a437bbbe839065d5badc93855be42d",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 18
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "argument",
+      "group": "glossary",
+      "target": "function-call",
+      "sourceSha256": "b2b339373581d3c40c49dd2a250dc69d1032a42460834f97ce5400e85f38cc20",
+      "controlSha256": "2fa42bb0c5a89577d3b266d13606eb3d4d06245f774ba65399700c2597066beb",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 21
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "scope",
+      "group": "glossary",
+      "target": "function-call",
+      "sourceSha256": "9fa450f478094c297ddb4c79bd4e5288235c5517dad91f378ac5aa7495afdd79",
+      "controlSha256": "76efcb837f48bc95d7226bf1b59bf97e3c6e5e112d11d2774b23fecc55b7d072",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 18
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "conversion",
+      "group": "glossary",
+      "target": "function-call",
+      "sourceSha256": "1d8ba076543bed42a258541e7d3c8c9dee5629ccee53dfc9a27703e92c30ea18",
+      "controlSha256": "1b1a19258e6ba0711e935cf5f5d82cfa921238502cd97d99f4e4eb2c8d41f335",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 23
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "arity",
+      "name": "integer",
+      "group": "glossary",
+      "target": "function-call",
+      "sourceSha256": "d201b1d656630146a7e19a33dbd22c01e77bfe86bac5158c3fc32a29bafc095a",
+      "controlSha256": "6c704c81bb51bcbff753b0858479a296c929516f95255d55f231abd6938ba630",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_wrong_number_of_arguments",
+          "severity": "error",
+          "message": "missing argument for parameter list '(Int64, Int64)' in call",
+          "hint": "expected 2 arguments, found 1",
+          "file": "input.cj",
+          "line": 3,
+          "column": 20
+        }
+      ],
+      "original": {
+        "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1",
+        "effectiveQuery": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\n函数 参数 调用\n整数 类型",
+        "hits": [
+          {
+            "id": "function-parameters",
+            "score": 16.422142770126317
+          },
+          {
+            "id": "function-call",
+            "score": 16.041520149496378
+          },
+          {
+            "id": "named-argument-defaults",
+            "score": 15.281891271308183
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "probeValue",
+      "group": "baseline",
+      "target": "numeric-conversion",
+      "sourceSha256": "ab2bf5d55073dca3919afe979d76ea8cca1aa19aa87f0f8c6cb2ebbfa5abbe89",
+      "controlSha256": "a8384d087207cdf919236460a84b5c8dd111ea14368e365237eae03d7ef26669",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 29
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "score",
+      "group": "ordinary",
+      "target": "numeric-conversion",
+      "sourceSha256": "4fdf2705f238c607ea8453ffcddd6c4278af4eb8b409379e7774a773ed0a2fba",
+      "controlSha256": "6986b49c34a421dad10aac6212aee691dae692ac3e73546f26af02c4acbdb13b",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 24
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "total",
+      "group": "ordinary",
+      "target": "numeric-conversion",
+      "sourceSha256": "6f7f7f6da19c4fbc30195f21d081a7dbf04b20d96dc2b45ab8765138ca64aff1",
+      "controlSha256": "05eb8d7ae41dbe2ad373bd3bbc389d12011459077ca2cc5eb6b8b1acdc110148",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 24
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "argument",
+      "group": "glossary",
+      "target": "numeric-conversion",
+      "sourceSha256": "b57a75c92989eaf514e430952dbe6ef739eaf9c4b950d6c52fa851c0c2b2a0af",
+      "controlSha256": "9b39abe72741a61959577259547edc207cefc88d96263f720745a37ffb72f377",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 27
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "scope",
+      "group": "glossary",
+      "target": "numeric-conversion",
+      "sourceSha256": "91096938eb3eb6c860af197d6fece764a015eaecaa15be5a2951ec115ec91a75",
+      "controlSha256": "d8a36119207eb18107a73bc9b8a312477fddc3a7e50ebfa526eff9e0c69f1a77",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 24
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "conversion",
+      "group": "glossary",
+      "target": "numeric-conversion",
+      "sourceSha256": "83439322f0ab17f794dc2296519a453b89be84d8add09dd5af00f6ef86aef6cf",
+      "controlSha256": "5d7169e7a2bdefd2653d7a08cb83b439e249e4c0a5a0892f1f8a7874d2ef8cfb",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 29
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "narrow",
+      "name": "integer",
+      "group": "glossary",
+      "target": "numeric-conversion",
+      "sourceSha256": "4bd1b1b28624285bc1113ab392744f944cec2738884c51a50314b664392c6fa5",
+      "controlSha256": "b23f008d64abc6ff13cd5f01c4eda8091c1e77975b8945fa1a15b3133fa474b1",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int32', found 'Int64'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 26
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int32', found 'Int64'\n类型 初始化 转换\n整数 类型",
+        "hits": [
+          {
+            "id": "variables-initialization",
+            "score": 18.645389578271686
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 17.256903306829937
+          },
+          {
+            "id": "integer-types",
+            "score": 15.084591695254417
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "probeValue",
+      "group": "baseline",
+      "target": "function-return-types",
+      "sourceSha256": "1aaa19a14aee945ab0aadc5eacf7cb87c562e556f47b71b37ef34195b1b4a836",
+      "controlSha256": "a47af5b631ad4bab191934936368ce89639912ce97e81e1646abe6a8828b3623",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "score",
+      "group": "ordinary",
+      "target": "function-return-types",
+      "sourceSha256": "888e0e9229afd31c2b7d3178c8981f197b31d079ccd7608b20dea011f9e13146",
+      "controlSha256": "feb9fbfc075a2715c7321ca1f35afd0255487825f0685a2410a434bbed6f8d29",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "total",
+      "group": "ordinary",
+      "target": "function-return-types",
+      "sourceSha256": "e8c1e65ca52ec1b6520788358ccd06ba1ffac8ab24ed6070c708fcc376ee08f2",
+      "controlSha256": "8197f0a34392773cdcd970c1bf7843e230cd84b4a5310d35e3619eebade865f6",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "argument",
+      "group": "glossary",
+      "target": "function-return-types",
+      "sourceSha256": "099c51decc2765ceb890f1b3235e3005b903a3bbd8467b9ef924c397ca089936",
+      "controlSha256": "996fe258e50661c1b1a3d085f235835be7e4475fc83a631c4d6b4a8359091294",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "scope",
+      "group": "glossary",
+      "target": "function-return-types",
+      "sourceSha256": "39ad79c58853503bf7b89ba1483eec283ef0de0dfb5cf99ba58054bc50a6dbf4",
+      "controlSha256": "d67b8081611d4f88c3b63e7fcf5698440552e1dd581c99dccacb24003fd31df8",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "conversion",
+      "group": "glossary",
+      "target": "function-return-types",
+      "sourceSha256": "1531081f7bed637d8f24e29319fd2fbe43778e9090a8884b0cf3b7764a7a7e88",
+      "controlSha256": "1e0fae4042f56857beef262a17fdfc7904d6d4d90d4177a7e2675af21d7715f2",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    },
+    {
+      "task": "returns",
+      "name": "integer",
+      "group": "glossary",
+      "target": "function-return-types",
+      "sourceSha256": "7a57ebadc701e0a4ce1860eb5fd01ef3a69c4a0af30b0b3fd407cc6739fa87c7",
+      "controlSha256": "8115b9396aea13994f59842fa8abe7e6fe40ac06e390807e201d53d46f4e76ef",
+      "errorExit": 1,
+      "controlExit": 0,
+      "diagnostics": [
+        {
+          "code": "sema_mismatched_types",
+          "severity": "error",
+          "message": "mismatched types",
+          "hint": "expected 'Int64', found 'Struct-String'",
+          "file": "input.cj",
+          "line": 2,
+          "column": 12
+        }
+      ],
+      "original": {
+        "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'",
+        "effectiveQuery": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\n类型 初始化 转换\n整数 类型\n字符串",
+        "hits": [
+          {
+            "id": "string-literals",
+            "score": 24.56345784506979
+          },
+          {
+            "id": "variables-initialization",
+            "score": 20.087584688411305
+          },
+          {
+            "id": "numeric-conversion",
+            "score": 16.522898367860922
+          }
+        ]
+      }
+    }
+  ]
+}
