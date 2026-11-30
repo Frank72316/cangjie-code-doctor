@@ -1,0 +1,2033 @@
+{
+  "sdk": "1.0.5",
+  "snapshotId": "cangjie-1.0.5-f8f8cd75a336-zh-cn-core-01",
+  "corpusHash": "aea5e1dd984f73f607a41555ac590ffc4d1ce6627149b660f03fd449c40325c2",
+  "planHash": "53a3c5b212c5ad5ab80a0cfdb902d05fd6cdbdcedb01d6a51a43af1c44c211ca",
+  "ruleHash": "edf9c7449ea0e647d19d6108111472718380d1c9bbf3b77010a216eba3d6de8e",
+  "methods": [
+    "default",
+    "masked",
+    "nearby",
+    "context",
+    "shuffled"
+  ],
+  "failures": [],
+  "rows": [
+    {
+      "id": "neighbour/units",
+      "task": "neighbour",
+      "scenario": "neighbour",
+      "panel": "main",
+      "name": "units",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "899fd65abdbbf1e428acd8d55be9d6ec73ea31bd8dd08dba293dfd4eb00d1019",
+      "controlHashes": [
+        "a78f5c2126115f36fb36fc6d95f8210c169dbc37567d1da9693b2fd1b9f115c2"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "index_expr/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ]
+      }
+    },
+    {
+      "id": "neighbour/bucket",
+      "task": "neighbour",
+      "scenario": "neighbour",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "62041880928d352507c620d1f922d5fbb122e7ad0d6b294d4349ab11e154e498",
+      "controlHashes": [
+        "1d5b64c4c949964268114463b2605ea1ef5423588f20818dce0d0bc883cecde6"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "index_expr/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ]
+      }
+    },
+    {
+      "id": "neighbour/parameter",
+      "task": "neighbour",
+      "scenario": "neighbour",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "9c42d480ca18cf17aab346cec969f647245f039256eba8756272e250cba26a34",
+      "controlHashes": [
+        "28490b2eab96c665514686b630eb0051f78046c54e8dfea53e9684a8f4578f04"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "index_expr/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "named-argument-defaults",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ]
+      }
+    },
+    {
+      "id": "quoted_comment/units",
+      "task": "quoted_comment",
+      "scenario": "quoted_comment",
+      "panel": "main",
+      "name": "units",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "39d4db899cbca6a5b3e655a00f56785597785b0da4169ed5a48cc8eafce5f3d7",
+      "controlHashes": [
+        "06d7adcb716edae177763282546734d68267ba2b12edc56687ee91c6c103601d"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 3,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "unrelated_param/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "quoted_comment/bucket",
+      "task": "quoted_comment",
+      "scenario": "quoted_comment",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "47ccf95fc50ac6d7e02d46bb7395578f9dab4f5844cce7afd2a5058f537e10f9",
+      "controlHashes": [
+        "6caee5b3f164623a266187c1dd21fcc673f11a859488ed1acc3fa5d1135e9799"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 3,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "unrelated_param/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "quoted_comment/parameter",
+      "task": "quoted_comment",
+      "scenario": "quoted_comment",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "ea5a258ed32394686fbd25dfacce171e9e9fc0f29f0dbeebbd13e94b75dfff8f",
+      "controlHashes": [
+        "aebdfb7830d030eabff20583655b12c5df4c0341be07a2891b8bcfbe41e974ca"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 3,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "unrelated_param/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "complex_comment/units",
+      "task": "complex_comment",
+      "scenario": "complex_comment",
+      "panel": "main",
+      "name": "units",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "4d05cb66b7f30f4cd74ec4f9e83b1b90eb166ad71240211b14c817738ea59d71",
+      "controlHashes": [
+        "18b6397b5d5922c47335aa38512e66acff3531a7d7b190a0bb955fe5711e0268"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 17
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "nested_left/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "named-argument-defaults"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "complex_comment/bucket",
+      "task": "complex_comment",
+      "scenario": "complex_comment",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "2e3000a809940986d9856cafdb3037a63b8a122ffe363b849eff455d919e8ac3",
+      "controlHashes": [
+        "4a0dfb2087d1bd489b6d7f8e103f32087339a756e4e6d8c28b642b07d47f76d3"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 17
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "nested_left/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "named-argument-defaults"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "complex_comment/parameter",
+      "task": "complex_comment",
+      "scenario": "complex_comment",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "d7066ee9903d1b7de75e2cffcb1c82eca69ead31b7a82aa98a2328ed7be08277",
+      "controlHashes": [
+        "9ae93ba20bc9e933f1846946f178b3eb8228d8f0ade1a5428b301a2b6b44b961"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 17
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "nested_left/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "unrelated_param/units",
+      "task": "unrelated_param",
+      "scenario": "unrelated_param",
+      "panel": "main",
+      "name": "units",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "27b2153955b24f7e9267e99fe7cebd905aea459edcb972538bfa6ccadf112a7b",
+      "controlHashes": [
+        "fecf2c8fe10ca1a17ff21901cff4eaa9eae4e0bb5ebbb91251f5efe96a9772e6"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "nested_block/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "integer-types"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "unrelated_param/bucket",
+      "task": "unrelated_param",
+      "scenario": "unrelated_param",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "06878b8d1df12167602eac66d858c3b296ece9decb2f186fdfd296f004e0e3b5",
+      "controlHashes": [
+        "53abb7fb9c665156b051d374b38a778df9f44db54b38642430b48c528a3074b6"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "nested_block/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "integer-types"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "unrelated_param/parameter",
+      "task": "unrelated_param",
+      "scenario": "unrelated_param",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "sourceSha256": "5e35de9894d3dcd69919695ef8621f1bf81ec7a0470d02e01007cbafe8d0a3ac",
+      "controlHashes": [
+        "ff78199b9982c92b2267e4299991ea833baa735fa0b2009b46da3f3a52dc84bd"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "nested_block/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "function-parameters",
+          "named-argument-defaults",
+          "function-call"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_left/units",
+      "task": "nested_left",
+      "scenario": "nested_left",
+      "panel": "main",
+      "name": "units",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "da4f561a045a4f39b812335976d88c51e56c50630cf9f84b6e909d34433c77f0",
+      "controlHashes": [
+        "7a14822a9f1127a2ded69a671277eb091e536e4f109610b472957a192766e72f"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "loop_pair/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_left/bucket",
+      "task": "nested_left",
+      "scenario": "nested_left",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "ef99d030f88448a283d79053571d79909c473669eab9bcb4ba74c55e2e0e3e3b",
+      "controlHashes": [
+        "c8678500af0ee4581cb0ded0618dd591c0ad70e370ba99e0c6b726f8812cd908"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "loop_pair/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_left/parameter",
+      "task": "nested_left",
+      "scenario": "nested_left",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "4179f89eeb14a6c1a5a5396e8ec721a8e7b758ed2dc2dace8ee4f7dc5f8e663b",
+      "controlHashes": [
+        "57141ce9650192580ed558e71d7e1d185e6a3a2db772e764bee60f5d38cbf4a4"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "loop_pair/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_right/units",
+      "task": "nested_right",
+      "scenario": "nested_right",
+      "panel": "main",
+      "name": "units",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "dc343d08cd3bf939560c98da53421492b167b360a569a0665127008326e7f55f",
+      "controlHashes": [
+        "b20ac936c957469b7ab526cd04065a6fa9afb2ef08d69e9103534884749874dc"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "complex_comment/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "named-argument-defaults"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_right/bucket",
+      "task": "nested_right",
+      "scenario": "nested_right",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "cc32fac8173648dcb9b55a232095d7bac8981af002857144ee4948cdf17ea296",
+      "controlHashes": [
+        "8dc0142d1938899af48128c89b81222cf81d93bb7863865d5e2701b64149c268"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "complex_comment/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "named-argument-defaults"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_right/parameter",
+      "task": "nested_right",
+      "scenario": "nested_right",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "5bea03ff7ffbbbc04cfc17f659ecfaa5463480c0163b02627b99235e5174db25",
+      "controlHashes": [
+        "89236f98161af88a9acbe5052e1f255fd28960924108a880ba918b250899f606"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "complex_comment/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "unicode_prefix/units",
+      "task": "unicode_prefix",
+      "scenario": "unicode_prefix",
+      "panel": "main",
+      "name": "units",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "c4ae9aac43d13e72753f3177dfe689cc2273c80c8fce6e5f23b30061949cf2cd",
+      "controlHashes": [
+        "f9235567f7153c1a7720614fea57475afbc3e4cdf8e6763b9053bbcd04c1f0a6"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 32
+      },
+      "observation": {
+        "kind": "later",
+        "cue": "局部变量 声明顺序 使用位置 函数体"
+      },
+      "donor": "lambda_param/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "unicode_prefix/bucket",
+      "task": "unicode_prefix",
+      "scenario": "unicode_prefix",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "963eb8671e805f7c8c5eeda4289a50298804d96cd7bad585097b3e74cb2462fe",
+      "controlHashes": [
+        "9aff6d53feb22f594e85e4ca9b7a33684e2f19879ff385a351b4b20be2bb8c77"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 32
+      },
+      "observation": {
+        "kind": "later",
+        "cue": "局部变量 声明顺序 使用位置 函数体"
+      },
+      "donor": "lambda_param/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "unicode_prefix/parameter",
+      "task": "unicode_prefix",
+      "scenario": "unicode_prefix",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "e067dc279e0d222a8b9b2f73d4119d9775b551a44178354d34b83d4da93a5248",
+      "controlHashes": [
+        "ca4445cec8e86cdd312a07fe07a2008b1ac229f09fd259da700d0fcae912d7ea"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 32
+      },
+      "observation": {
+        "kind": "later",
+        "cue": "局部变量 声明顺序 使用位置 函数体"
+      },
+      "donor": "lambda_param/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "function-call",
+          "named-argument-defaults",
+          "identifier-rules"
+        ],
+        "context": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "index_expr/units",
+      "task": "index_expr",
+      "scenario": "index_expr",
+      "panel": "main",
+      "name": "units",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "014997cf9bd0dd8ea0a9a3ce1438d26597d56caa5b2601750d53b2172ba20495",
+      "controlHashes": [
+        "31cdeec0a6860e936fd962eda24b65028c9942cc91514a58299eea27ae9eba30"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 17
+      },
+      "observation": {
+        "kind": "later",
+        "cue": "局部变量 声明顺序 使用位置 函数体"
+      },
+      "donor": "nested_right/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "index_expr/bucket",
+      "task": "index_expr",
+      "scenario": "index_expr",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "5f46a9fdd24b1f87bd8a0575fd149ecadaf9ecb0584bc340f42a7c05bed98678",
+      "controlHashes": [
+        "84f556a98f3d0eb4663e682e6054d3e1a957e7130d5d71e47e2b223eecc182f8"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 17
+      },
+      "observation": {
+        "kind": "later",
+        "cue": "局部变量 声明顺序 使用位置 函数体"
+      },
+      "donor": "nested_right/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "index_expr/parameter",
+      "task": "index_expr",
+      "scenario": "index_expr",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "sourceSha256": "38c49c238ea73dfe35b6aad9e28e64f0a4257318513af9cbfae4b2a67b452950",
+      "controlHashes": [
+        "80034666b3481def2966a99e1c2b95d16409d56dee26a06812db96e6641fd91f"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 2,
+        "column": 17
+      },
+      "observation": {
+        "kind": "later",
+        "cue": "局部变量 声明顺序 使用位置 函数体"
+      },
+      "donor": "nested_right/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "match_some/units",
+      "task": "match_some",
+      "scenario": "match_some",
+      "panel": "main",
+      "name": "units",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "148d405eb0b68628f24741dd81be9b1498a6bb12fa7ce9fa28fc6d2d38951598",
+      "controlHashes": [
+        "a1cecf815723e5019e51b6619173b4ea62e3fc358002ba744ecfccc7bc2c2531"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 7,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "unicode_prefix/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ]
+      }
+    },
+    {
+      "id": "match_some/bucket",
+      "task": "match_some",
+      "scenario": "match_some",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "ed2909a08272b59bb8c98a6d656781ded62a08b01c1a9b1031d8f0826f966b7e",
+      "controlHashes": [
+        "93046c3df052da2d635ea688a427c57c06de1ee65b4b279650e70751d7153e56"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 7,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "unicode_prefix/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ]
+      }
+    },
+    {
+      "id": "match_some/parameter",
+      "task": "match_some",
+      "scenario": "match_some",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "4e5eea09b34410316bfb0f1d56d78f58df6657519d3d28a16fa7282d57d0ab70",
+      "controlHashes": [
+        "8e4e01e80e1436df93c4d2afa684bdc4cb17d8460fd42ef92155ed871cb8b2d1"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 7,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "unicode_prefix/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "function-parameters",
+          "identifier-rules",
+          "function-call"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "local-variable-scope",
+          "variables-initialization",
+          "lexical-scope"
+        ]
+      }
+    },
+    {
+      "id": "loop_pair/units",
+      "task": "loop_pair",
+      "scenario": "loop_pair",
+      "panel": "main",
+      "name": "units",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "d4dabfa7607770ea7dc7839c242e383c89b80c83a6ccb8c5ddd3adc96b271fc3",
+      "controlHashes": [
+        "cb8af825ea132349335211e3b4beb1efb4d5912fadbc43520f5e289084d5ee56"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "quoted_comment/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "loop_pair/bucket",
+      "task": "loop_pair",
+      "scenario": "loop_pair",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "52fff22a6bd614b051f93dfbe6e5348ad27ab002257376e22ba5427bdc718b59",
+      "controlHashes": [
+        "dd8f813db164e0c0949b796ce457dadbb506236fda1dade58a30e2cce8421f10"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "quoted_comment/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "loop_pair/parameter",
+      "task": "loop_pair",
+      "scenario": "loop_pair",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "f2d0ab0d009be3bfce16e3effc97358cfbb9c4ef991cc65dd2ef1eec0e51987f",
+      "controlHashes": [
+        "299e324f728df7b03c53a3febf30be9d7e3ce15424ad1b3b1dd8029abc761b45"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "quoted_comment/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "lambda_param/units",
+      "task": "lambda_param",
+      "scenario": "lambda_param",
+      "panel": "main",
+      "name": "units",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "159a2009094a5cad7e91c1601b914ad162e4aaabc6cca21e8319be48531d1929",
+      "controlHashes": [
+        "710fa1f74cbb88c58bd1d403cdad6ae6ddb162de2542c1a493f20a2ec0d20646"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "neighbour/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "integer-literals"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "lambda_param/bucket",
+      "task": "lambda_param",
+      "scenario": "lambda_param",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "01c76179ce0f2f741ca19bec2a9786e5726ed2d5b205615a1aea3fd90ef59579",
+      "controlHashes": [
+        "d9c76fd6d74affbd8191d719e0e0b91b40fe2b1294c87d65ae9633e8bd0b137e"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "neighbour/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "integer-literals"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "lambda_param/parameter",
+      "task": "lambda_param",
+      "scenario": "lambda_param",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "db35c24bb5b7dd87402ad550f6632fff0fc577368b99cd54366bfd93635e24e8",
+      "controlHashes": [
+        "a1de2d1695dc4ce54644653470467adc8d6829a359d5a90fad96eb8669ff39a0"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 4,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "neighbour/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "named-argument-defaults",
+          "function-call",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_block/units",
+      "task": "nested_block",
+      "scenario": "nested_block",
+      "panel": "main",
+      "name": "units",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "0ab090541f4f6cd99e0abd0bb3abb9615b9fcba0f647040b51e215af3cfd1c5e",
+      "controlHashes": [
+        "16182997f3bd2553d7dfb2660c355fb49a017476da482b5232e61fde7c3c6f98"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'units'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 6,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "match_some/units",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_block/bucket",
+      "task": "nested_block",
+      "scenario": "nested_block",
+      "panel": "main",
+      "name": "bucket",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "338bc5fc9e884ad21ed3ceb10d5d1b648469f365fd6cf7ca46ad383429ac25db",
+      "controlHashes": [
+        "fe73c2bb51ddcb57a5ea60b0771748cec1bd79ecc56536f4beeaf065c58515fb"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'bucket'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 6,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "match_some/bucket",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    },
+    {
+      "id": "nested_block/parameter",
+      "task": "nested_block",
+      "scenario": "nested_block",
+      "panel": "main",
+      "name": "parameter",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "sourceSha256": "43197735b89bbdae8882a503413a5e951feb3b48ec5ea684e6cccce783534def",
+      "controlHashes": [
+        "2728062c95f4fa3b65428409bab5cdcb5bc9e7214f444acd6f06d1bb116e5628"
+      ],
+      "diagnostic": {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'parameter'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 6,
+        "column": 13
+      },
+      "observation": {
+        "kind": "absent",
+        "cue": "定义变量 初始值 变量声明"
+      },
+      "donor": "match_some/parameter",
+      "ranks": {
+        "default": [
+          "identifier-rules",
+          "function-parameters",
+          "function-definition"
+        ],
+        "masked": [
+          "identifier-rules",
+          "variables-initialization",
+          "lexical-scope"
+        ],
+        "nearby": [
+          "function-call",
+          "named-argument-defaults",
+          "function-parameters"
+        ],
+        "context": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ],
+        "shuffled": [
+          "variables-initialization",
+          "identifier-rules",
+          "local-variable-scope"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "missing": [],
+  "errors": 170,
+  "controls": 190,
+  "searches": 850,
+  "main": {
+    "default": {
+      "n": 150,
+      "first": 10,
+      "top3": 80,
+      "allTop3": 80
+    },
+    "masked": {
+      "n": 150,
+      "first": 0,
+      "top3": 100,
+      "allTop3": 100
+    },
+    "nearby": {
+      "n": 150,
+      "first": 10,
+      "top3": 70,
+      "allTop3": 70
+    },
+    "context": {
+      "n": 150,
+      "first": 150,
+      "top3": 150,
+      "allTop3": 150
+    },
+    "shuffled": {
+      "n": 150,
+      "first": 45,
+      "top3": 135,
+      "allTop3": 135
+    }
+  },
+  "ambiguous": {
+    "default": {
+      "n": 20,
+      "first": 0,
+      "top3": 12,
+      "allTop3": 0
+    },
+    "masked": {
+      "n": 20,
+      "first": 0,
+      "top3": 20,
+      "allTop3": 0
+    },
+    "nearby": {
+      "n": 20,
+      "first": 0,
+      "top3": 12,
+      "allTop3": 0
+    },
+    "context": {
+      "n": 20,
+      "first": 20,
+      "top3": 20,
+      "allTop3": 20
+    },
+    "shuffled": {
+      "n": 20,
+      "first": 20,
+      "top3": 20,
+      "allTop3": 20
+    }
+  },
+  "pairedFirst": {
+    "default": {
+      "gained": 140,
+      "lost": 0
+    },
+    "masked": {
+      "gained": 150,
+      "lost": 0
+    },
+    "nearby": {
+      "gained": 140,
+      "lost": 0
+    },
+    "context": {
+      "gained": 0,
+      "lost": 0
+    },
+    "shuffled": {
+      "gained": 105,
+      "lost": 0
+    }
+  },
+  "byScenario": {
+    "branch": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 5,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "comment_bait": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      }
+    },
+    "for_binding": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 10,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "literal_bait": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 5,
+        "top3": 10,
+        "allTop3": 10
+      }
+    },
+    "long_gap": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 0,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "nested": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 4,
+        "allTop3": 4
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 10,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "other_function": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 0,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "sibling": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 5,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "tuple_binding": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 10,
+        "top3": 15,
+        "allTop3": 15
+      }
+    },
+    "while_block": {
+      "default": {
+        "n": 15,
+        "first": 1,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      },
+      "nearby": {
+        "n": 15,
+        "first": 1,
+        "top3": 7,
+        "allTop3": 7
+      },
+      "context": {
+        "n": 15,
+        "first": 15,
+        "top3": 15,
+        "allTop3": 15
+      },
+      "shuffled": {
+        "n": 15,
+        "first": 0,
+        "top3": 10,
+        "allTop3": 10
+      }
+    }
+  },
+  "byCause": {
+    "absent": {
+      "default": {
+        "n": 50,
+        "first": 10,
+        "top3": 50,
+        "allTop3": 50
+      },
+      "masked": {
+        "n": 50,
+        "first": 0,
+        "top3": 50,
+        "allTop3": 50
+      },
+      "nearby": {
+        "n": 50,
+        "first": 10,
+        "top3": 40,
+        "allTop3": 40
+      },
+      "context": {
+        "n": 50,
+        "first": 50,
+        "top3": 50,
+        "allTop3": 50
+      },
+      "shuffled": {
+        "n": 50,
+        "first": 20,
+        "top3": 50,
+        "allTop3": 50
+      }
+    },
+    "closed": {
+      "default": {
+        "n": 50,
+        "first": 0,
+        "top3": 30,
+        "allTop3": 30
+      },
+      "masked": {
+        "n": 50,
+        "first": 0,
+        "top3": 50,
+        "allTop3": 50
+      },
+      "nearby": {
+        "n": 50,
+        "first": 0,
+        "top3": 27,
+        "allTop3": 27
+      },
+      "context": {
+        "n": 50,
+        "first": 50,
+        "top3": 50,
+        "allTop3": 50
+      },
+      "shuffled": {
+        "n": 50,
+        "first": 15,
+        "top3": 35,
+        "allTop3": 35
+      }
+    },
+    "later": {
+      "default": {
+        "n": 50,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "masked": {
+        "n": 50,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "nearby": {
+        "n": 50,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "context": {
+        "n": 50,
+        "first": 50,
+        "top3": 50,
+        "allTop3": 50
+      },
+      "shuffled": {
+        "n": 50,
+        "first": 10,
+        "top3": 50,
+        "allTop3": 50
+      }
+    }
+  },
+  "leaveOneScenarioOut": {
+    "branch": 1.0,
+    "comment_bait": 1.0,
+    "for_binding": 1.0,
+    "literal_bait": 1.0,
+    "long_gap": 1.0,
+    "nested": 1.0,
+    "other_function": 1.0,
+    "sibling": 1.0,
+    "tuple_binding": 1.0,
+    "while_block": 1.0
+  },
+  "maskedUniqueQueries": 1,
+  "maskedBestPossibleFirst": 50,
+  "classification": {
+    "absent/absent": 50,
+    "closed/closed": 50,
+    "closed+later/closed+later": 20,
+    "later/later": 50
+  }
+}

@@ -645,3 +645,7 @@
 ## 第一百一十九轮　冻结源码上下文迁移材料
 
 主预登记 73401efc39d3b7094d0019f2fa15f8938c16f2a3 于北京时间 2026-12-01 01:44:17 提交，已核对 GitCode、GitHub 相同 SHA，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46476670467) 成功。补充材料继续使用此提交的规则。
+
+## 第一百二十轮　归档两批真实检索、编译收据与独立复算
+
+补充材料提交 37f6a3a25204f705bfb7703c8985f13da29e62c9 于北京时间 2026-12-01 01:49:07 提交，GitCode 和 GitHub 引用已核对一致，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46477621937) 成功。本节归档 206 份诊断的五条件逐项结果、GZip 原始收据、复查代码与研究报告。

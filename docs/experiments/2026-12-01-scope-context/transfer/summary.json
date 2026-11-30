@@ -1,0 +1,598 @@
+{
+  "missing": [],
+  "errors": 36,
+  "controls": 36,
+  "searches": 180,
+  "main": {
+    "default": {
+      "n": 36,
+      "first": 0,
+      "top3": 16,
+      "allTop3": 16
+    },
+    "masked": {
+      "n": 36,
+      "first": 0,
+      "top3": 24,
+      "allTop3": 24
+    },
+    "nearby": {
+      "n": 36,
+      "first": 0,
+      "top3": 14,
+      "allTop3": 14
+    },
+    "context": {
+      "n": 36,
+      "first": 18,
+      "top3": 24,
+      "allTop3": 24
+    },
+    "shuffled": {
+      "n": 36,
+      "first": 9,
+      "top3": 27,
+      "allTop3": 27
+    }
+  },
+  "ambiguous": {
+    "default": {
+      "n": 0,
+      "first": 0,
+      "top3": 0,
+      "allTop3": 0
+    },
+    "masked": {
+      "n": 0,
+      "first": 0,
+      "top3": 0,
+      "allTop3": 0
+    },
+    "nearby": {
+      "n": 0,
+      "first": 0,
+      "top3": 0,
+      "allTop3": 0
+    },
+    "context": {
+      "n": 0,
+      "first": 0,
+      "top3": 0,
+      "allTop3": 0
+    },
+    "shuffled": {
+      "n": 0,
+      "first": 0,
+      "top3": 0,
+      "allTop3": 0
+    }
+  },
+  "pairedFirst": {
+    "default": {
+      "gained": 18,
+      "lost": 0
+    },
+    "masked": {
+      "gained": 18,
+      "lost": 0
+    },
+    "nearby": {
+      "gained": 18,
+      "lost": 0
+    },
+    "context": {
+      "gained": 0,
+      "lost": 0
+    },
+    "shuffled": {
+      "gained": 9,
+      "lost": 0
+    }
+  },
+  "byScenario": {
+    "complex_comment": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "index_expr": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "context": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "lambda_param": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "context": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      }
+    },
+    "loop_pair": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      }
+    },
+    "match_some": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "neighbour": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "nested_block": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      }
+    },
+    "nested_left": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "context": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "nested_right": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "context": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "quoted_comment": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "unicode_prefix": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "context": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "unrelated_param": {
+      "default": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "masked": {
+        "n": 3,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "nearby": {
+        "n": 3,
+        "first": 0,
+        "top3": 2,
+        "allTop3": 2
+      },
+      "context": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      },
+      "shuffled": {
+        "n": 3,
+        "first": 3,
+        "top3": 3,
+        "allTop3": 3
+      }
+    }
+  },
+  "byCause": {
+    "absent": {
+      "default": {
+        "n": 12,
+        "first": 0,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 12,
+        "first": 0,
+        "top3": 12,
+        "allTop3": 12
+      },
+      "nearby": {
+        "n": 12,
+        "first": 0,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "context": {
+        "n": 12,
+        "first": 12,
+        "top3": 12,
+        "allTop3": 12
+      },
+      "shuffled": {
+        "n": 12,
+        "first": 9,
+        "top3": 12,
+        "allTop3": 12
+      }
+    },
+    "closed": {
+      "default": {
+        "n": 12,
+        "first": 0,
+        "top3": 8,
+        "allTop3": 8
+      },
+      "masked": {
+        "n": 12,
+        "first": 0,
+        "top3": 12,
+        "allTop3": 12
+      },
+      "nearby": {
+        "n": 12,
+        "first": 0,
+        "top3": 6,
+        "allTop3": 6
+      },
+      "context": {
+        "n": 12,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "shuffled": {
+        "n": 12,
+        "first": 0,
+        "top3": 3,
+        "allTop3": 3
+      }
+    },
+    "later": {
+      "default": {
+        "n": 12,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "masked": {
+        "n": 12,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "nearby": {
+        "n": 12,
+        "first": 0,
+        "top3": 0,
+        "allTop3": 0
+      },
+      "context": {
+        "n": 12,
+        "first": 6,
+        "top3": 12,
+        "allTop3": 12
+      },
+      "shuffled": {
+        "n": 12,
+        "first": 0,
+        "top3": 12,
+        "allTop3": 12
+      }
+    }
+  },
+  "leaveOneScenarioOut": {
+    "complex_comment": 0.45454545454545453,
+    "index_expr": 0.45454545454545453,
+    "lambda_param": 0.5454545454545454,
+    "loop_pair": 0.5454545454545454,
+    "match_some": 0.5454545454545454,
+    "neighbour": 0.45454545454545453,
+    "nested_block": 0.5454545454545454,
+    "nested_left": 0.5454545454545454,
+    "nested_right": 0.5454545454545454,
+    "quoted_comment": 0.45454545454545453,
+    "unicode_prefix": 0.45454545454545453,
+    "unrelated_param": 0.45454545454545453
+  },
+  "maskedUniqueQueries": 1,
+  "maskedBestPossibleFirst": 12,
+  "classification": {
+    "absent/absent": 12,
+    "closed/absent": 12,
+    "later/absent": 6,
+    "later/later": 6
+  }
+}
