@@ -1,0 +1,166 @@
+{
+  "sdk": "1.0.5",
+  "names": [
+    "units",
+    "bucket",
+    "parameter"
+  ],
+  "cases": [
+    {
+      "id": "neighbour",
+      "scenario": "neighbour",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    let NAMEData = 41\n    println(NAMEData)\n    println(NAME + NAMEData)\n}\n",
+      "controls": [
+        "main() {\n    let NAMEData = 41\n    println(NAMEData)\n    let NAME = 1\n    println(NAME + NAMEData)\n}\n"
+      ]
+    },
+    {
+      "id": "quoted_comment",
+      "scenario": "quoted_comment",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    println(\"literal /* let NAME = 1 */\")\n    println(NAME * 2)\n}\n",
+      "controls": [
+        "main() {\n    println(\"literal /* let NAME = 1 */\")\n    let NAME = 3\n    println(NAME * 2)\n}\n"
+      ]
+    },
+    {
+      "id": "complex_comment",
+      "scenario": "complex_comment",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "main() {\n    /* outer // text \"x\" /* let NAME = 2 */ end */\n    println(42)\n    println(1 + NAME)\n}\n",
+      "controls": [
+        "main() {\n    /* outer // text \"x\" /* let NAME = 2 */ end */\n    println(42)\n    let NAME = 2\n    println(1 + NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "unrelated_param",
+      "scenario": "unrelated_param",
+      "panel": "main",
+      "cause": "absent",
+      "targets": [
+        "variables-initialization"
+      ],
+      "source": "func other(NAME: Int64): Int64 { NAME }\n\nmain() {\n    println(other(7))\n    println(NAME - 1)\n}\n",
+      "controls": [
+        "func other(NAME: Int64): Int64 { NAME }\n\nmain() {\n    println(other(7))\n    let NAME = 6\n    println(NAME - 1)\n}\n"
+      ]
+    },
+    {
+      "id": "nested_left",
+      "scenario": "nested_left",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME)\n    let ((n, NAME), k) = ((1, 2), 3)\n    println(n + k + NAME)\n}\n",
+      "controls": [
+        "main() {\n    let ((n, NAME), k) = ((1, 2), 3)\n    println(NAME)\n    println(n + k + NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "nested_right",
+      "scenario": "nested_right",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(NAME * 2)\n    let ((a, b), NAME) = ((1, 2), 3)\n    println(a + b + NAME)\n}\n",
+      "controls": [
+        "main() {\n    let ((a, b), NAME) = ((1, 2), 3)\n    println(NAME * 2)\n    println(a + b + NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "unicode_prefix",
+      "scenario": "unicode_prefix",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(\"学生\"); println(NAME)\n    let (\n        n,\n        NAME\n    ) = (3, 2)\n    println(n + NAME)\n}\n",
+      "controls": [
+        "main() {\n    let (\n        n,\n        NAME\n    ) = (3, 2)\n    println(\"学生\"); println(NAME)\n    println(n + NAME)\n}\n"
+      ]
+    },
+    {
+      "id": "index_expr",
+      "scenario": "index_expr",
+      "panel": "main",
+      "cause": "later",
+      "targets": [
+        "local-variable-scope"
+      ],
+      "source": "main() {\n    println(2 + NAME)\n    let NAME = [4, 5][0]\n    println(NAME + 1)\n}\n",
+      "controls": [
+        "main() {\n    let NAME = [4, 5][0]\n    println(2 + NAME)\n    println(NAME + 1)\n}\n"
+      ]
+    },
+    {
+      "id": "match_some",
+      "scenario": "match_some",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    let sample: ?Int64 = Some(3)\n    match (sample) {\n        case Some(NAME) => println(NAME)\n        case None => println(0)\n    }\n    println(NAME + 1)\n}\n",
+      "controls": [
+        "main() {\n    let sample: ?Int64 = Some(3)\n    match (sample) {\n        case Some(NAME) => println(NAME + 1)\n        case None => println(0)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "loop_pair",
+      "scenario": "loop_pair",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    for ((n, NAME) in [(1, 2), (2, 3)]) {\n        println(n + NAME)\n    }\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    for ((n, NAME) in [(1, 2), (2, 3)]) {\n        println(n + NAME)\n        println(NAME)\n    }\n}\n"
+      ]
+    },
+    {
+      "id": "lambda_param",
+      "scenario": "lambda_param",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    let plus = { NAME: Int64 => NAME + 1 }\n    println(plus(2))\n    println(NAME * 2)\n}\n",
+      "controls": [
+        "main() {\n    let plus = { NAME: Int64 => println(NAME * 2); NAME + 1 }\n    println(plus(2))\n}\n"
+      ]
+    },
+    {
+      "id": "nested_block",
+      "scenario": "nested_block",
+      "panel": "main",
+      "cause": "closed",
+      "targets": [
+        "lexical-scope"
+      ],
+      "source": "main() {\n    if (true) {\n        let (k, (n, NAME)) = (1, (2, 3))\n        println(k + n + NAME)\n    }\n    println(NAME)\n}\n",
+      "controls": [
+        "main() {\n    if (true) {\n        let (k, (n, NAME)) = (1, (2, 3))\n        println(k + n + NAME)\n        println(NAME)\n    }\n}\n"
+      ]
+    }
+  ]
+}
