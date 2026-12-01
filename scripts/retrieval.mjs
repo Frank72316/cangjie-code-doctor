@@ -4,6 +4,7 @@ import { join, sep } from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
 import { readRecord, compileView } from '../web/report.mjs';
 import { validateDocumentEvidence } from '../web/document-evidence.mjs';
+import { scopeGuidance } from '../web/scope-guidance.mjs';
 import { logExcerpt } from './task-store.mjs';
 
 const CORPUS_LIMIT = 256 * 1024;
@@ -74,7 +75,8 @@ export function validatedResult(result, corpus, query) {
 
 export async function retrieveEvidence(bridge, input, signal) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || !Object.hasOwn(input,'record') ||
-      Object.keys(input).some(key=>!['record','query'].includes(key)) ||
+      Object.keys(input).some(key=>!['record','query','sourceContext'].includes(key)) ||
+      (input.sourceContext !== undefined && typeof input.sourceContext !== 'boolean') ||
       (input.query !== undefined && (typeof input.query !== 'string' || input.query.length > 2000 || input.query.includes('\0'))))
     throw fail('检索只接受诊断记录和不超过 2000 字符的查询，不接受文件路径。');
   let record;
@@ -85,7 +87,8 @@ export async function retrieveEvidence(bridge, input, signal) {
   const view = compileView(record);
   if (view.status === 'tool_error') throw fail('当前记录是工具异常，请先取得有效的编译诊断。',422);
   const manual = input.query?.trim();
-  const query = manual || view.diagnostics.map(d=>`${d.code} ${d.message} ${d.hint}`).join('\n').slice(0,2000).trim();
+  const context = !manual && input.sourceContext && view.parseState === 'complete' && scopeGuidance(record.source.text,view.diagnostics);
+  const query = manual || context?.query || view.diagnostics.map(d=>`${d.code} ${d.message} ${d.hint}`).join('\n').slice(0,2000).trim();
   const snapshot = await corpusSnapshot(bridge.root);
   if (signal?.aborted) throw fail('检索已取消。',499);
   const retrievalId = randomBytes(16).toString('hex');
@@ -95,7 +98,7 @@ export async function retrieveEvidence(bridge, input, signal) {
   const recordText = JSON.stringify(record);
   const request = {schemaVersion:1,kind:'doctor-retrieval-request',retrievalId,createdAt,
     sourceSha256:record.source.sha256,recordSha256:hash(recordText),corpusSha256:snapshot.sha256,
-    query,queryOrigin:manual ? 'manual' : 'diagnostics',record};
+    query,queryOrigin:manual ? 'manual' : context ? 'source-context-v1' : 'diagnostics',record};
   await writeFile(join(directory,'request.json'),JSON.stringify(request),{flag:'wx'});
   let native;
   try {

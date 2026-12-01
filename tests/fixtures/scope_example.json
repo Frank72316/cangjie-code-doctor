@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "trusted-development-capture",
+  "producer": "cangjie-core",
+  "source": {
+    "name": "input.cj",
+    "text": "main() {\n    if (true) {\n        let tickets = 2\n        println(tickets)\n    }\n    println(\"余票\"); println(tickets)\n    let tickets = 5\n    println(tickets)\n}\n",
+    "sha256": "933f549381b3e8c0846d99fe730a1ae9d1c2c0570651bf335c7d109e62e60dcd"
+  },
+  "compiler": {
+    "version": "Cangjie Compiler: 1.0.5 (cjnative)\r\nTarget: x86_64-w64-mingw32",
+    "inputName": "input.cj",
+    "arguments": [
+      "--diagnostic-format=json",
+      "--error-count-limit",
+      "8",
+      "input.cj",
+      "-o",
+      "program.exe"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "{\r\n    \"Diags\":[\r\n            {\r\n                \"DiagKind\": \"sema_undeclared_identifier\",\r\n                \"Severity\": \"error\",\r\n                \"WarnGroup\": \"none\",\r\n                \"DiagCategory\": \"sema\",\r\n                \"Message\": \"undeclared identifier 'tickets'\",\r\n                \"Location\": {\r\n                    \"File\": \"input.cj\",\r\n                    \"Line\": 6,\r\n                    \"Column\": 32\r\n                },\r\n                \"MainHint\": {\r\n                    \"Content\": \"\",\r\n                    \"Range\": {\r\n                        \"Begin\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 6,\r\n                            \"Column\": 32\r\n                        },\r\n                        \"End\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 6,\r\n                            \"Column\": 33\r\n                        }\r\n                    }\r\n                },\r\n                \"OtherHints\": [],\r\n                \"Notes\": [],\r\n                \"Helps\": []\r\n            }\r\n    ],\r\n    \"Num\":{\r\n        \"Errors\": 1,\r\n        \"PrintedErrors\": 1,\r\n        \"Warnings\": 0,\r\n        \"PrintedWarnings\": 0\r\n    }\r\n}\r\n",
+    "timedOut": false,
+    "artifactCreated": false
+  },
+  "execution": {
+    "attempted": false,
+    "testStatus": "not_run"
+  },
+  "normalized": {
+    "status": "compile_failed",
+    "exitCode": 1,
+    "parseState": "complete",
+    "detail": "",
+    "testStatus": "not_run",
+    "diagnostics": [
+      {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'tickets'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 6,
+        "column": 32
+      }
+    ],
+    "rawDiagnostics": "{\r\n    \"Diags\":[\r\n            {\r\n                \"DiagKind\": \"sema_undeclared_identifier\",\r\n                \"Severity\": \"error\",\r\n                \"WarnGroup\": \"none\",\r\n                \"DiagCategory\": \"sema\",\r\n                \"Message\": \"undeclared identifier 'tickets'\",\r\n                \"Location\": {\r\n                    \"File\": \"input.cj\",\r\n                    \"Line\": 6,\r\n                    \"Column\": 32\r\n                },\r\n                \"MainHint\": {\r\n                    \"Content\": \"\",\r\n                    \"Range\": {\r\n                        \"Begin\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 6,\r\n                            \"Column\": 32\r\n                        },\r\n                        \"End\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 6,\r\n                            \"Column\": 33\r\n                        }\r\n                    }\r\n                },\r\n                \"OtherHints\": [],\r\n                \"Notes\": [],\r\n                \"Helps\": []\r\n            }\r\n    ],\r\n    \"Num\":{\r\n        \"Errors\": 1,\r\n        \"PrintedErrors\": 1,\r\n        \"Warnings\": 0,\r\n        \"PrintedWarnings\": 0\r\n    }\r\n}\r\n"
+  }
+}

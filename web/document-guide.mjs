@@ -1,11 +1,15 @@
 // Reading aids only: no candidate answers, corpus edits, reranking or AI calls.
 // Quotes must occur verbatim in this retrieval's returned documents.
+import { scopeGuidance } from './scope-guidance.mjs';
+
 export function documentGuide(evidence, diagnostics, source) {
-  if (evidence.queryOrigin !== 'diagnostics') return [];
+  if (!['diagnostics','source-context-v1'].includes(evidence.queryOrigin)) return [];
+  const context = evidence.queryOrigin === 'source-context-v1' ? scopeGuidance(source,diagnostics) : null;
   const lines = source.split(/\r?\n/);
   return diagnostics.filter(d => d.severity === 'error').map(d => {
     const line = d.canLocate ? d.line : null;
     const code = line ? lines[line - 1] || '' : '';
+    const declarations = [];
     let title = '先核对这条报错', meaning = d.message, check = '', rules = [];
     const types = d.hint.match(/^expected '([^']+)', found '([^']+)'$/);
     if (d.code === 'sema_mismatched_types' && types) {
@@ -41,12 +45,36 @@ export function documentGuide(evidence, diagnostics, source) {
       check = '先检查名字是否拼错、是否已经声明，再检查声明是否在当前可见的作用域内。若它应表示计算结果，先定义并计算它，再使用。';
       rules = [['local-variable-scope', '它的作用域从其定义之后开始到函数体结束。', '局部变量必须先定义，再使用'],
         ['lexical-scope', '当前作用域中定义的程序元素与名字的绑定关系，在当前作用域和其内层作用域中是有效的，可以通过此名字直接访问对应的程序元素。', '检查这个名字是否在可见范围内定义']];
+      if (context) {
+        const {closed,later} = context;
+        const clues = [];
+        rules = [];
+        if (closed) {
+          clues.push(`第 ${closed} 行定义了同名的「${name}」，到报错处时，那段代码的作用域已经结束。`);
+          rules.push(['lexical-scope','内层作用域中定义的程序元素与名字的绑定关系，在外层作用域中无效。','内层定义的名字在外面不可见']);
+        }
+        if (later) {
+          clues.push(`第 ${later} 行${closed ? '也有' : '有'}「${name}」的声明，排在第 ${line} 行的使用之后。`);
+          rules.push(['local-variable-scope','它的作用域从其定义之后开始到函数体结束。','局部变量从定义之后才可用']);
+        }
+        meaning = clues.join(' ');
+        for (const number of new Set([closed,later].filter(Boolean))) {
+          declarations.push({line:number,code:lines[number-1].trim()});
+        }
+        if (closed && later) check = '先确定报错行需要哪个值。若要用前一段代码算出的值，检查它在哪里可见；若要用后面定义的值，检查能否先计算再使用。';
+        else if (closed) check = '确认这里是否确实需要那段代码里的值。如果需要，检查使用位置，或把结果保存在两处都能访问的变量里。';
+        else if (later) check = '比较这两行：如果报错行需要后面算出的值，先确认计算所需的数据已经就绪，再调整声明和使用的顺序。';
+        else {
+          check = `先核对「${name}」的拼写和大小写，再找它应该在哪里取得值。如果需要新建变量，请在使用前定义并赋值。`;
+          rules.push(['variables-initialization','修饰符 变量名: 变量类型 = 初始值','新建变量时核对名字、类型和初始值']);
+        }
+      }
     }
     const quotes = rules.flatMap(([id, quote, label]) => {
       const result = evidence.results.find(r => r.id === id && r.text.includes(quote));
       return result ? [{id, quote, label, url: result.url, section: result.section}] : [];
     });
-    return {line, code, title, meaning, check, quotes, diagnostic: `${d.code}: ${d.message}${d.hint ? '\n' + d.hint : ''}`};
+    return {line, code, title, meaning, declarations, check, quotes, diagnostic: `${d.code}: ${d.message}${d.hint ? '\n' + d.hint : ''}`};
   });
 }
 

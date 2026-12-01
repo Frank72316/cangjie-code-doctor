@@ -46,6 +46,9 @@ function displayTime(value) {
 function selectSample(name) {
   $('sample-select').value = name || '';
 }
+function canRecompileSample() {
+  return selectedCase && selectedCase !== 'scope_example';
+}
 function current() { return sourceIsCurrent(record, currentName, $('source').value); }
 function matchesEditor(snapshot) {
   return snapshot && snapshot.baseRecord === record && snapshot.source.name === currentName && snapshot.source.text === $('source').value;
@@ -205,7 +208,7 @@ function refreshDocumentControls() {
   const sameSource = current();
   if (!sameSource && (retrievingDocuments || documentEvidence)) resetDocumentEvidence();
   const ready = health.available && health.token && record && sameSource && !compiling && !health.busy && !loadingSample;
-  $('compile-example').disabled = !health.available || !selectedCase || !sameSource || compiling || health.busy || retrievingDocuments || loadingSample;
+  $('compile-example').disabled = !health.available || !canRecompileSample() || !sameSource || compiling || health.busy || retrievingDocuments || loadingSample;
   $('refresh-health').disabled = compiling || health.busy || retrievingDocuments;
   $('retrieve-documents').disabled = !ready || retrievingDocuments;
   $('load-document-history').disabled = !health.token || !record || !sameSource || retrievingDocuments || loadingSample || compiling;
@@ -237,6 +240,9 @@ function renderDocumentEvidence(data) {
       element('h2', guide.title));
     if (guide.code) panel.append(element('pre', guide.code.trim(), 'document-guide-code'));
     if (guide.meaning) panel.append(element('p', guide.meaning));
+    if (guide.declarations.length) {
+      panel.append(element('pre',guide.declarations.map(d=>`第 ${d.line} 行  ${d.code}`).join('\n'),'document-guide-code'));
+    }
     if (guide.check) panel.append(element('h3', '你要检查什么'), element('p', guide.check));
     if (guide.quotes.length) {
       panel.append(element('h3', '对应的官方规则'));
@@ -260,7 +266,7 @@ function renderDocumentEvidence(data) {
   }
   if (data.results.length) results.append(element('h3', guides.length ? '本次命中的文档 · 按需展开' : '关键词检索结果 · 按需展开', 'document-list-heading'));
   const usedQuery = element('details', '', 'document-used-query');
-  usedQuery.append(element('summary', data.queryOrigin === 'manual' ? '查看本次使用的关键词' : '查看本次使用的报错'),
+  usedQuery.append(element('summary', data.queryOrigin === 'source-context-v1' ? '查看报错与源码检索词' : data.queryOrigin === 'manual' ? '查看本次使用的关键词' : '查看本次使用的报错'),
     element('p', data.query || '（当前诊断没有可用于检索的文字）'));
   results.append(usedQuery);
   for (const [index, result] of data.results.entries()) {
@@ -350,7 +356,6 @@ function refreshSource() {
   });
   $('stale-notice').hidden = !record || current();
   for (const b of document.querySelectorAll('[data-location]')) b.disabled = !current();
-  $('compile-example').disabled = !health.available || !selectedCase || !current() || compiling || health.busy;
   $('refresh-health').disabled = compiling || health.busy;
   $('compile-example').textContent = compiling ? '正在编译…' : '重新编译原始样例';
   $('cancel-compile').hidden = !compiling;
@@ -360,6 +365,7 @@ function refreshSource() {
     !record ? '尚未载入诊断，请从上方选择一个样例重试。' :
     !current() ? '副本已修改。请点击代码框下“保存并验证这份修改”；上方按钮只重新编译原始样例。' :
     !selectedCase ? '当前为导入或历史记录。要发起新编译，请从上方选择审核样例。' :
+    selectedCase === 'scope_example' ? '已载入编译器记录。打开「文档依据」，点击「检索文档」，看看第 6 行可以用哪一个余票数。' :
     compiling || health.busy ? '本机任务进行中，请等待完成。' :
     retrievingDocuments ? '文档正在检索，完成后可编译。' :
     !health.available ? '编译环境暂不可用，请展开下方环境详情。已有记录仍可浏览。' :
@@ -540,7 +546,7 @@ $('document-form').addEventListener('submit', async event => {
   documentStatus('正在由仓颉核心检索本机文档快照…', 'loading'); refreshDocumentControls();
   try {
     const response = await fetch('/api/retrieve', {method:'POST', headers:{'Content-Type':'application/json','X-Doctor-Token':health.token},
-      body:JSON.stringify({record:originalRecord, query}), signal:controller.signal});
+      body:JSON.stringify({record:originalRecord, query, sourceContext:true}), signal:controller.signal});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || '文档检索失败，请稍后重试。');
     await validateDocumentEvidence(data, originalRecord);
@@ -587,7 +593,7 @@ async function recoverDocuments(retrievalId){
         (data.unavailable?` 另有 ${data.unavailable} 个归档未完成、损坏或无法核对，未作为依据展示。`:'');
       for(const item of data.items){
         const row=element('div','','ai-history-row'),info=element('div',''),button=element('button','恢复这次文档');button.type='button';
-        info.append(element('strong',`${displayTime(item.createdAt)} · ${item.count} 条文档`),element('p',item.queryOrigin==='manual'?`自定义关键词：${item.query}`:'按这份原诊断检索'));
+        info.append(element('strong',`${displayTime(item.createdAt)} · ${item.count} 条文档`),element('p',item.queryOrigin==='manual'?`自定义关键词：${item.query}`:item.queryOrigin==='source-context-v1'?'按原诊断和源码位置检索':'按这份原诊断检索'));
         button.addEventListener('click',()=>recoverDocuments(item.retrievalId));row.append(info,button);list.append(row);
       }
     }
@@ -691,7 +697,7 @@ $('refresh-health').addEventListener('click', async () => { await refreshHealth(
 $('refresh-history').addEventListener('click', refreshHistory);
 $('cancel-compile').addEventListener('click', () => compileController?.abort());
 $('compile-example').addEventListener('click', async () => {
-  if (!selectedCase || !current() || !health.available || compiling) return;
+  if (!canRecompileSample() || !current() || !health.available || compiling) return;
   const sourceAtStart = $('source').value, nameAtStart = currentName, caseAtStart = selectedCase;
   const ticket = ++loading;
   compiling = true; health.busy = true; compileController = new AbortController(); refreshSource(); feedback('正在由仓颉核心编译审核样例，不会运行生成的程序。');
