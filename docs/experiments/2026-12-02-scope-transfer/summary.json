@@ -1,0 +1,274 @@
+{
+  "panelSha256": "9b20f14f9eaa93f2b7c674102d17019d05bebc99cf28a3171006bcca7a8a7204",
+  "baseline": "source-context-v1",
+  "current": "source-context-v2",
+  "rows": [
+    {
+      "id": "round-before-bonus",
+      "expected": {
+        "closed": null,
+        "later": 3
+      },
+      "baseline": {
+        "closed": null,
+        "later": 3
+      },
+      "current": {
+        "closed": null,
+        "later": 3
+      },
+      "lines": [
+        3
+      ],
+      "quotes": [
+        "local-variable-scope"
+      ]
+    },
+    {
+      "id": "checkout-branch",
+      "expected": {
+        "closed": 4,
+        "later": null
+      },
+      "baseline": {
+        "closed": 4,
+        "later": null
+      },
+      "current": {
+        "closed": 4,
+        "later": null
+      },
+      "lines": [
+        4
+      ],
+      "quotes": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "id": "attendance-shadow",
+      "expected": {
+        "closed": 3,
+        "later": 9
+      },
+      "baseline": {
+        "closed": 3,
+        "later": 9
+      },
+      "current": {
+        "closed": 3,
+        "later": 9
+      },
+      "lines": [
+        3,
+        9
+      ],
+      "quotes": [
+        "lexical-scope",
+        "local-variable-scope"
+      ]
+    },
+    {
+      "id": "locker-unopened-branch",
+      "expected": {
+        "closed": null,
+        "later": null
+      },
+      "baseline": {
+        "closed": null,
+        "later": null
+      },
+      "current": {
+        "closed": null,
+        "later": null
+      },
+      "lines": [],
+      "quotes": [
+        "variables-initialization"
+      ]
+    },
+    {
+      "id": "foreign-canteen",
+      "expected": {
+        "closed": null,
+        "later": null
+      },
+      "baseline": {
+        "closed": null,
+        "later": null
+      },
+      "current": {
+        "closed": null,
+        "later": null
+      },
+      "lines": [],
+      "quotes": [
+        "variables-initialization"
+      ]
+    },
+    {
+      "id": "loop-bench",
+      "expected": {
+        "closed": 3,
+        "later": null
+      },
+      "baseline": {
+        "closed": 3,
+        "later": null
+      },
+      "current": {
+        "closed": 3,
+        "later": null
+      },
+      "lines": [
+        3
+      ],
+      "quotes": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "id": "canteen-split",
+      "expected": {
+        "closed": null,
+        "later": 5
+      },
+      "baseline": {
+        "closed": null,
+        "later": 5
+      },
+      "current": {
+        "closed": null,
+        "later": 5
+      },
+      "lines": [
+        5
+      ],
+      "quotes": [
+        "local-variable-scope"
+      ]
+    },
+    {
+      "id": "club-lambda",
+      "expected": {
+        "closed": 2,
+        "later": null
+      },
+      "baseline": {
+        "closed": null,
+        "later": null
+      },
+      "current": {
+        "closed": 2,
+        "later": null
+      },
+      "lines": [
+        2
+      ],
+      "quotes": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "id": "borrow-label",
+      "expected": {
+        "closed": 8,
+        "later": null
+      },
+      "baseline": {
+        "closed": null,
+        "later": null
+      },
+      "current": {
+        "closed": 8,
+        "later": null
+      },
+      "lines": [
+        8
+      ],
+      "quotes": [
+        "lexical-scope"
+      ]
+    },
+    {
+      "id": "stock-string",
+      "expected": {
+        "closed": null,
+        "later": null
+      },
+      "baseline": {
+        "closed": null,
+        "later": null
+      },
+      "current": {
+        "closed": null,
+        "later": null
+      },
+      "lines": [],
+      "quotes": [
+        "variables-initialization"
+      ]
+    },
+    {
+      "id": "register-two-errors",
+      "expected": null,
+      "baseline": null,
+      "current": null,
+      "lines": [],
+      "quotes": [
+        "lexical-scope",
+        "lexical-scope"
+      ]
+    },
+    {
+      "id": "method-reservation",
+      "expected": null,
+      "baseline": null,
+      "current": null,
+      "lines": [],
+      "quotes": [
+        "lexical-scope"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "missing-letter",
+      "similar": "subtotal",
+      "quotes": [
+        "function-call",
+        "function-definition"
+      ]
+    },
+    {
+      "id": "two-similar",
+      "similar": null,
+      "quotes": [
+        "function-call",
+        "function-definition"
+      ]
+    },
+    {
+      "id": "ordinary-number",
+      "similar": null,
+      "quotes": [
+        "function-call",
+        "function-definition"
+      ]
+    },
+    {
+      "id": "unrelated-value",
+      "similar": null,
+      "quotes": [
+        "function-call",
+        "function-definition"
+      ]
+    }
+  ],
+  "controlVerdicts": {
+    "correctSpelling": "compile_passed",
+    "numberAsFunction": [
+      "no matching function for operator '()' function call"
+    ]
+  }
+}

@@ -49,7 +49,7 @@ const routes = new Map([
   ['/process-evidence.mjs', ['web/process-evidence.mjs', 'text/javascript; charset=utf-8']],
   ['/evidence-bundle.mjs', ['web/evidence-bundle.mjs', 'text/javascript; charset=utf-8']],
   ['/task.mjs', ['web/task.mjs', 'text/javascript; charset=utf-8']],
-  ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'scope_example'].map(name =>
+  ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'scope_example', 'call_example'].map(name =>
     [`/fixtures/${name}.json`, [`tests/fixtures/${name}.json`, 'application/json; charset=utf-8']])
 ]);
 export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null,

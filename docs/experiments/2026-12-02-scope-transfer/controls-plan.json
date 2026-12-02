@@ -1,0 +1,61 @@
+{
+  "sdk": "1.0.5",
+  "cases": [
+    {
+      "id": "meal-packing",
+      "functionName": "mealReceipt",
+      "contracts": {
+        "current": "打包单的第一栏打印尚待打包的份数，另两栏分别存档尚待份数、订购总数。输入满足 0 ≤ packed ≤ ordered。",
+        "opening": "订购单的第一栏打印原订购总数，另两栏分别存档尚待份数、订购总数。输入满足 0 ≤ packed ≤ ordered。"
+      },
+      "program": [
+        "func mealReceipt(ordered: Int64, packed: Int64): (Int64, Int64, Int64) {",
+        "    var pending = ordered",
+        "    if (packed > 0) {",
+        "        let quantity = ordered - packed",
+        "        pending = quantity",
+        "    }",
+        "    let label = quantity",
+        "    let quantity = ordered",
+        "    return (label, pending, quantity)",
+        "}"
+      ],
+      "unresolved": "quantity",
+      "accumulator": "pending",
+      "examples": [
+        {"args": [8, 0], "current": [8, 8, 8], "opening": [8, 8, 8]},
+        {"args": [8, 2], "current": [6, 6, 8], "opening": [8, 6, 8]},
+        {"args": [5, 5], "current": [0, 0, 5], "opening": [5, 0, 5]},
+        {"args": [13, 1], "current": [12, 12, 13], "opening": [13, 12, 13]}
+      ]
+    },
+    {
+      "id": "club-ledger",
+      "functionName": "clubStatement",
+      "contracts": {
+        "current": "结账版流水单首栏填期末余额，其后两栏依次是期末和期初余额。流水可正可负或为空。",
+        "opening": "对账版流水单首栏填期初余额，其后两栏依次是期末和期初余额。流水可正可负或为空。"
+      },
+      "program": [
+        "func clubStatement(opening: Int64, changes: Array<Int64>): (Int64, Int64, Int64) {",
+        "    var running = opening",
+        "    for (delta in changes) {",
+        "        let amount = running + delta",
+        "        running = amount",
+        "    }",
+        "    let label = amount",
+        "    let amount = opening",
+        "    return (label, running, amount)",
+        "}"
+      ],
+      "unresolved": "amount",
+      "accumulator": "running",
+      "examples": [
+        {"args": [4, []], "current": [4, 4, 4], "opening": [4, 4, 4]},
+        {"args": [10, [-2, 6]], "current": [14, 14, 10], "opening": [10, 14, 10]},
+        {"args": [3, [-7]], "current": [-4, -4, 3], "opening": [3, -4, 3]},
+        {"args": [0, [2, 3]], "current": [5, 5, 0], "opening": [0, 5, 0]}
+      ]
+    }
+  ]
+}

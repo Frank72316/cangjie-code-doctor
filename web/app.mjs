@@ -4,6 +4,7 @@ import { initNavigation } from './navigation.mjs';
 import { lineDiff, validateRevision } from './revision.mjs';
 import { initVerificationUI } from './verification-ui.mjs';
 import { validateDocumentEvidence, officialDocumentURL } from './document-evidence.mjs';
+import { isScopeRule } from './scope-guidance.mjs';
 import { documentGuide, appendDocumentText } from './document-guide.mjs';
 import { revisionHTML } from './revision-report.mjs';
 import { initStorageUI } from './storage-ui.mjs';
@@ -47,7 +48,7 @@ function selectSample(name) {
   $('sample-select').value = name || '';
 }
 function canRecompileSample() {
-  return selectedCase && selectedCase !== 'scope_example';
+  return ['type_mismatch','undefined_name','argument_count','hello'].includes(selectedCase);
 }
 function current() { return sourceIsCurrent(record, currentName, $('source').value); }
 function matchesEditor(snapshot) {
@@ -266,7 +267,7 @@ function renderDocumentEvidence(data) {
   }
   if (data.results.length) results.append(element('h3', guides.length ? '本次命中的文档 · 按需展开' : '关键词检索结果 · 按需展开', 'document-list-heading'));
   const usedQuery = element('details', '', 'document-used-query');
-  usedQuery.append(element('summary', data.queryOrigin === 'source-context-v1' ? '查看报错与源码检索词' : data.queryOrigin === 'manual' ? '查看本次使用的关键词' : '查看本次使用的报错'),
+  usedQuery.append(element('summary', isScopeRule(data.queryOrigin) ? '查看报错与源码检索词' : data.queryOrigin === 'manual' ? '查看本次使用的关键词' : '查看本次使用的报错'),
     element('p', data.query || '（当前诊断没有可用于检索的文字）'));
   results.append(usedQuery);
   for (const [index, result] of data.results.entries()) {
@@ -366,6 +367,7 @@ function refreshSource() {
     !current() ? '副本已修改。请点击代码框下“保存并验证这份修改”；上方按钮只重新编译原始样例。' :
     !selectedCase ? '当前为导入或历史记录。要发起新编译，请从上方选择审核样例。' :
     selectedCase === 'scope_example' ? '已载入编译器记录。打开「文档依据」，点击「检索文档」，看看第 6 行可以用哪一个余票数。' :
+    selectedCase === 'call_example' ? '打开「文档依据」，点击「检索文档」，对照第 5 行的调用和文件里的函数定义。' :
     compiling || health.busy ? '本机任务进行中，请等待完成。' :
     retrievingDocuments ? '文档正在检索，完成后可编译。' :
     !health.available ? '编译环境暂不可用，请展开下方环境详情。已有记录仍可浏览。' :
@@ -593,7 +595,7 @@ async function recoverDocuments(retrievalId){
         (data.unavailable?` 另有 ${data.unavailable} 个归档未完成、损坏或无法核对，未作为依据展示。`:'');
       for(const item of data.items){
         const row=element('div','','ai-history-row'),info=element('div',''),button=element('button','恢复这次文档');button.type='button';
-        info.append(element('strong',`${displayTime(item.createdAt)} · ${item.count} 条文档`),element('p',item.queryOrigin==='manual'?`自定义关键词：${item.query}`:item.queryOrigin==='source-context-v1'?'按原诊断和源码位置检索':'按这份原诊断检索'));
+        info.append(element('strong',`${displayTime(item.createdAt)} · ${item.count} 条文档`),element('p',item.queryOrigin==='manual'?`自定义关键词：${item.query}`:isScopeRule(item.queryOrigin)?'按原诊断和源码位置检索':'按这份原诊断检索'));
         button.addEventListener('click',()=>recoverDocuments(item.retrievalId));row.append(info,button);list.append(row);
       }
     }

@@ -655,3 +655,7 @@
 上一轮收据归档提交 60c31bc4473c93971511f6fff706627bf766fcd9 于北京时间 2026-12-01 01:54:25 提交，GitCode 与 GitHub 的 main 引用均核对一致，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46478497055) 成功。
 
 包含本节的提交交付源码位置检索、逐行说明、可选择的余票诊断记录、历史回读与回归检查。平台执行时间以该提交的 Actions 页面为准。
+
+## 第一百二十二轮　区分调用与取值并提交双契约隔离验证
+
+上一轮 3112f4459e5c454dfbac2a35a0538b166ded4664 于北京时间 2026-12-01 16:12:55 提交，GitCode、GitHub 引用均已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46605176832) 成功。本轮提交含原始诊断与检索收据、独立编写的声明行标注、实际编译修法和 Linux 隔离输出核验入口。

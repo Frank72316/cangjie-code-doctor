@@ -96,6 +96,17 @@ jobs:
         run: |
           source "$RUNNER_TEMP/doctor-sdk/cangjie/envsetup.sh"
           node scripts/test-revision-verification-http.mjs "$DOCTOR_SANDBOX_IMAGE" target/debug/doctor
+      - name: Check competing scope repairs against both output contracts
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/doctor-sdk/cangjie/envsetup.sh"
+          node scripts/check-scope-repair-controls.mjs --sandbox "$DOCTOR_SANDBOX_IMAGE"
+      - name: Preserve the isolated scope repair outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: scope-repair-outputs
+          path: tmp/scope-repair-controls-*/controls-results.json
+          if-no-files-found: error
       - name: Check case construction in isolated SDK containers
         shell: bash
         run: |

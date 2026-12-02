@@ -1,0 +1,104 @@
+[
+  {
+    "id": "round-before-bonus",
+    "source": "func grade(raw: Int64): Int64 {\n    let adjusted = rounded + 1\n    let rounded = raw / 10\n    adjusted + rounded\n}\nmain() {\n    println(grade(86))\n}\n",
+    "expected": {
+      "closed": null,
+      "later": 3
+    },
+    "reason": "第 2 行引用 rounded 时还未声明。对应的整数除法在同一函数的第 3 行。"
+  },
+  {
+    "id": "checkout-branch",
+    "source": "main() {\n    let registered = true\n    if (registered) {\n        let loanDays = 14\n        println(loanDays)\n    } else {\n        println(loanDays + 1)\n    }\n}\n",
+    "expected": {
+      "closed": 4,
+      "later": null
+    },
+    "reason": "else 分支无法使用 if 分支内第 4 行的借阅天数。"
+  },
+  {
+    "id": "attendance-shadow",
+    "source": "func report(morning: Bool) {\n    if (morning) {\n        var count: Int64 = 0\n        count += 1\n        println(count)\n    }\n    println(\"到课人数\")\n    println(count)\n    let count = 28\n    println(count)\n}\nmain() { report(true) }\n",
+    "expected": {
+      "closed": 3,
+      "later": 9
+    },
+    "reason": "第 8 行可能想用前一分支的计数，也可能想用稍后的总人数。两行都要指出。"
+  },
+  {
+    "id": "locker-unopened-branch",
+    "source": "main() {\n    let open = false\n    println(lockerCode)\n    if (open) {\n        let lockerCode = 315\n        println(lockerCode)\n    }\n}\n",
+    "expected": {
+      "closed": null,
+      "later": null
+    },
+    "reason": "后面才进入的 if 分支中虽然存在同名声明，但在报错处不可见，不能说调整声明顺序就能访问它。"
+  },
+  {
+    "id": "foreign-canteen",
+    "source": "func dinnerCard(): Int64 {\n    let balance = 32\n    balance\n}\nmain() {\n    let balanceToday = dinnerCard()\n    println(\"余额 balance\")\n    println(balance + balanceToday)\n}\n",
+    "expected": {
+      "closed": null,
+      "later": null
+    },
+    "reason": "另一个函数的变量、近似拼写及字符串都不构成本函数的声明。"
+  },
+  {
+    "id": "loop-bench",
+    "source": "main() {\n    for (\n        bench in [11, 12, 13]\n    ) {\n        println(bench)\n    }\n    println(bench)\n}\n",
+    "expected": {
+      "closed": 3,
+      "later": null
+    },
+    "reason": "实验台编号在循环头第 3 行绑定；使用点在循环体外。"
+  },
+  {
+    "id": "canteen-split",
+    "source": "main() {\n    let charges = (12, (2, 3))\n    println(discount)\n    let (meal,\n        (discount, drink)) = charges\n    println(meal + drink - discount)\n}\n",
+    "expected": {
+      "closed": null,
+      "later": 5
+    },
+    "reason": "元组解构中真正写出 discount 的是第 5 行。"
+  },
+  {
+    "id": "club-lambda",
+    "source": "main() {\n    let finalPoints = { entry: Int64, bonus: Int64 => entry + bonus }\n    println(finalPoints(7, 2))\n    println(bonus)\n}\n",
+    "expected": {
+      "closed": 2,
+      "later": null
+    },
+    "reason": "加分参数 bonus 在第 2 行绑定，只在匿名函数里可用。"
+  },
+  {
+    "id": "borrow-label",
+    "source": "enum Loan {\n    | Due(Int64)\n    | Returned\n}\nmain() {\n    let item = Due(3)\n    match (item) {\n        case Due(daysLeft) => println(daysLeft)\n        case Returned => println(0)\n    }\n    println(daysLeft)\n}\n",
+    "expected": {
+      "closed": 8,
+      "later": null
+    },
+    "reason": "自定义枚举 Due 的模式变量在第 8 行绑定，到 match 外不可见。"
+  },
+  {
+    "id": "stock-string",
+    "source": "main() {\n    println(\"let books = 100\")\n    // 例：let books = 4\n    let booksSold = 3\n    println(\"📖\"); println(books + booksSold)\n}\n",
+    "expected": {
+      "closed": null,
+      "later": null
+    },
+    "reason": "带有中文、表情和示例声明的文本，加上 booksSold，都不能证明 books 在当前代码中定义。"
+  },
+  {
+    "id": "register-two-errors",
+    "source": "main() {\n    let rooms = 4\n    println(attendees + rooms)\n    println(building)\n}\n",
+    "expected": null,
+    "reason": "同一个程序分别缺少 attendees、building，应回退到两条原始诊断。"
+  },
+  {
+    "id": "method-reservation",
+    "source": "class Reservation {\n    func show() {\n        println(seats)\n        let seats = 8\n        println(seats)\n    }\n}\nmain() {\n    Reservation().show()\n}\n",
+    "expected": null,
+    "reason": "报错位于类方法，超出当前顶层函数分析范围，应保留原诊断。"
+  }
+]

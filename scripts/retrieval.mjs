@@ -4,7 +4,7 @@ import { join, sep } from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
 import { readRecord, compileView } from '../web/report.mjs';
 import { validateDocumentEvidence } from '../web/document-evidence.mjs';
-import { scopeGuidance } from '../web/scope-guidance.mjs';
+import { scopeRule, scopeGuidance } from '../web/scope-guidance.mjs';
 import { logExcerpt } from './task-store.mjs';
 
 const CORPUS_LIMIT = 256 * 1024;
@@ -98,7 +98,7 @@ export async function retrieveEvidence(bridge, input, signal) {
   const recordText = JSON.stringify(record);
   const request = {schemaVersion:1,kind:'doctor-retrieval-request',retrievalId,createdAt,
     sourceSha256:record.source.sha256,recordSha256:hash(recordText),corpusSha256:snapshot.sha256,
-    query,queryOrigin:manual ? 'manual' : context ? 'source-context-v1' : 'diagnostics',record};
+    query,queryOrigin:manual ? 'manual' : context ? scopeRule : 'diagnostics',record};
   await writeFile(join(directory,'request.json'),JSON.stringify(request),{flag:'wx'});
   let native;
   try {

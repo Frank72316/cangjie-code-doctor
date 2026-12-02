@@ -34,7 +34,7 @@ try {
       const task = plan.cases.find(t=>t.id === id.split('/')[0]);
       const evidence = await post('/api/retrieve',{record,query:'',sourceContext:true});
       await validateDocumentEvidence(evidence,record);
-      assert.equal(evidence.queryOrigin,'source-context-v1',id);
+      assert.equal(evidence.queryOrigin,'source-context-v2',id);
       const [guide] = documentGuide(evidence,compileView(record).diagnostics,record.source.text);
       const ranks = evidence.results.map(r=>r.id);
       assert.ok(task.targets.every(target=>guide.quotes.some(q=>q.id===target)),id);
@@ -51,7 +51,7 @@ try {
   assert.deepEqual(compileView(sample).diagnostics,compileView(record).diagnostics);
   const response = await post('/api/retrieve',{record,sourceContext:true});
   const [guide] = documentGuide(response,compileView(record).diagnostics,demo);
-  assert.equal(response.queryOrigin,'source-context-v1');
+  assert.equal(response.queryOrigin,'source-context-v2');
   assert.equal(guide.line,6);
   assert.match(guide.meaning,/第 3 行.*第 7 行/u);
   const recovered = await post('/api/retrieval-history',{record,retrievalId:response.retrievalId});

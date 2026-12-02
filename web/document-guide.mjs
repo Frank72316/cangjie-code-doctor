@@ -1,10 +1,10 @@
 // Reading aids only: no candidate answers, corpus edits, reranking or AI calls.
 // Quotes must occur verbatim in this retrieval's returned documents.
-import { scopeGuidance } from './scope-guidance.mjs';
+import { isScopeRule, scopeGuidance } from './scope-guidance.mjs';
 
 export function documentGuide(evidence, diagnostics, source) {
-  if (!['diagnostics','source-context-v1'].includes(evidence.queryOrigin)) return [];
-  const context = evidence.queryOrigin === 'source-context-v1' ? scopeGuidance(source,diagnostics) : null;
+  if (evidence.queryOrigin !== 'diagnostics' && !isScopeRule(evidence.queryOrigin)) return [];
+  const context = isScopeRule(evidence.queryOrigin) ? scopeGuidance(source,diagnostics,evidence.queryOrigin) : null;
   const lines = source.split(/\r?\n/);
   return diagnostics.filter(d => d.severity === 'error').map(d => {
     const line = d.canLocate ? d.line : null;
@@ -45,7 +45,24 @@ export function documentGuide(evidence, diagnostics, source) {
       check = '先检查名字是否拼错、是否已经声明，再检查声明是否在当前可见的作用域内。若它应表示计算结果，先定义并计算它，再使用。';
       rules = [['local-variable-scope', '它的作用域从其定义之后开始到函数体结束。', '局部变量必须先定义，再使用'],
         ['lexical-scope', '当前作用域中定义的程序元素与名字的绑定关系，在当前作用域和其内层作用域中是有效的，可以通过此名字直接访问对应的程序元素。', '检查这个名字是否在可见范围内定义']];
-      if (context) {
+      if (context?.role === 'call') {
+        title = `这里要调用的「${name}」找不到`;
+        meaning = `第 ${line} 行在「${name}」后面写了括号，程序要在这里发起一次调用。`;
+        check = '先核对要调用的函数、构造器或函数类型变量的名字，再检查它在这里是否可见，以及括号里的实参是否符合定义。';
+        for (const number of new Set([context.closed,context.later].filter(Boolean))) {
+          const position = number === context.closed ? '在已经结束的代码块中' : '排在这次调用之后';
+          meaning += ` 第 ${number} 行的同名声明${position}。请核对它保存的是函数还是普通值。`;
+          declarations.push({line:number,code:lines[number-1].trim()});
+        }
+        if (context.similar) {
+          const candidate = context.similar;
+          meaning += ` 本文件第 ${candidate.line} 行有一个拼写接近的函数「${candidate.name}」。`;
+          declarations.push({line:candidate.line,code:lines[candidate.line-1].trim()});
+          check = '对照这个函数的用途和参数。确认它就是你想调用的函数后，再改调用处的拼写。';
+        }
+        rules = [['function-call','函数调用的形式为 `f(arg1, arg2, ..., argn)`。','对照调用处的名字和实参'],
+          ['function-definition','`func` 之后依次是函数名、参数列表、可选的函数返回值类型、函数体。','在定义处核对函数名和参数']];
+      } else if (context) {
         const {closed,later} = context;
         const clues = [];
         rules = [];

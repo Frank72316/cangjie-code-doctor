@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "trusted-development-capture",
+  "producer": "cangjie-core",
+  "source": {
+    "name": "input.cj",
+    "text": "func subtotal(price: Int64, count: Int64): Int64 {\n    price * count\n}\nmain() {\n    println(subtotl(6, 3))\n}\n",
+    "sha256": "1f259475f58c40e070bd7410f89e275f771bbcbf3444459bb731f27886063900"
+  },
+  "compiler": {
+    "version": "Cangjie Compiler: 1.0.5 (cjnative)\r\nTarget: x86_64-w64-mingw32",
+    "inputName": "input.cj",
+    "arguments": [
+      "--diagnostic-format=json",
+      "--error-count-limit",
+      "8",
+      "input.cj",
+      "-o",
+      "program.exe"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "{\r\n    \"Diags\":[\r\n            {\r\n                \"DiagKind\": \"sema_undeclared_identifier\",\r\n                \"Severity\": \"error\",\r\n                \"WarnGroup\": \"none\",\r\n                \"DiagCategory\": \"sema\",\r\n                \"Message\": \"undeclared identifier 'subtotl'\",\r\n                \"Location\": {\r\n                    \"File\": \"input.cj\",\r\n                    \"Line\": 5,\r\n                    \"Column\": 13\r\n                },\r\n                \"MainHint\": {\r\n                    \"Content\": \"\",\r\n                    \"Range\": {\r\n                        \"Begin\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 5,\r\n                            \"Column\": 13\r\n                        },\r\n                        \"End\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 5,\r\n                            \"Column\": 14\r\n                        }\r\n                    }\r\n                },\r\n                \"OtherHints\": [],\r\n                \"Notes\": [],\r\n                \"Helps\": []\r\n            }\r\n    ],\r\n    \"Num\":{\r\n        \"Errors\": 1,\r\n        \"PrintedErrors\": 1,\r\n        \"Warnings\": 0,\r\n        \"PrintedWarnings\": 0\r\n    }\r\n}\r\n",
+    "timedOut": false,
+    "artifactCreated": false
+  },
+  "execution": {
+    "attempted": false,
+    "testStatus": "not_run"
+  },
+  "normalized": {
+    "status": "compile_failed",
+    "exitCode": 1,
+    "parseState": "complete",
+    "detail": "",
+    "testStatus": "not_run",
+    "diagnostics": [
+      {
+        "code": "sema_undeclared_identifier",
+        "severity": "error",
+        "message": "undeclared identifier 'subtotl'",
+        "hint": "",
+        "file": "input.cj",
+        "line": 5,
+        "column": 13
+      }
+    ],
+    "rawDiagnostics": "{\r\n    \"Diags\":[\r\n            {\r\n                \"DiagKind\": \"sema_undeclared_identifier\",\r\n                \"Severity\": \"error\",\r\n                \"WarnGroup\": \"none\",\r\n                \"DiagCategory\": \"sema\",\r\n                \"Message\": \"undeclared identifier 'subtotl'\",\r\n                \"Location\": {\r\n                    \"File\": \"input.cj\",\r\n                    \"Line\": 5,\r\n                    \"Column\": 13\r\n                },\r\n                \"MainHint\": {\r\n                    \"Content\": \"\",\r\n                    \"Range\": {\r\n                        \"Begin\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 5,\r\n                            \"Column\": 13\r\n                        },\r\n                        \"End\": {\r\n                            \"File\": \"input.cj\",\r\n                            \"Line\": 5,\r\n                            \"Column\": 14\r\n                        }\r\n                    }\r\n                },\r\n                \"OtherHints\": [],\r\n                \"Notes\": [],\r\n                \"Helps\": []\r\n            }\r\n    ],\r\n    \"Num\":{\r\n        \"Errors\": 1,\r\n        \"PrintedErrors\": 1,\r\n        \"Warnings\": 0,\r\n        \"PrintedWarnings\": 0\r\n    }\r\n}\r\n"
+  }
+}

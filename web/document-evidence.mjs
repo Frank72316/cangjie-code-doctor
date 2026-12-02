@@ -1,7 +1,7 @@
 // Shared validation and presentation for archived references to the ORIGINAL diagnosis.
 // The server checks excerpts against its pinned corpus before attaching them to a revision.
 import { readRecord, compileView, sha256 } from './report.mjs';
-import { scopeGuidance } from './scope-guidance.mjs';
+import { isScopeRule, scopeGuidance } from './scope-guidance.mjs';
 
 export const MAX_DOCUMENT_EVIDENCE_BYTES = 64 * 1024;
 const encoder = new TextEncoder();
@@ -37,7 +37,7 @@ export async function validateDocumentEvidence(evidence, baseRecord) {
     && evidence.queryExpansion === 'compiler-glossary-v1'
     && evidence.tokenizer === 'ascii-lower-identifier+cjk-unigram-bigram-v1'
     && text(evidence.query,2000,true) && text(evidence.effectiveQuery,4000,true)
-    && ['manual','diagnostics','source-context-v1'].includes(evidence.queryOrigin)
+    && (['manual','diagnostics'].includes(evidence.queryOrigin) || isScopeRule(evidence.queryOrigin))
     && typeof evidence.corpusSha256 === 'string' && hashPattern.test(evidence.corpusSha256)
     && Array.isArray(evidence.results) && evidence.results.length <= 3,
     '文档依据的版本、查询或检索参数无效。');
@@ -49,9 +49,9 @@ export async function validateDocumentEvidence(evidence, baseRecord) {
   if (evidence.queryOrigin === 'diagnostics') {
     const expected = compileView(baseRecord).diagnostics.map(d => `${d.code} ${d.message} ${d.hint}`).join('\n').slice(0,2000).trim();
     requireThat(evidence.query === expected, '文档依据的查询与原诊断不一致。');
-  } else if (evidence.queryOrigin === 'source-context-v1') {
+  } else if (isScopeRule(evidence.queryOrigin)) {
     const view = compileView(baseRecord);
-    const expected = view.parseState === 'complete' && scopeGuidance(baseRecord.source.text,view.diagnostics);
+    const expected = view.parseState === 'complete' && scopeGuidance(baseRecord.source.text,view.diagnostics,evidence.queryOrigin);
     requireThat(expected && evidence.query === expected.query, '检索线索与原诊断、源码位置不一致。');
   } else requireThat(evidence.query === evidence.query.trim() && evidence.query.length > 0, '手动检索查询无效。');
   const ids = new Set(); let previous = Infinity;
@@ -78,7 +78,7 @@ export function documentEvidenceHTML(evidence) {
 <p>SDK：${escape(evidence.sdkVersion)}；文档快照：${escape(evidence.snapshotId)}；官方文档修订：<code>${escape(evidence.sourceRevision)}</code></p>
 <p>原源码：${escape(evidence.sourceName)}；源码 SHA-256：<code>${escape(evidence.sourceSha256)}</code>；编译器：${escape(evidence.compilerVersion)}</p>
 <p>原诊断 SHA-256：<code>${escape(evidence.recordSha256)}</code>；语料 SHA-256：<code>${escape(evidence.corpusSha256)}</code></p>
-<details><summary>查询与检索参数</summary><p>来源：${evidence.queryOrigin === 'manual' ? '自定义关键词' : evidence.queryOrigin === 'source-context-v1' ? '原诊断与源码位置（本地规则 v1）' : '原诊断报错'}</p>
+<details><summary>查询与检索参数</summary><p>来源：${evidence.queryOrigin === 'manual' ? '自定义关键词' : isScopeRule(evidence.queryOrigin) ? '原诊断与源码位置（本地规则 ' + evidence.queryOrigin.slice(-2) + '）' : '原诊断报错'}</p>
 <pre>${escape(evidence.query || '（空查询）')}</pre><p>实际查询：</p><pre>${escape(evidence.effectiveQuery || '（空查询）')}</pre>
 <p>BM25：k1=${escape(evidence.parameters.k1)}，b=${escape(evidence.parameters.b)}；topK=${escape(evidence.topK)}；扩展规则：${escape(evidence.queryExpansion)}；分词器：${escape(evidence.tokenizer)}</p></details>
 ${citations || '<p>该次查询没有命中；无匹配不表示源码正确或官方文档没有相关说明。</p>'}

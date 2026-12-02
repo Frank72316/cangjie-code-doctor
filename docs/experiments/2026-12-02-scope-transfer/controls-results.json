@@ -1,0 +1,91 @@
+{
+  "planSha256": "b3a6a7c90ea90995a9f81d029f8118f1adbb7ff8cf6179abeca5064455a64a99",
+  "startedAt": "2026-12-02T06:17:54.770Z",
+  "compiler": "Cangjie Compiler: 1.0.5 (cjnative)\r\nTarget: x86_64-w64-mingw32",
+  "mode": "compile-only",
+  "cases": [
+    {
+      "id": "meal-packing",
+      "examples": 4,
+      "differentExpectations": 3,
+      "variants": [
+        {
+          "variant": "original",
+          "sourceSha256": "0727ace67a4c4c2cd7e347e02511e1984f2880715fe7bf81ffe8eae2e7fdceec",
+          "exitCode": 1,
+          "artifactCreated": false,
+          "diagnostics": [
+            {
+              "code": "sema_undeclared_identifier",
+              "severity": "error",
+              "message": "undeclared identifier 'quantity'",
+              "hint": "",
+              "file": "input.cj",
+              "line": 7,
+              "column": 17
+            }
+          ],
+          "execution": "not_run"
+        },
+        {
+          "variant": "current",
+          "sourceSha256": "7262d1216a6f8022771418c3d00ddf37b0900a6e2dee2b4626a10834f9c7b7a3",
+          "exitCode": 0,
+          "artifactCreated": true,
+          "diagnostics": [],
+          "execution": "not_run"
+        },
+        {
+          "variant": "opening",
+          "sourceSha256": "28a0ca7a3e46a7d612583f9db92779af262bc9121c038e7c97cdfb00b107c6dc",
+          "exitCode": 0,
+          "artifactCreated": true,
+          "diagnostics": [],
+          "execution": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "club-ledger",
+      "examples": 4,
+      "differentExpectations": 3,
+      "variants": [
+        {
+          "variant": "original",
+          "sourceSha256": "56d15365189e88c846e9dd09ad0cf5d5baa4912aaf7979343eb035f5a03a47a9",
+          "exitCode": 1,
+          "artifactCreated": false,
+          "diagnostics": [
+            {
+              "code": "sema_undeclared_identifier",
+              "severity": "error",
+              "message": "undeclared identifier 'amount'",
+              "hint": "",
+              "file": "input.cj",
+              "line": 7,
+              "column": 17
+            }
+          ],
+          "execution": "not_run"
+        },
+        {
+          "variant": "current",
+          "sourceSha256": "8de63aeb82eb8a7e88b5a751a5948b8af5e060889d92c6c14fdfbc569c7e3016",
+          "exitCode": 0,
+          "artifactCreated": true,
+          "diagnostics": [],
+          "execution": "not_run"
+        },
+        {
+          "variant": "opening",
+          "sourceSha256": "eaeefbd4d16963fa95e6c656934e49beede6bda6152968a44ca274796c56b0e9",
+          "exitCode": 0,
+          "artifactCreated": true,
+          "diagnostics": [],
+          "execution": "not_run"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-02T06:17:58.838Z"
+}
