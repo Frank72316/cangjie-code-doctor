@@ -12,6 +12,7 @@ const cues = {
 
 // Pair delimiters and retain source positions. Abstain on constructs that this
 // small scanner cannot read unambiguously (e.g. interpolation or raw strings).
+export {scan as scanCangjieSource};
 function scan(source) {
   const pattern = /\/\*|\/\/[^\n]*|\s+|["']|[\p{ID_Start}_][\p{ID_Continue}]*|=>|./gsu;
   const tokens = [], stack = [];

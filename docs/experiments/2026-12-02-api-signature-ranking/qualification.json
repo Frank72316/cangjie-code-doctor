@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-12-02T10:18:37.203079+00:00",
+  "compilerVersion": "Cangjie Compiler: 1.0.5 (cjnative)\nTarget: x86_64-w64-mingw32",
+  "compilerArguments": [
+    "--diagnostic-format=json",
+    "input.cj",
+    "-o",
+    "app.exe"
+  ],
+  "sourceEncoding": "UTF-8, LF",
+  "executionAttempted": false,
+  "casesSha256": "48493b8795caaa20173745dcc708d1c69758faf1304ce7a9d0731940538441dc",
+  "auditScriptSha256": "0b469d60e0ecec205cc161f6651a99885f2fb7f9eeb7d4bbe7441b81a781ea7d",
+  "cases": [
+    {
+      "id": "balcony-window",
+      "original": {
+        "sourceSha256": "d601fe28e8d7a11e99d571e89b1856c11911ad4e58f755da625fd5979e397356",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "f00e0f10c5b45e3b89b0e04fb6102d2e21dfe2902129c4ce2ff121b52ce40944",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "drum-window",
+      "original": {
+        "sourceSha256": "d843d6c6a18b3e212d15bcf3c114d162cabe57b2addb83ca7721cd9a4827581c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "611a30988655cd37d74de82e9f6d601bb22f9861c89f92e795eed51f31b6503c",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "map-expiry",
+      "original": {
+        "sourceSha256": "56aae9b3c43cd74efc87fa9587790a7e1d420b4e76f79a4d5180687996ca85a6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "05aa802b6a048e63d765c2dcf101d863dcd1d83236cf4291d82565b7ab66603d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "set-prune",
+      "original": {
+        "sourceSha256": "87233811f8296e560aa5325b65046af331026dc02c79dc203f537e10bfe8745b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "f67b3869f204d7b31b442ab4f15c8a3ae0dc063433e8854728fbb990077d9e1f",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "track-cursor",
+      "original": {
+        "sourceSha256": "1c51627190cae8d86433f5ed39d59c7226056d70cb163498390c8d672cad18f1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "a185dfeaec845c9b3d9cc0185a7cced8b481b003c3559f766dd1463260662b62",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "overhead-count",
+      "original": {
+        "sourceSha256": "47ba9de01bb572eeeaa4876666d167bb0cce18290aa30aa3068637e94c723784",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          },
+          {
+            "code": "sema_parameters_and_arguments_mismatch",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "e9afba15c445e9cb8629d0b935d0ad627def475cbc839f4a7688ecb3b457951a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "gate-badges",
+      "original": {
+        "sourceSha256": "f136add01e400e5e88ee7567988a20a9a912758a1f48be84316397282bf5322c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "216cd92b60c8a731b0577e48293851def0ce32edebbb36c7ec13c5b92c20eb97",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "taxi-bundle",
+      "original": {
+        "sourceSha256": "9f3f2fa867019584705e00996b930ba23067c39c5589e9eb6d6214f142aa0d51",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "f5f9988f6901808960f0048f7b3177cf98bacfc6b1034c1cebe2d7865aee64ba",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "terminal-columns",
+      "original": {
+        "sourceSha256": "2a932c0e68521d4455f1942ee3bc0bcdc5fc933a0761c7365932ba2ff748af91",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "d12fbdf0ed00bfb408eb5f4ba24c85c7e37d7e77ad8f236f6b3dc8b7d598234c",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "packet-cells",
+      "original": {
+        "sourceSha256": "5e8fa8ce4457925dbb8066f0af66c8ec327975a836effcf50d820967163fb49d",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "2973bc144c75ab29cd46f1fd31ca0284635636977aa78b7404c5c11454b52898",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "wire-offset",
+      "original": {
+        "sourceSha256": "10dc2d1a383ea1555ae276a1abe87f82629646cee3ac5595a8780c858ea4bcc0",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "ae1f2312c6d0acbdd524f312592d469a0755fdd6746b6fcfc950480a05bd8de6",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "bus-legend",
+      "original": {
+        "sourceSha256": "21b1c1e0c3dfe9092bbe80e82eca854dcc5d1c58aee44c0d7b79e45cdfcc4027",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "0c603a22be6d4c6d0818767cf28a45e4be38e4dc054cd936ebcafef11b0cb11d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "speech-octet",
+      "original": {
+        "sourceSha256": "ee13b24bfc941c867f1156d2e9db2bb5c3dafd596721116b2ade765bbba24596",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "c99d4c8ce8e0eba6653c49cf587e3844c240dea918c1c6aa8be5127e689adb98",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "heading-lines",
+      "original": {
+        "sourceSha256": "eb0424e64fc4fa8cf79d450b985695395312ab43570bebfbc21f58cd33d4d893",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "b08b14e792e72fcfe1f7fc26c7d5ebdd2658c3d20c1e47a58fbbb3fbff065143",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "chip-scan",
+      "original": {
+        "sourceSha256": "c51a2f8dd209895d47be748f0f00e658e4a75185486e9f3e15de7dea1741f0f1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "a8011dd5562c3c664a8fa22da414c3636009ce87595f188231b0bb5741447a97",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "priority-triage",
+      "original": {
+        "sourceSha256": "2069a3d3028f0d55e82d6e84d8c8afac96651ee52300a2b415f3953e69e845ed",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "a976c6e22c07114ecbc23808ea7cdef7f35de354b46c5ab2ba5ae297e373628e",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "parade-anchor",
+      "original": {
+        "sourceSha256": "e3a837383dac65885770f35809c453efeea8fbc1f3bc7ba02fe01d8519f512bd",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "b20bb2b224c40b1c2f13c6dedd8ddd4122e30035fe4b2ce6b10a45393e2fa677",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "time-order",
+      "original": {
+        "sourceSha256": "3235009aed9d3e7116f3813572590e7261e909183ab7ede0f21e0fef8d612d17",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "e5d06257a63a03e5a5eb59d7a49c8a6984448edc9c5075fe55821972f2e17b61",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "score-almanac",
+      "original": {
+        "sourceSha256": "e8b6648d3b0aba70f160600fecfb9176ea3b038d71b778dee36226b4ba33d04c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "0230b0e68c2692b120208393ef4155f646ae7e2063d869451191221bdad623da",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "row-of-blanks",
+      "original": {
+        "sourceSha256": "6748293c60dcd4fa169fee35bd49408b607f08359360e193fb6532bbdca984e6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_cannot_convert_literal",
+            "line": 2
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "76fffcc7212e88851fa91b3d79abdfe5127de7347634bfb17c3b7111620f0b59",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      },
+      "alternativeCorrection": {
+        "sourceSha256": "828578201bb388942387b634f0bbea1e4851e389c447ba3f01498e8c0fd17785",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "range-paint",
+      "original": {
+        "sourceSha256": "bef51e788b0fa28610b427f0bc14c80dd3a8639f48a6ee6548aeb036cb6e4b91",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_cannot_assign_to_subscript",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "b2e05e4c270e2dec59509eb9005b7d1d4141c631ab639ec18bf74d30f20cd6b3",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "tile-groups",
+      "original": {
+        "sourceSha256": "6bfe5af5e3c93de0ee63bbcfce7a9ba3d8bf208907921bf9a81b19a99f3f5b26",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_invalid_binary_expr",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "e7d14a534ab82b14744bad9f5c7b5a9241d5f197661a813a25a97aaf57d5a84a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "ordered-merge",
+      "original": {
+        "sourceSha256": "7e64fe2611b535f5384055bcbf28a2f080b70e2fee919ffdf1add064185c60c1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_invalid_binary_expr",
+            "line": 5
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "c6dc605b50f69fcd984c31a89c6322f6527f3ee3f381412787986009d189ccb7",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "seed-lanes",
+      "original": {
+        "sourceSha256": "f714105a45fdc5af57984a7119a4c7688c009cc21134e69d036058b0de28d8a9",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "2c4251929727636e6dde30be8669bacd794bda769b7cecf6169802c493aee2b6",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "chalk-total",
+      "original": {
+        "sourceSha256": "3895707923c7b9ce79c5dc5d3487f410025891c2610c5c0e7168a01d3a41d57e",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_undeclared_identifier",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "d7c7475e6526ccb158e7c1915397b5d541d0033d4bde5c148f2f7b3017a1665e",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "rain-gauge-line",
+      "original": {
+        "sourceSha256": "94175d8615c6855c98537def3a778ace1623cbb54fd4e38b0577dda2a3a08eb7",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "f0b104cf2825715ca4aa076204540296b764a8b2ab48d0bfec8094a0355e87bc",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "library-fee",
+      "original": {
+        "sourceSha256": "064625e375d81351eb9c77d628c7403774aefe453437bd60f558e6c1a2afa00b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 6
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "7ebc65ce271876ecc3816cfb556392856b8d283f32e87ac71e6817235755c5c3",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "tray-label",
+      "original": {
+        "sourceSha256": "c8252f3739cc33364128f552a1608054349be7c9216fd750cbd358cf522cca0b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 9
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "409d31a904baa490a4750813a4af0338acaefea58affa2f9eb95057cf6b18cc4",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "meter-count",
+      "original": {
+        "sourceSha256": "8d2339a0b7974c0c6349448f426f2b714a674438279e85d23536aea5e0c305e9",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "e4d325233be6ef405b6d42d27c73e5096d62222c7ac96bd08395535f613df7c3",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "local-minutes",
+      "original": {
+        "sourceSha256": "c21385a9a8430f715280d20cd467a76f395c73860cdd1444dcaf5ccaee060f70",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 8
+          }
+        ]
+      },
+      "correction": {
+        "sourceSha256": "8a1c14fe6b8de4b0ca0061873f779e5e2324db8db901850d43ca26bebbb6046e",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": []
+      }
+    }
+  ]
+}

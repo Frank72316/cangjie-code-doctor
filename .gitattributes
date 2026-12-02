@@ -14,3 +14,4 @@ web/assets/voxel/fonts/LICENSES/cubic-11/OFL.txt -whitespace
 web/voxel-preview.css text eol=lf
 # Frozen protocol digests use the same bytes on Windows and Linux.
 docs/experiments/2026-12-02-type-api-repair/protocol.md text eol=lf
+docs/experiments/2026-12-02-api-signature-ranking/protocol.md text eol=lf
