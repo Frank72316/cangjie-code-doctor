@@ -1,0 +1,660 @@
+{
+  "freezeSha256": "904472172636cc1907f5adee1716e06fcd6ffd29a18d3cb50c514a8b044829fa",
+  "model": "deepseek-flash",
+  "maximumReservedCNY": 0.549508,
+  "priorEstimatedCNY": 7.707732,
+  "capCNY": 1,
+  "estimatedOrReservedCNY": 0.043176,
+  "cumulativeEstimatedOrReservedCNY": 7.750908,
+  "finishedAt": "2026-12-02T07:09:19.734Z",
+  "results": [
+    {
+      "caseId": "pulse-before-gate",
+      "arm": "A",
+      "requestSha256": "23227b1b588da3c7a026a92f79d25af7ab79fdcf41bcd6614c438a85658c5937",
+      "startedAt": "2026-12-02T07:08:59.784Z",
+      "reservationCNY": 0.022778,
+      "costCNY": 0.001696,
+      "status": "generated",
+      "code": "func slotsBefore(t: Int64, step: Int64): Int64 {\n    return (t - 1) / step\n}\nfunc slotsThrough(t: Int64, step: Int64): Int64 {\n    return t / step\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    return slotsBefore(a, b)\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "8f3b92dd-b188-468c-baa2-371d0af9bbe8",
+      "usage": {
+        "prompt_tokens": 504,
+        "completion_tokens": 86,
+        "total_tokens": 590,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 504
+      },
+      "answer": "{\"code\":\"func slotsBefore(t: Int64, step: Int64): Int64 {\\n    return (t - 1) / step\\n}\\nfunc slotsThrough(t: Int64, step: Int64): Int64 {\\n    return t / step\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    return slotsBefore(a, b)\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "d2c570125e7655101ba6def1b9cae4659584b922085dce4412b049c778412fd3",
+      "finishedAt": "2026-12-02T07:09:00.584Z"
+    },
+    {
+      "caseId": "pulse-before-gate",
+      "arm": "B",
+      "requestSha256": "7b2004a3b2c5661e9e2aac900189501dc41dbd01b6c7e0a60d4b517768dc640f",
+      "startedAt": "2026-12-02T07:09:00.605Z",
+      "reservationCNY": 0.023062,
+      "costCNY": 0.001826,
+      "status": "generated",
+      "code": "func slotsBefore(t: Int64, step: Int64): Int64 {\n    return (t - 1) / step\n}\nfunc slotsThrough(t: Int64, step: Int64): Int64 {\n    return t / step\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    return slotsBefore(a, b)\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "aefa165b-074b-46ed-bdb5-4c3b4ffb03cb",
+      "usage": {
+        "prompt_tokens": 569,
+        "completion_tokens": 86,
+        "total_tokens": 655,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 441
+      },
+      "answer": "{\"code\":\"func slotsBefore(t: Int64, step: Int64): Int64 {\\n    return (t - 1) / step\\n}\\nfunc slotsThrough(t: Int64, step: Int64): Int64 {\\n    return t / step\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    return slotsBefore(a, b)\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "d2c570125e7655101ba6def1b9cae4659584b922085dce4412b049c778412fd3",
+      "finishedAt": "2026-12-02T07:09:01.265Z"
+    },
+    {
+      "caseId": "nearest-even-dial",
+      "arm": "B",
+      "requestSha256": "a046a1df1021b818cca61627101311f35ee588ae22193ec7d0ce6ec86fa5229c",
+      "startedAt": "2026-12-02T07:09:01.278Z",
+      "reservationCNY": 0.022972,
+      "costCNY": 0.002196,
+      "status": "generated",
+      "code": "func roundMin(n: Int64, d: Int64): Int64 {\n    return n / d\n}\nfunc roundMid(n: Int64, d: Int64): Int64 {\n    let q = n / d\n    let twice = 2 * (n % d)\n    if (twice > d || (twice == d && q % 2 == 1)) {\n        return q + 1\n    }\n    return q\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    return roundMid(a, b)\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "6ba552b7-8318-4ed3-a32e-0862aac5b710",
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 134,
+        "total_tokens": 696,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 562
+      },
+      "answer": "{\"code\":\"func roundMin(n: Int64, d: Int64): Int64 {\\n    return n / d\\n}\\nfunc roundMid(n: Int64, d: Int64): Int64 {\\n    let q = n / d\\n    let twice = 2 * (n % d)\\n    if (twice > d || (twice == d && q % 2 == 1)) {\\n        return q + 1\\n    }\\n    return q\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    return roundMid(a, b)\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "972eb214aee791720ecdda2ea0ce13507427749f2532eb5b76fa34a59dc81cc4",
+      "finishedAt": "2026-12-02T07:09:02.211Z"
+    },
+    {
+      "caseId": "nearest-even-dial",
+      "arm": "A",
+      "requestSha256": "1047060ff4124ca260298b2b7d9e5985a542eeb908f1349747fab00924ba2ce2",
+      "startedAt": "2026-12-02T07:09:02.224Z",
+      "reservationCNY": 0.022886,
+      "costCNY": 0.002138,
+      "status": "generated",
+      "code": "func roundMin(n: Int64, d: Int64): Int64 {\n    return n / d\n}\nfunc roundMid(n: Int64, d: Int64): Int64 {\n    let q = n / d\n    let twice = 2 * (n % d)\n    if (twice > d || (twice == d && q % 2 == 1)) {\n        return q + 1\n    }\n    return q\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    return roundMid(a, b)\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "53f60ce1-1ef0-4fb3-935e-cc7f2f5ea1d7",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 134,
+        "total_tokens": 667,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 277
+      },
+      "answer": "{\"code\":\"func roundMin(n: Int64, d: Int64): Int64 {\\n    return n / d\\n}\\nfunc roundMid(n: Int64, d: Int64): Int64 {\\n    let q = n / d\\n    let twice = 2 * (n % d)\\n    if (twice > d || (twice == d && q % 2 == 1)) {\\n        return q + 1\\n    }\\n    return q\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    return roundMid(a, b)\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "972eb214aee791720ecdda2ea0ce13507427749f2532eb5b76fa34a59dc81cc4",
+      "finishedAt": "2026-12-02T07:09:03.422Z"
+    },
+    {
+      "caseId": "radix-receipt",
+      "arm": "A",
+      "requestSha256": "65bd3e626cc8f1162c388273b75665ff44fa6a145f4efdda2ed08f031d4ab978",
+      "startedAt": "2026-12-02T07:09:03.442Z",
+      "reservationCNY": 0.023,
+      "costCNY": 0.002044,
+      "status": "generated",
+      "code": "func sumDigits(n: Int64, radix: Int64): Int64 {\n    var rest = n\n    var total: Int64 = 0\n    while (rest > 0) {\n        total += rest % radix\n        rest = rest / radix\n    }\n    return total\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    let digitSum = sumDigits(a, b)\n    let lowest = a % b\n    return digitSum * b + lowest\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "5ab0dc6a-7911-4f60-9ba6-c2c20a088871",
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 120,
+        "total_tokens": 662,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 542
+      },
+      "answer": "{\"code\":\"func sumDigits(n: Int64, radix: Int64): Int64 {\\n    var rest = n\\n    var total: Int64 = 0\\n    while (rest > 0) {\\n        total += rest % radix\\n        rest = rest / radix\\n    }\\n    return total\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let digitSum = sumDigits(a, b)\\n    let lowest = a % b\\n    return digitSum * b + lowest\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "98b9b2ce12e434bd96b5307334c694314b9def3507b7a88b63629757bfcdc30a",
+      "finishedAt": "2026-12-02T07:09:04.296Z"
+    },
+    {
+      "caseId": "radix-receipt",
+      "arm": "B",
+      "requestSha256": "da33f2eef36a2531dbfe297b519c992571e96e4433979e035a2776addf482f0d",
+      "startedAt": "2026-12-02T07:09:04.308Z",
+      "reservationCNY": 0.023382,
+      "costCNY": 0.002168,
+      "status": "generated",
+      "code": "func sumDigits(n: Int64, radix: Int64): Int64 {\n    var rest = n\n    var total: Int64 = 0\n    while (rest > 0) {\n        total += rest % radix\n        rest = rest / radix\n    }\n    return total\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    let weight = sumDigits(a, b)\n    let lowest = a % b\n    return weight * b + lowest\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "9f31be65-1c42-4f66-91d2-990c8ddf7f28",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 118,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 356
+      },
+      "answer": "{\"code\":\"func sumDigits(n: Int64, radix: Int64): Int64 {\\n    var rest = n\\n    var total: Int64 = 0\\n    while (rest > 0) {\\n        total += rest % radix\\n        rest = rest / radix\\n    }\\n    return total\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let weight = sumDigits(a, b)\\n    let lowest = a % b\\n    return weight * b + lowest\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "9d779c26f24fd52b2780c8b52987ad2056c820ac2a9d6b6a1b09b4b80df1c917",
+      "finishedAt": "2026-12-02T07:09:05.032Z"
+    },
+    {
+      "caseId": "print-tier-cost",
+      "arm": "B",
+      "requestSha256": "5c8fbc597b4ebc42ab56e9b6920a8e135a4cf1627007870f42b5ff9a97ca4cfb",
+      "startedAt": "2026-12-02T07:09:05.043Z",
+      "reservationCNY": 0.023038,
+      "costCNY": 0.001758,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let costFor = { sheets: Int64 =>\n        if (sheets <= a) { 3 * sheets } else { 3 * a + 5 * (sheets - a) }\n    }\n    let debit = costFor(b)\n    return debit\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "e60bd9a1-755d-4497-8e2b-375d1cd3c3eb",
+      "usage": {
+        "prompt_tokens": 555,
+        "completion_tokens": 81,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 555
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let costFor = { sheets: Int64 =>\\n        if (sheets <= a) { 3 * sheets } else { 3 * a + 5 * (sheets - a) }\\n    }\\n    let debit = costFor(b)\\n    return debit\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "1b3bc2af2eb262241171a61c5859c61c618a367fbb2de8c63d4624657dbcdfee",
+      "finishedAt": "2026-12-02T07:09:05.759Z"
+    },
+    {
+      "caseId": "print-tier-cost",
+      "arm": "A",
+      "requestSha256": "8788b1eb9261c89bf2b2e94e935b71e0d6b5c10f6438a04bf8bfbdab03b6d28b",
+      "startedAt": "2026-12-02T07:09:05.770Z",
+      "reservationCNY": 0.02264,
+      "costCNY": 0.00162,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let costFor = { sheets: Int64 =>\n        if (sheets <= a) { 3 * sheets } else { 3 * a + 5 * (sheets - a) }\n    }\n    let debit = costFor(b)\n    return debit\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "cd8d3262-db15-4434-8d85-5607d3d8a1b1",
+      "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 81,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 358
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let costFor = { sheets: Int64 =>\\n        if (sheets <= a) { 3 * sheets } else { 3 * a + 5 * (sheets - a) }\\n    }\\n    let debit = costFor(b)\\n    return debit\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "1b3bc2af2eb262241171a61c5859c61c618a367fbb2de8c63d4624657dbcdfee",
+      "finishedAt": "2026-12-02T07:09:06.551Z"
+    },
+    {
+      "caseId": "rail-limit-counter",
+      "arm": "A",
+      "requestSha256": "6e8e56509df00311b212ef2f404253de81a4971fc184d0e5f3016bc598de6e06",
+      "startedAt": "2026-12-02T07:09:06.571Z",
+      "reservationCNY": 0.022798,
+      "costCNY": 0.001646,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    var blocked: Int64 = 0\n    if (b >= a) {\n        blocked = b - a + 1\n    }\n    let excess = blocked\n    let ticks = 1 + b - blocked\n    return excess * 101 + ticks\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "00c34a98-c5bb-4644-9be4-dd359d433205",
+      "usage": {
+        "prompt_tokens": 503,
+        "completion_tokens": 80,
+        "total_tokens": 583,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 503
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    var blocked: Int64 = 0\\n    if (b >= a) {\\n        blocked = b - a + 1\\n    }\\n    let excess = blocked\\n    let ticks = 1 + b - blocked\\n    return excess * 101 + ticks\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "28c64b6c0996849901390e5c5c1e85bb4bf86c2517233b94738237e90880129c",
+      "finishedAt": "2026-12-02T07:09:07.267Z"
+    },
+    {
+      "caseId": "rail-limit-counter",
+      "arm": "B",
+      "requestSha256": "276fe31515c39d2266cd8ed5fa380d96adc60c21b4453ef089cd3926f91c582b",
+      "startedAt": "2026-12-02T07:09:07.278Z",
+      "reservationCNY": 0.0233,
+      "costCNY": 0.001776,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    var blocked: Int64 = 0\n    if (b >= a) {\n        blocked = b - a + 1\n    }\n    let ticks = 1 + b - blocked\n    return blocked * 101 + ticks\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "e7aab47b-4655-4d30-b31e-092d2081203c",
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 74,
+        "total_tokens": 666,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 464
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    var blocked: Int64 = 0\\n    if (b >= a) {\\n        blocked = b - a + 1\\n    }\\n    let ticks = 1 + b - blocked\\n    return blocked * 101 + ticks\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "e95b60422860e2c0ecc48769b099fe3bb19af3900341fb1d568f8731b05eef3f",
+      "finishedAt": "2026-12-02T07:09:08.246Z"
+    },
+    {
+      "caseId": "shift-clock",
+      "arm": "B",
+      "requestSha256": "a12eac940497cb5ef5c99e65d3bd9a6529f39cbfb56d613222506b23ccf2431c",
+      "startedAt": "2026-12-02T07:09:08.259Z",
+      "reservationCNY": 0.02341,
+      "costCNY": 0.001654,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let elapsed = a + b\n    let nights = elapsed / 24\n    let face = elapsed % 24\n    return face * 10 + nights\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "e768dd34-e912-4350-b7e9-921b892754fa",
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 57,
+        "total_tokens": 656,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 599
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let elapsed = a + b\\n    let nights = elapsed / 24\\n    let face = elapsed % 24\\n    return face * 10 + nights\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "77fd235b359738caf16a069e9bdcd90b81c71da10ec5d7e5a9eb07899d5a9eef",
+      "finishedAt": "2026-12-02T07:09:08.909Z"
+    },
+    {
+      "caseId": "shift-clock",
+      "arm": "A",
+      "requestSha256": "0678a0537a2dcbbddf2dadd2245007ee37682c35ade28212e9d712462b33c205",
+      "startedAt": "2026-12-02T07:09:08.929Z",
+      "reservationCNY": 0.0229,
+      "costCNY": 0.001484,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let elapsed = a + b\n    let nights = elapsed / 24\n    let face = elapsed % 24\n    return face * 10 + nights\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "947efc6d-9100-45ca-a708-d10bde7b4b8f",
+      "usage": {
+        "prompt_tokens": 514,
+        "completion_tokens": 57,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 258
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let elapsed = a + b\\n    let nights = elapsed / 24\\n    let face = elapsed % 24\\n    return face * 10 + nights\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "77fd235b359738caf16a069e9bdcd90b81c71da10ec5d7e5a9eb07899d5a9eef",
+      "finishedAt": "2026-12-02T07:09:09.720Z"
+    },
+    {
+      "caseId": "attendance-waiver",
+      "arm": "A",
+      "requestSha256": "d38bb7faad8fcd4ad4f7460a9a66954f6cb8ab2fb5d546d6fa4fc19ae24e0c16",
+      "startedAt": "2026-12-02T07:09:09.730Z",
+      "reservationCNY": 0.022868,
+      "costCNY": 0.001732,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let voucher: ?Int64 = if (b >= 3) { Some(a / 4) } else { None }\n    var deduction: Int64 = 0\n    if (let Some(waiver) <- voucher) {\n        deduction = waiver\n    }\n    return a - deduction\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "270b5c96-09eb-4d7b-a99b-423df448b493",
+      "usage": {
+        "prompt_tokens": 514,
+        "completion_tokens": 88,
+        "total_tokens": 602,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 514
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let voucher: ?Int64 = if (b >= 3) { Some(a / 4) } else { None }\\n    var deduction: Int64 = 0\\n    if (let Some(waiver) <- voucher) {\\n        deduction = waiver\\n    }\\n    return a - deduction\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "35dad32b3ec0a7bca8ef77a6514d8aaacdee9f30990fbd14d0245cb09db487dc",
+      "finishedAt": "2026-12-02T07:09:10.489Z"
+    },
+    {
+      "caseId": "attendance-waiver",
+      "arm": "B",
+      "requestSha256": "eaa5f50ae2cce7037b78d85749c505dc5f517f1a7ba349e97a2305b2300647a9",
+      "startedAt": "2026-12-02T07:09:10.510Z",
+      "reservationCNY": 0.022784,
+      "costCNY": 0.001752,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let voucher: ?Int64 = if (b >= 3) { Some(a / 4) } else { None }\n    var deduction: Int64 = 0\n    if (let Some(waiver) <- voucher) {\n        deduction = waiver\n    }\n    return a - deduction\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "6e06271a-78cd-4294-8d1e-2d666ec09581",
+      "usage": {
+        "prompt_tokens": 524,
+        "completion_tokens": 88,
+        "total_tokens": 612,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 268
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let voucher: ?Int64 = if (b >= 3) { Some(a / 4) } else { None }\\n    var deduction: Int64 = 0\\n    if (let Some(waiver) <- voucher) {\\n        deduction = waiver\\n    }\\n    return a - deduction\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "35dad32b3ec0a7bca8ef77a6514d8aaacdee9f30990fbd14d0245cb09db487dc",
+      "finishedAt": "2026-12-02T07:09:11.271Z"
+    },
+    {
+      "caseId": "culture-growth",
+      "arm": "B",
+      "requestSha256": "8e9db4fc0abb50f17723a7accedc85850348dd647d0fe1fa40f3ae885abe0a2b",
+      "startedAt": "2026-12-02T07:09:11.291Z",
+      "reservationCNY": 0.022726,
+      "costCNY": 0.001612,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    var culture = a\n    var totalAdded: Int64 = 0\n    for (_ in 0..b) {\n        let added = culture / 10\n        totalAdded += added\n        culture += added\n    }\n    return totalAdded\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "5633c711-8ba2-4cf8-b70e-b91ab6e96699",
+      "usage": {
+        "prompt_tokens": 494,
+        "completion_tokens": 78,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 494
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    var culture = a\\n    var totalAdded: Int64 = 0\\n    for (_ in 0..b) {\\n        let added = culture / 10\\n        totalAdded += added\\n        culture += added\\n    }\\n    return totalAdded\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "dd9648a82bce5542fbf6188cafd36c756db95eb878319bfbd0e4bf74b35c2872",
+      "finishedAt": "2026-12-02T07:09:11.951Z"
+    },
+    {
+      "caseId": "culture-growth",
+      "arm": "A",
+      "requestSha256": "7aaaf159a2b72ba829fb2e5e1717083d406c541d478b769386cd54cdb44a0c40",
+      "startedAt": "2026-12-02T07:09:11.971Z",
+      "reservationCNY": 0.022792,
+      "costCNY": 0.001572,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    var culture = a\n    var total: Int64 = 0\n    for (_ in 0..b) {\n        let added = culture / 10\n        total += added\n        culture += added\n    }\n    return total\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "6eada036-8407-4889-94be-2a04fb6aaf08",
+      "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 75,
+        "total_tokens": 561,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 358
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    var culture = a\\n    var total: Int64 = 0\\n    for (_ in 0..b) {\\n        let added = culture / 10\\n        total += added\\n        culture += added\\n    }\\n    return total\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "596d7d7e62e04b23e8ecc8dbe24ec3708216e7e2e425f9ce910463a36937f669",
+      "finishedAt": "2026-12-02T07:09:12.581Z"
+    },
+    {
+      "caseId": "gap-exercises",
+      "arm": "A",
+      "requestSha256": "62fa6bea8803806150e77703edcb2998db8c00c35979ca6bbe08364373231867",
+      "startedAt": "2026-12-02T07:09:12.591Z",
+      "reservationCNY": 0.022696,
+      "costCNY": 0.001652,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let distance = { left: Int64, gap: Int64 =>\n        if (left >= gap) { left - gap } else { gap - left }\n    }\n    let span = distance(a, b)\n    return span * (span + 1) / 2\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "ce3d3871-a9a7-4f0c-94ff-d037019a827d",
+      "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 85,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 486
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let distance = { left: Int64, gap: Int64 =>\\n        if (left >= gap) { left - gap } else { gap - left }\\n    }\\n    let span = distance(a, b)\\n    return span * (span + 1) / 2\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "08f68c0568886716166e812ba701ead380b54c37b5ae16154249acf6dddb8f97",
+      "finishedAt": "2026-12-02T07:09:13.292Z"
+    },
+    {
+      "caseId": "gap-exercises",
+      "arm": "B",
+      "requestSha256": "dc3482ec205fdb0a4683545e32f602f49da67dd00a68c561213e4c3a7754e5ab",
+      "startedAt": "2026-12-02T07:09:13.311Z",
+      "reservationCNY": 0.022624,
+      "costCNY": 0.001666,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let distance = { left: Int64, gap: Int64 =>\n        if (left >= gap) { left - gap } else { gap - left }\n    }\n    let span = distance(a, b)\n    return (span + span * span) / 2\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "c16cc005-94ba-4ef0-97bd-91a7adb9ee5e",
+      "usage": {
+        "prompt_tokens": 497,
+        "completion_tokens": 84,
+        "total_tokens": 581,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 369
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let distance = { left: Int64, gap: Int64 =>\\n        if (left >= gap) { left - gap } else { gap - left }\\n    }\\n    let span = distance(a, b)\\n    return (span + span * span) / 2\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "4b6706c8b6c370cf9c9861bf86174830a891133076b25bfc872c52a900b18387",
+      "finishedAt": "2026-12-02T07:09:13.968Z"
+    },
+    {
+      "caseId": "parcel-badge",
+      "arm": "B",
+      "requestSha256": "44f60bc076ee04f448be82da55fc22f94f0fcc0995fcd9b2b22ac19db52a8d66",
+      "startedAt": "2026-12-02T07:09:13.981Z",
+      "reservationCNY": 0.022886,
+      "costCNY": 0.00203,
+      "status": "generated",
+      "code": "enum AddOn {\n    | Heavy(Int64)\n    | Plain\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tag = if (b > 2) { Heavy(3 * (b - 2)) } else { Plain }\n    var surcharge: Int64 = 0\n    match (tag) {\n        case Heavy(extra) => surcharge = extra\n        case Plain => surcharge = 0\n    }\n    return a + surcharge\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "0cec6bd7-c175-4b9b-9f26-43ac0c8ecc4b",
+      "usage": {
+        "prompt_tokens": 539,
+        "completion_tokens": 119,
+        "total_tokens": 658,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 539
+      },
+      "answer": "{\"code\":\"enum AddOn {\\n    | Heavy(Int64)\\n    | Plain\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let tag = if (b > 2) { Heavy(3 * (b - 2)) } else { Plain }\\n    var surcharge: Int64 = 0\\n    match (tag) {\\n        case Heavy(extra) => surcharge = extra\\n        case Plain => surcharge = 0\\n    }\\n    return a + surcharge\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "7603d89b1e85066f382c1f7be672031fb3fdeaa653bd48f17dffc2ab200f4ca4",
+      "finishedAt": "2026-12-02T07:09:14.765Z"
+    },
+    {
+      "caseId": "parcel-badge",
+      "arm": "A",
+      "requestSha256": "ee9c586f020397c36d4258ae103119f3800e8fcb2d5e16a7397d4f32cbb2c7ee",
+      "startedAt": "2026-12-02T07:09:14.782Z",
+      "reservationCNY": 0.022964,
+      "costCNY": 0.002016,
+      "status": "generated",
+      "code": "enum AddOn {\n    | Heavy(Int64)\n    | Plain\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tag = if (b > 2) { Heavy(3 * (b - 2)) } else { Plain }\n    var surcharge: Int64 = 0\n    match (tag) {\n        case Heavy(extra) => surcharge = extra\n        case Plain => surcharge = 0\n    }\n    return a + surcharge\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "cc9f8668-8c99-4d4f-b64d-872c714b40e0",
+      "usage": {
+        "prompt_tokens": 532,
+        "completion_tokens": 119,
+        "total_tokens": 651,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 276
+      },
+      "answer": "{\"code\":\"enum AddOn {\\n    | Heavy(Int64)\\n    | Plain\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let tag = if (b > 2) { Heavy(3 * (b - 2)) } else { Plain }\\n    var surcharge: Int64 = 0\\n    match (tag) {\\n        case Heavy(extra) => surcharge = extra\\n        case Plain => surcharge = 0\\n    }\\n    return a + surcharge\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "7603d89b1e85066f382c1f7be672031fb3fdeaa653bd48f17dffc2ab200f4ca4",
+      "finishedAt": "2026-12-02T07:09:15.603Z"
+    },
+    {
+      "caseId": "ratio-audit",
+      "arm": "A",
+      "requestSha256": "e8e5739e8049527a5753a05f3e2816abf06653bb9610fdcd51e4f4d985f50382",
+      "startedAt": "2026-12-02T07:09:15.622Z",
+      "reservationCNY": 0.022852,
+      "costCNY": 0.00173,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    var left = a\n    var right = b\n    var turns: Int64 = 0\n    while (right != 0) {\n        let rest = left % right\n        left = right\n        right = rest\n        turns += 1\n    }\n    return turns * 100 + left\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "baef7798-40b6-4c4b-9012-709ea935af31",
+      "usage": {
+        "prompt_tokens": 505,
+        "completion_tokens": 90,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 505
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    var left = a\\n    var right = b\\n    var turns: Int64 = 0\\n    while (right != 0) {\\n        let rest = left % right\\n        left = right\\n        right = rest\\n        turns += 1\\n    }\\n    return turns * 100 + left\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "c78105745c1dbd3ae1bd7ccd95d86971f846bf865f1a32ed8a62edc23003f207",
+      "finishedAt": "2026-12-02T07:09:16.858Z"
+    },
+    {
+      "caseId": "ratio-audit",
+      "arm": "B",
+      "requestSha256": "e852fc45d3456a02fabe8b5aaa4d08a3e6316226091914bc7c8f6f708791c503",
+      "startedAt": "2026-12-02T07:09:16.878Z",
+      "reservationCNY": 0.022382,
+      "costCNY": 0.00166,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    var left = a\n    var right = b\n    var turns: Int64 = 0\n    while (right != 0) {\n        let rest = left % right\n        left = right\n        right = rest\n        turns += 1\n    }\n    return turns * 100 + left\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "a1c93f2e-ff6a-434a-99ef-ece862f29c35",
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 90,
+        "total_tokens": 560,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 214
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    var left = a\\n    var right = b\\n    var turns: Int64 = 0\\n    while (right != 0) {\\n        let rest = left % right\\n        left = right\\n        right = rest\\n        turns += 1\\n    }\\n    return turns * 100 + left\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "c78105745c1dbd3ae1bd7ccd95d86971f846bf865f1a32ed8a62edc23003f207",
+      "finishedAt": "2026-12-02T07:09:18.153Z"
+    },
+    {
+      "caseId": "last-tile",
+      "arm": "B",
+      "requestSha256": "4f389b3cf73119c1eaca6e63c5765de5dcd451f7513edef4e26457a66698210b",
+      "startedAt": "2026-12-02T07:09:18.174Z",
+      "reservationCNY": 0.022784,
+      "costCNY": 0.001886,
+      "status": "generated",
+      "code": "func firstPage(n: Int64, width: Int64): Int64 {\n    let pageStart = n / width * width\n    return pageStart\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    if (a == 0) { return -1 }\n    let endIndex = a - 1\n    let pageStart = firstPage(endIndex, b)\n    let answer = pageStart\n    return answer\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "8b33fe65-339b-4ec3-9810-7cf7a4ea6b23",
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 105,
+        "total_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 523
+      },
+      "answer": "{\"code\":\"func firstPage(n: Int64, width: Int64): Int64 {\\n    let pageStart = n / width * width\\n    return pageStart\\n}\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    if (a == 0) { return -1 }\\n    let endIndex = a - 1\\n    let pageStart = firstPage(endIndex, b)\\n    let answer = pageStart\\n    return answer\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "9852a87322b1ef93bd687a08d281dbd36f8b5b7beb807ee3e5eaa33a54ae0df3",
+      "finishedAt": "2026-12-02T07:09:18.939Z"
+    },
+    {
+      "caseId": "last-tile",
+      "arm": "A",
+      "requestSha256": "577e54a97186e577acdd35c356db59304bacb03a7945fcbcf32940cc28411ade",
+      "startedAt": "2026-12-02T07:09:18.951Z",
+      "reservationCNY": 0.022984,
+      "costCNY": 0.001862,
+      "status": "generated",
+      "code": "func firstPage(n: Int64, width: Int64): Int64 {\n    let pageStart = n / width * width\n    return pageStart\n}\n\nfunc solve(a: Int64, b: Int64): Int64 {\n    if (a == 0) {\n        return -1\n    }\n    let endIndex = a - 1\n    let answer = firstPage(endIndex, b)\n    return answer\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "6663e487-e36f-4ec3-8b7d-915f3ef397b1",
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 102,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 267
+      },
+      "answer": "{\"code\":\"func firstPage(n: Int64, width: Int64): Int64 {\\n    let pageStart = n / width * width\\n    return pageStart\\n}\\n\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    if (a == 0) {\\n        return -1\\n    }\\n    let endIndex = a - 1\\n    let answer = firstPage(endIndex, b)\\n    return answer\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "eef7020946d80adfa359d10afb88ee3f8588e81ab5d2a3334cdb0beb042c616e",
+      "finishedAt": "2026-12-02T07:09:19.724Z"
+    }
+  ]
+}

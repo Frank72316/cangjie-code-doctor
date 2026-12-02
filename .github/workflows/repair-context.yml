@@ -1,0 +1,36 @@
+name: Score locked context-guided repairs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: doctor-repair-context-score
+  cancel-in-progress: false
+jobs:
+  score:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"
+      - name: Build trusted Doctor and the isolated SDK image
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          mkdir -p target/debug
+          cjc -p src -o target/debug/doctor --diagnostic-format=noColor
+          bash scripts/build-sandbox-image.sh "$RUNNER_TEMP/sdk/cangjie" "$RUNNER_TEMP/repair-image.json"
+      - name: Verify the lock, references and both candidate arms
+        env:
+          DOCTOR_REPAIR_CONTEXT_KEY: ${{ secrets.DOCTOR_REPAIR_CONTEXT_KEY }}
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          image=$(node -p "require(process.env.RUNNER_TEMP+'/repair-image.json').image")
+          node scripts/score-repair-context.mjs "$image"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-context-score
+          path: runs/repair-context-score/score.json
+          if-no-files-found: error
+          retention-days: 30

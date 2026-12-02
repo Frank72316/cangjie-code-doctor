@@ -667,3 +667,7 @@
 ## 第一百二十四轮　锁定实验材料与逐次请求
 
 上轮输出归档 85204bb91be40e10e5680c18ab4ee8d8df1c6ecd 于北京时间 2026-12-02 14:31:53 提交，两平台 main 已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46825462531) 通过。本节所在提交登记首次生成前的方案、输入、密文和冻结摘要。
+
+## 第一百二十五轮　锁定候选并交付隔离评分入口
+
+冻结提交 7f0bf0e34106dc1c759053ad594400f1ac4ed32e 于北京时间 2026-12-02 15:07:51 提交，GitCode 与 GitHub 引用一致，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46830216546) 成功。候选锁在首次隔离评分之前生成。
