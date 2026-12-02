@@ -1,0 +1,24 @@
+name: Replay frozen API signature rankings
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/experiments/2026-12-02-api-signature-ranking/results.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/doctor-sdk"
+      - name: Recompile 30 error cases and reproduce all rankings
+        run: |
+          source "$RUNNER_TEMP/doctor-sdk/cangjie/envsetup.sh"
+          mkdir -p target/debug
+          cjc -p src -o target/debug/doctor --diagnostic-format=noColor
+          node scripts/evaluate-api-signatures.mjs --verify --recompile

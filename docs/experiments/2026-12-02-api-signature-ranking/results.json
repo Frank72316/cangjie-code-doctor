@@ -1,0 +1,2062 @@
+{
+  "schemaVersion": 1,
+  "freezeCommit": "00328f6017e7cbb68eaeb5aae1eec432e16d715e",
+  "corpusSha256": "2ccdad13f6cfb36310ad71fe96d44d06362cfc6ba9e3767f9962731470bf098f",
+  "hashes": {
+    "docs/experiments/2026-12-02-api-signature-ranking/protocol.md": "3c1a7564cfed0936b1078cb53db8fbd010f13ccb98c7ef920a9db76265373ba7",
+    "docs/experiments/2026-12-02-api-signature-ranking/cases.json": "48493b8795caaa20173745dcc708d1c69758faf1304ce7a9d0731940538441dc",
+    "docs/experiments/2026-12-02-api-signature-ranking/diagnostics.json.gz": "714afab1294d774ebcf49c9319029e923b238958d1c7a60bf6216f4e80e609e3",
+    "docs/experiments/2026-12-02-api-signature-ranking/qualification.json": "521046e7f48a06db1ea6c75f1c6df16372fe6f7231aff90de4de9a3f89e94871",
+    "scripts/evaluate-api-signatures.mjs": "f796f480fc11157d71db1cb3bdc38e6d4d47a141ad03d068e3b55ac8605cd67e",
+    "scripts/api-signature-ranking.mjs": "da29ea8644af71fc347bc2f2bc6d364ed3d5edcce3faab6675c8f9204b4fbd34",
+    "scripts/type-api-corpus.mjs": "f0b4be1c4d7142b8a513d5431020b6bfea22fc5bea9d2cd1e4d05ade80880355",
+    "scripts/rank-api-operation.mjs": "2d1c19ed18cd48d2a34de42035f02b9231bcf884d49c9822bca29e720675befd",
+    "scripts/rank-api-receiver.mjs": "e722468208c6050d28ba35f71527c4e50db0b7cf9541f0fb96874c22c3ee9c1d",
+    "scripts/rank-api-sections.mjs": "38441343c034c4a252881ad4a7766bff3f8a087b37ba64da550dcd96c726d583",
+    "scripts/native-api-ranking.mjs": "3d47f2aba06988af34ef33bf75665d44667822a19cc44b6d22f5aaa7afee9f15",
+    "scripts/challenge-design.mjs": "65afc2adcca3fc784bf27e9a984804112aa799f4f066efa13a132399a23ff0f6",
+    "scripts/retrieval.mjs": "36cdb492eeef3ae6f1e4f5d5a214a5a79c4fc85c453caf976701af170345262f",
+    "scripts/retrieval-study-harness.mjs": "dedbf4201d638aff28464800638e9d785d663b7dd464f4ffe52b955142f93686",
+    "web/scope-guidance.mjs": "ea5e17597145cbe57746d5c63e5adeb7a615480bbc770b4b0b90ca046033d9bf",
+    "web/report.mjs": "f19c4f60dfa6ac40e35a744f01279bc2566eeb832a1a732fae1817f080338d60",
+    "src/retrieval.cj": "b691ce4ed0f2ed1ad6fdfe53672c786ab252ea9f9ec7b7069475e2f50e33fac0"
+  },
+  "summary": {
+    "labeled": 24,
+    "methods": {
+      "bm25": {
+        "top1": 13,
+        "top3": 16,
+        "mrrAt3": 0.5902777777777778
+      },
+      "operation": {
+        "top1": 5,
+        "top3": 10,
+        "mrrAt3": 0.3055555555555555
+      },
+      "withoutOwner": {
+        "top1": 14,
+        "top3": 21,
+        "mrrAt3": 0.7083333333333334
+      },
+      "localized": {
+        "top1": 22,
+        "top3": 22,
+        "mrrAt3": 0.9166666666666666
+      }
+    },
+    "comparison": {
+      "both": 16,
+      "gained": 6,
+      "lost": 0,
+      "neither": 2,
+      "exactTwoSidedP": 0.03125
+    },
+    "versusWithoutOwner": {
+      "both": 21,
+      "gained": 1,
+      "lost": 0,
+      "neither": 2,
+      "exactTwoSidedP": 1
+    },
+    "strata": {
+      "shared-member": {
+        "cases": 6,
+        "methods": {
+          "bm25": {
+            "top1": 0,
+            "top3": 3,
+            "mrrAt3": 0.19444444444444442
+          },
+          "operation": {
+            "top1": 0,
+            "top3": 1,
+            "mrrAt3": 0.08333333333333333
+          },
+          "withoutOwner": {
+            "top1": 1,
+            "top3": 6,
+            "mrrAt3": 0.5277777777777778
+          },
+          "localized": {
+            "top1": 6,
+            "top3": 6,
+            "mrrAt3": 1
+          }
+        }
+      },
+      "overload": {
+        "cases": 6,
+        "methods": {
+          "bm25": {
+            "top1": 5,
+            "top3": 5,
+            "mrrAt3": 0.8333333333333334
+          },
+          "operation": {
+            "top1": 2,
+            "top3": 4,
+            "mrrAt3": 0.5
+          },
+          "withoutOwner": {
+            "top1": 5,
+            "top3": 6,
+            "mrrAt3": 0.9166666666666666
+          },
+          "localized": {
+            "top1": 6,
+            "top3": 6,
+            "mrrAt3": 1
+          }
+        }
+      },
+      "return-shape": {
+        "cases": 6,
+        "methods": {
+          "bm25": {
+            "top1": 6,
+            "top3": 6,
+            "mrrAt3": 1
+          },
+          "operation": {
+            "top1": 1,
+            "top3": 2,
+            "mrrAt3": 0.2222222222222222
+          },
+          "withoutOwner": {
+            "top1": 6,
+            "top3": 6,
+            "mrrAt3": 1
+          },
+          "localized": {
+            "top1": 6,
+            "top3": 6,
+            "mrrAt3": 1
+          }
+        }
+      },
+      "constructor-operator": {
+        "cases": 6,
+        "methods": {
+          "bm25": {
+            "top1": 2,
+            "top3": 2,
+            "mrrAt3": 0.3333333333333333
+          },
+          "operation": {
+            "top1": 2,
+            "top3": 3,
+            "mrrAt3": 0.4166666666666667
+          },
+          "withoutOwner": {
+            "top1": 2,
+            "top3": 3,
+            "mrrAt3": 0.38888888888888884
+          },
+          "localized": {
+            "top1": 4,
+            "top3": 4,
+            "mrrAt3": 0.6666666666666666
+          }
+        }
+      }
+    },
+    "controls": {
+      "cases": 6,
+      "activated": 0,
+      "changed": 0
+    }
+  },
+  "development": [
+    {
+      "id": "shared-codes",
+      "targets": [
+        "collections-2097"
+      ],
+      "query": "sema_need_named_argument missing argument prefix 'all:' for named parameter \ncollection solve a b left HashSet right retain points x size\nfunc solve(a: Int64, b: Int64): Int64。两张签到单分别含编号 [0,a%4,(a+b)%5,b%6] 和 [b%4,a%5,2]，各单内部的重复编号只算一次。只保留两单都出现的编号。每个保留编号 x 计 x²＋1 分，返回总分×10＋第二张原单的不同编号数。0 ≤ a,b ≤ 40。",
+      "ranks": {
+        "bm25": [
+          "collections-1417",
+          "structs-2889",
+          "structs-2737"
+        ],
+        "operation": [
+          "collections-1937",
+          "collections-2097",
+          "collections-1830"
+        ],
+        "withoutOwner": [
+          "collections-2097",
+          "collections-3560",
+          "collections-1417"
+        ],
+        "localized": [
+          "collections-2097",
+          "collections-1417",
+          "structs-2889"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "retain",
+            "owner": "HashSet",
+            "ids": [
+              "collections-2097"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "retain",
+            "owner": "HashSet",
+            "ids": [
+              "collections-2097",
+              "collections-3560"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "alternating-bin",
+      "targets": [
+        "collections-138",
+        "collections-150"
+      ],
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Enum-Option<Int64>'\nsema_mismatched_types mismatched types expected 'Int64', found 'Enum-Option<Int64>'\ncollection solve a b box ArrayDeque v addLast score i isEmpty break value removeFirst removeLast addFirst size\nfunc solve(a: Int64, b: Int64): Int64。箱内从前到后为 [3,8,2,5]。至多操作 a 轮，空箱立即结束。第 1、3、5 等奇数轮取箱首，偶数轮取箱尾；取出的数 v 若大于 b，就将 v−b 放回箱首。积分从零起，每次取出后变为原积分×7＋v。返回最终积分×10＋剩余数量。0 ≤ a ≤ 9，1 ≤ b ≤ 8。",
+      "ranks": {
+        "bm25": [
+          "collections-1659",
+          "collections-1213",
+          "collections-2081"
+        ],
+        "operation": [
+          "structs-2982",
+          "structs-1608",
+          "structs-3193"
+        ],
+        "withoutOwner": [
+          "collections-138",
+          "collections-150",
+          "collections-2579"
+        ],
+        "localized": [
+          "collections-138",
+          "collections-150",
+          "collections-1659"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 8,
+            "member": "removeFirst",
+            "owner": "ArrayDeque",
+            "ids": [
+              "collections-138"
+            ]
+          },
+          {
+            "line": 8,
+            "member": "removeLast",
+            "owner": "ArrayDeque",
+            "ids": [
+              "collections-150"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 8,
+            "member": "removeFirst",
+            "owner": "ArrayDeque",
+            "ids": [
+              "collections-138",
+              "collections-2579",
+              "collections-3058"
+            ]
+          },
+          {
+            "line": 8,
+            "member": "removeLast",
+            "owner": "ArrayDeque",
+            "ids": [
+              "collections-150",
+              "collections-2591",
+              "collections-3070"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "balcony-window",
+      "stratum": "shared-member",
+      "acceptableIds": [
+        "collections-599"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": 2,
+        "localized": 1
+      },
+      "query": "sema_wrong_number_of_arguments extra argument given for parameter list '(Struct-Range<Int64>)' in call expected 1 argument, found 2\ncollection seats row slice size\n从可变的座位编号表里截取从第二项起连续两项，输出所得子表的项数。",
+      "ranks": {
+        "bm25": [
+          "collections-2561",
+          "structs-600",
+          "enums-226"
+        ],
+        "operation": [
+          "collections-2904",
+          "collections-2989",
+          "collections-3382"
+        ],
+        "withoutOwner": [
+          "structs-393",
+          "collections-599",
+          "collections-2561"
+        ],
+        "localized": [
+          "collections-599",
+          "collections-2561",
+          "structs-600"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "slice",
+            "owner": "ArrayList",
+            "ids": [
+              "collections-599"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "slice",
+            "owner": "ArrayList",
+            "ids": [
+              "structs-393",
+              "collections-599"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "drum-window",
+      "stratum": "shared-member",
+      "acceptableIds": [
+        "structs-393"
+      ],
+      "positions": {
+        "bm25": 3,
+        "operation": null,
+        "withoutOwner": 2,
+        "localized": 1
+      },
+      "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\npulses beat slice\n从固定的鼓点强度数组中截取中间两个值，原位置和截取结果共享内容。",
+      "ranks": {
+        "bm25": [
+          "structs-454",
+          "enums-226",
+          "structs-393"
+        ],
+        "operation": [
+          "structs-2452",
+          "structs-259",
+          "structs-454"
+        ],
+        "withoutOwner": [
+          "collections-599",
+          "structs-393",
+          "structs-454"
+        ],
+        "localized": [
+          "structs-393",
+          "structs-454",
+          "enums-226"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "slice",
+            "owner": "Array",
+            "ids": [
+              "structs-393"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "slice",
+            "owner": "Array",
+            "ids": [
+              "collections-599",
+              "structs-393"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-expiry",
+      "stratum": "shared-member",
+      "acceptableIds": [
+        "collections-1641"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": 2,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected '(Int64, Int64) -> Bool', found '(Int64) -> Bool'\ncollection passes removeIf days size\n从编号到剩余天数的映射中删除已到期的记录，保留未过期项。",
+      "ranks": {
+        "bm25": [
+          "collections-3098",
+          "collections-3082",
+          "collections-1609"
+        ],
+        "operation": [
+          "collections-3082",
+          "collections-3098",
+          "collections-1609"
+        ],
+        "withoutOwner": [
+          "collections-557",
+          "collections-1641",
+          "collections-2065"
+        ],
+        "localized": [
+          "collections-1641",
+          "collections-3098",
+          "collections-3082"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "removeIf",
+            "owner": "HashMap",
+            "ids": [
+              "collections-1641"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "removeIf",
+            "owner": "HashMap",
+            "ids": [
+              "collections-557",
+              "collections-1641",
+              "collections-2065"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "set-prune",
+      "stratum": "shared-member",
+      "acceptableIds": [
+        "collections-2065"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": 3,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected '(Int64) -> Bool', found '(Int64, Int64) -> Bool'\ncollection samples HashSet removeIf _ reading size\n从一组道闸读数中清掉所有负值，输出保留下来的不同读数个数。",
+      "ranks": {
+        "bm25": [
+          "collections-1840",
+          "structs-64",
+          "structs-45"
+        ],
+        "operation": [
+          "collections-3332",
+          "structs-3089",
+          "structs-513"
+        ],
+        "withoutOwner": [
+          "collections-557",
+          "collections-1641",
+          "collections-2065"
+        ],
+        "localized": [
+          "collections-2065",
+          "collections-1840",
+          "structs-64"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "removeIf",
+            "owner": "HashSet",
+            "ids": [
+              "collections-2065"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "removeIf",
+            "owner": "HashSet",
+            "ids": [
+              "collections-557",
+              "collections-1641",
+              "collections-2065"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "track-cursor",
+      "stratum": "shared-member",
+      "acceptableIds": [
+        "collections-2475"
+      ],
+      "positions": {
+        "bm25": 3,
+        "operation": null,
+        "withoutOwner": 3,
+        "localized": 1
+      },
+      "query": "sema_wrong_number_of_arguments extra argument given for parameter list '(Class-LinkedListNode<Generics-T>)' in call expected 1 argument, found 2\ncollection train LinkedList car nodeAt getOrThrow number forward\n沿着车厢链从已找到的车厢向后逐个输出车号。",
+      "ranks": {
+        "bm25": [
+          "collections-2561",
+          "enums-226",
+          "collections-2475"
+        ],
+        "operation": [
+          "collections-1553",
+          "structs-454",
+          "collections-1008"
+        ],
+        "withoutOwner": [
+          "collections-2989",
+          "collections-3451",
+          "collections-2475"
+        ],
+        "localized": [
+          "collections-2475",
+          "collections-2561",
+          "enums-226"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "forward",
+            "owner": "LinkedList",
+            "ids": [
+              "collections-2475"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "forward",
+            "owner": "LinkedList",
+            "ids": [
+              "collections-2989",
+              "collections-3451",
+              "collections-2475"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "overhead-count",
+      "stratum": "shared-member",
+      "acceptableIds": [
+        "collections-162"
+      ],
+      "positions": {
+        "bm25": 2,
+        "operation": 2,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\nsema_parameters_and_arguments_mismatch parameters and arguments mismatch \ncollection backlog ArrayDeque capacity reserve\n查看双端缓冲区当前容量，再为下一批记录预留额外的空间。",
+      "ranks": {
+        "bm25": [
+          "collections-66",
+          "collections-162",
+          "convert-775"
+        ],
+        "operation": [
+          "collections-1213",
+          "collections-162",
+          "collections-18"
+        ],
+        "withoutOwner": [
+          "collections-162",
+          "collections-573",
+          "collections-1659"
+        ],
+        "localized": [
+          "collections-162",
+          "collections-66",
+          "convert-775"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "reserve",
+            "owner": "ArrayDeque",
+            "ids": [
+              "collections-162"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "reserve",
+            "owner": "ArrayDeque",
+            "ids": [
+              "collections-162",
+              "collections-573",
+              "collections-1659"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gate-badges",
+      "stratum": "overload",
+      "acceptableIds": [
+        "collections-1989"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 1,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-Array<Int64>'\ncollection cabinet HashSet needed contains\n判断本轮比赛所需的所有胸牌是否都在现有编号集合内。",
+      "ranks": {
+        "bm25": [
+          "collections-1989",
+          "collections-1521",
+          "collections-3435"
+        ],
+        "operation": [
+          "collections-1989",
+          "collections-3435",
+          "collections-1925"
+        ],
+        "withoutOwner": [
+          "collections-1989",
+          "collections-1521",
+          "collections-3435"
+        ],
+        "localized": [
+          "collections-1989",
+          "collections-1973",
+          "collections-1521"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "contains",
+            "owner": "HashSet",
+            "ids": [
+              "collections-1989",
+              "collections-1973"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "contains",
+            "owner": "HashSet",
+            "ids": [
+              "collections-1989",
+              "collections-1521",
+              "collections-3435"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "taxi-bundle",
+      "stratum": "overload",
+      "acceptableIds": [
+        "collections-1459"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": 2,
+        "localized": 1
+      },
+      "query": "sema_need_named_argument missing argument prefix 'all:' for named parameter \ncollection board arriving add size\n调度表接收一批车号和载客人数，并输出更新后的记录数。",
+      "ranks": {
+        "bm25": [
+          "enums-226",
+          "collections-403",
+          "collections-368"
+        ],
+        "operation": [
+          "collections-1046",
+          "collections-114",
+          "collections-176"
+        ],
+        "withoutOwner": [
+          "collections-368",
+          "collections-1459",
+          "collections-1925"
+        ],
+        "localized": [
+          "collections-1459",
+          "collections-1436",
+          "enums-226"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "add",
+            "owner": "HashMap",
+            "ids": [
+              "collections-1459",
+              "collections-1436"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "add",
+            "owner": "HashMap",
+            "ids": [
+              "collections-368",
+              "collections-1459",
+              "collections-1925"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal-columns",
+      "stratum": "overload",
+      "acceptableIds": [
+        "structs-3043"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 1,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_need_named_argument missing argument prefix 'padding:' for named parameter \ncode N2 padEnd\n在较短的站台代码右侧用点号填齐到八格，再显示结果。",
+      "ranks": {
+        "bm25": [
+          "structs-3043",
+          "structs-3066",
+          "enums-226"
+        ],
+        "operation": [
+          "structs-3043",
+          "enums-210",
+          "enums-322"
+        ],
+        "withoutOwner": [
+          "structs-3043",
+          "structs-3066",
+          "enums-226"
+        ],
+        "localized": [
+          "structs-3043",
+          "structs-3066",
+          "enums-226"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "padEnd",
+            "owner": "String",
+            "ids": [
+              "structs-3043"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "padEnd",
+            "owner": "String",
+            "ids": [
+              "structs-3043"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "packet-cells",
+      "stratum": "overload",
+      "acceptableIds": [
+        "structs-2982"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 2,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_need_named_argument missing argument prefix 'removeEmpty:' for named parameter \nbuffer a c x fields lazySplit entry\n逐段读取记录串，以竖线作分隔，最多取三个部分，并忽略空部分。",
+      "ranks": {
+        "bm25": [
+          "structs-2982",
+          "structs-2939",
+          "structs-3193"
+        ],
+        "operation": [
+          "structs-3193",
+          "structs-2982",
+          "structs-1608"
+        ],
+        "withoutOwner": [
+          "structs-2982",
+          "structs-2939",
+          "structs-3193"
+        ],
+        "localized": [
+          "structs-2982",
+          "structs-2939",
+          "structs-3193"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "lazySplit",
+            "owner": "String",
+            "ids": [
+              "structs-2982",
+              "structs-2939"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "lazySplit",
+            "owner": "String",
+            "ids": [
+              "structs-2982",
+              "structs-2939"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wire-offset",
+      "stratum": "overload",
+      "acceptableIds": [
+        "structs-2889"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 2,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'UInt8', found 'Int64'\ndata ABBAAC cursor mark Byte offset lastIndexOf\n从指定的字节下标开始，在数据串中定位最后一个等于 65 的字节；保留可能没找到的情形。",
+      "ranks": {
+        "bm25": [
+          "structs-2889",
+          "structs-2873",
+          "structs-2922"
+        ],
+        "operation": [
+          "structs-2500",
+          "structs-2889",
+          "structs-2873"
+        ],
+        "withoutOwner": [
+          "structs-2889",
+          "structs-2922",
+          "structs-2873"
+        ],
+        "localized": [
+          "structs-2889",
+          "structs-2922",
+          "structs-2873"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "lastIndexOf",
+            "owner": "String",
+            "ids": [
+              "structs-2889",
+              "structs-2922",
+              "structs-2873"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 5,
+            "member": "lastIndexOf",
+            "owner": "String",
+            "ids": [
+              "structs-2889",
+              "structs-2922",
+              "structs-2873"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bus-legend",
+      "stratum": "overload",
+      "acceptableIds": [
+        "structs-2542"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": null,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_need_named_argument missing argument prefix 'delimiter:' for named parameter \nstops North East South join\n把站名数组串接成一条路线显示，中间用斜杠分隔。",
+      "ranks": {
+        "bm25": [
+          "structs-2542",
+          "structs-3193",
+          "structs-3174"
+        ],
+        "operation": [
+          "structs-3193",
+          "structs-2982",
+          "structs-3174"
+        ],
+        "withoutOwner": [
+          "structs-2542",
+          "structs-3193",
+          "structs-3174"
+        ],
+        "localized": [
+          "structs-2542",
+          "structs-3193",
+          "structs-3174"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "join",
+            "owner": "String",
+            "ids": [
+              "structs-2542"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "join",
+            "owner": "String",
+            "ids": [
+              "structs-2542"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "speech-octet",
+      "stratum": "return-shape",
+      "acceptableIds": [
+        "structs-2709"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": null,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'UInt8', found 'Enum-Option<UInt8>'\ncaption lead Byte get\n读取标签开头一个编码字节，有字节时输出它，否则输出 0。",
+      "ranks": {
+        "bm25": [
+          "structs-2709",
+          "structs-3646",
+          "structs-2484"
+        ],
+        "operation": [
+          "structs-2500",
+          "structs-3474",
+          "structs-3492"
+        ],
+        "withoutOwner": [
+          "structs-2709",
+          "structs-259",
+          "collections-450"
+        ],
+        "localized": [
+          "structs-2709",
+          "structs-3646",
+          "structs-2484"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "get",
+            "owner": "String",
+            "ids": [
+              "structs-2709"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "get",
+            "owner": "String",
+            "ids": [
+              "structs-2709",
+              "structs-259",
+              "collections-450"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-lines",
+      "stratum": "return-shape",
+      "acceptableIds": [
+        "structs-3007"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 1,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Struct-Array<Struct-String>', found 'Class-Iterator<Struct-String>'\nbulletin wake nsleep rows lines row\n把多行公告逐行输出，不打印换行符本身。",
+      "ranks": {
+        "bm25": [
+          "structs-3007",
+          "convert-775",
+          "convert-795"
+        ],
+        "operation": [
+          "structs-3007",
+          "structs-3308",
+          "collections-599"
+        ],
+        "withoutOwner": [
+          "structs-3007",
+          "convert-775",
+          "convert-795"
+        ],
+        "localized": [
+          "structs-3007",
+          "convert-775",
+          "convert-795"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "lines",
+            "owner": "String",
+            "ids": [
+              "structs-3007"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "lines",
+            "owner": "String",
+            "ids": [
+              "structs-3007"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip-scan",
+      "stratum": "return-shape",
+      "acceptableIds": [
+        "convert-795"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": null,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Enum-Option<Int64>'\nconvert batch code tryParse\n读取芯片批次码里的数字。非法批次码应显示约定的替代值。",
+      "ranks": {
+        "bm25": [
+          "convert-795",
+          "structs-3158",
+          "structs-45"
+        ],
+        "operation": [
+          "structs-600",
+          "collections-1129",
+          "collections-1905"
+        ],
+        "withoutOwner": [
+          "convert-795",
+          "structs-3158",
+          "structs-45"
+        ],
+        "localized": [
+          "convert-795",
+          "structs-3158",
+          "structs-45"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "tryParse",
+            "owner": "Int64",
+            "ids": [
+              "convert-795"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "tryParse",
+            "owner": "Int64",
+            "ids": [
+              "convert-795"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "priority-triage",
+      "stratum": "return-shape",
+      "acceptableIds": [
+        "enums-194"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 3,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Enum-Option<Int64>'\nincoming Some kept filter p\n过滤掉低于阈值的优先级；原值缺失或未达标时都显示零。",
+      "ranks": {
+        "bm25": [
+          "enums-194",
+          "convert-795",
+          "structs-45"
+        ],
+        "operation": [
+          "structs-2520",
+          "structs-2580",
+          "enums-194"
+        ],
+        "withoutOwner": [
+          "enums-194",
+          "convert-795",
+          "structs-45"
+        ],
+        "localized": [
+          "enums-194",
+          "convert-795",
+          "structs-45"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "filter",
+            "owner": "Option",
+            "ids": [
+              "enums-194"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "filter",
+            "owner": "Option",
+            "ids": [
+              "enums-194"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "parade-anchor",
+      "stratum": "return-shape",
+      "acceptableIds": [
+        "collections-2342"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": null,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Class-LinkedListNode<Int64>', found 'Enum-Option<Class-LinkedListNode<Int64>>'\ncollection line LinkedList start LinkedListNode firstNode value\n读取行进队列的首节点。如果队列有首节点，显示该节点的值。",
+      "ranks": {
+        "bm25": [
+          "collections-2342",
+          "collections-2447",
+          "collections-2475"
+        ],
+        "operation": [
+          "collections-2904",
+          "collections-2989",
+          "collections-3382"
+        ],
+        "withoutOwner": [
+          "collections-2342",
+          "collections-2447",
+          "collections-2475"
+        ],
+        "localized": [
+          "collections-2342",
+          "collections-2447",
+          "collections-2475"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "firstNode",
+            "owner": "LinkedList",
+            "ids": [
+              "collections-2342"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "firstNode",
+            "owner": "LinkedList",
+            "ids": [
+              "collections-2342"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-order",
+      "stratum": "return-shape",
+      "acceptableIds": [
+        "structs-1724"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": null,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Bool', found 'Enum-Ordering'\nfirst Duration second ahead compare\n对比两位选手的用时，显示较快的一位是否先到达。",
+      "ranks": {
+        "bm25": [
+          "structs-1724",
+          "structs-2625",
+          "structs-1698"
+        ],
+        "operation": [
+          "collections-2989",
+          "collections-3451",
+          "structs-192"
+        ],
+        "withoutOwner": [
+          "structs-1724",
+          "structs-2625",
+          "structs-1698"
+        ],
+        "localized": [
+          "structs-1724",
+          "structs-2625",
+          "structs-1698"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "compare",
+            "owner": "Duration",
+            "ids": [
+              "structs-1724"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "compare",
+            "owner": "Duration",
+            "ids": [
+              "structs-1724",
+              "structs-2625"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "score-almanac",
+      "stratum": "constructor-operator",
+      "acceptableIds": [
+        "collections-1417"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": 1,
+        "withoutOwner": 3,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected '(Int64) -> Tuple<Int64, Int64>', found '(Int64) -> Int64'\ncollection index n size\n按下标生成三条周记记录，用下标作键，值为下标加十。",
+      "ranks": {
+        "bm25": [
+          "structs-45",
+          "structs-64",
+          "collections-699"
+        ],
+        "operation": [
+          "collections-1417",
+          "structs-1848",
+          "collections-699"
+        ],
+        "withoutOwner": [
+          "structs-45",
+          "collections-315",
+          "collections-1417"
+        ],
+        "localized": [
+          "collections-1417",
+          "collections-1401",
+          "collections-1373"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "init",
+            "owner": "HashMap",
+            "ids": [
+              "collections-1417",
+              "collections-1401",
+              "collections-1373"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "init",
+            "owner": "HashMap",
+            "ids": [
+              "structs-45",
+              "collections-315",
+              "collections-1417"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-of-blanks",
+      "stratum": "constructor-operator",
+      "acceptableIds": [
+        "structs-64",
+        "structs-45"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 1,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_cannot_convert_literal cannot convert an integer literal to type '(Int64) -> Int64' \nrow\n新建一行固定长度的像素，五个像素的初值都为九。",
+      "ranks": {
+        "bm25": [
+          "structs-64",
+          "structs-45",
+          "collections-2414"
+        ],
+        "operation": [
+          "structs-45",
+          "structs-64",
+          "structs-1848"
+        ],
+        "withoutOwner": [
+          "structs-64",
+          "structs-45",
+          "collections-2414"
+        ],
+        "localized": [
+          "structs-64",
+          "structs-45",
+          "structs-37"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 2,
+            "member": "init",
+            "owner": "Array",
+            "ids": [
+              "structs-64",
+              "structs-45",
+              "structs-37"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 2,
+            "member": "init",
+            "owner": "Array",
+            "ids": [
+              "structs-64",
+              "structs-45",
+              "collections-2414"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "range-paint",
+      "stratum": "constructor-operator",
+      "acceptableIds": [
+        "structs-600"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_cannot_assign_to_subscript cannot assign to this subscript expression \nscreen\n将亮度数组的中间两格同时覆盖为七。",
+      "ranks": {
+        "bm25": [
+          "structs-192",
+          "collections-2830",
+          "structs-454"
+        ],
+        "operation": [
+          "collections-1373",
+          "collections-2830",
+          "collections-2390"
+        ],
+        "withoutOwner": [
+          "structs-192",
+          "collections-2830",
+          "structs-454"
+        ],
+        "localized": [
+          "structs-192",
+          "collections-2830",
+          "structs-454"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "baseline",
+        "evidence": []
+      }
+    },
+    {
+      "id": "tile-groups",
+      "stratum": "constructor-operator",
+      "acceptableIds": [
+        "collections-2137"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_invalid_binary_expr invalid binary operator '&' on type 'Class-HashSet<Int64>' and 'Struct-Array<Int64>' \ncollection desk HashSet tray common size\n求两个哈希集合中共同出现的拼图编号，输出共有编号数。",
+      "ranks": {
+        "bm25": [
+          "collections-2844",
+          "collections-1877",
+          "collections-2830"
+        ],
+        "operation": [
+          "collections-2844",
+          "collections-3301",
+          "collections-1925"
+        ],
+        "withoutOwner": [
+          "collections-2844",
+          "collections-1877",
+          "collections-2830"
+        ],
+        "localized": [
+          "collections-2844",
+          "collections-1877",
+          "collections-2830"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "baseline",
+        "evidence": []
+      }
+    },
+    {
+      "id": "ordered-merge",
+      "stratum": "constructor-operator",
+      "acceptableIds": [
+        "collections-3616"
+      ],
+      "positions": {
+        "bm25": 1,
+        "operation": 2,
+        "withoutOwner": 1,
+        "localized": 1
+      },
+      "query": "sema_invalid_binary_expr invalid binary operator '|' on type 'Class-TreeSet<Int64>' and 'Struct-Array<Int64>' \ncollection primary TreeSet extra combined size\n合并两个已登记编号集合，得到可按编号顺序迭代的新集合。",
+      "ranks": {
+        "bm25": [
+          "collections-3616",
+          "collections-2153",
+          "collections-2844"
+        ],
+        "operation": [
+          "collections-2153",
+          "collections-3616",
+          "collections-2137"
+        ],
+        "withoutOwner": [
+          "collections-3616",
+          "collections-2153",
+          "collections-2844"
+        ],
+        "localized": [
+          "collections-3616",
+          "collections-2153",
+          "collections-2844"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "baseline",
+        "evidence": []
+      }
+    },
+    {
+      "id": "seed-lanes",
+      "stratum": "constructor-operator",
+      "acceptableIds": [
+        "collections-3315"
+      ],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": 1
+      },
+      "query": "sema_mismatched_types mismatched types expected '(Int64) -> Int64', found '() -> Int64'\ncollection lanes TreeSet size\n由车道下标生成四条相邻奇数编号，存放在有序集中。",
+      "ranks": {
+        "bm25": [
+          "structs-45",
+          "structs-64",
+          "collections-2844"
+        ],
+        "operation": [
+          "collections-1417",
+          "collections-2561",
+          "collections-699"
+        ],
+        "withoutOwner": [
+          "structs-45",
+          "collections-315",
+          "collections-1417"
+        ],
+        "localized": [
+          "collections-3315",
+          "collections-3301",
+          "collections-3293"
+        ]
+      },
+      "localized": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "init",
+            "owner": "TreeSet",
+            "ids": [
+              "collections-3315",
+              "collections-3301",
+              "collections-3293"
+            ]
+          }
+        ]
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "init",
+            "owner": "TreeSet",
+            "ids": [
+              "structs-45",
+              "collections-315",
+              "collections-1417"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chalk-total",
+      "stratum": "no-target",
+      "acceptableIds": [],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_undeclared_identifier undeclared identifier 'reday' \nbundle ready size reday\n计算粉笔包中待发的粉笔数，显示合计。",
+      "ranks": {
+        "bm25": [
+          "structs-45",
+          "collections-699",
+          "structs-259"
+        ],
+        "operation": [
+          "structs-45",
+          "collections-1008",
+          "collections-1020"
+        ],
+        "withoutOwner": [
+          "structs-45",
+          "collections-699",
+          "structs-259"
+        ],
+        "localized": [
+          "structs-45",
+          "collections-699",
+          "structs-259"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "baseline",
+        "evidence": []
+      }
+    },
+    {
+      "id": "rain-gauge-line",
+      "stratum": "no-target",
+      "acceptableIds": [],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\nline StringBuilder append day report toString\n把本次观测日期与读数追加到缓冲区，拿到最终的整行文本并输出。",
+      "ranks": {
+        "bm25": [
+          "structs-3258",
+          "convert-775",
+          "convert-795"
+        ],
+        "operation": [
+          "collections-1905",
+          "collections-352",
+          "collections-368"
+        ],
+        "withoutOwner": [
+          "structs-1848",
+          "structs-3296",
+          "structs-3258"
+        ],
+        "localized": [
+          "structs-3258",
+          "convert-775",
+          "convert-795"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 4,
+            "member": "toString",
+            "owner": null,
+            "ids": [
+              "structs-1848",
+              "structs-3296"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "library-fee",
+      "stratum": "no-target",
+      "acceptableIds": [],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_wrong_number_of_arguments missing argument for parameter list '(Int64, Int64)' in call expected 2 arguments, found 1\ncollection fee rate books prices price get\n从账册取一项单价，经当前程序定义的计费函数计算两本的总价。",
+      "ranks": {
+        "bm25": [
+          "enums-226",
+          "structs-2580",
+          "structs-45"
+        ],
+        "operation": [
+          "structs-2580",
+          "structs-45",
+          "collections-470"
+        ],
+        "withoutOwner": [
+          "enums-226",
+          "structs-2580",
+          "structs-45"
+        ],
+        "localized": [
+          "enums-226",
+          "structs-2580",
+          "structs-45"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "baseline",
+        "evidence": []
+      }
+    },
+    {
+      "id": "tray-label",
+      "stratum": "no-target",
+      "acceptableIds": [],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Int64', found 'Struct-String'\ncollection TrayLabel contains shade pile ArrayDeque addFirst local blue\n保留队列中的元素，检查一个自定义标签是否属于当前批次。",
+      "ranks": {
+        "bm25": [
+          "structs-3258",
+          "convert-775",
+          "structs-2484"
+        ],
+        "operation": [
+          "structs-2484",
+          "collections-470",
+          "collections-48"
+        ],
+        "withoutOwner": [
+          "structs-2645",
+          "collections-1501",
+          "collections-1521"
+        ],
+        "localized": [
+          "structs-3258",
+          "convert-775",
+          "structs-2484"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 9,
+            "member": "contains",
+            "owner": null,
+            "ids": [
+              "structs-2645",
+              "collections-1501",
+              "collections-1521"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "meter-count",
+      "stratum": "no-target",
+      "acceptableIds": [],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_mismatched_types mismatched types expected 'Bool', found 'Int64'\nreadings count size\n把采样数组的实际项数作为整数交给监控显示。",
+      "ranks": {
+        "bm25": [
+          "structs-64",
+          "structs-45",
+          "collections-315"
+        ],
+        "operation": [
+          "collections-599",
+          "collections-1373",
+          "collections-2390"
+        ],
+        "withoutOwner": [
+          "structs-2434",
+          "collections-239",
+          "collections-1355"
+        ],
+        "localized": [
+          "structs-64",
+          "structs-45",
+          "collections-315"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "signature",
+        "evidence": [
+          {
+            "line": 3,
+            "member": "size",
+            "owner": "Array",
+            "ids": [
+              "structs-2434",
+              "collections-239",
+              "collections-1355"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "local-minutes",
+      "stratum": "no-target",
+      "acceptableIds": [],
+      "positions": {
+        "bm25": null,
+        "operation": null,
+        "withoutOwner": null,
+        "localized": null
+      },
+      "query": "sema_wrong_number_of_arguments extra argument given for parameter list '(Int64)' in call expected 1 argument, found 2\nPauseSlot record n slot elapsed Duration minute minutes toMinutes\n从时长读出分钟数，传给本程序定义的对象作为休息长度。",
+      "ranks": {
+        "bm25": [
+          "structs-1808",
+          "structs-1678",
+          "enums-226"
+        ],
+        "operation": [
+          "structs-2580",
+          "collections-470",
+          "collections-2663"
+        ],
+        "withoutOwner": [
+          "structs-1808",
+          "structs-1678",
+          "enums-226"
+        ],
+        "localized": [
+          "structs-1808",
+          "structs-1678",
+          "enums-226"
+        ]
+      },
+      "localized": {
+        "mode": "baseline",
+        "evidence": []
+      },
+      "withoutOwner": {
+        "mode": "baseline",
+        "evidence": []
+      }
+    }
+  ]
+}
