@@ -675,3 +675,7 @@
 ## 第一百二十六轮　归档主实验并提交独立的全域核验入口
 
 候选锁提交 b5d21ec778738abf6cc0f59c846d108b3a55ac88 于北京时间 2026-12-02 15:12:17 提交，GitCode 与 GitHub main 均已核对。[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46830857470) 和[手动隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46830976378) 成功。主评分平台归档摘要及复算说明见本轮报告。
+
+## 第一百二十七轮　归档全域结果与公开复核程序
+
+主结果和追加检验提交 03f8c124e28ac7455f57de995470577648abc674 于北京时间 2026-12-02 15:21:08 提交，两平台 main 均已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46832120014) 与[手动全域评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46832674877) 均成功。本节所在提交归档此次隔离运行的逐块摘要、覆盖数及公开复核脚本。

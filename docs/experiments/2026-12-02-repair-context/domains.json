@@ -1,0 +1,2484 @@
+{
+  "schemaVersion": 1,
+  "commit": "03f8c124e28ac7455f57de995470577648abc674",
+  "runId": "46832674877",
+  "attempt": "1",
+  "startedAt": "2026-12-02T07:27:46.136Z",
+  "finishedAt": "2026-12-02T07:30:20.631Z",
+  "image": "sha256:065a84f96c0d1d81399876bcf71c547810303e1f373a68e90502c7339eb29f73",
+  "sdk": "1.0.5",
+  "lockSha256": "61ef7e43048b49a857352331a1e4246b6829e2a4cfe806a44bb61a1a89f300de",
+  "freezeSha256": "904472172636cc1907f5adee1716e06fcd6ffd29a18d3cb50c514a8b044829fa",
+  "candidatesSha256": "2bf2be4f134345149c85ec83cd2d1f854908ba38e348ac80549370bc1b6fe2d8",
+  "oracleSha256": "4edaa67da8148af410607c4b1213c4fab3606ddc31c582849eaa6f92703c9ecf",
+  "domainProtocolSha256": "64453a719eae8a86a3f8e3f9bd4358da040bcb07a1a1d2e71dc91cfb0f21896d",
+  "chunkSize": 1024,
+  "rows": [
+    {
+      "caseId": "pulse-before-gate",
+      "reference": {
+        "status": "passed",
+        "total": 9000,
+        "compileStatus": "compile_passed",
+        "covered": 9000,
+        "matched": 9000,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2f2e68868e630faf3084ed6b122c0b75166134dba8b81eadac9c95596bb49833",
+            "actualSha256": "2f2e68868e630faf3084ed6b122c0b75166134dba8b81eadac9c95596bb49833",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a5c29b353fa5a358a7642149c424550419252ac28bfea4ec1f8161d0d8313c61",
+            "actualSha256": "a5c29b353fa5a358a7642149c424550419252ac28bfea4ec1f8161d0d8313c61",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "50c047c8fa9f5efe65646c800eaf5a1c325fe5bb2e2dc84e50290c15071e95fd",
+            "actualSha256": "50c047c8fa9f5efe65646c800eaf5a1c325fe5bb2e2dc84e50290c15071e95fd",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2965a43f7f9f44ef1832389090db66cf7c8b1c2f6abf76bb4d8e2eae24eeb346",
+            "actualSha256": "2965a43f7f9f44ef1832389090db66cf7c8b1c2f6abf76bb4d8e2eae24eeb346",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f45f00cfe66d51325b4a8a767438f82952b63ebe60b489892f6dfb88891309cd",
+            "actualSha256": "f45f00cfe66d51325b4a8a767438f82952b63ebe60b489892f6dfb88891309cd",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f2c3f601a5e19a19f9fe25cb65730f550890a2072f74a866f270ad91be5952ec",
+            "actualSha256": "f2c3f601a5e19a19f9fe25cb65730f550890a2072f74a866f270ad91be5952ec",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "c52045d6b43f0817feec968c5d294f7f2426b92542137629f9516d4bb8199d3c",
+            "actualSha256": "c52045d6b43f0817feec968c5d294f7f2426b92542137629f9516d4bb8199d3c",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "7be14f603070e943206eca09520d7c523aaedc516221db9368a4b6bf06db62dd",
+            "actualSha256": "7be14f603070e943206eca09520d7c523aaedc516221db9368a4b6bf06db62dd",
+            "reportId": "bd53504e7ced0c78b2a03b5db75de40e"
+          },
+          {
+            "start": 8192,
+            "count": 808,
+            "status": "passed",
+            "covered": 808,
+            "matched": 808,
+            "expectedSha256": "7155fa308f88b182a185119fa359acc7a3e7aacd09b96c0d368686ac0ae03dee",
+            "actualSha256": "7155fa308f88b182a185119fa359acc7a3e7aacd09b96c0d368686ac0ae03dee",
+            "reportId": "ba5deffb530cbc15fe6243035a8c457d"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 9000,
+        "compileStatus": "compile_passed",
+        "covered": 9000,
+        "matched": 9000,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2f2e68868e630faf3084ed6b122c0b75166134dba8b81eadac9c95596bb49833",
+            "actualSha256": "2f2e68868e630faf3084ed6b122c0b75166134dba8b81eadac9c95596bb49833",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a5c29b353fa5a358a7642149c424550419252ac28bfea4ec1f8161d0d8313c61",
+            "actualSha256": "a5c29b353fa5a358a7642149c424550419252ac28bfea4ec1f8161d0d8313c61",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "50c047c8fa9f5efe65646c800eaf5a1c325fe5bb2e2dc84e50290c15071e95fd",
+            "actualSha256": "50c047c8fa9f5efe65646c800eaf5a1c325fe5bb2e2dc84e50290c15071e95fd",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2965a43f7f9f44ef1832389090db66cf7c8b1c2f6abf76bb4d8e2eae24eeb346",
+            "actualSha256": "2965a43f7f9f44ef1832389090db66cf7c8b1c2f6abf76bb4d8e2eae24eeb346",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f45f00cfe66d51325b4a8a767438f82952b63ebe60b489892f6dfb88891309cd",
+            "actualSha256": "f45f00cfe66d51325b4a8a767438f82952b63ebe60b489892f6dfb88891309cd",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f2c3f601a5e19a19f9fe25cb65730f550890a2072f74a866f270ad91be5952ec",
+            "actualSha256": "f2c3f601a5e19a19f9fe25cb65730f550890a2072f74a866f270ad91be5952ec",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "c52045d6b43f0817feec968c5d294f7f2426b92542137629f9516d4bb8199d3c",
+            "actualSha256": "c52045d6b43f0817feec968c5d294f7f2426b92542137629f9516d4bb8199d3c",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "7be14f603070e943206eca09520d7c523aaedc516221db9368a4b6bf06db62dd",
+            "actualSha256": "7be14f603070e943206eca09520d7c523aaedc516221db9368a4b6bf06db62dd",
+            "reportId": "74b7f385e60eb86ac2dace058fba8729"
+          },
+          {
+            "start": 8192,
+            "count": 808,
+            "status": "passed",
+            "covered": 808,
+            "matched": 808,
+            "expectedSha256": "7155fa308f88b182a185119fa359acc7a3e7aacd09b96c0d368686ac0ae03dee",
+            "actualSha256": "7155fa308f88b182a185119fa359acc7a3e7aacd09b96c0d368686ac0ae03dee",
+            "reportId": "9b256f92cbfddef863d7cc98e2cfa9a2"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 9000,
+        "compileStatus": "compile_passed",
+        "covered": 9000,
+        "matched": 9000,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2f2e68868e630faf3084ed6b122c0b75166134dba8b81eadac9c95596bb49833",
+            "actualSha256": "2f2e68868e630faf3084ed6b122c0b75166134dba8b81eadac9c95596bb49833",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a5c29b353fa5a358a7642149c424550419252ac28bfea4ec1f8161d0d8313c61",
+            "actualSha256": "a5c29b353fa5a358a7642149c424550419252ac28bfea4ec1f8161d0d8313c61",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "50c047c8fa9f5efe65646c800eaf5a1c325fe5bb2e2dc84e50290c15071e95fd",
+            "actualSha256": "50c047c8fa9f5efe65646c800eaf5a1c325fe5bb2e2dc84e50290c15071e95fd",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2965a43f7f9f44ef1832389090db66cf7c8b1c2f6abf76bb4d8e2eae24eeb346",
+            "actualSha256": "2965a43f7f9f44ef1832389090db66cf7c8b1c2f6abf76bb4d8e2eae24eeb346",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f45f00cfe66d51325b4a8a767438f82952b63ebe60b489892f6dfb88891309cd",
+            "actualSha256": "f45f00cfe66d51325b4a8a767438f82952b63ebe60b489892f6dfb88891309cd",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f2c3f601a5e19a19f9fe25cb65730f550890a2072f74a866f270ad91be5952ec",
+            "actualSha256": "f2c3f601a5e19a19f9fe25cb65730f550890a2072f74a866f270ad91be5952ec",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "c52045d6b43f0817feec968c5d294f7f2426b92542137629f9516d4bb8199d3c",
+            "actualSha256": "c52045d6b43f0817feec968c5d294f7f2426b92542137629f9516d4bb8199d3c",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "7be14f603070e943206eca09520d7c523aaedc516221db9368a4b6bf06db62dd",
+            "actualSha256": "7be14f603070e943206eca09520d7c523aaedc516221db9368a4b6bf06db62dd",
+            "reportId": "56f622ca389d19454dc501176918a044"
+          },
+          {
+            "start": 8192,
+            "count": 808,
+            "status": "passed",
+            "covered": 808,
+            "matched": 808,
+            "expectedSha256": "7155fa308f88b182a185119fa359acc7a3e7aacd09b96c0d368686ac0ae03dee",
+            "actualSha256": "7155fa308f88b182a185119fa359acc7a3e7aacd09b96c0d368686ac0ae03dee",
+            "reportId": "1e39f32a8a51850515c5e46b898ff8ba"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "nearest-even-dial",
+      "reference": {
+        "status": "passed",
+        "total": 4820,
+        "compileStatus": "compile_passed",
+        "covered": 4820,
+        "matched": 4820,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "369d34647c794c9c2dbb2679773db59404655742144472c6d47e4b710c09cf6c",
+            "actualSha256": "369d34647c794c9c2dbb2679773db59404655742144472c6d47e4b710c09cf6c",
+            "reportId": "9cde25699215b26cc6a3bc4f54a8cfd5"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d61d0061f02d886ffa7c9b5d9b9a113798ef6cd527f76a9ebc8694c9e8c3f426",
+            "actualSha256": "d61d0061f02d886ffa7c9b5d9b9a113798ef6cd527f76a9ebc8694c9e8c3f426",
+            "reportId": "9cde25699215b26cc6a3bc4f54a8cfd5"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "8f487874a40c8c90cdb19716e21af93d42e0216f4ee34198a4c36082e3637e3a",
+            "actualSha256": "8f487874a40c8c90cdb19716e21af93d42e0216f4ee34198a4c36082e3637e3a",
+            "reportId": "9cde25699215b26cc6a3bc4f54a8cfd5"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "7d5ee8f50c36a1cf73a189d761f1539894f27aba453ae5735e73c02abcee670f",
+            "actualSha256": "7d5ee8f50c36a1cf73a189d761f1539894f27aba453ae5735e73c02abcee670f",
+            "reportId": "9cde25699215b26cc6a3bc4f54a8cfd5"
+          },
+          {
+            "start": 4096,
+            "count": 724,
+            "status": "passed",
+            "covered": 724,
+            "matched": 724,
+            "expectedSha256": "3bab485fb082772d147cd85c1a5512410a7e6a24d64ae4d7319f6b43a44ef5ab",
+            "actualSha256": "3bab485fb082772d147cd85c1a5512410a7e6a24d64ae4d7319f6b43a44ef5ab",
+            "reportId": "9cde25699215b26cc6a3bc4f54a8cfd5"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 4820,
+        "compileStatus": "compile_passed",
+        "covered": 4820,
+        "matched": 4820,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "369d34647c794c9c2dbb2679773db59404655742144472c6d47e4b710c09cf6c",
+            "actualSha256": "369d34647c794c9c2dbb2679773db59404655742144472c6d47e4b710c09cf6c",
+            "reportId": "28b970f76e0fe86b45b89e07eaf9157d"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d61d0061f02d886ffa7c9b5d9b9a113798ef6cd527f76a9ebc8694c9e8c3f426",
+            "actualSha256": "d61d0061f02d886ffa7c9b5d9b9a113798ef6cd527f76a9ebc8694c9e8c3f426",
+            "reportId": "28b970f76e0fe86b45b89e07eaf9157d"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "8f487874a40c8c90cdb19716e21af93d42e0216f4ee34198a4c36082e3637e3a",
+            "actualSha256": "8f487874a40c8c90cdb19716e21af93d42e0216f4ee34198a4c36082e3637e3a",
+            "reportId": "28b970f76e0fe86b45b89e07eaf9157d"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "7d5ee8f50c36a1cf73a189d761f1539894f27aba453ae5735e73c02abcee670f",
+            "actualSha256": "7d5ee8f50c36a1cf73a189d761f1539894f27aba453ae5735e73c02abcee670f",
+            "reportId": "28b970f76e0fe86b45b89e07eaf9157d"
+          },
+          {
+            "start": 4096,
+            "count": 724,
+            "status": "passed",
+            "covered": 724,
+            "matched": 724,
+            "expectedSha256": "3bab485fb082772d147cd85c1a5512410a7e6a24d64ae4d7319f6b43a44ef5ab",
+            "actualSha256": "3bab485fb082772d147cd85c1a5512410a7e6a24d64ae4d7319f6b43a44ef5ab",
+            "reportId": "28b970f76e0fe86b45b89e07eaf9157d"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 4820,
+        "compileStatus": "compile_passed",
+        "covered": 4820,
+        "matched": 4820,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "369d34647c794c9c2dbb2679773db59404655742144472c6d47e4b710c09cf6c",
+            "actualSha256": "369d34647c794c9c2dbb2679773db59404655742144472c6d47e4b710c09cf6c",
+            "reportId": "75ae5ec0f6c422da84f7fdb19a2a4c46"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d61d0061f02d886ffa7c9b5d9b9a113798ef6cd527f76a9ebc8694c9e8c3f426",
+            "actualSha256": "d61d0061f02d886ffa7c9b5d9b9a113798ef6cd527f76a9ebc8694c9e8c3f426",
+            "reportId": "75ae5ec0f6c422da84f7fdb19a2a4c46"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "8f487874a40c8c90cdb19716e21af93d42e0216f4ee34198a4c36082e3637e3a",
+            "actualSha256": "8f487874a40c8c90cdb19716e21af93d42e0216f4ee34198a4c36082e3637e3a",
+            "reportId": "75ae5ec0f6c422da84f7fdb19a2a4c46"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "7d5ee8f50c36a1cf73a189d761f1539894f27aba453ae5735e73c02abcee670f",
+            "actualSha256": "7d5ee8f50c36a1cf73a189d761f1539894f27aba453ae5735e73c02abcee670f",
+            "reportId": "75ae5ec0f6c422da84f7fdb19a2a4c46"
+          },
+          {
+            "start": 4096,
+            "count": 724,
+            "status": "passed",
+            "covered": 724,
+            "matched": 724,
+            "expectedSha256": "3bab485fb082772d147cd85c1a5512410a7e6a24d64ae4d7319f6b43a44ef5ab",
+            "actualSha256": "3bab485fb082772d147cd85c1a5512410a7e6a24d64ae4d7319f6b43a44ef5ab",
+            "reportId": "75ae5ec0f6c422da84f7fdb19a2a4c46"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "radix-receipt",
+      "reference": {
+        "status": "passed",
+        "total": 4509,
+        "compileStatus": "compile_passed",
+        "covered": 4509,
+        "matched": 4509,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "59ecd0d03ba90701ff6b18a7500e0551a71252ba676d7e96c1c5c75fae184ca0",
+            "actualSha256": "59ecd0d03ba90701ff6b18a7500e0551a71252ba676d7e96c1c5c75fae184ca0",
+            "reportId": "29e8059591d5ef06e4baf85704a12792"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "1bdab904895b3554be86f3b74ebbeffd25812d9927cb1fd483c5b75f44221818",
+            "actualSha256": "1bdab904895b3554be86f3b74ebbeffd25812d9927cb1fd483c5b75f44221818",
+            "reportId": "29e8059591d5ef06e4baf85704a12792"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d894cf0ee8fd4ebb09c5703f98e79b4aa99d7475e4b2ef5b463d4f18802d9f39",
+            "actualSha256": "d894cf0ee8fd4ebb09c5703f98e79b4aa99d7475e4b2ef5b463d4f18802d9f39",
+            "reportId": "29e8059591d5ef06e4baf85704a12792"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ced695729ed1cc20a82d0aa3681b0667d33b229bb44212592a454ce55a626e41",
+            "actualSha256": "ced695729ed1cc20a82d0aa3681b0667d33b229bb44212592a454ce55a626e41",
+            "reportId": "29e8059591d5ef06e4baf85704a12792"
+          },
+          {
+            "start": 4096,
+            "count": 413,
+            "status": "passed",
+            "covered": 413,
+            "matched": 413,
+            "expectedSha256": "df9959d57ef9af11a7eaa842152e2c30cf3eeed33d948beb24819ad91575a46d",
+            "actualSha256": "df9959d57ef9af11a7eaa842152e2c30cf3eeed33d948beb24819ad91575a46d",
+            "reportId": "29e8059591d5ef06e4baf85704a12792"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 4509,
+        "compileStatus": "compile_passed",
+        "covered": 4509,
+        "matched": 4509,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "59ecd0d03ba90701ff6b18a7500e0551a71252ba676d7e96c1c5c75fae184ca0",
+            "actualSha256": "59ecd0d03ba90701ff6b18a7500e0551a71252ba676d7e96c1c5c75fae184ca0",
+            "reportId": "7cd3c5ce57a3ff784b722e2371e19801"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "1bdab904895b3554be86f3b74ebbeffd25812d9927cb1fd483c5b75f44221818",
+            "actualSha256": "1bdab904895b3554be86f3b74ebbeffd25812d9927cb1fd483c5b75f44221818",
+            "reportId": "7cd3c5ce57a3ff784b722e2371e19801"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d894cf0ee8fd4ebb09c5703f98e79b4aa99d7475e4b2ef5b463d4f18802d9f39",
+            "actualSha256": "d894cf0ee8fd4ebb09c5703f98e79b4aa99d7475e4b2ef5b463d4f18802d9f39",
+            "reportId": "7cd3c5ce57a3ff784b722e2371e19801"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ced695729ed1cc20a82d0aa3681b0667d33b229bb44212592a454ce55a626e41",
+            "actualSha256": "ced695729ed1cc20a82d0aa3681b0667d33b229bb44212592a454ce55a626e41",
+            "reportId": "7cd3c5ce57a3ff784b722e2371e19801"
+          },
+          {
+            "start": 4096,
+            "count": 413,
+            "status": "passed",
+            "covered": 413,
+            "matched": 413,
+            "expectedSha256": "df9959d57ef9af11a7eaa842152e2c30cf3eeed33d948beb24819ad91575a46d",
+            "actualSha256": "df9959d57ef9af11a7eaa842152e2c30cf3eeed33d948beb24819ad91575a46d",
+            "reportId": "7cd3c5ce57a3ff784b722e2371e19801"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 4509,
+        "compileStatus": "compile_passed",
+        "covered": 4509,
+        "matched": 4509,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "59ecd0d03ba90701ff6b18a7500e0551a71252ba676d7e96c1c5c75fae184ca0",
+            "actualSha256": "59ecd0d03ba90701ff6b18a7500e0551a71252ba676d7e96c1c5c75fae184ca0",
+            "reportId": "12ad5c45ff5dc79949841f9b1b5d425a"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "1bdab904895b3554be86f3b74ebbeffd25812d9927cb1fd483c5b75f44221818",
+            "actualSha256": "1bdab904895b3554be86f3b74ebbeffd25812d9927cb1fd483c5b75f44221818",
+            "reportId": "12ad5c45ff5dc79949841f9b1b5d425a"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d894cf0ee8fd4ebb09c5703f98e79b4aa99d7475e4b2ef5b463d4f18802d9f39",
+            "actualSha256": "d894cf0ee8fd4ebb09c5703f98e79b4aa99d7475e4b2ef5b463d4f18802d9f39",
+            "reportId": "12ad5c45ff5dc79949841f9b1b5d425a"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ced695729ed1cc20a82d0aa3681b0667d33b229bb44212592a454ce55a626e41",
+            "actualSha256": "ced695729ed1cc20a82d0aa3681b0667d33b229bb44212592a454ce55a626e41",
+            "reportId": "12ad5c45ff5dc79949841f9b1b5d425a"
+          },
+          {
+            "start": 4096,
+            "count": 413,
+            "status": "passed",
+            "covered": 413,
+            "matched": 413,
+            "expectedSha256": "df9959d57ef9af11a7eaa842152e2c30cf3eeed33d948beb24819ad91575a46d",
+            "actualSha256": "df9959d57ef9af11a7eaa842152e2c30cf3eeed33d948beb24819ad91575a46d",
+            "reportId": "12ad5c45ff5dc79949841f9b1b5d425a"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "print-tier-cost",
+      "reference": {
+        "status": "passed",
+        "total": 8281,
+        "compileStatus": "compile_passed",
+        "covered": 8281,
+        "matched": 8281,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6461d6ef1b953de896fef01aaa1de0a6a7948b26396d1ff95f6f7e5c66bed6be",
+            "actualSha256": "6461d6ef1b953de896fef01aaa1de0a6a7948b26396d1ff95f6f7e5c66bed6be",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6886f5504a9786aaafec91423123f042f2df1cc0d01df820364bff4193d41f3f",
+            "actualSha256": "6886f5504a9786aaafec91423123f042f2df1cc0d01df820364bff4193d41f3f",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f68886607731be5a79d3db756dc57441b87ac3c18c62a7732760a360d353927f",
+            "actualSha256": "f68886607731be5a79d3db756dc57441b87ac3c18c62a7732760a360d353927f",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5b9ab65fa1ae3f6d0f43bccc573cda5fb3dcbd620eba95efa3887e7429b1b7a4",
+            "actualSha256": "5b9ab65fa1ae3f6d0f43bccc573cda5fb3dcbd620eba95efa3887e7429b1b7a4",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ae45cab9cd087cf0f03aa741723e7593693053124dc9cf9d06369f6ebac323d3",
+            "actualSha256": "ae45cab9cd087cf0f03aa741723e7593693053124dc9cf9d06369f6ebac323d3",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "3116325fbbec5a04655d6fe8082567ea63d807a06dadb8774db9f3d15cb5eca4",
+            "actualSha256": "3116325fbbec5a04655d6fe8082567ea63d807a06dadb8774db9f3d15cb5eca4",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "115e3b676cde8ec53f2f432a432fb76cd0fd9c4f3decaf8e62e8746e871c7c8f",
+            "actualSha256": "115e3b676cde8ec53f2f432a432fb76cd0fd9c4f3decaf8e62e8746e871c7c8f",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6c065d106f2be677dcba947af6ef6880cadd823e32ba7892ba74f7e5c13eb14b",
+            "actualSha256": "6c065d106f2be677dcba947af6ef6880cadd823e32ba7892ba74f7e5c13eb14b",
+            "reportId": "024b47994b044273437732c12b93d7fd"
+          },
+          {
+            "start": 8192,
+            "count": 89,
+            "status": "passed",
+            "covered": 89,
+            "matched": 89,
+            "expectedSha256": "a42623c6b20c15460a5c07c480c37c6af428a80dc99404c830fe58996b4f4dfa",
+            "actualSha256": "a42623c6b20c15460a5c07c480c37c6af428a80dc99404c830fe58996b4f4dfa",
+            "reportId": "e0fed86611fb459148df3d1cbd10523d"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 8281,
+        "compileStatus": "compile_passed",
+        "covered": 8281,
+        "matched": 8281,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6461d6ef1b953de896fef01aaa1de0a6a7948b26396d1ff95f6f7e5c66bed6be",
+            "actualSha256": "6461d6ef1b953de896fef01aaa1de0a6a7948b26396d1ff95f6f7e5c66bed6be",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6886f5504a9786aaafec91423123f042f2df1cc0d01df820364bff4193d41f3f",
+            "actualSha256": "6886f5504a9786aaafec91423123f042f2df1cc0d01df820364bff4193d41f3f",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f68886607731be5a79d3db756dc57441b87ac3c18c62a7732760a360d353927f",
+            "actualSha256": "f68886607731be5a79d3db756dc57441b87ac3c18c62a7732760a360d353927f",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5b9ab65fa1ae3f6d0f43bccc573cda5fb3dcbd620eba95efa3887e7429b1b7a4",
+            "actualSha256": "5b9ab65fa1ae3f6d0f43bccc573cda5fb3dcbd620eba95efa3887e7429b1b7a4",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ae45cab9cd087cf0f03aa741723e7593693053124dc9cf9d06369f6ebac323d3",
+            "actualSha256": "ae45cab9cd087cf0f03aa741723e7593693053124dc9cf9d06369f6ebac323d3",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "3116325fbbec5a04655d6fe8082567ea63d807a06dadb8774db9f3d15cb5eca4",
+            "actualSha256": "3116325fbbec5a04655d6fe8082567ea63d807a06dadb8774db9f3d15cb5eca4",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "115e3b676cde8ec53f2f432a432fb76cd0fd9c4f3decaf8e62e8746e871c7c8f",
+            "actualSha256": "115e3b676cde8ec53f2f432a432fb76cd0fd9c4f3decaf8e62e8746e871c7c8f",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6c065d106f2be677dcba947af6ef6880cadd823e32ba7892ba74f7e5c13eb14b",
+            "actualSha256": "6c065d106f2be677dcba947af6ef6880cadd823e32ba7892ba74f7e5c13eb14b",
+            "reportId": "330cae48732c4d979c17d021a559d6ec"
+          },
+          {
+            "start": 8192,
+            "count": 89,
+            "status": "passed",
+            "covered": 89,
+            "matched": 89,
+            "expectedSha256": "a42623c6b20c15460a5c07c480c37c6af428a80dc99404c830fe58996b4f4dfa",
+            "actualSha256": "a42623c6b20c15460a5c07c480c37c6af428a80dc99404c830fe58996b4f4dfa",
+            "reportId": "196999a762e603b83fb58542fb8be9f8"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 8281,
+        "compileStatus": "compile_passed",
+        "covered": 8281,
+        "matched": 8281,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6461d6ef1b953de896fef01aaa1de0a6a7948b26396d1ff95f6f7e5c66bed6be",
+            "actualSha256": "6461d6ef1b953de896fef01aaa1de0a6a7948b26396d1ff95f6f7e5c66bed6be",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6886f5504a9786aaafec91423123f042f2df1cc0d01df820364bff4193d41f3f",
+            "actualSha256": "6886f5504a9786aaafec91423123f042f2df1cc0d01df820364bff4193d41f3f",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f68886607731be5a79d3db756dc57441b87ac3c18c62a7732760a360d353927f",
+            "actualSha256": "f68886607731be5a79d3db756dc57441b87ac3c18c62a7732760a360d353927f",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5b9ab65fa1ae3f6d0f43bccc573cda5fb3dcbd620eba95efa3887e7429b1b7a4",
+            "actualSha256": "5b9ab65fa1ae3f6d0f43bccc573cda5fb3dcbd620eba95efa3887e7429b1b7a4",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ae45cab9cd087cf0f03aa741723e7593693053124dc9cf9d06369f6ebac323d3",
+            "actualSha256": "ae45cab9cd087cf0f03aa741723e7593693053124dc9cf9d06369f6ebac323d3",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "3116325fbbec5a04655d6fe8082567ea63d807a06dadb8774db9f3d15cb5eca4",
+            "actualSha256": "3116325fbbec5a04655d6fe8082567ea63d807a06dadb8774db9f3d15cb5eca4",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "115e3b676cde8ec53f2f432a432fb76cd0fd9c4f3decaf8e62e8746e871c7c8f",
+            "actualSha256": "115e3b676cde8ec53f2f432a432fb76cd0fd9c4f3decaf8e62e8746e871c7c8f",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6c065d106f2be677dcba947af6ef6880cadd823e32ba7892ba74f7e5c13eb14b",
+            "actualSha256": "6c065d106f2be677dcba947af6ef6880cadd823e32ba7892ba74f7e5c13eb14b",
+            "reportId": "aca9645cdb6d927a771003523dc675f3"
+          },
+          {
+            "start": 8192,
+            "count": 89,
+            "status": "passed",
+            "covered": 89,
+            "matched": 89,
+            "expectedSha256": "a42623c6b20c15460a5c07c480c37c6af428a80dc99404c830fe58996b4f4dfa",
+            "actualSha256": "a42623c6b20c15460a5c07c480c37c6af428a80dc99404c830fe58996b4f4dfa",
+            "reportId": "e6b7ed9cc417748cf8b8abc0e44c860b"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "rail-limit-counter",
+      "reference": {
+        "status": "passed",
+        "total": 4550,
+        "compileStatus": "compile_passed",
+        "covered": 4550,
+        "matched": 4550,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "faccf7ed733479646cfad918f17a12266c5b5a1f8e95c92730d0129ffac467e4",
+            "actualSha256": "faccf7ed733479646cfad918f17a12266c5b5a1f8e95c92730d0129ffac467e4",
+            "reportId": "79c4b82130b4e15ff42e1011e0c41215"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a5dd951d4b4c8ed7a6b18b4f7cdae14ee10f71de4decab2f726827574ec724ed",
+            "actualSha256": "a5dd951d4b4c8ed7a6b18b4f7cdae14ee10f71de4decab2f726827574ec724ed",
+            "reportId": "79c4b82130b4e15ff42e1011e0c41215"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5dd932f8d3e9dfdcec0ffdffcf012f0933b729538b96ae32188df8b0dc8414b1",
+            "actualSha256": "5dd932f8d3e9dfdcec0ffdffcf012f0933b729538b96ae32188df8b0dc8414b1",
+            "reportId": "79c4b82130b4e15ff42e1011e0c41215"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bdb2ebe5a3b4bee00d2a693ebfe0aeb729e42883edb51c3ffe96acaf91de60c5",
+            "actualSha256": "bdb2ebe5a3b4bee00d2a693ebfe0aeb729e42883edb51c3ffe96acaf91de60c5",
+            "reportId": "79c4b82130b4e15ff42e1011e0c41215"
+          },
+          {
+            "start": 4096,
+            "count": 454,
+            "status": "passed",
+            "covered": 454,
+            "matched": 454,
+            "expectedSha256": "1546de23d2f27b5b37114670c4c3c54b5b0d9fff0c31825c447586fc9fd83c73",
+            "actualSha256": "1546de23d2f27b5b37114670c4c3c54b5b0d9fff0c31825c447586fc9fd83c73",
+            "reportId": "79c4b82130b4e15ff42e1011e0c41215"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 4550,
+        "compileStatus": "compile_passed",
+        "covered": 4550,
+        "matched": 4550,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "faccf7ed733479646cfad918f17a12266c5b5a1f8e95c92730d0129ffac467e4",
+            "actualSha256": "faccf7ed733479646cfad918f17a12266c5b5a1f8e95c92730d0129ffac467e4",
+            "reportId": "37e739936ec1601751b253fec25249c7"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a5dd951d4b4c8ed7a6b18b4f7cdae14ee10f71de4decab2f726827574ec724ed",
+            "actualSha256": "a5dd951d4b4c8ed7a6b18b4f7cdae14ee10f71de4decab2f726827574ec724ed",
+            "reportId": "37e739936ec1601751b253fec25249c7"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5dd932f8d3e9dfdcec0ffdffcf012f0933b729538b96ae32188df8b0dc8414b1",
+            "actualSha256": "5dd932f8d3e9dfdcec0ffdffcf012f0933b729538b96ae32188df8b0dc8414b1",
+            "reportId": "37e739936ec1601751b253fec25249c7"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bdb2ebe5a3b4bee00d2a693ebfe0aeb729e42883edb51c3ffe96acaf91de60c5",
+            "actualSha256": "bdb2ebe5a3b4bee00d2a693ebfe0aeb729e42883edb51c3ffe96acaf91de60c5",
+            "reportId": "37e739936ec1601751b253fec25249c7"
+          },
+          {
+            "start": 4096,
+            "count": 454,
+            "status": "passed",
+            "covered": 454,
+            "matched": 454,
+            "expectedSha256": "1546de23d2f27b5b37114670c4c3c54b5b0d9fff0c31825c447586fc9fd83c73",
+            "actualSha256": "1546de23d2f27b5b37114670c4c3c54b5b0d9fff0c31825c447586fc9fd83c73",
+            "reportId": "37e739936ec1601751b253fec25249c7"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 4550,
+        "compileStatus": "compile_passed",
+        "covered": 4550,
+        "matched": 4550,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "faccf7ed733479646cfad918f17a12266c5b5a1f8e95c92730d0129ffac467e4",
+            "actualSha256": "faccf7ed733479646cfad918f17a12266c5b5a1f8e95c92730d0129ffac467e4",
+            "reportId": "6f76e4a698a7bc7e14aaa006c88025cc"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a5dd951d4b4c8ed7a6b18b4f7cdae14ee10f71de4decab2f726827574ec724ed",
+            "actualSha256": "a5dd951d4b4c8ed7a6b18b4f7cdae14ee10f71de4decab2f726827574ec724ed",
+            "reportId": "6f76e4a698a7bc7e14aaa006c88025cc"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5dd932f8d3e9dfdcec0ffdffcf012f0933b729538b96ae32188df8b0dc8414b1",
+            "actualSha256": "5dd932f8d3e9dfdcec0ffdffcf012f0933b729538b96ae32188df8b0dc8414b1",
+            "reportId": "6f76e4a698a7bc7e14aaa006c88025cc"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bdb2ebe5a3b4bee00d2a693ebfe0aeb729e42883edb51c3ffe96acaf91de60c5",
+            "actualSha256": "bdb2ebe5a3b4bee00d2a693ebfe0aeb729e42883edb51c3ffe96acaf91de60c5",
+            "reportId": "6f76e4a698a7bc7e14aaa006c88025cc"
+          },
+          {
+            "start": 4096,
+            "count": 454,
+            "status": "passed",
+            "covered": 454,
+            "matched": 454,
+            "expectedSha256": "1546de23d2f27b5b37114670c4c3c54b5b0d9fff0c31825c447586fc9fd83c73",
+            "actualSha256": "1546de23d2f27b5b37114670c4c3c54b5b0d9fff0c31825c447586fc9fd83c73",
+            "reportId": "6f76e4a698a7bc7e14aaa006c88025cc"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "shift-clock",
+      "reference": {
+        "status": "passed",
+        "total": 2328,
+        "compileStatus": "compile_passed",
+        "covered": 2328,
+        "matched": 2328,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "dd48f1bdd0f4b59cd57d07fb44a76147afe1d5811a65620037d46df95f13628b",
+            "actualSha256": "dd48f1bdd0f4b59cd57d07fb44a76147afe1d5811a65620037d46df95f13628b",
+            "reportId": "d2868b820ce3bf9eba165a2d32cc57f9"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "adf74c0a0bbb5cf395da056a7b9f27a5f9a998cad7f75c4be1afc5e7d4777f50",
+            "actualSha256": "adf74c0a0bbb5cf395da056a7b9f27a5f9a998cad7f75c4be1afc5e7d4777f50",
+            "reportId": "d2868b820ce3bf9eba165a2d32cc57f9"
+          },
+          {
+            "start": 2048,
+            "count": 280,
+            "status": "passed",
+            "covered": 280,
+            "matched": 280,
+            "expectedSha256": "9c6730f90c763dda3b01abe800faf215265eeb30038293f091f25299014e6031",
+            "actualSha256": "9c6730f90c763dda3b01abe800faf215265eeb30038293f091f25299014e6031",
+            "reportId": "d2868b820ce3bf9eba165a2d32cc57f9"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 2328,
+        "compileStatus": "compile_passed",
+        "covered": 2328,
+        "matched": 2328,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "dd48f1bdd0f4b59cd57d07fb44a76147afe1d5811a65620037d46df95f13628b",
+            "actualSha256": "dd48f1bdd0f4b59cd57d07fb44a76147afe1d5811a65620037d46df95f13628b",
+            "reportId": "06d460eaffcca9a16408cb673d1106e8"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "adf74c0a0bbb5cf395da056a7b9f27a5f9a998cad7f75c4be1afc5e7d4777f50",
+            "actualSha256": "adf74c0a0bbb5cf395da056a7b9f27a5f9a998cad7f75c4be1afc5e7d4777f50",
+            "reportId": "06d460eaffcca9a16408cb673d1106e8"
+          },
+          {
+            "start": 2048,
+            "count": 280,
+            "status": "passed",
+            "covered": 280,
+            "matched": 280,
+            "expectedSha256": "9c6730f90c763dda3b01abe800faf215265eeb30038293f091f25299014e6031",
+            "actualSha256": "9c6730f90c763dda3b01abe800faf215265eeb30038293f091f25299014e6031",
+            "reportId": "06d460eaffcca9a16408cb673d1106e8"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 2328,
+        "compileStatus": "compile_passed",
+        "covered": 2328,
+        "matched": 2328,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "dd48f1bdd0f4b59cd57d07fb44a76147afe1d5811a65620037d46df95f13628b",
+            "actualSha256": "dd48f1bdd0f4b59cd57d07fb44a76147afe1d5811a65620037d46df95f13628b",
+            "reportId": "29f1194a47d6e5b6f02698c8ba59d90e"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "adf74c0a0bbb5cf395da056a7b9f27a5f9a998cad7f75c4be1afc5e7d4777f50",
+            "actualSha256": "adf74c0a0bbb5cf395da056a7b9f27a5f9a998cad7f75c4be1afc5e7d4777f50",
+            "reportId": "29f1194a47d6e5b6f02698c8ba59d90e"
+          },
+          {
+            "start": 2048,
+            "count": 280,
+            "status": "passed",
+            "covered": 280,
+            "matched": 280,
+            "expectedSha256": "9c6730f90c763dda3b01abe800faf215265eeb30038293f091f25299014e6031",
+            "actualSha256": "9c6730f90c763dda3b01abe800faf215265eeb30038293f091f25299014e6031",
+            "reportId": "29f1194a47d6e5b6f02698c8ba59d90e"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "attendance-waiver",
+      "reference": {
+        "status": "passed",
+        "total": 2541,
+        "compileStatus": "compile_passed",
+        "covered": 2541,
+        "matched": 2541,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "277c7973162f3794261411458dbf2a3e391d0edea3471ade613b84e70154663f",
+            "actualSha256": "277c7973162f3794261411458dbf2a3e391d0edea3471ade613b84e70154663f",
+            "reportId": "d87887837c59a74af1d56d51506dd462"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "12377c2c5ccb4cc86236aa4efddf77732abd30422ee9defcc838c2b6eb6f638b",
+            "actualSha256": "12377c2c5ccb4cc86236aa4efddf77732abd30422ee9defcc838c2b6eb6f638b",
+            "reportId": "d87887837c59a74af1d56d51506dd462"
+          },
+          {
+            "start": 2048,
+            "count": 493,
+            "status": "passed",
+            "covered": 493,
+            "matched": 493,
+            "expectedSha256": "5eefa01e5c680ba9d547cd2aee486cd68ff45a4774b48db3e6d19bd0ca7206af",
+            "actualSha256": "5eefa01e5c680ba9d547cd2aee486cd68ff45a4774b48db3e6d19bd0ca7206af",
+            "reportId": "d87887837c59a74af1d56d51506dd462"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 2541,
+        "compileStatus": "compile_passed",
+        "covered": 2541,
+        "matched": 2541,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "277c7973162f3794261411458dbf2a3e391d0edea3471ade613b84e70154663f",
+            "actualSha256": "277c7973162f3794261411458dbf2a3e391d0edea3471ade613b84e70154663f",
+            "reportId": "ca2458213a9b90ecf79cc47ba4eaff6e"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "12377c2c5ccb4cc86236aa4efddf77732abd30422ee9defcc838c2b6eb6f638b",
+            "actualSha256": "12377c2c5ccb4cc86236aa4efddf77732abd30422ee9defcc838c2b6eb6f638b",
+            "reportId": "ca2458213a9b90ecf79cc47ba4eaff6e"
+          },
+          {
+            "start": 2048,
+            "count": 493,
+            "status": "passed",
+            "covered": 493,
+            "matched": 493,
+            "expectedSha256": "5eefa01e5c680ba9d547cd2aee486cd68ff45a4774b48db3e6d19bd0ca7206af",
+            "actualSha256": "5eefa01e5c680ba9d547cd2aee486cd68ff45a4774b48db3e6d19bd0ca7206af",
+            "reportId": "ca2458213a9b90ecf79cc47ba4eaff6e"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 2541,
+        "compileStatus": "compile_passed",
+        "covered": 2541,
+        "matched": 2541,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "277c7973162f3794261411458dbf2a3e391d0edea3471ade613b84e70154663f",
+            "actualSha256": "277c7973162f3794261411458dbf2a3e391d0edea3471ade613b84e70154663f",
+            "reportId": "cd431b46dfb2f6e1eccf1cc2b243c011"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "12377c2c5ccb4cc86236aa4efddf77732abd30422ee9defcc838c2b6eb6f638b",
+            "actualSha256": "12377c2c5ccb4cc86236aa4efddf77732abd30422ee9defcc838c2b6eb6f638b",
+            "reportId": "cd431b46dfb2f6e1eccf1cc2b243c011"
+          },
+          {
+            "start": 2048,
+            "count": 493,
+            "status": "passed",
+            "covered": 493,
+            "matched": 493,
+            "expectedSha256": "5eefa01e5c680ba9d547cd2aee486cd68ff45a4774b48db3e6d19bd0ca7206af",
+            "actualSha256": "5eefa01e5c680ba9d547cd2aee486cd68ff45a4774b48db3e6d19bd0ca7206af",
+            "reportId": "cd431b46dfb2f6e1eccf1cc2b243c011"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "culture-growth",
+      "reference": {
+        "status": "passed",
+        "total": 847,
+        "compileStatus": "compile_passed",
+        "covered": 847,
+        "matched": 847,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 847,
+            "status": "passed",
+            "covered": 847,
+            "matched": 847,
+            "expectedSha256": "fe1324ee2f819e46ab0fc401c2b5c838e617fd018c0f02bda6308a46b0543f9b",
+            "actualSha256": "fe1324ee2f819e46ab0fc401c2b5c838e617fd018c0f02bda6308a46b0543f9b",
+            "reportId": "8ae66fc55f1ac006d4f996385bcc1462"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 847,
+        "compileStatus": "compile_passed",
+        "covered": 847,
+        "matched": 847,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 847,
+            "status": "passed",
+            "covered": 847,
+            "matched": 847,
+            "expectedSha256": "fe1324ee2f819e46ab0fc401c2b5c838e617fd018c0f02bda6308a46b0543f9b",
+            "actualSha256": "fe1324ee2f819e46ab0fc401c2b5c838e617fd018c0f02bda6308a46b0543f9b",
+            "reportId": "f8f3335b7853e0858e56987ff99adbc4"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 847,
+        "compileStatus": "compile_passed",
+        "covered": 847,
+        "matched": 847,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 847,
+            "status": "passed",
+            "covered": 847,
+            "matched": 847,
+            "expectedSha256": "fe1324ee2f819e46ab0fc401c2b5c838e617fd018c0f02bda6308a46b0543f9b",
+            "actualSha256": "fe1324ee2f819e46ab0fc401c2b5c838e617fd018c0f02bda6308a46b0543f9b",
+            "reportId": "364ccab28bb26a3fd7d53428f0ba2e07"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "gap-exercises",
+      "reference": {
+        "status": "passed",
+        "total": 10201,
+        "compileStatus": "compile_passed",
+        "covered": 10201,
+        "matched": 10201,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a6995c61eec64ffba770918b29681a206a09058b162fa0d70e9fae8fad3f1efe",
+            "actualSha256": "a6995c61eec64ffba770918b29681a206a09058b162fa0d70e9fae8fad3f1efe",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bca1bff354947232983ec8c3b5f0226604a4d399ca2b588a1574913c5cdd5918",
+            "actualSha256": "bca1bff354947232983ec8c3b5f0226604a4d399ca2b588a1574913c5cdd5918",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ecfcd8791694579ea203e9d75c964e59965049238a842d9e5db96d2103adc70e",
+            "actualSha256": "ecfcd8791694579ea203e9d75c964e59965049238a842d9e5db96d2103adc70e",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "221ef21500fb6cf0fd5ef132b125299a8b1878ccccb525a6dd5da91b443b1fed",
+            "actualSha256": "221ef21500fb6cf0fd5ef132b125299a8b1878ccccb525a6dd5da91b443b1fed",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6349f9b95bcc722faaf194dc38d59230426cc083ef0d645af0d799d3ad7b04b8",
+            "actualSha256": "6349f9b95bcc722faaf194dc38d59230426cc083ef0d645af0d799d3ad7b04b8",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "dc4a522fa9d2bc48f37343733a4c235ea814f0d7fe6b8079bf44b9cbf3708be8",
+            "actualSha256": "dc4a522fa9d2bc48f37343733a4c235ea814f0d7fe6b8079bf44b9cbf3708be8",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "83257832e31436f1618dc96da4c8aee624c618bf5b8b7f38eb44843c9766dffb",
+            "actualSha256": "83257832e31436f1618dc96da4c8aee624c618bf5b8b7f38eb44843c9766dffb",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bd7fbe8e75f738bf53aa33557729ef4ff1ca2dcf4521f473836a11309f10e29c",
+            "actualSha256": "bd7fbe8e75f738bf53aa33557729ef4ff1ca2dcf4521f473836a11309f10e29c",
+            "reportId": "a066510b1deadfb2faaf0d60baee1208"
+          },
+          {
+            "start": 8192,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "cd8dba354bb70398a16dbaafd4c06bf1de5f44584dffda2f43ba25c86e80cd06",
+            "actualSha256": "cd8dba354bb70398a16dbaafd4c06bf1de5f44584dffda2f43ba25c86e80cd06",
+            "reportId": "9b2522c4e63d827a54358b8665540e4f"
+          },
+          {
+            "start": 9216,
+            "count": 985,
+            "status": "passed",
+            "covered": 985,
+            "matched": 985,
+            "expectedSha256": "48fda557f1648af43d2feda5637f740ea02106e7b4ce45583836b21a21c84799",
+            "actualSha256": "48fda557f1648af43d2feda5637f740ea02106e7b4ce45583836b21a21c84799",
+            "reportId": "9b2522c4e63d827a54358b8665540e4f"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 10201,
+        "compileStatus": "compile_passed",
+        "covered": 10201,
+        "matched": 10201,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a6995c61eec64ffba770918b29681a206a09058b162fa0d70e9fae8fad3f1efe",
+            "actualSha256": "a6995c61eec64ffba770918b29681a206a09058b162fa0d70e9fae8fad3f1efe",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bca1bff354947232983ec8c3b5f0226604a4d399ca2b588a1574913c5cdd5918",
+            "actualSha256": "bca1bff354947232983ec8c3b5f0226604a4d399ca2b588a1574913c5cdd5918",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ecfcd8791694579ea203e9d75c964e59965049238a842d9e5db96d2103adc70e",
+            "actualSha256": "ecfcd8791694579ea203e9d75c964e59965049238a842d9e5db96d2103adc70e",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "221ef21500fb6cf0fd5ef132b125299a8b1878ccccb525a6dd5da91b443b1fed",
+            "actualSha256": "221ef21500fb6cf0fd5ef132b125299a8b1878ccccb525a6dd5da91b443b1fed",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6349f9b95bcc722faaf194dc38d59230426cc083ef0d645af0d799d3ad7b04b8",
+            "actualSha256": "6349f9b95bcc722faaf194dc38d59230426cc083ef0d645af0d799d3ad7b04b8",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "dc4a522fa9d2bc48f37343733a4c235ea814f0d7fe6b8079bf44b9cbf3708be8",
+            "actualSha256": "dc4a522fa9d2bc48f37343733a4c235ea814f0d7fe6b8079bf44b9cbf3708be8",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "83257832e31436f1618dc96da4c8aee624c618bf5b8b7f38eb44843c9766dffb",
+            "actualSha256": "83257832e31436f1618dc96da4c8aee624c618bf5b8b7f38eb44843c9766dffb",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bd7fbe8e75f738bf53aa33557729ef4ff1ca2dcf4521f473836a11309f10e29c",
+            "actualSha256": "bd7fbe8e75f738bf53aa33557729ef4ff1ca2dcf4521f473836a11309f10e29c",
+            "reportId": "2754a874fbbbc5fd82313570ac180830"
+          },
+          {
+            "start": 8192,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "cd8dba354bb70398a16dbaafd4c06bf1de5f44584dffda2f43ba25c86e80cd06",
+            "actualSha256": "cd8dba354bb70398a16dbaafd4c06bf1de5f44584dffda2f43ba25c86e80cd06",
+            "reportId": "baa8f56c7739ae742d8d2470193a1c13"
+          },
+          {
+            "start": 9216,
+            "count": 985,
+            "status": "passed",
+            "covered": 985,
+            "matched": 985,
+            "expectedSha256": "48fda557f1648af43d2feda5637f740ea02106e7b4ce45583836b21a21c84799",
+            "actualSha256": "48fda557f1648af43d2feda5637f740ea02106e7b4ce45583836b21a21c84799",
+            "reportId": "baa8f56c7739ae742d8d2470193a1c13"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 10201,
+        "compileStatus": "compile_passed",
+        "covered": 10201,
+        "matched": 10201,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a6995c61eec64ffba770918b29681a206a09058b162fa0d70e9fae8fad3f1efe",
+            "actualSha256": "a6995c61eec64ffba770918b29681a206a09058b162fa0d70e9fae8fad3f1efe",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bca1bff354947232983ec8c3b5f0226604a4d399ca2b588a1574913c5cdd5918",
+            "actualSha256": "bca1bff354947232983ec8c3b5f0226604a4d399ca2b588a1574913c5cdd5918",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "ecfcd8791694579ea203e9d75c964e59965049238a842d9e5db96d2103adc70e",
+            "actualSha256": "ecfcd8791694579ea203e9d75c964e59965049238a842d9e5db96d2103adc70e",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "221ef21500fb6cf0fd5ef132b125299a8b1878ccccb525a6dd5da91b443b1fed",
+            "actualSha256": "221ef21500fb6cf0fd5ef132b125299a8b1878ccccb525a6dd5da91b443b1fed",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "6349f9b95bcc722faaf194dc38d59230426cc083ef0d645af0d799d3ad7b04b8",
+            "actualSha256": "6349f9b95bcc722faaf194dc38d59230426cc083ef0d645af0d799d3ad7b04b8",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "dc4a522fa9d2bc48f37343733a4c235ea814f0d7fe6b8079bf44b9cbf3708be8",
+            "actualSha256": "dc4a522fa9d2bc48f37343733a4c235ea814f0d7fe6b8079bf44b9cbf3708be8",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "83257832e31436f1618dc96da4c8aee624c618bf5b8b7f38eb44843c9766dffb",
+            "actualSha256": "83257832e31436f1618dc96da4c8aee624c618bf5b8b7f38eb44843c9766dffb",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 7168,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "bd7fbe8e75f738bf53aa33557729ef4ff1ca2dcf4521f473836a11309f10e29c",
+            "actualSha256": "bd7fbe8e75f738bf53aa33557729ef4ff1ca2dcf4521f473836a11309f10e29c",
+            "reportId": "38ccc8d30fddb73902842295d9c9ffa6"
+          },
+          {
+            "start": 8192,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "cd8dba354bb70398a16dbaafd4c06bf1de5f44584dffda2f43ba25c86e80cd06",
+            "actualSha256": "cd8dba354bb70398a16dbaafd4c06bf1de5f44584dffda2f43ba25c86e80cd06",
+            "reportId": "698e9566b582053b6c8656cb4bcde38c"
+          },
+          {
+            "start": 9216,
+            "count": 985,
+            "status": "passed",
+            "covered": 985,
+            "matched": 985,
+            "expectedSha256": "48fda557f1648af43d2feda5637f740ea02106e7b4ce45583836b21a21c84799",
+            "actualSha256": "48fda557f1648af43d2feda5637f740ea02106e7b4ce45583836b21a21c84799",
+            "reportId": "698e9566b582053b6c8656cb4bcde38c"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "parcel-badge",
+      "reference": {
+        "status": "passed",
+        "total": 4141,
+        "compileStatus": "compile_passed",
+        "covered": 4141,
+        "matched": 4141,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5371967b2db405a52961892f3453be4aae650271981e253d39fe7112170d80cf",
+            "actualSha256": "5371967b2db405a52961892f3453be4aae650271981e253d39fe7112170d80cf",
+            "reportId": "6cc982cf4db088177da8cff03cc166d7"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "3efaef385104f90f45be0c29fb59e04aa2bb9cb5c2a99e43570ee0155bb48e13",
+            "actualSha256": "3efaef385104f90f45be0c29fb59e04aa2bb9cb5c2a99e43570ee0155bb48e13",
+            "reportId": "6cc982cf4db088177da8cff03cc166d7"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "79389335bc22d448734f45de1a24b554d73f7c75edc8f8e719c66f699555dc41",
+            "actualSha256": "79389335bc22d448734f45de1a24b554d73f7c75edc8f8e719c66f699555dc41",
+            "reportId": "6cc982cf4db088177da8cff03cc166d7"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "8b2cd30b31d27c990c9aa8341005da5046e158cf45313b4cc4a4e6d4c1ccc368",
+            "actualSha256": "8b2cd30b31d27c990c9aa8341005da5046e158cf45313b4cc4a4e6d4c1ccc368",
+            "reportId": "6cc982cf4db088177da8cff03cc166d7"
+          },
+          {
+            "start": 4096,
+            "count": 45,
+            "status": "passed",
+            "covered": 45,
+            "matched": 45,
+            "expectedSha256": "edb5bb7e60eb9f0d07fd510edc064a41efb3fd45ca617fd0bd4d954b033da997",
+            "actualSha256": "edb5bb7e60eb9f0d07fd510edc064a41efb3fd45ca617fd0bd4d954b033da997",
+            "reportId": "6cc982cf4db088177da8cff03cc166d7"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 4141,
+        "compileStatus": "compile_passed",
+        "covered": 4141,
+        "matched": 4141,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5371967b2db405a52961892f3453be4aae650271981e253d39fe7112170d80cf",
+            "actualSha256": "5371967b2db405a52961892f3453be4aae650271981e253d39fe7112170d80cf",
+            "reportId": "0c9c0e8dc3a019d3b43acd716e7350b9"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "3efaef385104f90f45be0c29fb59e04aa2bb9cb5c2a99e43570ee0155bb48e13",
+            "actualSha256": "3efaef385104f90f45be0c29fb59e04aa2bb9cb5c2a99e43570ee0155bb48e13",
+            "reportId": "0c9c0e8dc3a019d3b43acd716e7350b9"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "79389335bc22d448734f45de1a24b554d73f7c75edc8f8e719c66f699555dc41",
+            "actualSha256": "79389335bc22d448734f45de1a24b554d73f7c75edc8f8e719c66f699555dc41",
+            "reportId": "0c9c0e8dc3a019d3b43acd716e7350b9"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "8b2cd30b31d27c990c9aa8341005da5046e158cf45313b4cc4a4e6d4c1ccc368",
+            "actualSha256": "8b2cd30b31d27c990c9aa8341005da5046e158cf45313b4cc4a4e6d4c1ccc368",
+            "reportId": "0c9c0e8dc3a019d3b43acd716e7350b9"
+          },
+          {
+            "start": 4096,
+            "count": 45,
+            "status": "passed",
+            "covered": 45,
+            "matched": 45,
+            "expectedSha256": "edb5bb7e60eb9f0d07fd510edc064a41efb3fd45ca617fd0bd4d954b033da997",
+            "actualSha256": "edb5bb7e60eb9f0d07fd510edc064a41efb3fd45ca617fd0bd4d954b033da997",
+            "reportId": "0c9c0e8dc3a019d3b43acd716e7350b9"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 4141,
+        "compileStatus": "compile_passed",
+        "covered": 4141,
+        "matched": 4141,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "5371967b2db405a52961892f3453be4aae650271981e253d39fe7112170d80cf",
+            "actualSha256": "5371967b2db405a52961892f3453be4aae650271981e253d39fe7112170d80cf",
+            "reportId": "42a48fb335a14b9d7df6cd8fd8397d6f"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "3efaef385104f90f45be0c29fb59e04aa2bb9cb5c2a99e43570ee0155bb48e13",
+            "actualSha256": "3efaef385104f90f45be0c29fb59e04aa2bb9cb5c2a99e43570ee0155bb48e13",
+            "reportId": "42a48fb335a14b9d7df6cd8fd8397d6f"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "79389335bc22d448734f45de1a24b554d73f7c75edc8f8e719c66f699555dc41",
+            "actualSha256": "79389335bc22d448734f45de1a24b554d73f7c75edc8f8e719c66f699555dc41",
+            "reportId": "42a48fb335a14b9d7df6cd8fd8397d6f"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "8b2cd30b31d27c990c9aa8341005da5046e158cf45313b4cc4a4e6d4c1ccc368",
+            "actualSha256": "8b2cd30b31d27c990c9aa8341005da5046e158cf45313b4cc4a4e6d4c1ccc368",
+            "reportId": "42a48fb335a14b9d7df6cd8fd8397d6f"
+          },
+          {
+            "start": 4096,
+            "count": 45,
+            "status": "passed",
+            "covered": 45,
+            "matched": 45,
+            "expectedSha256": "edb5bb7e60eb9f0d07fd510edc064a41efb3fd45ca617fd0bd4d954b033da997",
+            "actualSha256": "edb5bb7e60eb9f0d07fd510edc064a41efb3fd45ca617fd0bd4d954b033da997",
+            "reportId": "42a48fb335a14b9d7df6cd8fd8397d6f"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ratio-audit",
+      "reference": {
+        "status": "passed",
+        "total": 8190,
+        "compileStatus": "compile_passed",
+        "covered": 8190,
+        "matched": 8190,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "e15498c05e10170f7dafa498e53d9bdd0841d33b737aa44397acc361a358d9f2",
+            "actualSha256": "e15498c05e10170f7dafa498e53d9bdd0841d33b737aa44397acc361a358d9f2",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2679604186e15ec1b0e7b745a62c360cd69361a3e06c7e15cfc4dfe96bdab5d4",
+            "actualSha256": "2679604186e15ec1b0e7b745a62c360cd69361a3e06c7e15cfc4dfe96bdab5d4",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "59b2a7d769f60bfd052a92601de5ddea5bac74f457992199e3b4bb62b6d643ca",
+            "actualSha256": "59b2a7d769f60bfd052a92601de5ddea5bac74f457992199e3b4bb62b6d643ca",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d72c5e3b9d5f8263ec62e6dd89eddf5f262a32835992cebedbf87f152d16b9e9",
+            "actualSha256": "d72c5e3b9d5f8263ec62e6dd89eddf5f262a32835992cebedbf87f152d16b9e9",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f3e5d45f173d7646326df3310ba955b81a37e93acdbc528d48f051867f6b2dc7",
+            "actualSha256": "f3e5d45f173d7646326df3310ba955b81a37e93acdbc528d48f051867f6b2dc7",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f68893f30574d440a619f63e61f3f50abee466c06dab1a3466e5ba0e9369bd01",
+            "actualSha256": "f68893f30574d440a619f63e61f3f50abee466c06dab1a3466e5ba0e9369bd01",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "07ee5e74d18afbd4d1855679b2c5285076c65b0b4aaead77da7fcf40f70242bf",
+            "actualSha256": "07ee5e74d18afbd4d1855679b2c5285076c65b0b4aaead77da7fcf40f70242bf",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          },
+          {
+            "start": 7168,
+            "count": 1022,
+            "status": "passed",
+            "covered": 1022,
+            "matched": 1022,
+            "expectedSha256": "fa9dae49dc086f68083dd835479ae3117d49a00aac7eee1c20bad30486173c2d",
+            "actualSha256": "fa9dae49dc086f68083dd835479ae3117d49a00aac7eee1c20bad30486173c2d",
+            "reportId": "26bffddee7cf3e7f098e61bba9931ad2"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 8190,
+        "compileStatus": "compile_passed",
+        "covered": 8190,
+        "matched": 8190,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "e15498c05e10170f7dafa498e53d9bdd0841d33b737aa44397acc361a358d9f2",
+            "actualSha256": "e15498c05e10170f7dafa498e53d9bdd0841d33b737aa44397acc361a358d9f2",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2679604186e15ec1b0e7b745a62c360cd69361a3e06c7e15cfc4dfe96bdab5d4",
+            "actualSha256": "2679604186e15ec1b0e7b745a62c360cd69361a3e06c7e15cfc4dfe96bdab5d4",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "59b2a7d769f60bfd052a92601de5ddea5bac74f457992199e3b4bb62b6d643ca",
+            "actualSha256": "59b2a7d769f60bfd052a92601de5ddea5bac74f457992199e3b4bb62b6d643ca",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d72c5e3b9d5f8263ec62e6dd89eddf5f262a32835992cebedbf87f152d16b9e9",
+            "actualSha256": "d72c5e3b9d5f8263ec62e6dd89eddf5f262a32835992cebedbf87f152d16b9e9",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f3e5d45f173d7646326df3310ba955b81a37e93acdbc528d48f051867f6b2dc7",
+            "actualSha256": "f3e5d45f173d7646326df3310ba955b81a37e93acdbc528d48f051867f6b2dc7",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f68893f30574d440a619f63e61f3f50abee466c06dab1a3466e5ba0e9369bd01",
+            "actualSha256": "f68893f30574d440a619f63e61f3f50abee466c06dab1a3466e5ba0e9369bd01",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "07ee5e74d18afbd4d1855679b2c5285076c65b0b4aaead77da7fcf40f70242bf",
+            "actualSha256": "07ee5e74d18afbd4d1855679b2c5285076c65b0b4aaead77da7fcf40f70242bf",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          },
+          {
+            "start": 7168,
+            "count": 1022,
+            "status": "passed",
+            "covered": 1022,
+            "matched": 1022,
+            "expectedSha256": "fa9dae49dc086f68083dd835479ae3117d49a00aac7eee1c20bad30486173c2d",
+            "actualSha256": "fa9dae49dc086f68083dd835479ae3117d49a00aac7eee1c20bad30486173c2d",
+            "reportId": "42266bbb821545ad24526d06f9c5cff7"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 8190,
+        "compileStatus": "compile_passed",
+        "covered": 8190,
+        "matched": 8190,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "e15498c05e10170f7dafa498e53d9bdd0841d33b737aa44397acc361a358d9f2",
+            "actualSha256": "e15498c05e10170f7dafa498e53d9bdd0841d33b737aa44397acc361a358d9f2",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "2679604186e15ec1b0e7b745a62c360cd69361a3e06c7e15cfc4dfe96bdab5d4",
+            "actualSha256": "2679604186e15ec1b0e7b745a62c360cd69361a3e06c7e15cfc4dfe96bdab5d4",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "59b2a7d769f60bfd052a92601de5ddea5bac74f457992199e3b4bb62b6d643ca",
+            "actualSha256": "59b2a7d769f60bfd052a92601de5ddea5bac74f457992199e3b4bb62b6d643ca",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "d72c5e3b9d5f8263ec62e6dd89eddf5f262a32835992cebedbf87f152d16b9e9",
+            "actualSha256": "d72c5e3b9d5f8263ec62e6dd89eddf5f262a32835992cebedbf87f152d16b9e9",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f3e5d45f173d7646326df3310ba955b81a37e93acdbc528d48f051867f6b2dc7",
+            "actualSha256": "f3e5d45f173d7646326df3310ba955b81a37e93acdbc528d48f051867f6b2dc7",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 5120,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "f68893f30574d440a619f63e61f3f50abee466c06dab1a3466e5ba0e9369bd01",
+            "actualSha256": "f68893f30574d440a619f63e61f3f50abee466c06dab1a3466e5ba0e9369bd01",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 6144,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "07ee5e74d18afbd4d1855679b2c5285076c65b0b4aaead77da7fcf40f70242bf",
+            "actualSha256": "07ee5e74d18afbd4d1855679b2c5285076c65b0b4aaead77da7fcf40f70242bf",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          },
+          {
+            "start": 7168,
+            "count": 1022,
+            "status": "passed",
+            "covered": 1022,
+            "matched": 1022,
+            "expectedSha256": "fa9dae49dc086f68083dd835479ae3117d49a00aac7eee1c20bad30486173c2d",
+            "actualSha256": "fa9dae49dc086f68083dd835479ae3117d49a00aac7eee1c20bad30486173c2d",
+            "reportId": "6dc5d9f2e029cdcf925e13bf354181d1"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "last-tile",
+      "reference": {
+        "status": "passed",
+        "total": 6020,
+        "compileStatus": "compile_passed",
+        "covered": 6020,
+        "matched": 6020,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "198e1e6907765899ea0e1df1b6d954dea0b39fefa5f02857334968be7e24d6e3",
+            "actualSha256": "198e1e6907765899ea0e1df1b6d954dea0b39fefa5f02857334968be7e24d6e3",
+            "reportId": "7d954b5b83cc03653c8ab9dbc0e8f3c3"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "33291efdae51da47ef62f4e113e5b1e82667ebf97870c3657495038fe2853483",
+            "actualSha256": "33291efdae51da47ef62f4e113e5b1e82667ebf97870c3657495038fe2853483",
+            "reportId": "7d954b5b83cc03653c8ab9dbc0e8f3c3"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "34ee0503a20cb9d437614f35cda0f71c2feb9904cb837c8f012ec6e28df95b56",
+            "actualSha256": "34ee0503a20cb9d437614f35cda0f71c2feb9904cb837c8f012ec6e28df95b56",
+            "reportId": "7d954b5b83cc03653c8ab9dbc0e8f3c3"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a85923ee0d41ee06a6bf91f163afba021bf6c86d2b69ad86dbe7cdd0a4989fd9",
+            "actualSha256": "a85923ee0d41ee06a6bf91f163afba021bf6c86d2b69ad86dbe7cdd0a4989fd9",
+            "reportId": "7d954b5b83cc03653c8ab9dbc0e8f3c3"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "c7c239f623beaee037872684c9c274f0b76938499d4836b5cd0ace694aa34f55",
+            "actualSha256": "c7c239f623beaee037872684c9c274f0b76938499d4836b5cd0ace694aa34f55",
+            "reportId": "7d954b5b83cc03653c8ab9dbc0e8f3c3"
+          },
+          {
+            "start": 5120,
+            "count": 900,
+            "status": "passed",
+            "covered": 900,
+            "matched": 900,
+            "expectedSha256": "6ec81e4fa97ba1d3ad8a0323a0c7bddd3f79c51002c884bbf88ae02bb561f185",
+            "actualSha256": "6ec81e4fa97ba1d3ad8a0323a0c7bddd3f79c51002c884bbf88ae02bb561f185",
+            "reportId": "7d954b5b83cc03653c8ab9dbc0e8f3c3"
+          }
+        ]
+      },
+      "A": {
+        "status": "passed",
+        "total": 6020,
+        "compileStatus": "compile_passed",
+        "covered": 6020,
+        "matched": 6020,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "198e1e6907765899ea0e1df1b6d954dea0b39fefa5f02857334968be7e24d6e3",
+            "actualSha256": "198e1e6907765899ea0e1df1b6d954dea0b39fefa5f02857334968be7e24d6e3",
+            "reportId": "3d9235cd99c32e57aeb5026c2f9e1d32"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "33291efdae51da47ef62f4e113e5b1e82667ebf97870c3657495038fe2853483",
+            "actualSha256": "33291efdae51da47ef62f4e113e5b1e82667ebf97870c3657495038fe2853483",
+            "reportId": "3d9235cd99c32e57aeb5026c2f9e1d32"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "34ee0503a20cb9d437614f35cda0f71c2feb9904cb837c8f012ec6e28df95b56",
+            "actualSha256": "34ee0503a20cb9d437614f35cda0f71c2feb9904cb837c8f012ec6e28df95b56",
+            "reportId": "3d9235cd99c32e57aeb5026c2f9e1d32"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a85923ee0d41ee06a6bf91f163afba021bf6c86d2b69ad86dbe7cdd0a4989fd9",
+            "actualSha256": "a85923ee0d41ee06a6bf91f163afba021bf6c86d2b69ad86dbe7cdd0a4989fd9",
+            "reportId": "3d9235cd99c32e57aeb5026c2f9e1d32"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "c7c239f623beaee037872684c9c274f0b76938499d4836b5cd0ace694aa34f55",
+            "actualSha256": "c7c239f623beaee037872684c9c274f0b76938499d4836b5cd0ace694aa34f55",
+            "reportId": "3d9235cd99c32e57aeb5026c2f9e1d32"
+          },
+          {
+            "start": 5120,
+            "count": 900,
+            "status": "passed",
+            "covered": 900,
+            "matched": 900,
+            "expectedSha256": "6ec81e4fa97ba1d3ad8a0323a0c7bddd3f79c51002c884bbf88ae02bb561f185",
+            "actualSha256": "6ec81e4fa97ba1d3ad8a0323a0c7bddd3f79c51002c884bbf88ae02bb561f185",
+            "reportId": "3d9235cd99c32e57aeb5026c2f9e1d32"
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "total": 6020,
+        "compileStatus": "compile_passed",
+        "covered": 6020,
+        "matched": 6020,
+        "firstMismatch": null,
+        "blocks": [
+          {
+            "start": 0,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "198e1e6907765899ea0e1df1b6d954dea0b39fefa5f02857334968be7e24d6e3",
+            "actualSha256": "198e1e6907765899ea0e1df1b6d954dea0b39fefa5f02857334968be7e24d6e3",
+            "reportId": "25ebc94cc5095f7f8cb19cb1a825d055"
+          },
+          {
+            "start": 1024,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "33291efdae51da47ef62f4e113e5b1e82667ebf97870c3657495038fe2853483",
+            "actualSha256": "33291efdae51da47ef62f4e113e5b1e82667ebf97870c3657495038fe2853483",
+            "reportId": "25ebc94cc5095f7f8cb19cb1a825d055"
+          },
+          {
+            "start": 2048,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "34ee0503a20cb9d437614f35cda0f71c2feb9904cb837c8f012ec6e28df95b56",
+            "actualSha256": "34ee0503a20cb9d437614f35cda0f71c2feb9904cb837c8f012ec6e28df95b56",
+            "reportId": "25ebc94cc5095f7f8cb19cb1a825d055"
+          },
+          {
+            "start": 3072,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "a85923ee0d41ee06a6bf91f163afba021bf6c86d2b69ad86dbe7cdd0a4989fd9",
+            "actualSha256": "a85923ee0d41ee06a6bf91f163afba021bf6c86d2b69ad86dbe7cdd0a4989fd9",
+            "reportId": "25ebc94cc5095f7f8cb19cb1a825d055"
+          },
+          {
+            "start": 4096,
+            "count": 1024,
+            "status": "passed",
+            "covered": 1024,
+            "matched": 1024,
+            "expectedSha256": "c7c239f623beaee037872684c9c274f0b76938499d4836b5cd0ace694aa34f55",
+            "actualSha256": "c7c239f623beaee037872684c9c274f0b76938499d4836b5cd0ace694aa34f55",
+            "reportId": "25ebc94cc5095f7f8cb19cb1a825d055"
+          },
+          {
+            "start": 5120,
+            "count": 900,
+            "status": "passed",
+            "covered": 900,
+            "matched": 900,
+            "expectedSha256": "6ec81e4fa97ba1d3ad8a0323a0c7bddd3f79c51002c884bbf88ae02bb561f185",
+            "actualSha256": "6ec81e4fa97ba1d3ad8a0323a0c7bddd3f79c51002c884bbf88ae02bb561f185",
+            "reportId": "25ebc94cc5095f7f8cb19cb1a825d055"
+          }
+        ]
+      }
+    }
+  ]
+}
