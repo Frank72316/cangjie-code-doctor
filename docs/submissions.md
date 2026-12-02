@@ -679,3 +679,7 @@
 ## 第一百二十七轮　归档全域结果与公开复核程序
 
 主结果和追加检验提交 03f8c124e28ac7455f57de995470577648abc674 于北京时间 2026-12-02 15:21:08 提交，两平台 main 均已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46832120014) 与[手动全域评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46832674877) 均成功。本节所在提交归档此次隔离运行的逐块摘要、覆盖数及公开复核脚本。
+
+## 第一百二十八轮　归档新题、评分条件与生成前的文档审阅
+
+上一轮全域结果提交 fb4c92044506564a27a2b3ccb2cc11708505ec44 于北京时间 2026-12-02 15:35:12 提交，GitCode 和 GitHub 引用已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46834145706) 通过。本节所在提交保存类型与 API 新实验的全部请求及保留材料密文，供生成前后核对。

@@ -4,9 +4,12 @@ import {createHash,createHmac,createDecipheriv} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
+import {pairedRepairStudy} from './paired-repair-study.mjs';
 
-const folder = 'docs/experiments/2026-12-02-repair-context';
-const [scorePath = join(folder,'score.json'),expectedScoreHash,...extra] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const study = args[0] === '--study' ? pairedRepairStudy(args.splice(0,2)[1]) : pairedRepairStudy();
+const folder = study.folder;
+const [scorePath = join(folder,'score.json'),expectedScoreHash,...extra] = args;
 const check = (ok,msg) => { if (!ok) throw new Error(msg); };
 const hash = value => createHash('sha256').update(value).digest('hex');
 const hex = /^[a-f0-9]{64}$/;
@@ -33,8 +36,8 @@ const tasks = JSON.parse(taskBytes), inputs = JSON.parse(inputBytes);
 const ids = tasks.map(t=>t.id);
 const sameIds = (rows,field) => rows.length===ids.length && rows.every((r,i)=>r[field]===ids[i]);
 check(new Set(ids).size===ids.length && ids.length===freeze.cases && sameIds(inputs,'caseId') && sameIds(score.rows,'caseId'),'Task coverage or order mismatch');
-const rawKey = Buffer.from((await readFile('tmp/repair-context-private/key.b64','utf8')).trim(),'base64');
-const proofKey = createHmac('sha256',rawKey).update('doctor-repair-context/output-evidence/v1').digest();
+const rawKey = Buffer.from((await readFile(join(study.privateDir,'key.b64'),'utf8')).trim(),'base64');
+const proofKey = createHmac('sha256',rawKey).update(study.hmacContext).digest();
 let controls;
 try {
   check(rawKey.length===32,'Invalid key');

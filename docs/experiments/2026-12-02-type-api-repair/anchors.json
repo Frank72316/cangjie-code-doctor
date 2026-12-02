@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hinge-ledger",
+    "token": "splitAt",
+    "reason": "原稿把切分结果当成带名称字段的对象。"
+  },
+  {
+    "id": "partial-stamp",
+    "token": "copyTo",
+    "reason": "源和目标的区间定位参数不符合数组复制接口。"
+  },
+  {
+    "id": "glyph-location",
+    "token": "indexOf",
+    "reason": "查找操作的可选字节位置与整型接收变量不匹配。"
+  },
+  {
+    "id": "half-period",
+    "token": "Duration",
+    "reason": "两个时长相除所得类型影响整数刻度和半数舍入。"
+  },
+  {
+    "id": "two-stage-voucher",
+    "token": "map",
+    "reason": "变换函数也返回 Option，普通映射会多嵌套一层。"
+  },
+  {
+    "id": "edition-trail",
+    "token": "add",
+    "reason": "写入前旧值可能缺失，且零是合法旧值。"
+  },
+  {
+    "id": "shared-codes",
+    "token": "retain",
+    "reason": "原稿向需命名的交集保留参数传了位置参数。"
+  },
+  {
+    "id": "redacted-strip",
+    "token": "remove",
+    "reason": "位置删除与范围删除的参数类型、参数标签不同。"
+  },
+  {
+    "id": "cut-delivery",
+    "token": "splitOff",
+    "reason": "切开链表的参数为链表节点且归入尾段。"
+  },
+  {
+    "id": "alternating-bin",
+    "token": "ArrayDeque",
+    "reason": "双端弹出返回可选值，需要区分空箱。"
+  },
+  {
+    "id": "two-byte-report",
+    "token": "checkUtf8Encoding",
+    "reason": "原稿的输入整数与逐字节 UTF-8 验证要求的 Byte 数组元素类型不同。"
+  },
+  {
+    "id": "outer-slips",
+    "token": "removeFirst",
+    "reason": "有序映射端点弹出返回可选键值对，单条数据时第二次弹出为空。"
+  }
+]

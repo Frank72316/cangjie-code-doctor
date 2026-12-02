@@ -1,10 +1,17 @@
 name: Score locked context-guided repairs
 on:
   workflow_dispatch:
+    inputs:
+      study:
+        description: Locked study to score
+        type: choice
+        required: true
+        default: repair-context
+        options: [repair-context, type-api-repair]
 permissions:
   contents: read
 concurrency:
-  group: doctor-repair-context-score
+  group: doctor-${{ inputs.study }}-score
   cancel-in-progress: false
 jobs:
   score:
@@ -23,14 +30,16 @@ jobs:
           bash scripts/build-sandbox-image.sh "$RUNNER_TEMP/sdk/cangjie" "$RUNNER_TEMP/repair-image.json"
       - name: Verify the lock, references and both candidate arms
         env:
-          DOCTOR_REPAIR_CONTEXT_KEY: ${{ secrets.DOCTOR_REPAIR_CONTEXT_KEY }}
+          STUDY: ${{ inputs.study }}
+          DOCTOR_REPAIR_CONTEXT_KEY: ${{ inputs.study == 'repair-context' && secrets.DOCTOR_REPAIR_CONTEXT_KEY || '' }}
+          DOCTOR_TYPE_API_REPAIR_KEY: ${{ inputs.study == 'type-api-repair' && secrets.DOCTOR_TYPE_API_REPAIR_KEY || '' }}
         run: |
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
           image=$(node -p "require(process.env.RUNNER_TEMP+'/repair-image.json').image")
-          node scripts/score-repair-context.mjs "$image"
+          node scripts/score-repair-context.mjs "$image" --study "$STUDY"
       - uses: actions/upload-artifact@v4
         with:
-          name: repair-context-score
-          path: runs/repair-context-score/score.json
+          name: ${{ inputs.study }}-score
+          path: runs/${{ inputs.study }}-score/score.json
           if-no-files-found: error
           retention-days: 30

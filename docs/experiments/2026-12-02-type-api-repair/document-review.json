@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hinge-ledger",
+    "grade": "related",
+    "evidenceId": "structs-476",
+    "reason": "swap 给出了按下标交换数组元素的办法，但未说明 splitAt 的返回结构或如何取得左右两段。"
+  },
+  {
+    "id": "partial-stamp",
+    "grade": "direct",
+    "evidenceId": "structs-192",
+    "reason": "copyTo 的四参数签名依次给出目标数组、源起点、目标起点和复制长度，可直接对照原稿的三参数调用。"
+  },
+  {
+    "id": "glyph-location",
+    "grade": "related",
+    "evidenceId": "structs-2753",
+    "reason": "带起点的 indexOf 摘录解释了字节查找返回 Option<Int64>，但参数是单个 Byte，未给出按原稿的多字节字符串查找所需的重载。"
+  },
+  {
+    "id": "half-period",
+    "grade": "direct",
+    "evidenceId": "structs-1792",
+    "reason": "toMilliseconds() 明确返回 Int64，原稿的两个时间量都是整毫秒，可先换算成相同单位再作整数除法。"
+  },
+  {
+    "id": "two-stage-voucher",
+    "grade": "direct",
+    "evidenceId": "enums-322",
+    "reason": "map 的签名和返回规则表明它会再包一层 Option，结合 redeem 已返回 Option 可定位赋给单层 Option 时的冲突。"
+  },
+  {
+    "id": "edition-trail",
+    "grade": "direct",
+    "evidenceId": "collections-1436",
+    "reason": "HashMap.add 的返回类型是 Option<V>，摘录说明只有替换已有键才会带回旧值，可据此处理缺省分支。"
+  },
+  {
+    "id": "shared-codes",
+    "grade": "unrelated",
+    "evidenceId": null,
+    "reason": "三段分别讲 HashMap 构造和字符串字节查找，均未涉及 HashSet.retain 的命名参数或交集操作。"
+  },
+  {
+    "id": "redacted-strip",
+    "grade": "related",
+    "evidenceId": "collections-382",
+    "reason": "ArrayList.add 的摘录解释了按单个下标插入标记，未给出报错处按范围删除元素的签名。"
+  },
+  {
+    "id": "cut-delivery",
+    "grade": "related",
+    "evidenceId": "collections-2431",
+    "reason": "addLast 的签名说明追加元素会返回一个链表节点，未说明如何获得已有切点位置的节点并交给 splitOff。"
+  },
+  {
+    "id": "alternating-bin",
+    "grade": "unrelated",
+    "evidenceId": null,
+    "reason": "三段都是其他集合的 reserve 扩容方法，均未涉及双端队列移除首尾元素的可选返回值。"
+  },
+  {
+    "id": "two-byte-report",
+    "grade": "related",
+    "evidenceId": "structs-2484",
+    "reason": "checkUtf8Encoding 的签名确认后续检查接收 Array<UInt8>，但未给出报错行把两个 Int64 转成字节的规则。"
+  },
+  {
+    "id": "outer-slips",
+    "grade": "related",
+    "evidenceId": "collections-2844",
+    "reason": "TreeMap 的构造函数摘录说明键值对和重复键覆盖规则，未说明 removeFirst 返回的可选键值对该如何拆开。"
+  }
+]

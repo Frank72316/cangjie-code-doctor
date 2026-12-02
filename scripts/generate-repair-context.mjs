@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {parseArgs} from 'node:util';
 import {loadAIConfig} from './ai-service.mjs';
 import {SYSTEM,SETTINGS,sha,candidate} from './pilot-common.mjs';
+import {pairedRepairStudy} from './paired-repair-study.mjs';
 
-const directory = 'docs/experiments/2026-12-02-repair-context';
-const ledgerDir = 'runs/2026-12-02-repair-context-generation';
 const unit = 1_000_000; // micro-CNY: peak uncached input 2, output 8 per token
-const prior = 7_707_732, cap = unit, developmentReserve = unit;
+const cap = unit, developmentReserve = unit;
 const now = () => new Date().toISOString();
 const json = value => JSON.stringify(value,null,2)+'\n';
 async function optionalFile(file) {
@@ -16,7 +16,7 @@ async function optionalFile(file) {
   catch(e){if(e.code!=='ENOENT') throw e; return null;}
 }
 
-export async function prepare(folder) {
+export async function prepare(folder,study=pairedRepairStudy()) {
   const [rawFreeze,rawTasks,rawInputs] = await Promise.all(['freeze','tasks','inputs'].map(name=>readFile(join(folder,name+'.json'),'utf8')));
   const freeze = JSON.parse(rawFreeze), tasks = JSON.parse(rawTasks), inputs = JSON.parse(rawInputs);
   assert.equal(sha(rawTasks),freeze.tasksSha256,'Frozen tasks changed');
@@ -24,6 +24,7 @@ export async function prepare(folder) {
   assert.deepEqual(freeze.settings,SETTINGS);
   assert.equal(freeze.systemPrompt,SYSTEM);
   assert.ok(tasks.length >= 8 && tasks.length <= 12 && tasks.length === inputs.length);
+  if (study.id==='type-api-repair') assert.equal(tasks.length,12);
   assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
   const jobs = [];
   for (const [i,task] of tasks.entries()) {
@@ -40,8 +41,8 @@ export async function prepare(folder) {
   const maximum = jobs.reduce((sum,j)=>sum+j.reserve,0);
   assert.equal(freeze.capCNY,cap/unit);
   assert.deepEqual(jobs.map(({caseId,arm})=>({caseId,arm})),freeze.schedule);
-  assert.ok(maximum<=cap && prior+developmentReserve+maximum<=20*unit,'Full run exceeds budget');
-  return {jobs,maximum,freezeSha256:sha(rawFreeze)};
+  assert.ok(maximum<=cap && study.priorMicros+developmentReserve+maximum<=20*unit,'Full run exceeds budget');
+  return {jobs,maximum,prior:study.priorMicros,freezeSha256:sha(rawFreeze)};
 }
 
 async function request(job,key,fetcher) {
@@ -138,8 +139,8 @@ export async function generate(plan,{folder,ledger,key,fetcher=fetch}) {
     console.log(job.caseId,job.arm,row.status,charged/unit);
   }
   const pack={freezeSha256:plan.freezeSha256,model:SETTINGS.model,maximumReservedCNY:plan.maximum/unit,
-    priorEstimatedCNY:prior/unit,capCNY:cap/unit,estimatedOrReservedCNY:charged/unit,
-    cumulativeEstimatedOrReservedCNY:(prior+charged)/unit,finishedAt:now(),results};
+    priorEstimatedCNY:plan.prior/unit,capCNY:cap/unit,estimatedOrReservedCNY:charged/unit,
+    cumulativeEstimatedOrReservedCNY:(plan.prior+charged)/unit,finishedAt:now(),results};
   // If publication was interrupted, reconstruct from per-request receipts.
   const pending=join(folder,'.candidates-'+process.pid+'.pending');
   await writeFile(pending,json(pack),{flush:true});await rename(pending,final);
@@ -147,14 +148,14 @@ export async function generate(plan,{folder,ledger,key,fetcher=fetch}) {
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
-  const args=process.argv.slice(2);
-  assert.ok(!args.length || (args.length===1 && args[0]==='--live'),'Usage: node scripts/generate-repair-context.mjs [--live]');
-  const plan=await prepare(directory);
+  const {values} = parseArgs({options:{live:{type:'boolean'},study:{type:'string'}}});
+  const study=pairedRepairStudy(values.study);
+  const plan=await prepare(study.folder,study);
   console.log(JSON.stringify({jobs:plan.jobs.length,freezeSha256:plan.freezeSha256,maxReservationCNY:plan.maximum/unit}));
-  if (args.length) {
+  if (values.live) {
     const {key,ready}=await loadAIConfig(process.cwd());
     assert.ok(ready,'Local DeepSeek configuration unavailable');
-    const result=await generate(plan,{folder:directory,ledger:ledgerDir,key});
+    const result=await generate(plan,{folder:study.folder,ledger:study.ledger,key});
     console.log(JSON.stringify({valid:result.results.filter(r=>r.status==='generated').length,estimatedOrReservedCNY:result.estimatedOrReservedCNY}));
   }
 }

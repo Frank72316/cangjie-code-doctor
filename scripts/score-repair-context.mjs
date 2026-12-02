@@ -1,12 +1,14 @@
 import {createDecipheriv,createHash,createHmac} from 'node:crypto';
 import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {parseArgs} from 'node:util';
+import {pathToFileURL} from 'node:url';
 import {verifyPublic,validateVerification} from './sandbox-verify.mjs';
 import {candidate} from './pilot-common.mjs';
+import {pairedRepairStudy} from './paired-repair-study.mjs';
 
-const folder = 'docs/experiments/2026-12-02-repair-context';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const file = name => readFile(join(folder,name));
 const requireThat = (ok,detail) => { if (!ok) throw new Error(detail); };
 function checkedDigest(bytes,expected,label) {
   requireThat(hash(bytes) === expected,label+' digest mismatch');
@@ -52,12 +54,26 @@ function noRun(status,tests) {
   return {status,compileStatus:'not_run',passed:false,
     tests:tests.map(t=>({id:t.id,status:'not_run',passed:null,stdoutHmacSha256:null}))};
 }
+// Sorted tuples preserve both text and duplicate errors, independent of emission
+// order. All coordinates and machine-specific paths are outside the comparison.
+function errorSignatures(diagnostics) {
+  return diagnostics.filter(d=>d.severity==='error').map(d=>JSON.stringify([d.code,d.message])).sort();
+}
+export function matchesFrozenErrors(actual,expected) {
+  if (!expected?.length || !actual) return false;
+  const observed=errorSignatures(actual);
+  return observed.length===expected.length && observed.every((signature,i)=>signature===expected[i]);
+}
 async function main() {
-  const [image,...extra] = process.argv.slice(2);
+  const {values,positionals}=parseArgs({allowPositionals:true,options:{study:{type:'string'}}});
+  const study=pairedRepairStudy(values.study);
+  const typeApi=study.id==='type-api-repair';
+  const file = name => readFile(join(study.folder,name));
+  const [image,...extra] = positionals;
   requireThat(process.platform === 'linux' && /^sha256:[a-f0-9]{64}$/.test(image) && !extra.length,
     'Use the Linux scoring workflow with the fixed locally built image ID.');
-  const key = Buffer.from(process.env.DOCTOR_REPAIR_CONTEXT_KEY ?? '','base64');
-  delete process.env.DOCTOR_REPAIR_CONTEXT_KEY;
+  const key = Buffer.from(process.env[study.secretName] ?? '','base64');
+  delete process.env[study.secretName];
   requireThat(key.length === 32,'Missing or invalid scoring key');
   const [freezeBytes,lockBytes,tasksBytes,inputsBytes,protocolBytes,packBytes,sealed] = await Promise.all(
     ['freeze.json','lock.json','tasks.json','inputs.json','protocol.md','candidates.json','controls.enc.json'].map(file));
@@ -69,9 +85,19 @@ async function main() {
   checkedDigest(inputsBytes,freeze.inputsSha256,'Model inputs');
   checkedDigest(protocolBytes,freeze.protocolSha256,'Protocol');
   checkedDigest(sealed,freeze.encryptedSha256,'Sealed controls');
-  checkedDigest(await file('materials.json.gz'),freeze.materialsSha256,'Material receipts');
+  const materials=await file('materials.json.gz');
+  checkedDigest(materials,freeze.materialsSha256,'Material receipts');
+  const originals=new Map();
+  if (typeApi) {
+    for (const {caseId,record} of JSON.parse(gunzipSync(materials))) {
+      const errors=errorSignatures(record.normalized.diagnostics);
+      requireThat(errors.length && record.normalized.status==='compile_failed' && !originals.has(caseId),'Invalid frozen diagnosis');
+      originals.set(caseId,{source:record.source.text,errors});
+    }
+    requireThat(originals.size===freeze.cases,'Incomplete frozen diagnoses');
+  }
   const controls = parsePrivate(sealed,key,freeze.controlsSha256);
-  const hmacKey = createHmac('sha256',key).update('doctor-repair-context/output-evidence/v1').digest();
+  const hmacKey = createHmac('sha256',key).update(study.hmacContext).digest();
   key.fill(0);
   const tasks = JSON.parse(tasksBytes);
   requireThat(Array.isArray(tasks) && tasks.length > 0 && tasks.every(t=>/^[a-z0-9_-]{1,80}$/.test(t.id) && typeof t.source === 'string'),'Invalid tasks');
@@ -105,8 +131,8 @@ async function main() {
   requireThat(runnerTemp,'Private runner workspace missing');
   const root = await mkdtemp(join(runnerTemp,'doctor-private-repair-'));
   const core = resolve('target/debug/doctor');
-  async function execute(caseId,label,code,tests) {
-    const request = {source:{name:'input.cj',text:driver(code)},tests};
+  async function execute(caseId,label,program,tests) {
+    const request = {source:{name:'input.cj',text:program},tests};
     try { validateVerification(request); } catch {
       requireThat(['A','B'].includes(label),'Reference or original exceeds verifier limits');
       return noRun('harness_limit',tests);
@@ -119,12 +145,16 @@ async function main() {
       && report.containers.length > 0 && report.containers.every(c=>c.cleanup?.removed)
       && report.source.sha256 === hash(request.source.text),'Incomplete sandbox evidence for '+caseId+'/'+label);
     if (label === 'original') {
-      const errors = report.compile.normalized?.diagnostics.filter(d=>d.severity==='error');
-      requireThat(report.status === 'compile_failed' && errors?.length === 1 && errors[0].code === 'sema_undeclared_identifier',
-        'Original diagnosis did not reproduce for '+caseId);
+      const errors = report.compile.normalized?.diagnostics.filter(d=>d.severity==='error') || [];
+      const matches = typeApi ? matchesFrozenErrors(errors,originals.get(caseId).errors) :
+        errors.length===1 && errors[0].code==='sema_undeclared_identifier';
+      requireThat(report.status === 'compile_failed' && matches,'Original diagnosis did not reproduce for '+caseId);
     }
     requireThat(report.tests.length === tests.length,'Incomplete test list');
     return {status:report.status,compileStatus:report.compile.status,passed:report.status === 'passed',
+      ...(typeApi && ['A','B'].includes(label) && report.compile.status==='compile_failed' && !tests.length
+        ? {errors:report.compile.normalized.diagnostics.filter(d=>d.severity==='error')
+          .map(({code,message,hint,line,column})=>({code,message,hint,line,column}))} : {}),
       reportId:report.id,tests:report.tests.map((t,i) => {
         requireThat(t.id === tests[i].id,'Test identity mismatch');
         const stdoutHmacSha256 = t.process ? createHmac('sha256',hmacKey)
@@ -132,12 +162,26 @@ async function main() {
         return {id:t.id,status:t.status,passed:t.status === 'not_run' ? null : t.status === 'passed',stdoutHmacSha256};
       })};
   }
+  async function evaluate(caseId,label,code,tests) {
+    if (!typeApi) return execute(caseId,label,driver(code),tests);
+    // Imports added by a stdin harness can accidentally repair an import error.
+    // Require the actual submission to compile in the original naming context.
+    const standalone=await execute(caseId,label,code.trimEnd()+'\nmain() {}\n',[]);
+    if (standalone.compileStatus!=='compile_passed') {
+      return {...standalone,tests:noRun(standalone.status,tests).tests};
+    }
+    const tested=await execute(caseId,label,driver(code),tests);
+    requireThat(tested.compileStatus==='compile_passed','Verified source conflicted with the stdin harness for '+caseId+'/'+label);
+    return {...tested,standaloneReportId:standalone.reportId};
+  }
   const rows = [], startedAt = new Date().toISOString();
   // Finish material validation on all cases before observing candidate results.
   for (const task of tasks) {
     const control = byId.get(task.id), tests = testsFor(control);
-    const original = await execute(task.id,'original',task.source,[]);
-    const reference = await execute(task.id,'reference',control.reference,tests);
+    const originalSource = typeApi ? task.source.trimEnd()+'\nmain() {}\n' : driver(task.source);
+    if (typeApi) requireThat(originals.get(task.id)?.source===originalSource,'Original source does not match frozen program');
+    const original = await execute(task.id,'original',originalSource,[]);
+    const reference = await evaluate(task.id,'reference',control.reference,tests);
     requireThat(reference.passed,'Reference failed hidden checks for '+task.id);
     rows.push({caseId:task.id,original,reference});
   }
@@ -146,7 +190,7 @@ async function main() {
     const tests = testsFor(byId.get(r.caseId));
     for (const arm of ['A','B']) {
       const answer = candidates.get(r.caseId+'/'+arm);
-      r[arm] = answer.status === 'generated' ? await execute(r.caseId,arm,answer.code,tests) : noRun(answer.status,tests);
+      r[arm] = answer.status === 'generated' ? await evaluate(r.caseId,arm,answer.code,tests) : noRun(answer.status,tests);
       if (r[arm].passed) summary[arm]++;
     }
     if (r.A.passed && r.B.passed) summary.bothPassed++;
@@ -158,8 +202,8 @@ async function main() {
   const result = {schemaVersion:1,commit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,
     attempt:process.env.GITHUB_RUN_ATTEMPT,image,sdk:'1.0.5',startedAt,finishedAt:new Date().toISOString(),
     freezeSha256:hash(freezeBytes),lockSha256:hash(lockBytes),candidatesSha256:hash(packBytes),summary,rows};
-  await mkdir('runs/repair-context-score',{recursive:true});
-  await writeFile('runs/repair-context-score/score.json',JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+  await mkdir(study.scoreFolder,{recursive:true});
+  await writeFile(join(study.scoreFolder,'score.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(summary));
 }
-await main();
+if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) await main();
