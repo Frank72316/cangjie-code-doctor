@@ -1,0 +1,287 @@
+{
+  "rows": [
+    {
+      "id": "hinge-ledger",
+      "token": "splitAt",
+      "documents": "related",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 7,
+        "checks": 7,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 7,
+        "checks": 7,
+        "retainsToken": false
+      }
+    },
+    {
+      "id": "partial-stamp",
+      "token": "copyTo",
+      "documents": "direct",
+      "A": {
+        "outcome": "compile_failed",
+        "compiled": false,
+        "matched": 0,
+        "checks": 7,
+        "retainsToken": false
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 7,
+        "checks": 7,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "glyph-location",
+      "token": "indexOf",
+      "documents": "related",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "half-period",
+      "token": "Duration",
+      "documents": "direct",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": false
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": false
+      }
+    },
+    {
+      "id": "two-stage-voucher",
+      "token": "map",
+      "documents": "direct",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": false
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": false
+      }
+    },
+    {
+      "id": "edition-trail",
+      "token": "add",
+      "documents": "direct",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "shared-codes",
+      "token": "retain",
+      "documents": "unrelated",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "redacted-strip",
+      "token": "remove",
+      "documents": "related",
+      "A": {
+        "outcome": "compile_failed",
+        "compiled": false,
+        "matched": 0,
+        "checks": 7,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 7,
+        "checks": 7,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "cut-delivery",
+      "token": "splitOff",
+      "documents": "related",
+      "A": {
+        "outcome": "compile_failed",
+        "compiled": false,
+        "matched": 0,
+        "checks": 7,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "compile_failed",
+        "compiled": false,
+        "matched": 0,
+        "checks": 7,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "alternating-bin",
+      "token": "ArrayDeque",
+      "documents": "unrelated",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "two-byte-report",
+      "token": "checkUtf8Encoding",
+      "documents": "related",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      }
+    },
+    {
+      "id": "outer-slips",
+      "token": "removeFirst",
+      "documents": "related",
+      "A": {
+        "outcome": "passed",
+        "compiled": true,
+        "matched": 8,
+        "checks": 8,
+        "retainsToken": true
+      },
+      "B": {
+        "outcome": "compile_failed",
+        "compiled": false,
+        "matched": 0,
+        "checks": 8,
+        "retainsToken": true
+      }
+    }
+  ],
+  "paired": {
+    "cases": 12,
+    "A": 9,
+    "B": 10,
+    "bothPassed": 8,
+    "aOnly": 1,
+    "bOnly": 2,
+    "neither": 1
+  },
+  "differencePercentagePoints": 8.333333333333334,
+  "exactTwoSidedP": 1,
+  "byDocumentGrade": {
+    "direct": {
+      "cases": 4,
+      "A": 3,
+      "B": 4,
+      "bothPassed": 3,
+      "aOnly": 0,
+      "bOnly": 1,
+      "neither": 0
+    },
+    "related": {
+      "cases": 6,
+      "A": 4,
+      "B": 4,
+      "bothPassed": 3,
+      "aOnly": 1,
+      "bOnly": 1,
+      "neither": 1
+    },
+    "unrelated": {
+      "cases": 2,
+      "A": 2,
+      "B": 2,
+      "bothPassed": 2,
+      "aOnly": 0,
+      "bOnly": 0,
+      "neither": 0
+    }
+  },
+  "sensitivityExcludingAmendedReference": {
+    "excluded": [
+      "cut-delivery"
+    ],
+    "counts": {
+      "cases": 11,
+      "A": 9,
+      "B": 10,
+      "bothPassed": 8,
+      "aOnly": 1,
+      "bOnly": 2,
+      "neither": 0
+    },
+    "exactTwoSidedP": 1
+  }
+}

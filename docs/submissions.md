@@ -691,3 +691,7 @@
 ## 第一百三十轮　记录参考验收失败并提交独立勘误
 
 候选锁 b7cb8e85309a9a0716acae6a764d0812328717ed 于北京时间 2026-12-02 16:32:38 提交，GitCode 与 GitHub main 均已核对。[候选提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46842306334) 成功。[首次隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46842391396) 因链表题参考验收失败而中止。本节所在提交新增一份参考源码勘误和复算记录，沿用原有候选与评分输入。
+
+## 第一百三十一轮　归档经独立校验的模型成绩
+
+参考勘误 7b472e39c2742afedc4ca8498d5d970292fb5c9b 于北京时间 2026-12-02 16:43:08 提交。GitHub Git 推送一度超时，经 Git Data API 快进同步相同的原始提交，再用两平台远程引用核对一致。[勘误提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46844051178) 和[重跑隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46844171100) 均成功。另已核实[初次材料冻结检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46841602681) 成功。本节所在提交保存平台评分文件、公开配对分析、答辩图以及逐题解释，保留首次评分中止的记录。
