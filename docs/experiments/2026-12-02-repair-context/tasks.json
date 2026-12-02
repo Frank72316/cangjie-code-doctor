@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pulse-before-gate",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。从第 b 秒开始，每隔 b 秒发一个脉冲。闸门在第 a 秒开始时关闭，返回关闭之前已经发出的脉冲数。1 ≤ a ≤ 300，1 ≤ b ≤ 30。",
+    "source": "func slotsBefore(t: Int64, step: Int64): Int64 {\n    return (t - 1) / step\n}\nfunc slotsThrough(t: Int64, step: Int64): Int64 {\n    return t / step\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    return slotsBefor(a, b)\n}\n"
+  },
+  {
+    "id": "nearest-even-dial",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。把 a/b 显示为最接近的整数；恰好在两个整数中间时，显示偶数。0 ≤ a ≤ 240，1 ≤ b ≤ 20。",
+    "source": "func roundMin(n: Int64, d: Int64): Int64 {\n    return n / d\n}\nfunc roundMid(n: Int64, d: Int64): Int64 {\n    let q = n / d\n    let twice = 2 * (n % d)\n    if (twice > d || (twice == d && q % 2 == 1)) {\n        return q + 1\n    }\n    return q\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    return roundMix(a, b)\n}\n"
+  },
+  {
+    "id": "radix-receipt",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。把 a 按 b 进制展开，返回“各位数字之和 × b + 最低位数字”，a 为零时各位和、最低位都为零。0 ≤ a ≤ 500，2 ≤ b ≤ 10。",
+    "source": "func sumDigits(n: Int64, radix: Int64): Int64 {\n    var rest = n\n    var total: Int64 = 0\n    while (rest > 0) {\n        total += rest % radix\n        rest = rest / radix\n    }\n    return total\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    let weight = sumDgits(a, b)\n    let sumDgits = a % b\n    return weight * b + sumDgits\n}\n"
+  },
+  {
+    "id": "print-tier-cost",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。打印 b 页，前 a 页每页 3 个积分，多出的每页 5 个积分。返回实际扣除的积分。0 ≤ a,b ≤ 90。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let debit = costFor(b)\n    let costFor = { sheets: Int64 =>\n        if (sheets <= a) { 3 * sheets } else { 3 * a + 5 * (sheets - a) }\n    }\n    return debit\n}\n"
+  },
+  {
+    "id": "rail-limit-counter",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。滑块从第 1 格出发，最多到第 a 格，向右尝试移动 b 次。返回“被挡住的移动次数 × 101 + 最终格号”。1 ≤ a ≤ 50，0 ≤ b ≤ 90。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    var blocked: Int64 = 0\n    if (b >= a) {\n        let ticks = b - a + 1\n        blocked = ticks\n    }\n    let excess = ticks\n    let ticks = 1 + b - blocked\n    return excess * 101 + ticks\n}\n"
+  },
+  {
+    "id": "shift-clock",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。值班从当天 a 点开始，经过 b 个整小时。先取结束时的 24 小时制钟面值，再返回“钟面值 × 10 + 跨过的午夜次数”。0 ≤ a ≤ 23，0 ≤ b ≤ 96。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let elapsed = a + b\n    var nights: Int64 = 0\n    if (elapsed >= 24) {\n        let marker = elapsed / 24\n        nights = marker\n    }\n    let face = marker\n    let marker = elapsed % 24\n    return face * 10 + nights\n}\n"
+  },
+  {
+    "id": "attendance-waiver",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。实验耗材原价 a 个积分。签到 b 次及以上可按规则减免：b < 3 时不减免，b ≥ 3 时减免原价的四分之一，向下取整。返回实付积分。0 ≤ a ≤ 120，0 ≤ b ≤ 20。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let voucher: ?Int64 = if (b >= 3) { Some(a / 4) } else { None }\n    var deduction: Int64 = 0\n    if (let Some(waiver) <- voucher) {\n        deduction = waiver\n    }\n    return a - waiver\n}\n"
+  },
+  {
+    "id": "culture-growth",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。培养皿起初有 a 个菌落。每轮新增当轮开始数量的十分之一，向下取整；新增菌落参加下一轮计数。返回 b 轮累计新增的个数。0 ≤ a ≤ 120，0 ≤ b ≤ 6。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    var culture = a\n    for (_ in 0..b) {\n        let afterRound = culture + culture / 10\n        culture = afterRound\n    }\n    return afterRound - a\n}\n"
+  },
+  {
+    "id": "gap-exercises",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。两次测验的分数为 a 和 b。补做题数是从 1 加到两次分差绝对值的总和；分差为零时返回零。0 ≤ a,b ≤ 100。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let distance = { left: Int64, gap: Int64 =>\n        if (left >= gap) { left - gap } else { gap - left }\n    }\n    let span = distance(a, b)\n    return (gap + span * span) / 2\n}\n"
+  },
+  {
+    "id": "parcel-badge",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。快递柜标签先记基础分 a。包裹重 b 公斤；前 2 公斤不加分，超过的每公斤加 3 分。返回最终标签分数。0 ≤ a ≤ 100，0 ≤ b ≤ 40。",
+    "source": "enum AddOn {\n    | Heavy(Int64)\n    | Plain\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tag = if (b > 2) { Heavy(3 * (b - 2)) } else { Plain }\n    var surcharge: Int64 = 0\n    match (tag) {\n        case Heavy(extra) => surcharge = extra\n        case Plain => surcharge = 0\n    }\n    return a + extra\n}\n"
+  },
+  {
+    "id": "ratio-audit",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。按欧几里得算法把 (a,b) 化为 (b,a%b)，直到第二项为零。返回“执行替换的次数 × 100 + 最大公约数”。1 ≤ a ≤ 90，0 ≤ b ≤ 90。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    var left = a\n    var right = b\n    var turns: Int64 = 0\n    while (right != 0) {\n        let rest = left % right\n        left = right\n        right = rest\n        turns += 1\n    }\n    return phases * 100 + left\n}\n"
+  },
+  {
+    "id": "last-tile",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。长度 a 的纸条按编号从零开始，每段长 b，末段可能不满。返回包含最后一个编号的那一段的起始编号；a=0 时返回 −1。0 ≤ a ≤ 300，1 ≤ b ≤ 20。",
+    "source": "func firstPage(n: Int64, width: Int64): Int64 {\n    let pageStart = n / width * width\n    return pageStart\n}\nfunc solve(a: Int64, b: Int64): Int64 {\n    if (a == 0) { return -1 }\n    let endIndex = a - 1\n    let answer = pageStart\n    let pageStart = firstPage(endIndex, b)\n    return answer\n}\n"
+  }
+]

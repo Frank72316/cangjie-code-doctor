@@ -663,3 +663,7 @@
 ## 第一百二十三轮　归档隔离输出与逐题复核
 
 实现与测试计划提交 68187f940263b66620fc220cd5ae70f3c7803ab0 于北京时间 2026-12-02 14:24:18 提交；已实查 GitCode、GitHub 的 main 均指向该 SHA，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46824804413) 成功。包含本节的提交保存该次 Linux 运行的原始结果、平台归档摘要及逐组比较。
+
+## 第一百二十四轮　锁定实验材料与逐次请求
+
+上轮输出归档 85204bb91be40e10e5680c18ab4ee8d8df1c6ecd 于北京时间 2026-12-02 14:31:53 提交，两平台 main 已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46825462531) 通过。本节所在提交登记首次生成前的方案、输入、密文和冻结摘要。
