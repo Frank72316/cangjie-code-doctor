@@ -659,3 +659,7 @@
 ## 第一百二十二轮　区分调用与取值并提交双契约隔离验证
 
 上一轮 3112f4459e5c454dfbac2a35a0538b166ded4664 于北京时间 2026-12-01 16:12:55 提交，GitCode、GitHub 引用均已核对，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46605176832) 成功。本轮提交含原始诊断与检索收据、独立编写的声明行标注、实际编译修法和 Linux 隔离输出核验入口。
+
+## 第一百二十三轮　归档隔离输出与逐题复核
+
+实现与测试计划提交 68187f940263b66620fc220cd5ae70f3c7803ab0 于北京时间 2026-12-02 14:24:18 提交；已实查 GitCode、GitHub 的 main 均指向该 SHA，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46824804413) 成功。包含本节的提交保存该次 Linux 运行的原始结果、平台归档摘要及逐组比较。
