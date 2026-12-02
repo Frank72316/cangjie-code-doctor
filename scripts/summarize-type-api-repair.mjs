@@ -52,5 +52,20 @@ const rows = tasks.map(t=>{
   return row;
 });
 const {aOnly,bOnly,cases}=score.summary;
+function pairedCounts(group) {
+  const counts={cases:group.length,A:0,B:0,bothPassed:0,aOnly:0,bOnly:0,neither:0};
+  for (const r of group) {
+    const a=r.A.outcome==='passed', b=r.B.outcome==='passed';
+    counts.A+=Number(a); counts.B+=Number(b);
+    counts[a?(b?'bothPassed':'aOnly'):(b?'bOnly':'neither')]++;
+  }
+  return counts;
+}
+assert.deepEqual(pairedCounts(rows),score.summary);
+const amendedIds=score.rows.filter(r=>r.originalReference).map(r=>r.caseId);
+const unchanged=pairedCounts(rows.filter(r=>!amendedIds.includes(r.id)));
+const byDocumentGrade=Object.fromEntries(['direct','related','unrelated'].map(g=>[g,pairedCounts(rows.filter(r=>r.documents===g))]));
 console.log(JSON.stringify({rows,paired:score.summary,differencePercentagePoints:100*(bOnly-aOnly)/cases,
-  exactTwoSidedP:pairedP(aOnly,bOnly)},null,2));
+  exactTwoSidedP:pairedP(aOnly,bOnly),byDocumentGrade,
+  ...(amendedIds.length?{sensitivityExcludingAmendedReference:{excluded:amendedIds,counts:unchanged,
+    exactTwoSidedP:pairedP(unchanged.aOnly,unchanged.bOnly)}}:{})},null,2));

@@ -36,6 +36,50 @@ function parsePrivate(blob,key,expected) {
     throw new Error('Hidden controls failed authentication, digest or JSON validation.');
   }
 }
+function exactFields(value,names) {
+  return value && typeof value==='object' && !Array.isArray(value) &&
+    Object.keys(value).length===names.length && names.every(name=>Object.hasOwn(value,name));
+}
+// Only reference source is replaceable. All original hidden inputs and expected
+// outputs still come from the authenticated controls bound to the candidate lock.
+export function validateReferenceAmendment(manifestBytes,sealed,key,bindings,originalControls) {
+  const manifest=JSON.parse(manifestBytes);
+  requireThat(exactFields(manifest,['originalControlsSha256','amendmentClearSha256','amendmentEncryptedSha256',
+    'candidatesSha256','lockSha256','replacedIds']),'Unexpected reference amendment manifest schema');
+  for (const name of ['originalControlsSha256','candidatesSha256','lockSha256']) {
+    requireThat(manifest[name]===bindings[name],'Reference amendment binding mismatch: '+name);
+  }
+  checkedDigest(sealed,manifest.amendmentEncryptedSha256,'Sealed reference amendment');
+  const content=parsePrivate(sealed,key,manifest.amendmentClearSha256);
+  requireThat(exactFields(content,['referenceReplacements']) && Array.isArray(content.referenceReplacements),
+    'Private amendment may only replace reference sources');
+  const ids=manifest.replacedIds, originals=new Map(originalControls.map(c=>[c.id,c.reference]));
+  requireThat(Array.isArray(ids) && ids.length>0 && new Set(ids).size===ids.length &&
+    ids.every(id=>originals.has(id)) && ids.length===content.referenceReplacements.length,'Invalid reference amendment IDs');
+  const replacements=new Map();
+  for (const row of content.referenceReplacements) {
+    requireThat(exactFields(row,['id','reference']) && ids.includes(row.id) && !replacements.has(row.id) &&
+      typeof row.reference==='string' && row.reference.trim() && row.reference!==originals.get(row.id),
+      'Amendment entries must contain only a known ID and a changed reference');
+    replacements.set(row.id,row.reference);
+  }
+  return {replacements,sha256:hash(manifestBytes)};
+}
+async function optionalFile(file,name) {
+  try { return await file(name); }
+  catch (error) { if (error.code==='ENOENT') return null; throw error; }
+}
+export function verifyReferenceFailureSet(rows,replacements) {
+  const failures=rows.filter(row=>!row.reference.passed).map(row=>row.caseId);
+  requireThat(failures.length===replacements.size && failures.every(id=>replacements.has(id)),
+    'Original reference failures differ from amendment IDs: '+(failures.join(', ') || '(none)'));
+}
+function reportReferenceFailure(caseId,label,reference) {
+  if (reference.passed) return;
+  const testStatuses={};
+  for (const test of reference.tests) testStatuses[test.status]=(testStatuses[test.status]??0)+1;
+  console.log('Reference check '+JSON.stringify({caseId,label,status:reference.status,compileStatus:reference.compileStatus,testStatuses}));
+}
 function testsFor(control) {
   const checks = control.checks;
   requireThat(Array.isArray(checks) && checks.length >= 4 && checks.length <= 8,'Hidden check count out of range');
@@ -97,6 +141,13 @@ async function main() {
     requireThat(originals.size===freeze.cases,'Incomplete frozen diagnoses');
   }
   const controls = parsePrivate(sealed,key,freeze.controlsSha256);
+  let amendment=null;
+  if (typeApi) {
+    const [manifest,encrypted]=await Promise.all(['controls-amendment.json','controls-amendment.enc.json'].map(name=>optionalFile(file,name)));
+    requireThat(Boolean(manifest)===Boolean(encrypted),'Incomplete reference amendment');
+    if (manifest) amendment=validateReferenceAmendment(manifest,encrypted,key,{
+      originalControlsSha256:freeze.controlsSha256,candidatesSha256:hash(packBytes),lockSha256:hash(lockBytes)},controls);
+  }
   const hmacKey = createHmac('sha256',key).update(study.hmacContext).digest();
   key.fill(0);
   const tasks = JSON.parse(tasksBytes);
@@ -182,8 +233,20 @@ async function main() {
     if (typeApi) requireThat(originals.get(task.id)?.source===originalSource,'Original source does not match frozen program');
     const original = await execute(task.id,'original',originalSource,[]);
     const reference = await evaluate(task.id,'reference',control.reference,tests);
-    requireThat(reference.passed,'Reference failed hidden checks for '+task.id);
+    if (typeApi) reportReferenceFailure(task.id,'original-reference',reference);
+    if (!amendment) requireThat(reference.passed,'Reference failed hidden checks for '+task.id);
     rows.push({caseId:task.id,original,reference});
+  }
+  if (amendment) {
+    verifyReferenceFailureSet(rows,amendment.replacements);
+    for (const row of rows) {
+      if (!amendment.replacements.has(row.caseId)) continue;
+      row.originalReference=row.reference;
+      const tests=testsFor(byId.get(row.caseId));
+      row.reference=await evaluate(row.caseId,'amended-reference',amendment.replacements.get(row.caseId),tests);
+      reportReferenceFailure(row.caseId,'amended-reference',row.reference);
+      requireThat(row.reference.passed,'Amended reference failed hidden checks for '+row.caseId);
+    }
   }
   const summary = {cases:tasks.length,A:0,B:0,bothPassed:0,aOnly:0,bOnly:0,neither:0};
   for (const r of rows) {
@@ -201,7 +264,8 @@ async function main() {
   }
   const result = {schemaVersion:1,commit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,
     attempt:process.env.GITHUB_RUN_ATTEMPT,image,sdk:'1.0.5',startedAt,finishedAt:new Date().toISOString(),
-    freezeSha256:hash(freezeBytes),lockSha256:hash(lockBytes),candidatesSha256:hash(packBytes),summary,rows};
+    freezeSha256:hash(freezeBytes),lockSha256:hash(lockBytes),candidatesSha256:hash(packBytes),
+    ...(amendment ? {amendmentSha256:amendment.sha256} : {}),summary,rows};
   await mkdir(study.scoreFolder,{recursive:true});
   await writeFile(join(study.scoreFolder,'score.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(summary));

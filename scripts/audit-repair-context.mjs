@@ -38,22 +38,46 @@ const sameIds = (rows,field) => rows.length===ids.length && rows.every((r,i)=>r[
 check(new Set(ids).size===ids.length && ids.length===freeze.cases && sameIds(inputs,'caseId') && sameIds(score.rows,'caseId'),'Task coverage or order mismatch');
 const rawKey = Buffer.from((await readFile(join(study.privateDir,'key.b64'),'utf8')).trim(),'base64');
 const proofKey = createHmac('sha256',rawKey).update(study.hmacContext).digest();
-let controls;
-try {
-  check(rawKey.length===32,'Invalid key');
-  const {iv,tag,ciphertext} = JSON.parse(sealed);
+let controls, replacedIds = [];
+function decryptVerified(blob, digest) {
+  const {iv,tag,ciphertext} = JSON.parse(blob);
   const decrypt = createDecipheriv('aes-256-gcm',rawKey,Buffer.from(iv,'base64'));
   decrypt.setAuthTag(Buffer.from(tag,'base64'));
   const clear = Buffer.concat([decrypt.update(Buffer.from(ciphertext,'base64')),decrypt.final()]);
-  check(hash(clear)===freeze.controlsSha256,'Control digest mismatch');
-  controls = JSON.parse(clear);
-  clear.fill(0);
+  try {
+    check(hash(clear)===digest,'Encrypted payload digest mismatch');
+    return JSON.parse(clear);
+  } finally {clear.fill(0);}
+}
+try {
+  check(rawKey.length===32,'Invalid key');
+  controls = decryptVerified(sealed,freeze.controlsSha256);
+  if (score.amendmentSha256) {
+    check(study.id==='type-api-repair','Unexpected amendment');
+    const [raw, encrypted] = await Promise.all(['controls-amendment.json','controls-amendment.enc.json'].map(read));
+    const committed = execFileSync('git',['show',score.commit+':'+folder+'/controls-amendment.json']);
+    check(hash(raw)===score.amendmentSha256 && committed.equals(raw),'Amendment identity mismatch');
+    const m=JSON.parse(raw);
+    check(hash(encrypted)===m.amendmentEncryptedSha256 && m.originalControlsSha256===freeze.controlsSha256
+      && m.lockSha256===score.lockSha256 && m.candidatesSha256===score.candidatesSha256,'Amendment binding mismatch');
+    const payload=decryptVerified(encrypted,m.amendmentClearSha256);
+    check(Object.keys(payload).join() === 'referenceReplacements','Unexpected amendment content');
+    replacedIds=payload.referenceReplacements.map(r=>r.id);
+    check(replacedIds.length>0 && new Set(replacedIds).size===replacedIds.length
+      && JSON.stringify(replacedIds)===JSON.stringify(m.replacedIds),'Invalid replacement list');
+    for (const r of payload.referenceReplacements) {
+      const original=controls.find(c=>c.id===r.id);
+      check(original && typeof r.reference==='string' && r.reference.trim() && r.reference!==original.reference
+        && Object.keys(r).sort().join() === 'id,reference','Invalid reference replacement');
+    }
+  }
 } catch { throw new Error('Private controls failed decryption, integrity or format check'); }
 finally {rawKey.fill(0);}
 check(sameIds(controls,'id'),'Private task coverage mismatch');
 
 const total = {cases:ids.length,A:0,B:0,bothPassed:0,aOnly:0,bOnly:0,neither:0};
-const metrics = Object.fromEntries(['reference','A','B'].map(arm=>[arm,{compiled:0,passed:0,wrongOutput:0,abnormal:0,notRun:0,matchingOutputOnAbnormal:0}]));
+const arms=['reference','A','B'];
+const metrics = Object.fromEntries((replacedIds.length?[...arms,'originalReference']:arms).map(arm=>[arm,{compiled:0,passed:0,wrongOutput:0,abnormal:0,notRun:0,matchingOutputOnAbnormal:0}]));
 const tokens = Object.fromEntries(['A','B'].map(arm=>[arm,{prompt:0,completion:0,costMicros:0}]));
 let sameSource = 0, reservedMaximum = 0;
 const pairs = new Map();
@@ -90,9 +114,11 @@ for (const [i,row] of score.rows.entries()) {
   const a = pairs.get(id+'/A'), b = pairs.get(id+'/B');
   if (a.status==='generated' && b.status==='generated' && a.code===b.code) sameSource++;
   const passes = {};
-  for (const arm of ['reference','A','B']) {
+  const amended=replacedIds.includes(id);
+  check(Boolean(row.originalReference)===amended,'Missing or unexpected previous reference run: '+id);
+  for (const arm of (amended?[...arms,'originalReference']:arms)) {
     const r = row[arm], m = metrics[arm], label = id+'/'+arm;
-    const generated = arm==='reference'?'generated':pairs.get(label).status;
+    const generated = arm==='A'||arm==='B'?pairs.get(label).status:'generated';
     const compiled = r.compileStatus==='compile_passed';
     if (compiled) m.compiled++;
     check(compiled || ['compile_failed','not_run'].includes(r.compileStatus),'Unknown compile state: '+label);
@@ -122,7 +148,7 @@ for (const [i,row] of score.rows.entries()) {
       r.compileStatus==='compile_failed' ? 'compile_failed' : 'harness_limit';
     check((generated==='generated' || r.compileStatus==='not_run') && r.passed===passes[arm] && r.status===expectedStatus,'Candidate verdict mismatch: '+label);
   }
-  check(passes.reference,'Reference failed: '+id);
+  check(passes.reference && (!amended || !passes.originalReference),'Reference expectation failed: '+id);
   total.A+=Number(passes.A); total.B+=Number(passes.B);
   total[passes.A?(passes.B?'bothPassed':'aOnly'):(passes.B?'bOnly':'neither')]++;
 }

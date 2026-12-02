@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {createCipheriv,randomBytes} from 'node:crypto';
 import {mkdtemp,mkdir,writeFile,readFile,unlink,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {prepare,generate} from '../scripts/generate-repair-context.mjs';
 import {SYSTEM,SETTINGS,sha} from '../scripts/pilot-common.mjs';
 import {pairedRepairStudy} from '../scripts/paired-repair-study.mjs';
-import {matchesFrozenErrors} from '../scripts/score-repair-context.mjs';
+import {matchesFrozenErrors,validateReferenceAmendment,verifyReferenceFailureSet} from '../scripts/score-repair-context.mjs';
 
 async function setup(t,count=8,study=pairedRepairStudy()) {
   const folder=await mkdtemp(join(tmpdir(),'doctor-generator-'));
@@ -46,6 +47,43 @@ test('type/API originals must reproduce every frozen error message and its multi
   assert.equal(matchesFrozenErrors([a,b],expected),false);
   assert.equal(matchesFrozenErrors([a,b,{...b,message:'a different mismatch'}],expected),false);
   assert.equal(matchesFrozenErrors([],[]),false);
+});
+test('a reference amendment binds the original controls and locked candidate bytes and can only change reference source',()=>{
+  const key=randomBytes(32);
+  const controls=[{id:'sample',reference:'old reference',checks:[{a:4,b:2,expected:6}]}];
+  const bindings={originalControlsSha256:sha(JSON.stringify(controls)),candidatesSha256:sha('candidate pack'),lockSha256:sha('lock')};
+  const row={id:'sample',reference:'new reference'};
+  function load(content={referenceReplacements:[row]},manifestChanges={}) {
+    const clear=Buffer.from(JSON.stringify(content)), iv=randomBytes(12);
+    const cipher=createCipheriv('aes-256-gcm',key,iv);
+    const encrypted=Buffer.concat([cipher.update(clear),cipher.final()]);
+    const sealed=Buffer.from(JSON.stringify({iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),ciphertext:encrypted.toString('base64')}));
+    const manifest=Buffer.from(JSON.stringify({...bindings,amendmentClearSha256:sha(clear.toString('utf8')),amendmentEncryptedSha256:sha(sealed.toString('utf8')),
+      replacedIds:['sample'],...manifestChanges}));
+    const amendment=validateReferenceAmendment(manifest,sealed,key,bindings,controls);
+    assert.equal(amendment.sha256,sha(manifest.toString('utf8')));
+    return amendment;
+  }
+  assert.deepEqual([...load().replacements],[['sample','new reference']]);
+  for (const field of Object.keys(bindings)) assert.throws(()=>load(undefined,{[field]:sha('changed')}),/binding mismatch/);
+  for (const field of ['amendmentClearSha256','amendmentEncryptedSha256']) assert.throws(()=>load(undefined,{[field]:sha('changed')}));
+  for (const field of ['checks','expected','source','requirement','inputs','schedule','tasks']) {
+    assert.throws(()=>load(undefined,{[field]:[]}),/manifest schema/);
+    assert.throws(()=>load({referenceReplacements:[row],[field]:[]}),/only replace reference sources/);
+    assert.throws(()=>load({referenceReplacements:[{...row,[field]:[]}]}),/only a known ID/);
+  }
+  for (const replacedIds of [[],['unknown'],['sample','sample']]) assert.throws(()=>load(undefined,{replacedIds}));
+  assert.throws(()=>load({referenceReplacements:[{...row,id:'unknown'}]}));
+  assert.throws(()=>load({referenceReplacements:[{...row,reference:'old reference'}]}));
+  assert.deepEqual(controls[0].checks,[{a:4,b:2,expected:6}]);
+});
+test('only the complete set of independently failed original references can receive amendments',()=>{
+  const rows=['a','b','c'].map(caseId=>({caseId,reference:{passed:caseId==='b'}}));
+  const changes=ids=>new Map(ids.map(id=>[id,'replacement']));
+  assert.doesNotThrow(()=>verifyReferenceFailureSet(rows,changes(['c','a'])));
+  for (const ids of [[],['a'],['a','b'],['a','b','c']]) {
+    assert.throws(()=>verifyReferenceFailureSet(rows,changes(ids)),/reference failures differ/);
+  }
 });
 test('frozen inputs and budget bound are checked before billing; completed rows do not repeat on recovery',async t=>{
   const config=await setup(t);

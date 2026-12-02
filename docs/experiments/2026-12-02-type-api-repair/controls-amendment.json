@@ -1,0 +1,10 @@
+{
+  "originalControlsSha256": "7ec54fd5bdbccb31605676ccd503944162ff0d6f151951db7689668bdd473815",
+  "amendmentClearSha256": "fee788430f207c369ad6ddcb8dfa5add7bff7a85c7c21ac752b54fbe5ccb5e10",
+  "amendmentEncryptedSha256": "eca7d6935e4d3bb78ae59c147ed2ec2a61bb54013a448b153010d39b4ad83a4c",
+  "candidatesSha256": "3263f9bcdc5224b54ccf96536f0977984ff7c93c977ed281a6c1a939b31a9cee",
+  "lockSha256": "264cad784e3f03522b8877e1dba0dd0b689a0606f68759d01b7c773e5be8ec7d",
+  "replacedIds": [
+    "cut-delivery"
+  ]
+}

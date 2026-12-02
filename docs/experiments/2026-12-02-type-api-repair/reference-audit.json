@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "sdk": "Cangjie Compiler: 1.0.5 (cjnative)\nTarget: x86_64-w64-mingw32",
+  "runAtUtc": "2026-12-02T08:41:53.363318+00:00",
+  "method": "Compiled only developer-authored Cangjie references. Compared integer outputs over every valid input against an independent Python implementation of each published requirement. No model candidates read or executed.",
+  "auditScriptSha256": "61512a31a3be16310ddf7ab756655689fbec63b95174d11eb0bae9f0099014e3",
+  "correctedReferenceSha256": "3b081a0b364ba2404bf9411bd44885fe1141d321f8d4103b67353f6cffc25948",
+  "totalCombinations": 75737,
+  "totalFrozenExpectations": 92,
+  "totalFrozenExpectationMismatches": 0,
+  "cases": [
+    {
+      "caseId": "hinge-ledger",
+      "validCombinations": 95,
+      "originalMatched": 95,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 7,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "partial-stamp",
+      "validCombinations": 12,
+      "originalMatched": 12,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 7,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "glyph-location",
+      "validCombinations": 20,
+      "originalMatched": 20,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "half-period",
+      "validCombinations": 729,
+      "originalMatched": 729,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "two-stage-voucher",
+      "validCombinations": 6561,
+      "originalMatched": 6561,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "edition-trail",
+      "validCombinations": 256,
+      "originalMatched": 256,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "shared-codes",
+      "validCombinations": 1681,
+      "originalMatched": 1681,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "redacted-strip",
+      "validCombinations": 20,
+      "originalMatched": 20,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 7,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "cut-delivery",
+      "validCombinations": 306,
+      "originalMatched": 255,
+      "originalMismatched": 51,
+      "correctedMatched": 306,
+      "correctedMismatched": 0,
+      "frozenExpectationsChecked": 7,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "alternating-bin",
+      "validCombinations": 80,
+      "originalMatched": 80,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "two-byte-report",
+      "validCombinations": 65536,
+      "originalMatched": 65536,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    },
+    {
+      "caseId": "outer-slips",
+      "validCombinations": 441,
+      "originalMatched": 441,
+      "originalMismatched": 0,
+      "frozenExpectationsChecked": 8,
+      "frozenExpectationMismatches": 0
+    }
+  ]
+}

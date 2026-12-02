@@ -687,3 +687,7 @@
 ## 第一百二十九轮　登记真实调用和候选锁
 
 材料冻结提交 c423e3972e214ed557fd9b8fd6987790d163a0ef 于北京时间 2026-12-02 16:28:07 提交，两平台 main 经远程查询一致。[冻结提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46841602681) 已触发。本节所在提交归档 24 份候选，然后将同一批候选交给 Linux 独立评分。
+
+## 第一百三十轮　记录参考验收失败并提交独立勘误
+
+候选锁 b7cb8e85309a9a0716acae6a764d0812328717ed 于北京时间 2026-12-02 16:32:38 提交，GitCode 与 GitHub main 均已核对。[候选提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46842306334) 成功。[首次隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46842391396) 因链表题参考验收失败而中止。本节所在提交新增一份参考源码勘误和复算记录，沿用原有候选与评分输入。
