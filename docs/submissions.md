@@ -671,3 +671,7 @@
 ## 第一百二十五轮　锁定候选并交付隔离评分入口
 
 冻结提交 7f0bf0e34106dc1c759053ad594400f1ac4ed32e 于北京时间 2026-12-02 15:07:51 提交，GitCode 与 GitHub 引用一致，[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46830216546) 成功。候选锁在首次隔离评分之前生成。
+
+## 第一百二十六轮　归档主实验并提交独立的全域核验入口
+
+候选锁提交 b5d21ec778738abf6cc0f59c846d108b3a55ac88 于北京时间 2026-12-02 15:12:17 提交，GitCode 与 GitHub main 均已核对。[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46830857470) 和[手动隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46830976378) 成功。主评分平台归档摘要及复算说明见本轮报告。

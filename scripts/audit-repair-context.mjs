@@ -1,0 +1,130 @@
+// Offline audit. Read only frozen files, the downloaded score, the local key
+// and local Git objects. Never execute a submitted program or print a hidden test.
+import {createHash,createHmac,createDecipheriv} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+
+const folder = 'docs/experiments/2026-12-02-repair-context';
+const [scorePath = join(folder,'score.json'),expectedScoreHash,...extra] = process.argv.slice(2);
+const check = (ok,msg) => { if (!ok) throw new Error(msg); };
+const hash = value => createHash('sha256').update(value).digest('hex');
+const hex = /^[a-f0-9]{64}$/;
+const money = n => Math.round(n*1_000_000);
+const read = name => readFile(join(folder,name));
+check(!extra.length && (!expectedScoreHash || hex.test(expectedScoreHash)),'Usage: node scripts/audit-repair-context.mjs [score.json] [score SHA-256]');
+const [scoreBytes,lockBytes,freezeBytes,packBytes,sealed] = await Promise.all([
+  readFile(scorePath),read('lock.json'),read('freeze.json'),read('candidates.json'),read('controls.enc.json')]);
+const scoreHash = hash(scoreBytes);
+if (expectedScoreHash) check(scoreHash===expectedScoreHash,'Downloaded score digest mismatch');
+const score = JSON.parse(scoreBytes), lock = JSON.parse(lockBytes), freeze = JSON.parse(freezeBytes), pack = JSON.parse(packBytes);
+check(score.schemaVersion===1 && score.sdk===freeze.sdk && /^sha256:[a-f0-9]{64}$/.test(score.image),'Invalid score metadata');
+check(/^[0-9a-f]{40}$/.test(score.commit) && /^[0-9a-f]{40}$/.test(lock.freezeCommit),'Invalid Git identity');
+check(score.lockSha256===hash(lockBytes) && score.candidatesSha256===hash(packBytes) && score.freezeSha256===hash(freezeBytes),'Score bindings changed');
+check(lock.freezeSha256===score.freezeSha256 && pack.freezeSha256===score.freezeSha256 && lock.candidatesSha256===score.candidatesSha256,'Freeze or candidate binding changed');
+for (const [commit,name,digest] of [[score.commit,'lock.json',score.lockSha256],[lock.freezeCommit,'freeze.json',score.freezeSha256]]) {
+  const bytes = execFileSync('git',['show',commit+':'+folder+'/'+name],{stdio:['ignore','pipe','pipe']});
+  check(hash(bytes)===digest,'Receipt does not match its local Git object');
+}
+const taskBytes = await read('tasks.json'), inputBytes = await read('inputs.json');
+check(hash(taskBytes)===freeze.tasksSha256 && hash(inputBytes)===freeze.inputsSha256 && hash(sealed)===freeze.encryptedSha256,'Task, prompt or envelope changed');
+check(hash(await read('protocol.md'))===freeze.protocolSha256 && hash(await read('materials.json.gz'))===freeze.materialsSha256,'Protocol or compilation receipts changed');
+const tasks = JSON.parse(taskBytes), inputs = JSON.parse(inputBytes);
+const ids = tasks.map(t=>t.id);
+const sameIds = (rows,field) => rows.length===ids.length && rows.every((r,i)=>r[field]===ids[i]);
+check(new Set(ids).size===ids.length && ids.length===freeze.cases && sameIds(inputs,'caseId') && sameIds(score.rows,'caseId'),'Task coverage or order mismatch');
+const rawKey = Buffer.from((await readFile('tmp/repair-context-private/key.b64','utf8')).trim(),'base64');
+const proofKey = createHmac('sha256',rawKey).update('doctor-repair-context/output-evidence/v1').digest();
+let controls;
+try {
+  check(rawKey.length===32,'Invalid key');
+  const {iv,tag,ciphertext} = JSON.parse(sealed);
+  const decrypt = createDecipheriv('aes-256-gcm',rawKey,Buffer.from(iv,'base64'));
+  decrypt.setAuthTag(Buffer.from(tag,'base64'));
+  const clear = Buffer.concat([decrypt.update(Buffer.from(ciphertext,'base64')),decrypt.final()]);
+  check(hash(clear)===freeze.controlsSha256,'Control digest mismatch');
+  controls = JSON.parse(clear);
+  clear.fill(0);
+} catch { throw new Error('Private controls failed decryption, integrity or format check'); }
+finally {rawKey.fill(0);}
+check(sameIds(controls,'id'),'Private task coverage mismatch');
+
+const total = {cases:ids.length,A:0,B:0,bothPassed:0,aOnly:0,bOnly:0,neither:0};
+const metrics = Object.fromEntries(['reference','A','B'].map(arm=>[arm,{compiled:0,passed:0,wrongOutput:0,abnormal:0,notRun:0,matchingOutputOnAbnormal:0}]));
+const tokens = Object.fromEntries(['A','B'].map(arm=>[arm,{prompt:0,completion:0,costMicros:0}]));
+let sameSource = 0, reservedMaximum = 0;
+const pairs = new Map();
+check(freeze.calls===ids.length*2 && freeze.schedule.length===freeze.calls && pack.results.length===freeze.calls && lock.attempts===freeze.calls,'Incomplete candidate pack');
+for (const [i,r] of pack.results.entries()) {
+  const planned = freeze.schedule[i], idx = ids.indexOf(r.caseId);
+  const label = r.caseId+'/'+r.arm;
+  check(idx>=0 && ['A','B'].includes(r.arm) && !pairs.has(label) && planned.caseId===r.caseId && planned.arm===r.arm,'Candidate identity mismatch');
+  const request = JSON.stringify({...freeze.settings,messages:[{role:'system',content:freeze.systemPrompt},{role:'user',content:inputs[idx][r.arm]}]});
+  check(hash(request)===r.requestSha256,'Prompt checksum mismatch: '+label);
+  const reserve = (Buffer.byteLength(request)+1024)*2 + freeze.settings.max_tokens*8;
+  reservedMaximum += reserve;
+  check(money(r.reservationCNY)===(r.status==='budget_stopped'?0:reserve),'Reservation mismatch: '+label);
+  let billed = money(r.reservationCNY);
+  if (r.usage && Number.isSafeInteger(r.usage.prompt_tokens) && Number.isSafeInteger(r.usage.completion_tokens)) {
+    const {prompt_tokens:p,completion_tokens:c} = r.usage;
+    check(p>=0 && c>=0 && p+c===r.usage.total_tokens,'Invalid token counts: '+label);
+    tokens[r.arm].prompt+=p; tokens[r.arm].completion+=c; billed=p*2+c*8;
+  }
+  check(r.costCNY>=0 && money(r.costCNY)===billed,'Cost mismatch: '+label);
+  tokens[r.arm].costMicros+=billed;
+  if (r.status==='generated') {
+    check(typeof r.code==='string' && hash(r.code)===r.codeSha256 && JSON.parse(r.answer).code===r.code && r.model===freeze.settings.model && r.finishReason==='stop','Candidate changed: '+label);
+  } else check(['service_failed','invalid','budget_stopped'].includes(r.status) && r.code===null,'Unexpected candidate state: '+label);
+  pairs.set(label,r);
+}
+const billed = tokens.A.costMicros+tokens.B.costMicros;
+check(money(pack.maximumReservedCNY)===reservedMaximum && money(pack.capCNY)===money(freeze.capCNY) && reservedMaximum<=money(freeze.capCNY)
+  && money(pack.estimatedOrReservedCNY)===billed && billed+money(pack.priorEstimatedCNY)===money(pack.cumulativeEstimatedOrReservedCNY),'Budget ledger mismatch');
+for (const [i,row] of score.rows.entries()) {
+  const id = row.caseId, checks = controls[i].checks;
+  check(checks.length>=4 && checks.length<=8 && checks.every(t=>[t.a,t.b,t.expected].every(Number.isSafeInteger)) && new Set(checks.map(t=>JSON.stringify([t.a,t.b]))).size===checks.length,'Malformed hidden cases');
+  check(row.original?.status==='compile_failed' && row.original.compileStatus==='compile_failed' && row.original.passed===false && row.original.tests.length===0,'Original failed to reproduce: '+id);
+  const a = pairs.get(id+'/A'), b = pairs.get(id+'/B');
+  if (a.status==='generated' && b.status==='generated' && a.code===b.code) sameSource++;
+  const passes = {};
+  for (const arm of ['reference','A','B']) {
+    const r = row[arm], m = metrics[arm], label = id+'/'+arm;
+    const generated = arm==='reference'?'generated':pairs.get(label).status;
+    const compiled = r.compileStatus==='compile_passed';
+    if (compiled) m.compiled++;
+    check(compiled || ['compile_failed','not_run'].includes(r.compileStatus),'Unknown compile state: '+label);
+    check(r.tests.length===checks.length,'Incomplete tests: '+label);
+    let passed = 0;
+    for (const [j,t] of r.tests.entries()) {
+      check(t.id==='check-'+(j+1),'Test order changed: '+label);
+      const expectedHmac = createHmac('sha256',proofKey).update(id+'\n'+t.id+'\n'+String(checks[j].expected)+'\n').digest('hex');
+      if (t.status==='not_run') {
+        check(!compiled && t.passed===null && t.stdoutHmacSha256===null,'Invalid unexecuted verdict: '+label);
+        m.notRun++;
+        continue;
+      }
+      check(compiled && hex.test(t.stdoutHmacSha256),'Missing execution evidence: '+label);
+      const sameOutput = expectedHmac===t.stdoutHmacSha256;
+      if (['runtime_error','timeout','oom','output_limit'].includes(t.status)) {
+        check(t.passed===false,'Invalid abnormal exit: '+label);
+        m.abnormal++;
+        if (sameOutput) m.matchingOutputOnAbnormal++;
+      } else {
+        check(t.status===(sameOutput?'passed':'failed') && t.passed===sameOutput,'HMAC and normal-exit verdict disagree: '+label);
+        if (sameOutput) { passed++; m.passed++; } else m.wrongOutput++;
+      }
+    }
+    passes[arm] = compiled && passed===checks.length;
+    const expectedStatus = generated!=='generated' ? generated : compiled ? (passes[arm]?'passed':'test_failed') :
+      r.compileStatus==='compile_failed' ? 'compile_failed' : 'harness_limit';
+    check((generated==='generated' || r.compileStatus==='not_run') && r.passed===passes[arm] && r.status===expectedStatus,'Candidate verdict mismatch: '+label);
+  }
+  check(passes.reference,'Reference failed: '+id);
+  total.A+=Number(passes.A); total.B+=Number(passes.B);
+  total[passes.A?(passes.B?'bothPassed':'aOnly'):(passes.B?'bOnly':'neither')]++;
+}
+proofKey.fill(0);
+check(Object.keys(total).every(k=>score.summary[k]===total[k]),'Aggregate score mismatch');
+console.log(JSON.stringify({runId:score.runId,commit:score.commit,scoreSha256:scoreHash,paired:total,metrics,
+  identicalCandidatePrograms:sameSource,tokens,estimatedOrReservedCNY:billed/1e6,roundCapCNY:freeze.capCNY,
+  cumulativeEstimatedOrReservedCNY:pack.cumulativeEstimatedOrReservedCNY},null,2));
