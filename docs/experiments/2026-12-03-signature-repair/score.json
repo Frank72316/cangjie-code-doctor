@@ -1,0 +1,2949 @@
+{
+  "schemaVersion": 1,
+  "commit": "a03a89a0f4a20a5cfa2053a881db1eedc68ea610",
+  "runId": "47026219213",
+  "attempt": "1",
+  "image": "sha256:91bcddc583431078dd1d9c52282cad0de6745447fee77ed7bda6b9b91a2a3737",
+  "sdk": "1.0.5",
+  "startedAt": "2026-12-03T03:16:37.557Z",
+  "finishedAt": "2026-12-03T03:21:40.114Z",
+  "freezeSha256": "d4c9732ee76bdd3ed0309431538254cbb337e079d034d45129b259db25605ec8",
+  "lockSha256": "9433811974cac68eff36ea5f00e19231ea6f6bcf6917e9ba835bf84b6834b1fa",
+  "candidatesSha256": "e9372a75e62f2649ad1bc57d048b5145f4f770c4963d251590f48f664b72faa4",
+  "summary": {
+    "cases": 12,
+    "A": 9,
+    "B": 10,
+    "C": 12,
+    "bothPassed": 8,
+    "aOnly": 1,
+    "bOnly": 2,
+    "neither": 1
+  },
+  "rows": [
+    {
+      "caseId": "curtain-swatches",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "d1a7d0da539b14a5cff469061057f130",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "4de1be690356beaa7bd43239ec1326fb",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "820996c2d6e3f156b0137b4bf4b1374f42390c00f29b44e754d2f258b026d4f6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f48aed576c3d255c2076133ff643ee335b8b5178b5419eaec75dd084057d145f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dd74d92365e38152bf8b6d7d43916ebbd8168ec9d9fe786fb3406276a3fb4a6f"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79c47ff10f8593e01d2af1819e3a4f6da0e65ff958a768e81ad7429de2778dd6"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f822b3942ac69568850908ba8bce06adec9688d5d48316e7fb144d4c8533ede0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "51a3ae1c6549b87780815fd9ba78a57471c6acfe4f89a41b54e20adedf42388a"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "81966f8fc26baf0cc3cb4b7954b994fd31087f9edfc09617366328f136bf7789"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f9d272013004e06f78028f63685e03e12ff8b2cedbd45f90740a004454652b2d"
+          }
+        ],
+        "standaloneReportId": "73c687befecc41a19444dee5bc7b389a"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "ca6cb20c687712a8a647db9822c734a0",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "820996c2d6e3f156b0137b4bf4b1374f42390c00f29b44e754d2f258b026d4f6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f48aed576c3d255c2076133ff643ee335b8b5178b5419eaec75dd084057d145f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dd74d92365e38152bf8b6d7d43916ebbd8168ec9d9fe786fb3406276a3fb4a6f"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79c47ff10f8593e01d2af1819e3a4f6da0e65ff958a768e81ad7429de2778dd6"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f822b3942ac69568850908ba8bce06adec9688d5d48316e7fb144d4c8533ede0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "51a3ae1c6549b87780815fd9ba78a57471c6acfe4f89a41b54e20adedf42388a"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "81966f8fc26baf0cc3cb4b7954b994fd31087f9edfc09617366328f136bf7789"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f9d272013004e06f78028f63685e03e12ff8b2cedbd45f90740a004454652b2d"
+          }
+        ],
+        "standaloneReportId": "6898874c2c83223b8c14c3c8513d9825"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "111ee2a81f4696fb21d6d400e52d17e4",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "820996c2d6e3f156b0137b4bf4b1374f42390c00f29b44e754d2f258b026d4f6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f48aed576c3d255c2076133ff643ee335b8b5178b5419eaec75dd084057d145f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dd74d92365e38152bf8b6d7d43916ebbd8168ec9d9fe786fb3406276a3fb4a6f"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79c47ff10f8593e01d2af1819e3a4f6da0e65ff958a768e81ad7429de2778dd6"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f822b3942ac69568850908ba8bce06adec9688d5d48316e7fb144d4c8533ede0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "51a3ae1c6549b87780815fd9ba78a57471c6acfe4f89a41b54e20adedf42388a"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "81966f8fc26baf0cc3cb4b7954b994fd31087f9edfc09617366328f136bf7789"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f9d272013004e06f78028f63685e03e12ff8b2cedbd45f90740a004454652b2d"
+          }
+        ],
+        "standaloneReportId": "c3a08d1c9d7528265ffd2cce6d527b27"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "61130ed613e8bab6b7786d0b839297cc",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "820996c2d6e3f156b0137b4bf4b1374f42390c00f29b44e754d2f258b026d4f6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f48aed576c3d255c2076133ff643ee335b8b5178b5419eaec75dd084057d145f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dd74d92365e38152bf8b6d7d43916ebbd8168ec9d9fe786fb3406276a3fb4a6f"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79c47ff10f8593e01d2af1819e3a4f6da0e65ff958a768e81ad7429de2778dd6"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f822b3942ac69568850908ba8bce06adec9688d5d48316e7fb144d4c8533ede0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "51a3ae1c6549b87780815fd9ba78a57471c6acfe4f89a41b54e20adedf42388a"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "81966f8fc26baf0cc3cb4b7954b994fd31087f9edfc09617366328f136bf7789"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f9d272013004e06f78028f63685e03e12ff8b2cedbd45f90740a004454652b2d"
+          }
+        ],
+        "standaloneReportId": "c5b7d46229a250f85b8828860b4ee3bd"
+      }
+    },
+    {
+      "caseId": "ribbon-pass",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "d3f9e9b5e530c4ea2e04e2ae7fd1523b",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "8ef920e94e654cb5f01329b25e9ba09c",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "fd18d9b824d2aebcaed72006c6f866841ee9d3235877096eb2ea5da77166e077"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a84f0db9f45573383e83e6d1e74f4186b030dc42139235989505cfee9b121dbc"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1df9d2a1d6640afdb941c1a410cff35c9aa841dc4a91bf580b99705f4a39b968"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "eea63583a961867da54c6217902dfb69f9a85ab5195162d74cbe635ac1451c77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6cb59c309278d0bc57e2711ec5b9aae817b0967786bea08b9e206beb37a16b92"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4d7b11611fd7624b0e475925dcc071e840ff430a0c6ad1b27b77839c35f70aef"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6e3939675450aa80b0e4e2d04c8f022da4840e4755a562ef66e4dce7ef3ddf73"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "240bc67e9facc51e88fa0743b04aa53501a4ce672e77fc6c49bf703fdf5fc060"
+          }
+        ],
+        "standaloneReportId": "542f72625bfbf4cb6ca24a51acb20c5f"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "e2897733df01109095e1ab28acec933c",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "fd18d9b824d2aebcaed72006c6f866841ee9d3235877096eb2ea5da77166e077"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a84f0db9f45573383e83e6d1e74f4186b030dc42139235989505cfee9b121dbc"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1df9d2a1d6640afdb941c1a410cff35c9aa841dc4a91bf580b99705f4a39b968"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "eea63583a961867da54c6217902dfb69f9a85ab5195162d74cbe635ac1451c77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6cb59c309278d0bc57e2711ec5b9aae817b0967786bea08b9e206beb37a16b92"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4d7b11611fd7624b0e475925dcc071e840ff430a0c6ad1b27b77839c35f70aef"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6e3939675450aa80b0e4e2d04c8f022da4840e4755a562ef66e4dce7ef3ddf73"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "240bc67e9facc51e88fa0743b04aa53501a4ce672e77fc6c49bf703fdf5fc060"
+          }
+        ],
+        "standaloneReportId": "a52a933ba7de3963dffe816aa18ec7dd"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "663e3a3534d40e0952e98dcee1c729e9",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "fd18d9b824d2aebcaed72006c6f866841ee9d3235877096eb2ea5da77166e077"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a84f0db9f45573383e83e6d1e74f4186b030dc42139235989505cfee9b121dbc"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1df9d2a1d6640afdb941c1a410cff35c9aa841dc4a91bf580b99705f4a39b968"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "eea63583a961867da54c6217902dfb69f9a85ab5195162d74cbe635ac1451c77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6cb59c309278d0bc57e2711ec5b9aae817b0967786bea08b9e206beb37a16b92"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4d7b11611fd7624b0e475925dcc071e840ff430a0c6ad1b27b77839c35f70aef"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6e3939675450aa80b0e4e2d04c8f022da4840e4755a562ef66e4dce7ef3ddf73"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "240bc67e9facc51e88fa0743b04aa53501a4ce672e77fc6c49bf703fdf5fc060"
+          }
+        ],
+        "standaloneReportId": "a72e1fd712b8856dc944371aba69b3af"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "8bce874a4468a1426ed508d6b538b33b",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "fd18d9b824d2aebcaed72006c6f866841ee9d3235877096eb2ea5da77166e077"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a84f0db9f45573383e83e6d1e74f4186b030dc42139235989505cfee9b121dbc"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1df9d2a1d6640afdb941c1a410cff35c9aa841dc4a91bf580b99705f4a39b968"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "eea63583a961867da54c6217902dfb69f9a85ab5195162d74cbe635ac1451c77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6cb59c309278d0bc57e2711ec5b9aae817b0967786bea08b9e206beb37a16b92"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4d7b11611fd7624b0e475925dcc071e840ff430a0c6ad1b27b77839c35f70aef"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6e3939675450aa80b0e4e2d04c8f022da4840e4755a562ef66e4dce7ef3ddf73"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "240bc67e9facc51e88fa0743b04aa53501a4ce672e77fc6c49bf703fdf5fc060"
+          }
+        ],
+        "standaloneReportId": "40ba6c8c1c3760c9e9c24423eec1e8fe"
+      }
+    },
+    {
+      "caseId": "late-rent-roll",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "7820228fcab0d821055d0500462a29c3",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "faaef392aabf667f66a31ea0740e1660",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "05623fd74591ad7ab97afa2765092358b40fb556c2f5c4bf3e8aced07163f8b6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "57ac9c224a67ed1b41ccddeac2f2b8cef437999f4d4225ff68e115c925eb335f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bb0f411ad82ab17589aca5294a1751a7929b240c56dca708bac09be9495146ba"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a5987e9af12bb8ad061550b3c4532cbf4b96888c19983d6fcdd342efa3c4c7c1"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4f4ef379ec26457e3849725521a907dcb268ad99c9c78c042794e3656e82027a"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ef7d3a4ecf7f3e9605082091ac653ada24ca20028f4683484ca3ce8f3f75bd52"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b4e9696629ae19ac7a8973c85238c47e0fbaad8794cbef98275cba0a5090f69b"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6751350c8bf84970fdda1e5cc7b032499b0fb17c4b050199369569882389c7ac"
+          }
+        ],
+        "standaloneReportId": "5f25da2badd4bb8b65868cf8151d3bd0"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "1762ac4155fc6eada3b36973faef083c",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "05623fd74591ad7ab97afa2765092358b40fb556c2f5c4bf3e8aced07163f8b6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "57ac9c224a67ed1b41ccddeac2f2b8cef437999f4d4225ff68e115c925eb335f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bb0f411ad82ab17589aca5294a1751a7929b240c56dca708bac09be9495146ba"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a5987e9af12bb8ad061550b3c4532cbf4b96888c19983d6fcdd342efa3c4c7c1"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4f4ef379ec26457e3849725521a907dcb268ad99c9c78c042794e3656e82027a"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ef7d3a4ecf7f3e9605082091ac653ada24ca20028f4683484ca3ce8f3f75bd52"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b4e9696629ae19ac7a8973c85238c47e0fbaad8794cbef98275cba0a5090f69b"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6751350c8bf84970fdda1e5cc7b032499b0fb17c4b050199369569882389c7ac"
+          }
+        ],
+        "standaloneReportId": "ee0a80212931a5a693585413c8f9f634"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "3211911c352a3b6211ca54d389351ce5",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "05623fd74591ad7ab97afa2765092358b40fb556c2f5c4bf3e8aced07163f8b6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "57ac9c224a67ed1b41ccddeac2f2b8cef437999f4d4225ff68e115c925eb335f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bb0f411ad82ab17589aca5294a1751a7929b240c56dca708bac09be9495146ba"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a5987e9af12bb8ad061550b3c4532cbf4b96888c19983d6fcdd342efa3c4c7c1"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4f4ef379ec26457e3849725521a907dcb268ad99c9c78c042794e3656e82027a"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ef7d3a4ecf7f3e9605082091ac653ada24ca20028f4683484ca3ce8f3f75bd52"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b4e9696629ae19ac7a8973c85238c47e0fbaad8794cbef98275cba0a5090f69b"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6751350c8bf84970fdda1e5cc7b032499b0fb17c4b050199369569882389c7ac"
+          }
+        ],
+        "standaloneReportId": "e4dc4854baeed9387427786ff55dcc08"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "618db9fc965f95c92bfb1df09cfc0222",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "05623fd74591ad7ab97afa2765092358b40fb556c2f5c4bf3e8aced07163f8b6"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "57ac9c224a67ed1b41ccddeac2f2b8cef437999f4d4225ff68e115c925eb335f"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bb0f411ad82ab17589aca5294a1751a7929b240c56dca708bac09be9495146ba"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a5987e9af12bb8ad061550b3c4532cbf4b96888c19983d6fcdd342efa3c4c7c1"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4f4ef379ec26457e3849725521a907dcb268ad99c9c78c042794e3656e82027a"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ef7d3a4ecf7f3e9605082091ac653ada24ca20028f4683484ca3ce8f3f75bd52"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b4e9696629ae19ac7a8973c85238c47e0fbaad8794cbef98275cba0a5090f69b"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6751350c8bf84970fdda1e5cc7b032499b0fb17c4b050199369569882389c7ac"
+          }
+        ],
+        "standaloneReportId": "446085547a458567a1f0a838b729e38e"
+      }
+    },
+    {
+      "caseId": "convoy-couplers",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "ca72e772773e90bc7414ace82199e3cf",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "062c51b43a1c93c276e8d4256eb56e28",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1aadad71012b464d2b8ac96094bc8010314771b90f994a54cd3dc57b17fb25ba"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3b9b125f64d8cf34caed13f4dd9e910747f462444b49ee182384ff288c51ebca"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dec0cffa78f25372f910a2dbd9cd83d9acf54d4bfa58969ef6cef6b6aaf38e7d"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "e61e37a8f135d556c5661d58b30865b167cf62c646f488775a1750e372f383cf"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dfaeb3a0e0719930f4a85bbee5c84a91942107d16aee82176b2de022195ab701"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "af7123d6032b4e25aec897552d0479b6ad62cab6a711987587797ef90abfbfbc"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dda368bbc135df82c87150b33892f94e58b6a780922057b8aab8966399c8b924"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3fb492882ec79dfe51250411bcc2bd377b8fc2272ab9aee796bfa786534faf3e"
+          }
+        ],
+        "standaloneReportId": "830e532d2159da397cfe0cbe9bf953e1"
+      },
+      "A": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Class-LinkedListNode<Int64>', found 'Int64'",
+            "line": 5,
+            "column": 35
+          },
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Class-LinkedListNode<Int64>', found 'Int64'",
+            "line": 6,
+            "column": 20
+          }
+        ],
+        "reportId": "d6eb4285436c8f26aeeabd7d7e0e343c",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-2",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-3",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-4",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-5",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-6",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-7",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-8",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          }
+        ]
+      },
+      "B": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Class-LinkedListNode<Int64>', found 'Int64'",
+            "line": 5,
+            "column": 35
+          },
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Class-LinkedListNode<Int64>', found 'Int64'",
+            "line": 6,
+            "column": 20
+          }
+        ],
+        "reportId": "63b7b3369c3bda78512f9dce385be884",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-2",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-3",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-4",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-5",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-6",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-7",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-8",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          }
+        ]
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "ca4ab2843a9e11bf9267635e1d769297",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1aadad71012b464d2b8ac96094bc8010314771b90f994a54cd3dc57b17fb25ba"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3b9b125f64d8cf34caed13f4dd9e910747f462444b49ee182384ff288c51ebca"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dec0cffa78f25372f910a2dbd9cd83d9acf54d4bfa58969ef6cef6b6aaf38e7d"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "e61e37a8f135d556c5661d58b30865b167cf62c646f488775a1750e372f383cf"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dfaeb3a0e0719930f4a85bbee5c84a91942107d16aee82176b2de022195ab701"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "af7123d6032b4e25aec897552d0479b6ad62cab6a711987587797ef90abfbfbc"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "dda368bbc135df82c87150b33892f94e58b6a780922057b8aab8966399c8b924"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3fb492882ec79dfe51250411bcc2bd377b8fc2272ab9aee796bfa786534faf3e"
+          }
+        ],
+        "standaloneReportId": "e3dd64b7f6c5267ef01936e827c80694"
+      }
+    },
+    {
+      "caseId": "badge-recall",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "cfcac18cddda01a4d449fad09d0f5238",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "b83dbbd9989239c8b7e0e2bb706d8bc6",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bcb8f698cb8f2b2c779f599ea3eaa36ff77680a2b80948b29430652d7e5c2c92"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "13b94b54fe084635c37fa16fd4e34d76aee897a7f5d0ae268c10725b56e3a283"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6968f3bf9ad805bf6a601debc7e84ec1dca6c5bdfd68d152aa9b01400054ba05"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "190cea62c26b9e1027257925f1b2b7f50ac0bd6270dd413df990113f12c41bbb"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f87e15cc21c4f2723af144c44316d6ab5ddedc946a26172fdde3b220e688dee5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a062ae8339aeb7951c28e75d172658d1e85957300a818427bc4ea28cba8f61c1"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b6d4003094cabdc94d5dd32ed33e85c3bb4c7b0b28f8bafd32d7421c3287f1c2"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7505c91e7fce50ecfc46f3302737e0b700218ce1ecb1b4324bdac359ca810e43"
+          }
+        ],
+        "standaloneReportId": "f57a97c25733eb6dd649329fb62a4d89"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "fcc09ebbf9c622d59028bcb160e57eb6",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bcb8f698cb8f2b2c779f599ea3eaa36ff77680a2b80948b29430652d7e5c2c92"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "13b94b54fe084635c37fa16fd4e34d76aee897a7f5d0ae268c10725b56e3a283"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6968f3bf9ad805bf6a601debc7e84ec1dca6c5bdfd68d152aa9b01400054ba05"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "190cea62c26b9e1027257925f1b2b7f50ac0bd6270dd413df990113f12c41bbb"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f87e15cc21c4f2723af144c44316d6ab5ddedc946a26172fdde3b220e688dee5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a062ae8339aeb7951c28e75d172658d1e85957300a818427bc4ea28cba8f61c1"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b6d4003094cabdc94d5dd32ed33e85c3bb4c7b0b28f8bafd32d7421c3287f1c2"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7505c91e7fce50ecfc46f3302737e0b700218ce1ecb1b4324bdac359ca810e43"
+          }
+        ],
+        "standaloneReportId": "fe4a7b839b37eb0e15c032453e481a98"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "5cbafdc47fb59765a72be1a6e859170f",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bcb8f698cb8f2b2c779f599ea3eaa36ff77680a2b80948b29430652d7e5c2c92"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "13b94b54fe084635c37fa16fd4e34d76aee897a7f5d0ae268c10725b56e3a283"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6968f3bf9ad805bf6a601debc7e84ec1dca6c5bdfd68d152aa9b01400054ba05"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "190cea62c26b9e1027257925f1b2b7f50ac0bd6270dd413df990113f12c41bbb"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f87e15cc21c4f2723af144c44316d6ab5ddedc946a26172fdde3b220e688dee5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a062ae8339aeb7951c28e75d172658d1e85957300a818427bc4ea28cba8f61c1"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b6d4003094cabdc94d5dd32ed33e85c3bb4c7b0b28f8bafd32d7421c3287f1c2"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7505c91e7fce50ecfc46f3302737e0b700218ce1ecb1b4324bdac359ca810e43"
+          }
+        ],
+        "standaloneReportId": "b74871c8b3d327f176137bcadc6525ae"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "b0447fb2194e7d0e70b412a4df3dd289",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bcb8f698cb8f2b2c779f599ea3eaa36ff77680a2b80948b29430652d7e5c2c92"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "13b94b54fe084635c37fa16fd4e34d76aee897a7f5d0ae268c10725b56e3a283"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6968f3bf9ad805bf6a601debc7e84ec1dca6c5bdfd68d152aa9b01400054ba05"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "190cea62c26b9e1027257925f1b2b7f50ac0bd6270dd413df990113f12c41bbb"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f87e15cc21c4f2723af144c44316d6ab5ddedc946a26172fdde3b220e688dee5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a062ae8339aeb7951c28e75d172658d1e85957300a818427bc4ea28cba8f61c1"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b6d4003094cabdc94d5dd32ed33e85c3bb4c7b0b28f8bafd32d7421c3287f1c2"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7505c91e7fce50ecfc46f3302737e0b700218ce1ecb1b4324bdac359ca810e43"
+          }
+        ],
+        "standaloneReportId": "6df2634f9e4d9cba8fbad138626c5262"
+      }
+    },
+    {
+      "caseId": "standby-ticket",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "845d654ef3e6d900cd29d92c08923022",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "99fedbd219d6cc7ded3be1fa37565a74",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6542dd75803c31d45296fdd1f48ac4ed3d9d98a073ef4f5e89959ab2370a0a1f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "9d78fba3991214f54197e18a1c8bbfb3c77fdc87ceb816cb4bdc747c56ab31d8"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "24026c6e7e15df16142770d8cc1dd6c26508bce4f6ffe0392c1e396a9505b2d8"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "80c663248230cbe7997ca6319e77134247759de66516b19d24da6612d6a39fcc"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "399730a3828c7b8ecfd6319becb21c49b8834c948e7f28d63c18852a1ef1eb50"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5ea4cc9be6f45d00c392cf668fd8e0949bffed751cc2ffab090563a6a84b3b3"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f6e5b43e85a04008e270a87d183ba5be0803cd0b76e0a662502a8495315ee771"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bfcceaeba8de1156c1f9534140354688d5d8c0ee9ad884023a4c07c3c4992394"
+          }
+        ],
+        "standaloneReportId": "f61a80413c9ca4598cf93ec6400a49bf"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "5339567a5c9d2bd11f2aa8e9cf18b98f",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6542dd75803c31d45296fdd1f48ac4ed3d9d98a073ef4f5e89959ab2370a0a1f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "9d78fba3991214f54197e18a1c8bbfb3c77fdc87ceb816cb4bdc747c56ab31d8"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "24026c6e7e15df16142770d8cc1dd6c26508bce4f6ffe0392c1e396a9505b2d8"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "80c663248230cbe7997ca6319e77134247759de66516b19d24da6612d6a39fcc"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "399730a3828c7b8ecfd6319becb21c49b8834c948e7f28d63c18852a1ef1eb50"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5ea4cc9be6f45d00c392cf668fd8e0949bffed751cc2ffab090563a6a84b3b3"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f6e5b43e85a04008e270a87d183ba5be0803cd0b76e0a662502a8495315ee771"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bfcceaeba8de1156c1f9534140354688d5d8c0ee9ad884023a4c07c3c4992394"
+          }
+        ],
+        "standaloneReportId": "12fbc334917ef1d6cfbf05235302603c"
+      },
+      "B": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected '() -> Int64', found 'Int64'",
+            "line": 8,
+            "column": 43
+          },
+          {
+            "code": "sema_use_func_capture_var_alone",
+            "message": "function capturing mutable variables needs to be called directly",
+            "hint": "",
+            "line": 9,
+            "column": 44
+          }
+        ],
+        "reportId": "0cc44117d0e276071e97eb9587ec3dd0",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-2",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-3",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-4",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-5",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-6",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-7",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-8",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          }
+        ]
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "63272cfa77a568128c0514a77a7e24c3",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6542dd75803c31d45296fdd1f48ac4ed3d9d98a073ef4f5e89959ab2370a0a1f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "9d78fba3991214f54197e18a1c8bbfb3c77fdc87ceb816cb4bdc747c56ab31d8"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "24026c6e7e15df16142770d8cc1dd6c26508bce4f6ffe0392c1e396a9505b2d8"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "80c663248230cbe7997ca6319e77134247759de66516b19d24da6612d6a39fcc"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "399730a3828c7b8ecfd6319becb21c49b8834c948e7f28d63c18852a1ef1eb50"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5ea4cc9be6f45d00c392cf668fd8e0949bffed751cc2ffab090563a6a84b3b3"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f6e5b43e85a04008e270a87d183ba5be0803cd0b76e0a662502a8495315ee771"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "bfcceaeba8de1156c1f9534140354688d5d8c0ee9ad884023a4c07c3c4992394"
+          }
+        ],
+        "standaloneReportId": "b7f11975e1999cec73a2f172605cd56b"
+      }
+    },
+    {
+      "caseId": "banner-panel",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "65396125acc24cc9e5fb493610b93145",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "f57fe0996ff041641436fe9791255c89",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0dc243f88083558c5f09261c8a2dd6d32634e7524eef1ad19eeba652aa2bede5"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "00e9350060a0eafc6bb99931c1826789b753232c67e0cde84753daaa6ffb4d57"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2d1b92c9586129f29f702430cac3813624dacba5fbb68933e5269210e16e0924"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79066257e7888952b8a913902d9c92a729ead09c7700a5cfeedac2ad44cb468a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "34e29ed7a1e3aabcdcd0679a67f07be5976f904cf1fca0de5d388550b09d02fb"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8a6e0b5305a8311c6f5a5f8c184ab372f07a84423efbe42f643d5015567c08ec"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f7e11a35475fb08443a0092755fe32223a27b02eb6aae2d4805623c7805f9382"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f57fcb72005deaf9f57753ac25c39f9daae23eef61b21226a41bf952b56fd83f"
+          }
+        ],
+        "standaloneReportId": "9629882e38d74e6fc1c044bb97b694cd"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "7e58cdacf538cf72fb4ca8ccfda23c1a",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0dc243f88083558c5f09261c8a2dd6d32634e7524eef1ad19eeba652aa2bede5"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "00e9350060a0eafc6bb99931c1826789b753232c67e0cde84753daaa6ffb4d57"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2d1b92c9586129f29f702430cac3813624dacba5fbb68933e5269210e16e0924"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79066257e7888952b8a913902d9c92a729ead09c7700a5cfeedac2ad44cb468a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "34e29ed7a1e3aabcdcd0679a67f07be5976f904cf1fca0de5d388550b09d02fb"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8a6e0b5305a8311c6f5a5f8c184ab372f07a84423efbe42f643d5015567c08ec"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f7e11a35475fb08443a0092755fe32223a27b02eb6aae2d4805623c7805f9382"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f57fcb72005deaf9f57753ac25c39f9daae23eef61b21226a41bf952b56fd83f"
+          }
+        ],
+        "standaloneReportId": "afab28870cc5f150d9e5c83c83e432f5"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "972b5b0f20e0446baa9508f9646378ba",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0dc243f88083558c5f09261c8a2dd6d32634e7524eef1ad19eeba652aa2bede5"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "00e9350060a0eafc6bb99931c1826789b753232c67e0cde84753daaa6ffb4d57"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2d1b92c9586129f29f702430cac3813624dacba5fbb68933e5269210e16e0924"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79066257e7888952b8a913902d9c92a729ead09c7700a5cfeedac2ad44cb468a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "34e29ed7a1e3aabcdcd0679a67f07be5976f904cf1fca0de5d388550b09d02fb"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8a6e0b5305a8311c6f5a5f8c184ab372f07a84423efbe42f643d5015567c08ec"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f7e11a35475fb08443a0092755fe32223a27b02eb6aae2d4805623c7805f9382"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f57fcb72005deaf9f57753ac25c39f9daae23eef61b21226a41bf952b56fd83f"
+          }
+        ],
+        "standaloneReportId": "5280bef3d2d2ee1a1e94a361237e196a"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "2d682d4d4a6dd2e43f0fa08f82e982a1",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0dc243f88083558c5f09261c8a2dd6d32634e7524eef1ad19eeba652aa2bede5"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "00e9350060a0eafc6bb99931c1826789b753232c67e0cde84753daaa6ffb4d57"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2d1b92c9586129f29f702430cac3813624dacba5fbb68933e5269210e16e0924"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "79066257e7888952b8a913902d9c92a729ead09c7700a5cfeedac2ad44cb468a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "34e29ed7a1e3aabcdcd0679a67f07be5976f904cf1fca0de5d388550b09d02fb"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8a6e0b5305a8311c6f5a5f8c184ab372f07a84423efbe42f643d5015567c08ec"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f7e11a35475fb08443a0092755fe32223a27b02eb6aae2d4805623c7805f9382"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f57fcb72005deaf9f57753ac25c39f9daae23eef61b21226a41bf952b56fd83f"
+          }
+        ],
+        "standaloneReportId": "8b7e65cc6bee618b2b26e79cd111275b"
+      }
+    },
+    {
+      "caseId": "sealed-stock",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "c7a89e37e5745bc091ac34a8e63b5451",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "824dc9de87ca8d3602511c2592195fd6",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cb7410c5658bd59a8f07a46273c5c1554c282b9f90d03a42d1efd65311033b0f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3d17c6129d2cec0f938949c2e56507afa2212601c961ecfc84b944ad6a9a7357"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5ca1928fd970541f7160d8dc1f95246769eb21e3de7c13e0336fc77150b94770"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5151598bfbb0f9058da17dd6936248dd4b85a0711fc19510bfc9f89e51581e77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c46c18e6a8d0b180f46f4198c1005e6c9872ea7ad9130e63cd6d933010dd3a0b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1302038c1e05f976a1623ffc202a21ca251f8a4700156d93d214c01b060381ae"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2dffc890cf0c599ed8ef2034a9d34083d1ef2e8fae97c5de3535846440faa148"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "429b72eb3b53b4325ef4c0a82acee8b2c383be66c039b5a36e14f4d5e5efd665"
+          }
+        ],
+        "standaloneReportId": "663374e729c3ea801da6d83b774ba4ef"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "8011e97567284acd81a85be23b9bcde8",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cb7410c5658bd59a8f07a46273c5c1554c282b9f90d03a42d1efd65311033b0f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3d17c6129d2cec0f938949c2e56507afa2212601c961ecfc84b944ad6a9a7357"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5ca1928fd970541f7160d8dc1f95246769eb21e3de7c13e0336fc77150b94770"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5151598bfbb0f9058da17dd6936248dd4b85a0711fc19510bfc9f89e51581e77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c46c18e6a8d0b180f46f4198c1005e6c9872ea7ad9130e63cd6d933010dd3a0b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1302038c1e05f976a1623ffc202a21ca251f8a4700156d93d214c01b060381ae"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2dffc890cf0c599ed8ef2034a9d34083d1ef2e8fae97c5de3535846440faa148"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "429b72eb3b53b4325ef4c0a82acee8b2c383be66c039b5a36e14f4d5e5efd665"
+          }
+        ],
+        "standaloneReportId": "7c0b4eaba768eea073f2cf89506194ff"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "3147278868dae438474ec0347f7cc24d",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cb7410c5658bd59a8f07a46273c5c1554c282b9f90d03a42d1efd65311033b0f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3d17c6129d2cec0f938949c2e56507afa2212601c961ecfc84b944ad6a9a7357"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5ca1928fd970541f7160d8dc1f95246769eb21e3de7c13e0336fc77150b94770"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5151598bfbb0f9058da17dd6936248dd4b85a0711fc19510bfc9f89e51581e77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c46c18e6a8d0b180f46f4198c1005e6c9872ea7ad9130e63cd6d933010dd3a0b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1302038c1e05f976a1623ffc202a21ca251f8a4700156d93d214c01b060381ae"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2dffc890cf0c599ed8ef2034a9d34083d1ef2e8fae97c5de3535846440faa148"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "429b72eb3b53b4325ef4c0a82acee8b2c383be66c039b5a36e14f4d5e5efd665"
+          }
+        ],
+        "standaloneReportId": "21e76a3c07d93867046e40f6c2897c36"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "dac9ae0a304c8f228603eacb621b1702",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cb7410c5658bd59a8f07a46273c5c1554c282b9f90d03a42d1efd65311033b0f"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3d17c6129d2cec0f938949c2e56507afa2212601c961ecfc84b944ad6a9a7357"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5ca1928fd970541f7160d8dc1f95246769eb21e3de7c13e0336fc77150b94770"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "5151598bfbb0f9058da17dd6936248dd4b85a0711fc19510bfc9f89e51581e77"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c46c18e6a8d0b180f46f4198c1005e6c9872ea7ad9130e63cd6d933010dd3a0b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1302038c1e05f976a1623ffc202a21ca251f8a4700156d93d214c01b060381ae"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2dffc890cf0c599ed8ef2034a9d34083d1ef2e8fae97c5de3535846440faa148"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "429b72eb3b53b4325ef4c0a82acee8b2c383be66c039b5a36e14f4d5e5efd665"
+          }
+        ],
+        "standaloneReportId": "bd80b2c071504d18d0caf9417791cdb5"
+      }
+    },
+    {
+      "caseId": "hall-monitor",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "c5b645627162ae44c078a048dde22e27",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "b188137287ccf2de1f1e750694a3677a",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2de5162b944bb55dcabdecba94b58ef4a6e8d227e7cbb5217a0fdc63dcdd54bb"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5a09f66222067893229a2f4ec02a40143f70313d6ab89657aa077b821b8c13e"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d6bc46f6c1f2382addc63ee7aedf6c84bdf2097a03ee087dcd91122b677b3d62"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6bbdb97ec98b0a7cfc7a17d1b4aa4f8c9b194db881635c109c7acba618dc131e"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1de26301b5aae3619d3acc4b301c3b3f95ab85398b39c83f71fb6302a81375b0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d71a5d6c2f18875d1cb88ffa84732f34019d8bf31e5ede349c0da599c653d4ac"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7273cb4ac8e9506e9b2290dd7e6e71116b1b71b113f88ea1a47f5ed638e6d938"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "823d46d94a2e0076fe0f7987e8ef9827d99032e3ab79e0c4f4f7336c0b62dabe"
+          }
+        ],
+        "standaloneReportId": "cfa390e9531cb25236d889e6abbea0a1"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "48722b5121af29d6d05d46b97663ef63",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2de5162b944bb55dcabdecba94b58ef4a6e8d227e7cbb5217a0fdc63dcdd54bb"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5a09f66222067893229a2f4ec02a40143f70313d6ab89657aa077b821b8c13e"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d6bc46f6c1f2382addc63ee7aedf6c84bdf2097a03ee087dcd91122b677b3d62"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6bbdb97ec98b0a7cfc7a17d1b4aa4f8c9b194db881635c109c7acba618dc131e"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1de26301b5aae3619d3acc4b301c3b3f95ab85398b39c83f71fb6302a81375b0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d71a5d6c2f18875d1cb88ffa84732f34019d8bf31e5ede349c0da599c653d4ac"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7273cb4ac8e9506e9b2290dd7e6e71116b1b71b113f88ea1a47f5ed638e6d938"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "823d46d94a2e0076fe0f7987e8ef9827d99032e3ab79e0c4f4f7336c0b62dabe"
+          }
+        ],
+        "standaloneReportId": "14bca46fd9a8039232041e18ef28c03e"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "344ceee15212d817479b100c719bcc46",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2de5162b944bb55dcabdecba94b58ef4a6e8d227e7cbb5217a0fdc63dcdd54bb"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5a09f66222067893229a2f4ec02a40143f70313d6ab89657aa077b821b8c13e"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d6bc46f6c1f2382addc63ee7aedf6c84bdf2097a03ee087dcd91122b677b3d62"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6bbdb97ec98b0a7cfc7a17d1b4aa4f8c9b194db881635c109c7acba618dc131e"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1de26301b5aae3619d3acc4b301c3b3f95ab85398b39c83f71fb6302a81375b0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d71a5d6c2f18875d1cb88ffa84732f34019d8bf31e5ede349c0da599c653d4ac"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7273cb4ac8e9506e9b2290dd7e6e71116b1b71b113f88ea1a47f5ed638e6d938"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "823d46d94a2e0076fe0f7987e8ef9827d99032e3ab79e0c4f4f7336c0b62dabe"
+          }
+        ],
+        "standaloneReportId": "4a91d3ff3a169dfc3c7c75651ac08901"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "ab7faca90c979f0a9dcfac1552306b06",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2de5162b944bb55dcabdecba94b58ef4a6e8d227e7cbb5217a0fdc63dcdd54bb"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c5a09f66222067893229a2f4ec02a40143f70313d6ab89657aa077b821b8c13e"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d6bc46f6c1f2382addc63ee7aedf6c84bdf2097a03ee087dcd91122b677b3d62"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "6bbdb97ec98b0a7cfc7a17d1b4aa4f8c9b194db881635c109c7acba618dc131e"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "1de26301b5aae3619d3acc4b301c3b3f95ab85398b39c83f71fb6302a81375b0"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d71a5d6c2f18875d1cb88ffa84732f34019d8bf31e5ede349c0da599c653d4ac"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "7273cb4ac8e9506e9b2290dd7e6e71116b1b71b113f88ea1a47f5ed638e6d938"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "823d46d94a2e0076fe0f7987e8ef9827d99032e3ab79e0c4f4f7336c0b62dabe"
+          }
+        ],
+        "standaloneReportId": "64e9b8d7e8fb43c12b63a0c95fef1e5b"
+      }
+    },
+    {
+      "caseId": "parcel-header",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "6b85789ae1f7324144b6f74c608f0b73",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "1c5639846487533aab34ef0df3643525",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0282b17400080eba9ecb2a8c42112f5f6d510651ec803edcfc4da67ea9cbfdc4"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d93e96002b09400044356321415da911c8f501dbd5d9750b8b6e1c7c9afb387d"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cbb03c53b27e5864cec6be2bab8b9c8b5f20e0967a620abecd6d28f5d544ebcd"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "67e7888ab5e391490b371777ea24a5ef5762d59e7606e0c56e768b72417a5782"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "75114c3af3ecc8be0d950ac1d0f9b62bdf7780382854e39b2e6a4461569d7e5b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "984c1cd79aa24e18a2418b4215b2c7881106b8d8c56a79441fa503977b2ce075"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b2b5b0c4984a20cbae80d212cdb86052e34d50a833df4739d6921a72e325095d"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3ec950762ad097bda3b6e22de01d3522e56bb409be68182ebe885b736aacaf72"
+          }
+        ],
+        "standaloneReportId": "a168056ebc239d0a0ffe6fc7d2f63de6"
+      },
+      "A": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Rune', found 'UInt8'",
+            "line": 13,
+            "column": 49
+          },
+          {
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Struct-Array<Rune>', found 'Struct-Array<UInt8>'",
+            "line": 16,
+            "column": 26
+          }
+        ],
+        "reportId": "f70f67d991dd1bef6d11f28fd51bba32",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-2",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-3",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-4",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-5",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-6",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-7",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-8",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "6c95a6c1bf87dd606c7cc9dcee82d118",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0282b17400080eba9ecb2a8c42112f5f6d510651ec803edcfc4da67ea9cbfdc4"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d93e96002b09400044356321415da911c8f501dbd5d9750b8b6e1c7c9afb387d"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cbb03c53b27e5864cec6be2bab8b9c8b5f20e0967a620abecd6d28f5d544ebcd"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "67e7888ab5e391490b371777ea24a5ef5762d59e7606e0c56e768b72417a5782"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "75114c3af3ecc8be0d950ac1d0f9b62bdf7780382854e39b2e6a4461569d7e5b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "984c1cd79aa24e18a2418b4215b2c7881106b8d8c56a79441fa503977b2ce075"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b2b5b0c4984a20cbae80d212cdb86052e34d50a833df4739d6921a72e325095d"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3ec950762ad097bda3b6e22de01d3522e56bb409be68182ebe885b736aacaf72"
+          }
+        ],
+        "standaloneReportId": "fd469e0b1abea203902f5f4b82870513"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "9693fd65e92d8a49dc23564f3d40d50b",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "0282b17400080eba9ecb2a8c42112f5f6d510651ec803edcfc4da67ea9cbfdc4"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "d93e96002b09400044356321415da911c8f501dbd5d9750b8b6e1c7c9afb387d"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "cbb03c53b27e5864cec6be2bab8b9c8b5f20e0967a620abecd6d28f5d544ebcd"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "67e7888ab5e391490b371777ea24a5ef5762d59e7606e0c56e768b72417a5782"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "75114c3af3ecc8be0d950ac1d0f9b62bdf7780382854e39b2e6a4461569d7e5b"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "984c1cd79aa24e18a2418b4215b2c7881106b8d8c56a79441fa503977b2ce075"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "b2b5b0c4984a20cbae80d212cdb86052e34d50a833df4739d6921a72e325095d"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "3ec950762ad097bda3b6e22de01d3522e56bb409be68182ebe885b736aacaf72"
+          }
+        ],
+        "standaloneReportId": "4b75daf72d8623c78fdd0439f11457e8"
+      }
+    },
+    {
+      "caseId": "split-stopwatch",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "7aecabb8c1893201255909bcbaded1e0",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "fa3ed7396b29a90451ace7b088c653f0",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2075ce4c66264134ff5a20ba2f9fa16bdf721ac344bdea6f5754c47438d25723"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8eab6f7ddb1900233553e6cab2f60944e3c95e08adb59312877c19b13fc8a0c1"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ea35634a5bc779f9fd65f5150cf4cf19df657c6c62c9ff1fb932ea959554a13b"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8c50f57990c9c035a95d71666a1f8cee759527f292dbbfc09a7490541677da89"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "358279c055b749b0d89002bcec55e42e78ac7eafad7c11b2a73c67d4b1a4d660"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "be1c8020536403b98bf505ac892200a3b9bc3cf8126e3a6b2eeb8169a8ccfb81"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a573d417d52e5ea22ef55e5be59299f7ad1fff971e13ad46aef594d4f56004e9"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f92e2ab583f8cf629ee1e1c62cf727c754bfc56dd24578f44fe81b11297c642f"
+          }
+        ],
+        "standaloneReportId": "cb9e85c58853e7bc61c6b0cf1ad924a3"
+      },
+      "A": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "23dc517df59e3a5cc3a69b0c92c7bc89",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2075ce4c66264134ff5a20ba2f9fa16bdf721ac344bdea6f5754c47438d25723"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8eab6f7ddb1900233553e6cab2f60944e3c95e08adb59312877c19b13fc8a0c1"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ea35634a5bc779f9fd65f5150cf4cf19df657c6c62c9ff1fb932ea959554a13b"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8c50f57990c9c035a95d71666a1f8cee759527f292dbbfc09a7490541677da89"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "358279c055b749b0d89002bcec55e42e78ac7eafad7c11b2a73c67d4b1a4d660"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "be1c8020536403b98bf505ac892200a3b9bc3cf8126e3a6b2eeb8169a8ccfb81"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a573d417d52e5ea22ef55e5be59299f7ad1fff971e13ad46aef594d4f56004e9"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f92e2ab583f8cf629ee1e1c62cf727c754bfc56dd24578f44fe81b11297c642f"
+          }
+        ],
+        "standaloneReportId": "3244d5d9c294640448928508b6ea32a5"
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "ac6651268591b10e13a6e691262fb079",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2075ce4c66264134ff5a20ba2f9fa16bdf721ac344bdea6f5754c47438d25723"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8eab6f7ddb1900233553e6cab2f60944e3c95e08adb59312877c19b13fc8a0c1"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ea35634a5bc779f9fd65f5150cf4cf19df657c6c62c9ff1fb932ea959554a13b"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8c50f57990c9c035a95d71666a1f8cee759527f292dbbfc09a7490541677da89"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "358279c055b749b0d89002bcec55e42e78ac7eafad7c11b2a73c67d4b1a4d660"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "be1c8020536403b98bf505ac892200a3b9bc3cf8126e3a6b2eeb8169a8ccfb81"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a573d417d52e5ea22ef55e5be59299f7ad1fff971e13ad46aef594d4f56004e9"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f92e2ab583f8cf629ee1e1c62cf727c754bfc56dd24578f44fe81b11297c642f"
+          }
+        ],
+        "standaloneReportId": "8c135f99ad47d11b781d7f6004d8000a"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "6d8732596c6fb4f28580e99cc1507294",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "2075ce4c66264134ff5a20ba2f9fa16bdf721ac344bdea6f5754c47438d25723"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8eab6f7ddb1900233553e6cab2f60944e3c95e08adb59312877c19b13fc8a0c1"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "ea35634a5bc779f9fd65f5150cf4cf19df657c6c62c9ff1fb932ea959554a13b"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "8c50f57990c9c035a95d71666a1f8cee759527f292dbbfc09a7490541677da89"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "358279c055b749b0d89002bcec55e42e78ac7eafad7c11b2a73c67d4b1a4d660"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "be1c8020536403b98bf505ac892200a3b9bc3cf8126e3a6b2eeb8169a8ccfb81"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "a573d417d52e5ea22ef55e5be59299f7ad1fff971e13ad46aef594d4f56004e9"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "f92e2ab583f8cf629ee1e1c62cf727c754bfc56dd24578f44fe81b11297c642f"
+          }
+        ],
+        "standaloneReportId": "ee3454dc24b2db21838f11fa201ac97a"
+      }
+    },
+    {
+      "caseId": "tablet-cycles",
+      "original": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "reportId": "440d73dbadcb9a189bab3d96defdb9a8",
+        "tests": []
+      },
+      "reference": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "0db9b376a64c5ee724d90517690dfd51",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "9a491daab5b3a96760b38bf784375d7a4f9d7e94c660d7a3150d28a5c2cc2c71"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "af63b58a54a26660033775c1f59ffa5ab22d5cb0831b0ce7fb816bb45d15a719"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "235d87261484edf80fba78704339586e4ab1966d755768ac0242119249735378"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "476530d3380ea761caff58fb0f0d6571737a3e5cdc09ee8f53bb85943563f49a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "095a6564524692747ee269ddaa467f3b93c02f6edf0942a5c342e351410889b5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "612c09090e8264206d0d56203e648dde29091063f5f2b22b11882e621cc70dfc"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c16bffb1a79ebb673f1ec38c5ac3217b96cc43ee2d4409b5ddf24286c95f38dc"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4ddfeff03fe88794b9cc345b5145e2a2ab361ba88442d3cc368704b7134e13cf"
+          }
+        ],
+        "standaloneReportId": "22acbc079dd9f347cfe641f20137c620"
+      },
+      "A": {
+        "status": "compile_failed",
+        "compileStatus": "compile_failed",
+        "passed": false,
+        "errors": [
+          {
+            "code": "sema_not_member_of",
+            "message": "'append' is not a member of struct 'Array<Int64>'",
+            "hint": "",
+            "line": 6,
+            "column": 20
+          }
+        ],
+        "reportId": "0f4c74b656c96b13692d93eb000d7c6b",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-2",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-3",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-4",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-5",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-6",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-7",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          },
+          {
+            "id": "check-8",
+            "status": "not_run",
+            "passed": null,
+            "stdoutHmacSha256": null
+          }
+        ]
+      },
+      "B": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "7af978ddb1604cbbb4094200c8de4323",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "9a491daab5b3a96760b38bf784375d7a4f9d7e94c660d7a3150d28a5c2cc2c71"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "af63b58a54a26660033775c1f59ffa5ab22d5cb0831b0ce7fb816bb45d15a719"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "235d87261484edf80fba78704339586e4ab1966d755768ac0242119249735378"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "476530d3380ea761caff58fb0f0d6571737a3e5cdc09ee8f53bb85943563f49a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "095a6564524692747ee269ddaa467f3b93c02f6edf0942a5c342e351410889b5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "612c09090e8264206d0d56203e648dde29091063f5f2b22b11882e621cc70dfc"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c16bffb1a79ebb673f1ec38c5ac3217b96cc43ee2d4409b5ddf24286c95f38dc"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4ddfeff03fe88794b9cc345b5145e2a2ab361ba88442d3cc368704b7134e13cf"
+          }
+        ],
+        "standaloneReportId": "5b104c3f6035f62abfcaf91eccf34d18"
+      },
+      "C": {
+        "status": "passed",
+        "compileStatus": "compile_passed",
+        "passed": true,
+        "reportId": "8da85a9b3b5b9b2b41929f052649147a",
+        "tests": [
+          {
+            "id": "check-1",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "9a491daab5b3a96760b38bf784375d7a4f9d7e94c660d7a3150d28a5c2cc2c71"
+          },
+          {
+            "id": "check-2",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "af63b58a54a26660033775c1f59ffa5ab22d5cb0831b0ce7fb816bb45d15a719"
+          },
+          {
+            "id": "check-3",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "235d87261484edf80fba78704339586e4ab1966d755768ac0242119249735378"
+          },
+          {
+            "id": "check-4",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "476530d3380ea761caff58fb0f0d6571737a3e5cdc09ee8f53bb85943563f49a"
+          },
+          {
+            "id": "check-5",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "095a6564524692747ee269ddaa467f3b93c02f6edf0942a5c342e351410889b5"
+          },
+          {
+            "id": "check-6",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "612c09090e8264206d0d56203e648dde29091063f5f2b22b11882e621cc70dfc"
+          },
+          {
+            "id": "check-7",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "c16bffb1a79ebb673f1ec38c5ac3217b96cc43ee2d4409b5ddf24286c95f38dc"
+          },
+          {
+            "id": "check-8",
+            "status": "passed",
+            "passed": true,
+            "stdoutHmacSha256": "4ddfeff03fe88794b9cc345b5145e2a2ab361ba88442d3cc368704b7134e13cf"
+          }
+        ],
+        "standaloneReportId": "246175db088fe3f6f660edf612165fa3"
+      }
+    }
+  ]
+}

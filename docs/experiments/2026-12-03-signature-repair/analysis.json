@@ -1,0 +1,509 @@
+{
+  "summary": {
+    "cases": 12,
+    "totals": {
+      "A": {
+        "generated": 12,
+        "compiled": 9,
+        "passed": 9,
+        "checks": 96,
+        "matched": 72,
+        "notRun": 24,
+        "prompt": 5696,
+        "completion": 1892,
+        "estimatedOrReservedCNY": 0.026528
+      },
+      "B": {
+        "generated": 12,
+        "compiled": 10,
+        "passed": 10,
+        "checks": 96,
+        "matched": 80,
+        "notRun": 16,
+        "prompt": 15067,
+        "completion": 1831,
+        "estimatedOrReservedCNY": 0.044782
+      },
+      "C": {
+        "generated": 12,
+        "compiled": 12,
+        "passed": 12,
+        "checks": 96,
+        "matched": 96,
+        "notRun": 0,
+        "prompt": 14913,
+        "completion": 1787,
+        "estimatedOrReservedCNY": 0.044122
+      }
+    },
+    "primary": {
+      "left": "C",
+      "right": "A",
+      "cases": 12,
+      "both": 9,
+      "leftOnly": 3,
+      "rightOnly": 0,
+      "neither": 0,
+      "differencePercentagePoints": 25,
+      "exactTwoSidedP": 0.25
+    },
+    "ordinaryVsNone": {
+      "left": "B",
+      "right": "A",
+      "cases": 12,
+      "both": 8,
+      "leftOnly": 2,
+      "rightOnly": 1,
+      "neither": 1,
+      "differencePercentagePoints": 8.333333333333334,
+      "exactTwoSidedP": 1
+    },
+    "localizedVsOrdinary": {
+      "left": "C",
+      "right": "B",
+      "cases": 12,
+      "both": 10,
+      "leftOnly": 2,
+      "rightOnly": 0,
+      "neither": 0,
+      "differencePercentagePoints": 16.666666666666668,
+      "exactTwoSidedP": 0.5
+    },
+    "byPrompt": {
+      "identical": {
+        "left": "C",
+        "right": "B",
+        "cases": 7,
+        "both": 6,
+        "leftOnly": 1,
+        "rightOnly": 0,
+        "neither": 0,
+        "differencePercentagePoints": 14.285714285714286,
+        "exactTwoSidedP": 1
+      },
+      "different": {
+        "left": "C",
+        "right": "B",
+        "cases": 5,
+        "both": 4,
+        "leftOnly": 1,
+        "rightOnly": 0,
+        "neither": 0,
+        "differencePercentagePoints": 20,
+        "exactTwoSidedP": 1
+      }
+    },
+    "estimatedOrReservedCNY": 0.115432,
+    "cumulativeEstimatedOrReservedCNY": 7.937456
+  },
+  "rows": [
+    {
+      "id": "curtain-swatches",
+      "identicalDocumentPrompt": false,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "ee8ad5edea62721a3a10bd1a862b829158fababbb9dfa61bd24ffb268b4c7ac0"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "ee8ad5edea62721a3a10bd1a862b829158fababbb9dfa61bd24ffb268b4c7ac0"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "72af1b3dee251809e080f2ee2f26ccc4efba949cb9597dd8bb09b72a99304b9c"
+      }
+    },
+    {
+      "id": "ribbon-pass",
+      "identicalDocumentPrompt": false,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "09f516063dfae7689312c8550cfe37de9d58f922559cd1be9f62c0554d0ff156"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "09f516063dfae7689312c8550cfe37de9d58f922559cd1be9f62c0554d0ff156"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "09f516063dfae7689312c8550cfe37de9d58f922559cd1be9f62c0554d0ff156"
+      }
+    },
+    {
+      "id": "late-rent-roll",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "5f02b37d56edd9b5cb6f0afe90fc48cd16b47dd4a344538f5e6633f5ab441726"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "5f02b37d56edd9b5cb6f0afe90fc48cd16b47dd4a344538f5e6633f5ab441726"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "5f02b37d56edd9b5cb6f0afe90fc48cd16b47dd4a344538f5e6633f5ab441726"
+      }
+    },
+    {
+      "id": "convoy-couplers",
+      "identicalDocumentPrompt": false,
+      "A": {
+        "status": "compile_failed",
+        "generated": "generated",
+        "compiled": false,
+        "passed": false,
+        "matched": 0,
+        "notRun": 8,
+        "checks": 8,
+        "sourceSha256": "3e7f5aadb0863cc22ce9e017283520948af15aaceafdcaba59b81f70c901fb88"
+      },
+      "B": {
+        "status": "compile_failed",
+        "generated": "generated",
+        "compiled": false,
+        "passed": false,
+        "matched": 0,
+        "notRun": 8,
+        "checks": 8,
+        "sourceSha256": "3e7f5aadb0863cc22ce9e017283520948af15aaceafdcaba59b81f70c901fb88"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "70549221771530283b138a6c047022ba8aed25ac4eb32d6ae1ff5c8491c41961"
+      }
+    },
+    {
+      "id": "badge-recall",
+      "identicalDocumentPrompt": false,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "1c63bbb0d7d9a03890e368de930901f00cf84597ada248bea188ce4bcfe32371"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "69750992c65e79b2ed3635daaf681017be5fe90d63f68a3bf1ed73fb960a13b2"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "1627bc2155a67ae82cd349ee9ea63a59388d4614daefe3f3f3b676266fa3422e"
+      }
+    },
+    {
+      "id": "standby-ticket",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "fbce0792adc34eb1863e687f55c696f710ba7f3ace627c1732a4b148f39ae419"
+      },
+      "B": {
+        "status": "compile_failed",
+        "generated": "generated",
+        "compiled": false,
+        "passed": false,
+        "matched": 0,
+        "notRun": 8,
+        "checks": 8,
+        "sourceSha256": "19b9eec0993d7f0291a6986ab61d130cb8243165c6e4cd45b60c257ca2243581"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "e880a9650aecca1980e0e178f316d074374ef9cf0185703c01b7ad50992d9a4f"
+      }
+    },
+    {
+      "id": "banner-panel",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "c39b87963dd4f50bbff531d0348305f61245d71b9ffc7a4bc97239b6c8d7bff2"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "904bc7ce71db3f01488c3505b7f75ef41127907a726be56f18e7e10938e13773"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "1e75564891074324c72403679a7313ba860754b62c4466248250f078dfa01fd6"
+      }
+    },
+    {
+      "id": "sealed-stock",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "e2130a4f203912e5dcf93500fce9ec2270ea45c8dc4ecde96307be5e22a3718c"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "265a877c765285d79e8326f67453b9f19ac103cf46aabd16f7fffac090c8dff2"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "9c7e02360f967fc3641f942f8c153acf6880436b8880667c42f60a5ccb16a7db"
+      }
+    },
+    {
+      "id": "hall-monitor",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "c02d237e75a9660b3178143373ef78d6c48b33cffc27623301aac36ced532e78"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "8d480e166429e965d0f39109d3a54dcdebf0d550d5a1308cab6a0a8f25f2524f"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "8d480e166429e965d0f39109d3a54dcdebf0d550d5a1308cab6a0a8f25f2524f"
+      }
+    },
+    {
+      "id": "parcel-header",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "compile_failed",
+        "generated": "generated",
+        "compiled": false,
+        "passed": false,
+        "matched": 0,
+        "notRun": 8,
+        "checks": 8,
+        "sourceSha256": "304e8a4228500123fa85d9362370c80ea1a5e9d7e3561b2408fcb017db0a1685"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "25a0c219c77d4bd8f16b34ada8ce330e5fc40944bfc626d54b739d610f9d81cc"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "2bf1392389233819489216a12d6da766dcbbbb9296cb4b86c4ee5c2712eec3f9"
+      }
+    },
+    {
+      "id": "split-stopwatch",
+      "identicalDocumentPrompt": true,
+      "A": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "5428756527022b46fecb5de33cb61634957a3f462c00b7baacafdc03832cdb20"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "276e693163e852a84a4f42434c5a81af19c30db2b90a382bb30744d058e9839d"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "023c0b5e826047fadf206be059081b5c1be3a47fca8f58c8dfd2afe2f884a2c2"
+      }
+    },
+    {
+      "id": "tablet-cycles",
+      "identicalDocumentPrompt": false,
+      "A": {
+        "status": "compile_failed",
+        "generated": "generated",
+        "compiled": false,
+        "passed": false,
+        "matched": 0,
+        "notRun": 8,
+        "checks": 8,
+        "sourceSha256": "443ad753187226c1cddd882d40abf2863926447013422b67c1b3fbc99e5e2934"
+      },
+      "B": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "9f151ca0f16cfe74dc6e51290b07b94efec39b8a726dfecc71b50334cb045c1a"
+      },
+      "C": {
+        "status": "passed",
+        "generated": "generated",
+        "compiled": true,
+        "passed": true,
+        "matched": 8,
+        "notRun": 0,
+        "checks": 8,
+        "sourceSha256": "9f151ca0f16cfe74dc6e51290b07b94efec39b8a726dfecc71b50334cb045c1a"
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 **给定同一个仓颉错误，提供同版本文档，能否让一次修改后的程序通过更多原先看不到的测试？** 为了让对照可以重复，研究中固定修复模型、SDK、题目和评分输入。模型实验测的是程序修复表现；学生自己使用工作台的效果需要另行评估。
 
 - **文档有没有找对？** 在 24 道有明确目标签名的新题上，常规检索的前三条命中 16 题，按报错位置和接收类型检索命中 22 题。[签名检索实验](docs/experiments/2026-12-02-api-signature-ranking/report.md)
-- **程序有没有修对？** 此前 12 道类型和标准库题中，无文档一次修对 9 题，常规文档检索修对 10 题，两组有 3 道题结果不同。新一轮在同一批新题上比较无文档、常规文档和定位签名文档。[已有修复结果](docs/experiments/2026-12-02-type-api-repair/report.md) · [三组实验方案](docs/experiments/2026-12-03-signature-repair/protocol.md)
+- **程序有没有修对？** 在另一批 12 道行为题上，DeepSeek Flash 只看源码和报错修对 9 题，加常规检索文档修对 10 题，加定位签名文档修对 12 题。后两组的两道分歧中，只有一道实际换了文档。每个程序以编译和八组保留输入验收，这是一轮小样本结果。[三组修复实验](docs/experiments/2026-12-03-signature-repair/report.md) · [逐题成绩](docs/experiments/2026-12-03-signature-repair/analysis.json)
 
 <details>
 <summary>展开较早的实验和开发记录</summary>
