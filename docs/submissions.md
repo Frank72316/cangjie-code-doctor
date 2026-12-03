@@ -711,3 +711,7 @@
 ## 第一百三十五轮　封存资格验证、原始编译记录与同题三种请求
 
 预先方案提交 08d0efd0851dd22441d4612ced4c632735bc410d 于北京时间 2026-12-03 11:09:29 提交，两平台 main 已核对；[提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47025487883) 已触发。本节所在提交在模型作答前封存真实输入及评分材料密文。
+
+## 第一百三十六轮　保存真实调用回执并提交隔离评分用的候选锁
+
+冻结提交 d398d505db7330664718d7226de3ecc49629be21 于北京时间 2026-12-03 11:12:56 提交。GitCode 先收到冻结材料，GitHub Git 传输一度超时，后经 Git Data API 快进同步原提交，两边 main 均经 ls-remote 核对。[冻结提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47026041219) 已触发。本节所在提交保存 36 次真实作答；未提前运行候选程序。

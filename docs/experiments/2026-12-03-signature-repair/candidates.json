@@ -1,0 +1,984 @@
+{
+  "freezeSha256": "d4c9732ee76bdd3ed0309431538254cbb337e079d034d45129b259db25605ec8",
+  "model": "deepseek-flash",
+  "maximumReservedCNY": 0.923838,
+  "priorEstimatedCNY": 7.822024,
+  "capCNY": 1.5,
+  "estimatedOrReservedCNY": 0.115432,
+  "cumulativeEstimatedOrReservedCNY": 7.937456,
+  "finishedAt": "2026-12-03T03:13:58.689Z",
+  "results": [
+    {
+      "caseId": "curtain-swatches",
+      "arm": "A",
+      "requestSha256": "7413145ce72289daac85f7bbea6569ae563e201bdb4bf14ffda9ce92f4360733",
+      "startedAt": "2026-12-03T03:13:24.147Z",
+      "reservationCNY": 0.022078,
+      "costCNY": 0.002596,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let master = [9, 4, 18, 7, 25, 3]\n    var swatch = Array<Int64>(3, repeat: 0)\n    for (i in 0..3) {\n        swatch[i] = master[a + i]\n    }\n    swatch[0] += b\n    swatch[2] -= b\n    var x: Int64 = 0\n    for (i in 0..master.size) {\n        x += (i + 1) * master[i]\n    }\n    var y: Int64 = 0\n    for (i in 0..swatch.size) {\n        y += (i + 1) * swatch[i]\n    }\n    return 100 * x + y\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "014fe4ca-a4d5-4056-83df-0c38a41e96c5",
+      "usage": {
+        "prompt_tokens": 502,
+        "completion_tokens": 199,
+        "total_tokens": 701,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 502
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let master = [9, 4, 18, 7, 25, 3]\\n    var swatch = Array<Int64>(3, repeat: 0)\\n    for (i in 0..3) {\\n        swatch[i] = master[a + i]\\n    }\\n    swatch[0] += b\\n    swatch[2] -= b\\n    var x: Int64 = 0\\n    for (i in 0..master.size) {\\n        x += (i + 1) * master[i]\\n    }\\n    var y: Int64 = 0\\n    for (i in 0..swatch.size) {\\n        y += (i + 1) * swatch[i]\\n    }\\n    return 100 * x + y\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "ee8ad5edea62721a3a10bd1a862b829158fababbb9dfa61bd24ffb268b4c7ac0",
+      "finishedAt": "2026-12-03T03:13:25.188Z"
+    },
+    {
+      "caseId": "curtain-swatches",
+      "arm": "B",
+      "requestSha256": "42d1e6d243beeffbecfc9b98463d744cdc424e3b8925953ab2b6aa16004b2af6",
+      "startedAt": "2026-12-03T03:13:25.202Z",
+      "reservationCNY": 0.027966,
+      "costCNY": 0.004318,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let master = [9, 4, 18, 7, 25, 3]\n    var swatch = Array<Int64>(3, repeat: 0)\n    for (i in 0..3) {\n        swatch[i] = master[a + i]\n    }\n    swatch[0] += b\n    swatch[2] -= b\n    var x: Int64 = 0\n    for (i in 0..master.size) {\n        x += (i + 1) * master[i]\n    }\n    var y: Int64 = 0\n    for (i in 0..swatch.size) {\n        y += (i + 1) * swatch[i]\n    }\n    return 100 * x + y\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "ec56c198-09ef-44ce-a3d5-4cf32ed59f22",
+      "usage": {
+        "prompt_tokens": 1363,
+        "completion_tokens": 199,
+        "total_tokens": 1562,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 979
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let master = [9, 4, 18, 7, 25, 3]\\n    var swatch = Array<Int64>(3, repeat: 0)\\n    for (i in 0..3) {\\n        swatch[i] = master[a + i]\\n    }\\n    swatch[0] += b\\n    swatch[2] -= b\\n    var x: Int64 = 0\\n    for (i in 0..master.size) {\\n        x += (i + 1) * master[i]\\n    }\\n    var y: Int64 = 0\\n    for (i in 0..swatch.size) {\\n        y += (i + 1) * swatch[i]\\n    }\\n    return 100 * x + y\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "ee8ad5edea62721a3a10bd1a862b829158fababbb9dfa61bd24ffb268b4c7ac0",
+      "finishedAt": "2026-12-03T03:13:26.557Z"
+    },
+    {
+      "caseId": "curtain-swatches",
+      "arm": "C",
+      "requestSha256": "053114e5d59cf8d75188dc9d1243845819a354ae290bea5af71d2a94c6469cdb",
+      "startedAt": "2026-12-03T03:13:26.578Z",
+      "reservationCNY": 0.027122,
+      "costCNY": 0.003844,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let master = [9, 4, 18, 7, 25, 3]\n    let swatch = master.clone(a..a + 3)\n    swatch[0] += b\n    swatch[2] -= b\n    var x: Int64 = 0\n    for (i in 0..master.size) {\n        x += (i + 1) * master[i]\n    }\n    var y: Int64 = 0\n    for (i in 0..swatch.size) {\n        y += (i + 1) * swatch[i]\n    }\n    return 100 * x + y\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "c7e1a16c-230a-417c-9fc2-53393376a54e",
+      "usage": {
+        "prompt_tokens": 1246,
+        "completion_tokens": 169,
+        "total_tokens": 1415,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 862
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let master = [9, 4, 18, 7, 25, 3]\\n    let swatch = master.clone(a..a + 3)\\n    swatch[0] += b\\n    swatch[2] -= b\\n    var x: Int64 = 0\\n    for (i in 0..master.size) {\\n        x += (i + 1) * master[i]\\n    }\\n    var y: Int64 = 0\\n    for (i in 0..swatch.size) {\\n        y += (i + 1) * swatch[i]\\n    }\\n    return 100 * x + y\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "72af1b3dee251809e080f2ee2f26ccc4efba949cb9597dd8bb09b72a99304b9c",
+      "finishedAt": "2026-12-03T03:13:27.513Z"
+    },
+    {
+      "caseId": "ribbon-pass",
+      "arm": "B",
+      "requestSha256": "063cc18a38b614afb2881148eb5710f5449deafab6c38c13700bbabc3ec830a3",
+      "startedAt": "2026-12-03T03:13:27.529Z",
+      "reservationCNY": 0.027036,
+      "costCNY": 0.003564,
+      "status": "generated",
+      "code": "import std.collection.*\nimport std.sort.*\n\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tickets = ArrayList<Int64>([a, 5, b, 8, a + b, 2, 3])\n    sort<Int64>(tickets, by: { x: Int64, y: Int64 => (x % 3).compare(y % 3) }, stable: true)\n    var result: Int64 = 0\n    for (i in 0..tickets.size) {\n        result += (i + 1) * tickets[i]\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "cb5ae9cb-87b9-4edd-a824-b1243e6548c9",
+      "usage": {
+        "prompt_tokens": 1170,
+        "completion_tokens": 153,
+        "total_tokens": 1323,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1170
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nimport std.sort.*\\n\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let tickets = ArrayList<Int64>([a, 5, b, 8, a + b, 2, 3])\\n    sort<Int64>(tickets, by: { x: Int64, y: Int64 => (x % 3).compare(y % 3) }, stable: true)\\n    var result: Int64 = 0\\n    for (i in 0..tickets.size) {\\n        result += (i + 1) * tickets[i]\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "09f516063dfae7689312c8550cfe37de9d58f922559cd1be9f62c0554d0ff156",
+      "finishedAt": "2026-12-03T03:13:28.331Z"
+    },
+    {
+      "caseId": "ribbon-pass",
+      "arm": "C",
+      "requestSha256": "77c82b4f0f5fcafa32e679f98f583be17722b7b773f48762858749c3143a436a",
+      "startedAt": "2026-12-03T03:13:28.347Z",
+      "reservationCNY": 0.027036,
+      "costCNY": 0.003564,
+      "status": "generated",
+      "code": "import std.collection.*\nimport std.sort.*\n\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tickets = ArrayList<Int64>([a, 5, b, 8, a + b, 2, 3])\n    sort<Int64>(tickets, by: { x: Int64, y: Int64 => (x % 3).compare(y % 3) }, stable: true)\n    var result: Int64 = 0\n    for (i in 0..tickets.size) {\n        result += (i + 1) * tickets[i]\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "2b237b91-0b9a-4972-99a3-2dea62f33d09",
+      "usage": {
+        "prompt_tokens": 1170,
+        "completion_tokens": 153,
+        "total_tokens": 1323,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 786
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nimport std.sort.*\\n\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let tickets = ArrayList<Int64>([a, 5, b, 8, a + b, 2, 3])\\n    sort<Int64>(tickets, by: { x: Int64, y: Int64 => (x % 3).compare(y % 3) }, stable: true)\\n    var result: Int64 = 0\\n    for (i in 0..tickets.size) {\\n        result += (i + 1) * tickets[i]\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "09f516063dfae7689312c8550cfe37de9d58f922559cd1be9f62c0554d0ff156",
+      "finishedAt": "2026-12-03T03:13:29.163Z"
+    },
+    {
+      "caseId": "ribbon-pass",
+      "arm": "A",
+      "requestSha256": "21a0f6a36155f3060a259516948db42d5f06588634e186db6423432e1dc2f876",
+      "startedAt": "2026-12-03T03:13:29.185Z",
+      "reservationCNY": 0.02249,
+      "costCNY": 0.002266,
+      "status": "generated",
+      "code": "import std.collection.*\nimport std.sort.*\n\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tickets = ArrayList<Int64>([a, 5, b, 8, a + b, 2, 3])\n    sort<Int64>(tickets, by: { x: Int64, y: Int64 => (x % 3).compare(y % 3) }, stable: true)\n    var result: Int64 = 0\n    for (i in 0..tickets.size) {\n        result += (i + 1) * tickets[i]\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "4fa86157-f5a9-4e0f-8390-d4bfaec4c441",
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 153,
+        "total_tokens": 674,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 137
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nimport std.sort.*\\n\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let tickets = ArrayList<Int64>([a, 5, b, 8, a + b, 2, 3])\\n    sort<Int64>(tickets, by: { x: Int64, y: Int64 => (x % 3).compare(y % 3) }, stable: true)\\n    var result: Int64 = 0\\n    for (i in 0..tickets.size) {\\n        result += (i + 1) * tickets[i]\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "09f516063dfae7689312c8550cfe37de9d58f922559cd1be9f62c0554d0ff156",
+      "finishedAt": "2026-12-03T03:13:30.083Z"
+    },
+    {
+      "caseId": "late-rent-roll",
+      "arm": "C",
+      "requestSha256": "7c3f58bc35a63edd583a450175565b91ee1a47a1d92c5a499a06104eef63be6f",
+      "startedAt": "2026-12-03T03:13:30.098Z",
+      "reservationCNY": 0.028328,
+      "costCNY": 0.00388,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bins = TreeMap<Int64,Int64>()\n    bins[1]=7\n    bins[3]=17\n    bins[6]=2\n    bins[8]=5\n    bins[a%9]=b-4\n    var result: Int64 = 0\n    var n: Int64 = 1\n    for ((k,v) in bins.backward(a, inclusive: b%2==0)) {\n        result += n*(10*k+v)\n        n += 1\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "b4cd8603-2aa8-4b80-b890-5e471e67f0b6",
+      "usage": {
+        "prompt_tokens": 1352,
+        "completion_tokens": 147,
+        "total_tokens": 1499,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1352
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let bins = TreeMap<Int64,Int64>()\\n    bins[1]=7\\n    bins[3]=17\\n    bins[6]=2\\n    bins[8]=5\\n    bins[a%9]=b-4\\n    var result: Int64 = 0\\n    var n: Int64 = 1\\n    for ((k,v) in bins.backward(a, inclusive: b%2==0)) {\\n        result += n*(10*k+v)\\n        n += 1\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "5f02b37d56edd9b5cb6f0afe90fc48cd16b47dd4a344538f5e6633f5ab441726",
+      "finishedAt": "2026-12-03T03:13:30.978Z"
+    },
+    {
+      "caseId": "late-rent-roll",
+      "arm": "A",
+      "requestSha256": "031155e0aa315e2e7d4a92ee3da8d50bad829c4a68de3869125fcbd8a8dd150e",
+      "startedAt": "2026-12-03T03:13:30.992Z",
+      "reservationCNY": 0.022226,
+      "costCNY": 0.002168,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bins = TreeMap<Int64,Int64>()\n    bins[1]=7\n    bins[3]=17\n    bins[6]=2\n    bins[8]=5\n    bins[a%9]=b-4\n    var result: Int64 = 0\n    var n: Int64 = 1\n    for ((k,v) in bins.backward(a, inclusive: b%2==0)) {\n        result += n*(10*k+v)\n        n += 1\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "971b8cb6-bce7-42c3-a016-e7d11e27d5e8",
+      "usage": {
+        "prompt_tokens": 496,
+        "completion_tokens": 147,
+        "total_tokens": 643,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 240
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let bins = TreeMap<Int64,Int64>()\\n    bins[1]=7\\n    bins[3]=17\\n    bins[6]=2\\n    bins[8]=5\\n    bins[a%9]=b-4\\n    var result: Int64 = 0\\n    var n: Int64 = 1\\n    for ((k,v) in bins.backward(a, inclusive: b%2==0)) {\\n        result += n*(10*k+v)\\n        n += 1\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "5f02b37d56edd9b5cb6f0afe90fc48cd16b47dd4a344538f5e6633f5ab441726",
+      "finishedAt": "2026-12-03T03:13:31.883Z"
+    },
+    {
+      "caseId": "late-rent-roll",
+      "arm": "B",
+      "requestSha256": "7c3f58bc35a63edd583a450175565b91ee1a47a1d92c5a499a06104eef63be6f",
+      "startedAt": "2026-12-03T03:13:31.905Z",
+      "reservationCNY": 0.028328,
+      "costCNY": 0.00388,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bins = TreeMap<Int64,Int64>()\n    bins[1]=7\n    bins[3]=17\n    bins[6]=2\n    bins[8]=5\n    bins[a%9]=b-4\n    var result: Int64 = 0\n    var n: Int64 = 1\n    for ((k,v) in bins.backward(a, inclusive: b%2==0)) {\n        result += n*(10*k+v)\n        n += 1\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "6be032a9-02df-433f-ac4a-688d9b8541c4",
+      "usage": {
+        "prompt_tokens": 1352,
+        "completion_tokens": 147,
+        "total_tokens": 1499,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 200
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let bins = TreeMap<Int64,Int64>()\\n    bins[1]=7\\n    bins[3]=17\\n    bins[6]=2\\n    bins[8]=5\\n    bins[a%9]=b-4\\n    var result: Int64 = 0\\n    var n: Int64 = 1\\n    for ((k,v) in bins.backward(a, inclusive: b%2==0)) {\\n        result += n*(10*k+v)\\n        n += 1\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "5f02b37d56edd9b5cb6f0afe90fc48cd16b47dd4a344538f5e6633f5ab441726",
+      "finishedAt": "2026-12-03T03:13:32.729Z"
+    },
+    {
+      "caseId": "convoy-couplers",
+      "arm": "A",
+      "requestSha256": "130f763aa9da4fbb14d51dfcd51c64c558e9d130156a954edbe6a6e9700713fa",
+      "startedAt": "2026-12-03T03:13:32.753Z",
+      "reservationCNY": 0.021962,
+      "costCNY": 0.002008,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let train = LinkedList<Int64>([17,4,8,15,6,9])\n    let pivot = train.nodeAt(a).getOrThrow()\n    let inserted = train.addAfter(b, pivot)\n    train.addAfter(-b-1, inserted)\n    var n: Int64 = 1\n    var result: Int64 = 0\n    for (v in train) { result += n*v; n += 1 }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "f2e33781-bd9f-4b24-ae6b-2621e47d4948",
+      "usage": {
+        "prompt_tokens": 464,
+        "completion_tokens": 135,
+        "total_tokens": 599,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 464
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let train = LinkedList<Int64>([17,4,8,15,6,9])\\n    let pivot = train.nodeAt(a).getOrThrow()\\n    let inserted = train.addAfter(b, pivot)\\n    train.addAfter(-b-1, inserted)\\n    var n: Int64 = 1\\n    var result: Int64 = 0\\n    for (v in train) { result += n*v; n += 1 }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "3e7f5aadb0863cc22ce9e017283520948af15aaceafdcaba59b81f70c901fb88",
+      "finishedAt": "2026-12-03T03:13:33.717Z"
+    },
+    {
+      "caseId": "convoy-couplers",
+      "arm": "C",
+      "requestSha256": "ad03547ca0b29c520c5f7266c150f04f62a05bb6d7e6af3eac73ef1458df4e9d",
+      "startedAt": "2026-12-03T03:13:33.732Z",
+      "reservationCNY": 0.02794,
+      "costCNY": 0.003718,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let train = LinkedList<Int64>([17,4,8,15,6,9])\n    let pivot = train.nodeAt(a).getOrThrow()\n    let inserted = train.addAfter(pivot, b)\n    train.addAfter(inserted, -b-1)\n    var n: Int64 = 1\n    var result: Int64 = 0\n    for (v in train) { result += n*v; n += 1 }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "67c5a3b5-19ea-4c5c-947f-604bd8a79c10",
+      "usage": {
+        "prompt_tokens": 1307,
+        "completion_tokens": 138,
+        "total_tokens": 1445,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 923
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let train = LinkedList<Int64>([17,4,8,15,6,9])\\n    let pivot = train.nodeAt(a).getOrThrow()\\n    let inserted = train.addAfter(pivot, b)\\n    train.addAfter(inserted, -b-1)\\n    var n: Int64 = 1\\n    var result: Int64 = 0\\n    for (v in train) { result += n*v; n += 1 }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "70549221771530283b138a6c047022ba8aed25ac4eb32d6ae1ff5c8491c41961",
+      "finishedAt": "2026-12-03T03:13:34.661Z"
+    },
+    {
+      "caseId": "convoy-couplers",
+      "arm": "B",
+      "requestSha256": "e9496a79d12321036de552919f6f9910d87f01dff2e0bcba696b06f9929392fd",
+      "startedAt": "2026-12-03T03:13:34.680Z",
+      "reservationCNY": 0.027796,
+      "costCNY": 0.003704,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let train = LinkedList<Int64>([17,4,8,15,6,9])\n    let pivot = train.nodeAt(a).getOrThrow()\n    let inserted = train.addAfter(b, pivot)\n    train.addAfter(-b-1, inserted)\n    var n: Int64 = 1\n    var result: Int64 = 0\n    for (v in train) { result += n*v; n += 1 }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "19eabae4-6e6a-4627-b144-838f97f8e6ba",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 135,
+        "total_tokens": 1447,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 928
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let train = LinkedList<Int64>([17,4,8,15,6,9])\\n    let pivot = train.nodeAt(a).getOrThrow()\\n    let inserted = train.addAfter(b, pivot)\\n    train.addAfter(-b-1, inserted)\\n    var n: Int64 = 1\\n    var result: Int64 = 0\\n    for (v in train) { result += n*v; n += 1 }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "3e7f5aadb0863cc22ce9e017283520948af15aaceafdcaba59b81f70c901fb88",
+      "finishedAt": "2026-12-03T03:13:35.481Z"
+    },
+    {
+      "caseId": "badge-recall",
+      "arm": "C",
+      "requestSha256": "888022564036b772c8803b80b7aa80999df0ba13b396ab99c81fd57c62ddc493",
+      "startedAt": "2026-12-03T03:13:35.496Z",
+      "reservationCNY": 0.02779,
+      "costCNY": 0.0037,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bins = HashMap<Int64,Int64>([(1,8),(2,0),(4,3),(6,9)])\n    bins[a%7] = b-5\n    let withdrawn = ArrayList<Int64>([b%7,(a+b)%7])\n    bins.remove(all: withdrawn)\n    var s: Int64 = 0\n    for ((k,v) in bins) { s += (k+1)*v }\n    return 10*s+bins.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "7ee91ce6-3bde-4ae4-8237-31a54fe6ffd0",
+      "usage": {
+        "prompt_tokens": 1290,
+        "completion_tokens": 140,
+        "total_tokens": 1430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1290
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let bins = HashMap<Int64,Int64>([(1,8),(2,0),(4,3),(6,9)])\\n    bins[a%7] = b-5\\n    let withdrawn = ArrayList<Int64>([b%7,(a+b)%7])\\n    bins.remove(all: withdrawn)\\n    var s: Int64 = 0\\n    for ((k,v) in bins) { s += (k+1)*v }\\n    return 10*s+bins.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "1627bc2155a67ae82cd349ee9ea63a59388d4614daefe3f3f3b676266fa3422e",
+      "finishedAt": "2026-12-03T03:13:36.487Z"
+    },
+    {
+      "caseId": "badge-recall",
+      "arm": "B",
+      "requestSha256": "703f0500d9fb2e4c7d271bae4fa1ff7aedf924f9007f9fbf682c11fc3eee6525",
+      "startedAt": "2026-12-03T03:13:36.500Z",
+      "reservationCNY": 0.028068,
+      "costCNY": 0.004028,
+      "status": "generated",
+      "code": "import std.collection.*\n\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bins = HashMap<Int64, Int64>([(1, 8), (2, 0), (4, 3), (6, 9)])\n    bins[a % 7] = b - 5\n    let withdrawn = ArrayList<Int64>([b % 7, (a + b) % 7])\n    for (k in withdrawn) {\n        bins.remove(k)\n    }\n    var s: Int64 = 0\n    for ((k, v) in bins) {\n        s += (k + 1) * v\n    }\n    return 10 * s + bins.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "62b8ce6d-bb4d-439a-a805-e880ce348ccb",
+      "usage": {
+        "prompt_tokens": 1322,
+        "completion_tokens": 173,
+        "total_tokens": 1495,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1066
+      },
+      "answer": "{\"code\":\"import std.collection.*\\n\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let bins = HashMap<Int64, Int64>([(1, 8), (2, 0), (4, 3), (6, 9)])\\n    bins[a % 7] = b - 5\\n    let withdrawn = ArrayList<Int64>([b % 7, (a + b) % 7])\\n    for (k in withdrawn) {\\n        bins.remove(k)\\n    }\\n    var s: Int64 = 0\\n    for ((k, v) in bins) {\\n        s += (k + 1) * v\\n    }\\n    return 10 * s + bins.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "69750992c65e79b2ed3635daaf681017be5fe90d63f68a3bf1ed73fb960a13b2",
+      "finishedAt": "2026-12-03T03:13:37.594Z"
+    },
+    {
+      "caseId": "badge-recall",
+      "arm": "A",
+      "requestSha256": "fb914aea0e85ef2c11cdf45411c785e08f844a14927601731101354c88bbfb42",
+      "startedAt": "2026-12-03T03:13:37.611Z",
+      "reservationCNY": 0.021986,
+      "costCNY": 0.00215,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bins = HashMap<Int64,Int64>([(1,8),(2,0),(4,3),(6,9)])\n    bins[a%7] = b-5\n    let withdrawn = ArrayList<Int64>([b%7,(a+b)%7])\n    for (x in withdrawn) {\n        bins.remove(x)\n    }\n    var s: Int64 = 0\n    for ((k,v) in bins) { s += (k+1)*v }\n    return 10*s+bins.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "1f6cb1e7-4513-4b2a-9ac1-721d58a519ca",
+      "usage": {
+        "prompt_tokens": 475,
+        "completion_tokens": 150,
+        "total_tokens": 625,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 219
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let bins = HashMap<Int64,Int64>([(1,8),(2,0),(4,3),(6,9)])\\n    bins[a%7] = b-5\\n    let withdrawn = ArrayList<Int64>([b%7,(a+b)%7])\\n    for (x in withdrawn) {\\n        bins.remove(x)\\n    }\\n    var s: Int64 = 0\\n    for ((k,v) in bins) { s += (k+1)*v }\\n    return 10*s+bins.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "1c63bbb0d7d9a03890e368de930901f00cf84597ada248bea188ce4bcfe32371",
+      "finishedAt": "2026-12-03T03:13:38.556Z"
+    },
+    {
+      "caseId": "standby-ticket",
+      "arm": "B",
+      "requestSha256": "e919c11c1a5bd835da665a8b0a5a492bf6bce3c4f1b28be5aabab51aa2b13cb4",
+      "startedAt": "2026-12-03T03:13:38.573Z",
+      "reservationCNY": 0.027736,
+      "costCNY": 0.00347,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let shelf = [8, 0, -5, 12]\n    var calls: Int64 = 0\n    func backup(): Int64 {\n        calls += 1\n        return 10 * calls + a - b\n    }\n    let first = shelf.get(a).getOrDefault(backup())\n    let second = shelf.get(b).getOrDefault(backup)\n    return (9 * first + second) * 10 + calls\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "69149308-410a-4af6-bec6-2ac9dec311e0",
+      "usage": {
+        "prompt_tokens": 1243,
+        "completion_tokens": 123,
+        "total_tokens": 1366,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1243
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let shelf = [8, 0, -5, 12]\\n    var calls: Int64 = 0\\n    func backup(): Int64 {\\n        calls += 1\\n        return 10 * calls + a - b\\n    }\\n    let first = shelf.get(a).getOrDefault(backup())\\n    let second = shelf.get(b).getOrDefault(backup)\\n    return (9 * first + second) * 10 + calls\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "19b9eec0993d7f0291a6986ab61d130cb8243165c6e4cd45b60c257ca2243581",
+      "finishedAt": "2026-12-03T03:13:39.474Z"
+    },
+    {
+      "caseId": "standby-ticket",
+      "arm": "A",
+      "requestSha256": "656dd399f341045b3ec0be541d09b1d347dbe854ba44667636d19bc61252ac7c",
+      "startedAt": "2026-12-03T03:13:39.490Z",
+      "reservationCNY": 0.021916,
+      "costCNY": 0.001904,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let shelf = [8, 0, -5, 12]\n    let calls = [0]\n    let backup = { =>\n        calls[0] += 1\n        10 * calls[0] + a - b\n    }\n    let first = shelf.get(a).getOrDefault(backup)\n    let second = shelf.get(b).getOrDefault(backup)\n    return (9 * first + second) * 10 + calls[0]\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "cf264298-c410-4703-b864-6498d74228ed",
+      "usage": {
+        "prompt_tokens": 444,
+        "completion_tokens": 127,
+        "total_tokens": 571,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 188
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let shelf = [8, 0, -5, 12]\\n    let calls = [0]\\n    let backup = { =>\\n        calls[0] += 1\\n        10 * calls[0] + a - b\\n    }\\n    let first = shelf.get(a).getOrDefault(backup)\\n    let second = shelf.get(b).getOrDefault(backup)\\n    return (9 * first + second) * 10 + calls[0]\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "fbce0792adc34eb1863e687f55c696f710ba7f3ace627c1732a4b148f39ae419",
+      "finishedAt": "2026-12-03T03:13:40.288Z"
+    },
+    {
+      "caseId": "standby-ticket",
+      "arm": "C",
+      "requestSha256": "e919c11c1a5bd835da665a8b0a5a492bf6bce3c4f1b28be5aabab51aa2b13cb4",
+      "startedAt": "2026-12-03T03:13:40.310Z",
+      "reservationCNY": 0.027736,
+      "costCNY": 0.003734,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let shelf = [8, 0, -5, 12]\n    var calls: Int64 = 0\n    func backup(): Int64 {\n        calls += 1\n        return 10 * calls + a - b\n    }\n    let first = match (shelf.get(a)) {\n        case Some(v) => v\n        case None => backup()\n    }\n    let second = match (shelf.get(b)) {\n        case Some(v) => v\n        case None => backup()\n    }\n    return (9 * first + second) * 10 + calls\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "668d92c5-f1cd-407a-b89b-60611d04b8c2",
+      "usage": {
+        "prompt_tokens": 1243,
+        "completion_tokens": 156,
+        "total_tokens": 1399,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 219
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let shelf = [8, 0, -5, 12]\\n    var calls: Int64 = 0\\n    func backup(): Int64 {\\n        calls += 1\\n        return 10 * calls + a - b\\n    }\\n    let first = match (shelf.get(a)) {\\n        case Some(v) => v\\n        case None => backup()\\n    }\\n    let second = match (shelf.get(b)) {\\n        case Some(v) => v\\n        case None => backup()\\n    }\\n    return (9 * first + second) * 10 + calls\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "e880a9650aecca1980e0e178f316d074374ef9cf0185703c01b7ad50992d9a4f",
+      "finishedAt": "2026-12-03T03:13:41.300Z"
+    },
+    {
+      "caseId": "banner-panel",
+      "arm": "A",
+      "requestSha256": "f27eabc7edaa0cbd0bcba8e2d3e00424306549d9762413d6b33cc926a3dd60a9",
+      "startedAt": "2026-12-03T03:13:41.317Z",
+      "reservationCNY": 0.0222,
+      "costCNY": 0.00247,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let banner = \"甲aé火x\"\n    let marks = [0, 3, 4, 6, 9, 10]\n    let low = if (a < b) { a } else { b }\n    let high = if (a > b) { a } else { b }\n    let bytes = banner.toArray()\n    let start = marks[low]\n    let end = marks[high]\n    var result: Int64 = 10000 * Int64(end - start)\n    var pos: Int64 = 1\n    for (i in start..end) {\n        result += pos * Int64(bytes[i])\n        pos += 1\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "7ca73d96-209a-40fe-89dd-b0e9a09fb283",
+      "usage": {
+        "prompt_tokens": 491,
+        "completion_tokens": 186,
+        "total_tokens": 677,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 491
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let banner = \\\"甲aé火x\\\"\\n    let marks = [0, 3, 4, 6, 9, 10]\\n    let low = if (a < b) { a } else { b }\\n    let high = if (a > b) { a } else { b }\\n    let bytes = banner.toArray()\\n    let start = marks[low]\\n    let end = marks[high]\\n    var result: Int64 = 10000 * Int64(end - start)\\n    var pos: Int64 = 1\\n    for (i in start..end) {\\n        result += pos * Int64(bytes[i])\\n        pos += 1\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "c39b87963dd4f50bbff531d0348305f61245d71b9ffc7a4bc97239b6c8d7bff2",
+      "finishedAt": "2026-12-03T03:13:42.304Z"
+    },
+    {
+      "caseId": "banner-panel",
+      "arm": "B",
+      "requestSha256": "2b24957c40d93b3dbe9d4bef0d74a08f3f66f2971be332025d847a39378cf66c",
+      "startedAt": "2026-12-03T03:13:42.317Z",
+      "reservationCNY": 0.02687,
+      "costCNY": 0.003842,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let banner = \"甲aé火x\"\n    let marks = [0, 3, 4, 6, 9, 10]\n    let low = if (a < b) { a } else { b }\n    let high = if (a > b) { a } else { b }\n    let bytes = banner.toArray()\n    let start = marks[low]\n    let end = marks[high]\n    let size = end - start\n    var result: Int64 = 10000 * size\n    for (i in 0..size) {\n        result += (i + 1) * Int64(bytes[start + i])\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "d5144fd1-fa8c-4c2a-8eb6-cc4d45ec5082",
+      "usage": {
+        "prompt_tokens": 1197,
+        "completion_tokens": 181,
+        "total_tokens": 1378,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 813
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let banner = \\\"甲aé火x\\\"\\n    let marks = [0, 3, 4, 6, 9, 10]\\n    let low = if (a < b) { a } else { b }\\n    let high = if (a > b) { a } else { b }\\n    let bytes = banner.toArray()\\n    let start = marks[low]\\n    let end = marks[high]\\n    let size = end - start\\n    var result: Int64 = 10000 * size\\n    for (i in 0..size) {\\n        result += (i + 1) * Int64(bytes[start + i])\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "904bc7ce71db3f01488c3505b7f75ef41127907a726be56f18e7e10938e13773",
+      "finishedAt": "2026-12-03T03:13:43.473Z"
+    },
+    {
+      "caseId": "banner-panel",
+      "arm": "C",
+      "requestSha256": "2b24957c40d93b3dbe9d4bef0d74a08f3f66f2971be332025d847a39378cf66c",
+      "startedAt": "2026-12-03T03:13:43.488Z",
+      "reservationCNY": 0.02687,
+      "costCNY": 0.003874,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let banner = \"甲aé火x\"\n    let marks = [0, 3, 4, 6, 9, 10]\n    let low = if (a < b) { a } else { b }\n    let high = if (a > b) { a } else { b }\n    let bytes = banner.toArray()\n    let start = marks[low]\n    let end = marks[high]\n    var result: Int64 = 10000 * (end - start)\n    var pos: Int64 = 1\n    for (i in start..end) {\n        result += pos * Int64(bytes[i])\n        pos += 1\n    }\n    return result\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "9dd63f74-fcec-4bfe-8e3c-e342bf9f71ff",
+      "usage": {
+        "prompt_tokens": 1197,
+        "completion_tokens": 185,
+        "total_tokens": 1382,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 173
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let banner = \\\"甲aé火x\\\"\\n    let marks = [0, 3, 4, 6, 9, 10]\\n    let low = if (a < b) { a } else { b }\\n    let high = if (a > b) { a } else { b }\\n    let bytes = banner.toArray()\\n    let start = marks[low]\\n    let end = marks[high]\\n    var result: Int64 = 10000 * (end - start)\\n    var pos: Int64 = 1\\n    for (i in start..end) {\\n        result += pos * Int64(bytes[i])\\n        pos += 1\\n    }\\n    return result\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "1e75564891074324c72403679a7313ba860754b62c4466248250f078dfa01fd6",
+      "finishedAt": "2026-12-03T03:13:44.577Z"
+    },
+    {
+      "caseId": "sealed-stock",
+      "arm": "B",
+      "requestSha256": "b15ac776d0096fbf2f81ac9d67c807c671e8f514d9484cc0bd8eb03b29265960",
+      "startedAt": "2026-12-03T03:13:44.594Z",
+      "reservationCNY": 0.027714,
+      "costCNY": 0.004076,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let active = HashSet<Int64>([0, a % 7, b % 5, (a + 2 * b) % 9])\n    let codes = [b % 7, a % 5, 3]\n    let block = HashSet<Int64>(codes)\n    let released = HashSet<Int64>()\n    for (x in active) {\n        if (!block.contains(x)) {\n            released.add(x)\n        }\n    }\n    var s: Int64 = 0\n    for (x in released) {\n        s += x * x + 1\n    }\n    return 100 * s + 10 * active.size + block.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "35896deb-4d08-4567-ad46-d82fa014f095",
+      "usage": {
+        "prompt_tokens": 1298,
+        "completion_tokens": 185,
+        "total_tokens": 1483,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1298
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let active = HashSet<Int64>([0, a % 7, b % 5, (a + 2 * b) % 9])\\n    let codes = [b % 7, a % 5, 3]\\n    let block = HashSet<Int64>(codes)\\n    let released = HashSet<Int64>()\\n    for (x in active) {\\n        if (!block.contains(x)) {\\n            released.add(x)\\n        }\\n    }\\n    var s: Int64 = 0\\n    for (x in released) {\\n        s += x * x + 1\\n    }\\n    return 100 * s + 10 * active.size + block.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "265a877c765285d79e8326f67453b9f19ac103cf46aabd16f7fffac090c8dff2",
+      "finishedAt": "2026-12-03T03:13:45.437Z"
+    },
+    {
+      "caseId": "sealed-stock",
+      "arm": "C",
+      "requestSha256": "b15ac776d0096fbf2f81ac9d67c807c671e8f514d9484cc0bd8eb03b29265960",
+      "startedAt": "2026-12-03T03:13:45.457Z",
+      "reservationCNY": 0.027714,
+      "costCNY": 0.003844,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let active = HashSet<Int64>([0, a % 7, b % 5, (a + 2 * b) % 9])\n    let codes = [b % 7, a % 5, 3]\n    let block = HashSet<Int64>(codes)\n    var s: Int64 = 0\n    for (x in active) {\n        if (!block.contains(x)) {\n            s += x * x + 1\n        }\n    }\n    return 100 * s + 10 * active.size + block.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "db6ef386-b163-496b-94e3-840a414bca19",
+      "usage": {
+        "prompt_tokens": 1298,
+        "completion_tokens": 156,
+        "total_tokens": 1454,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 146
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let active = HashSet<Int64>([0, a % 7, b % 5, (a + 2 * b) % 9])\\n    let codes = [b % 7, a % 5, 3]\\n    let block = HashSet<Int64>(codes)\\n    var s: Int64 = 0\\n    for (x in active) {\\n        if (!block.contains(x)) {\\n            s += x * x + 1\\n        }\\n    }\\n    return 100 * s + 10 * active.size + block.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "9c7e02360f967fc3641f942f8c153acf6880436b8880667c42f60a5ccb16a7db",
+      "finishedAt": "2026-12-03T03:13:46.315Z"
+    },
+    {
+      "caseId": "sealed-stock",
+      "arm": "A",
+      "requestSha256": "60185a1752662e43489336a46224a44a879b8cb55014043dfd95982e3a1c7999",
+      "startedAt": "2026-12-03T03:13:46.339Z",
+      "reservationCNY": 0.022092,
+      "costCNY": 0.002358,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let active = HashSet<Int64>([0, a % 7, b % 5, (a + 2 * b) % 9])\n    let codes = [b % 7, a % 5, 3]\n    let block = HashSet<Int64>(codes)\n    let released = HashSet<Int64>(active)\n    for (x in block) {\n        released.remove(x)\n    }\n    var s: Int64 = 0\n    for (x in released) {\n        s += x * x + 1\n    }\n    return 100 * s + 10 * active.size + block.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "f45160d8-f839-4bb6-ae55-b0f0a752bcdf",
+      "usage": {
+        "prompt_tokens": 483,
+        "completion_tokens": 174,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 227
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let active = HashSet<Int64>([0, a % 7, b % 5, (a + 2 * b) % 9])\\n    let codes = [b % 7, a % 5, 3]\\n    let block = HashSet<Int64>(codes)\\n    let released = HashSet<Int64>(active)\\n    for (x in block) {\\n        released.remove(x)\\n    }\\n    var s: Int64 = 0\\n    for (x in released) {\\n        s += x * x + 1\\n    }\\n    return 100 * s + 10 * active.size + block.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "e2130a4f203912e5dcf93500fce9ec2270ea45c8dc4ecde96307be5e22a3718c",
+      "finishedAt": "2026-12-03T03:13:47.452Z"
+    },
+    {
+      "caseId": "hall-monitor",
+      "arm": "C",
+      "requestSha256": "14c160d4b486d3329f760d2f5c065018b17bcd405d61b89a64831c995360fc35",
+      "startedAt": "2026-12-03T03:13:47.467Z",
+      "reservationCNY": 0.026866,
+      "costCNY": 0.003346,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let line = ArrayQueue<Int64>()\n    for (i in 0..a) { line.add(3*i-4) }\n    let first = line.peek() ?? -11\n    for (_ in 0..b) {\n        if (line.size > 0) { line.remove() }\n    }\n    line.add(b-a)\n    let last = line.peek() ?? 0\n    return 100*first+10*last+line.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "deffb92b-df28-41d4-8676-4b37c7894a42",
+      "usage": {
+        "prompt_tokens": 1137,
+        "completion_tokens": 134,
+        "total_tokens": 1271,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1137
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let line = ArrayQueue<Int64>()\\n    for (i in 0..a) { line.add(3*i-4) }\\n    let first = line.peek() ?? -11\\n    for (_ in 0..b) {\\n        if (line.size > 0) { line.remove() }\\n    }\\n    line.add(b-a)\\n    let last = line.peek() ?? 0\\n    return 100*first+10*last+line.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "8d480e166429e965d0f39109d3a54dcdebf0d550d5a1308cab6a0a8f25f2524f",
+      "finishedAt": "2026-12-03T03:13:48.517Z"
+    },
+    {
+      "caseId": "hall-monitor",
+      "arm": "A",
+      "requestSha256": "0ef16ac5094c155c7a95fd73bf5e01927bcb2100b189c39c3bb920fceb187e6d",
+      "startedAt": "2026-12-03T03:13:48.532Z",
+      "reservationCNY": 0.022072,
+      "costCNY": 0.00189,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let line = ArrayQueue<Int64>()\n    for (i in 0..a) { line.add(3*i-4) }\n    let first = line.peek() ?? -11\n    for (_ in 0..b) { line.remove() }\n    line.add(b-a)\n    let last = line.peek() ?? 0\n    return 100*first+10*last+line.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "115015c2-da50-404e-a6c4-10acea20b1a7",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 120,
+        "total_tokens": 585,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let line = ArrayQueue<Int64>()\\n    for (i in 0..a) { line.add(3*i-4) }\\n    let first = line.peek() ?? -11\\n    for (_ in 0..b) { line.remove() }\\n    line.add(b-a)\\n    let last = line.peek() ?? 0\\n    return 100*first+10*last+line.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "c02d237e75a9660b3178143373ef78d6c48b33cffc27623301aac36ced532e78",
+      "finishedAt": "2026-12-03T03:13:49.305Z"
+    },
+    {
+      "caseId": "hall-monitor",
+      "arm": "B",
+      "requestSha256": "14c160d4b486d3329f760d2f5c065018b17bcd405d61b89a64831c995360fc35",
+      "startedAt": "2026-12-03T03:13:49.322Z",
+      "reservationCNY": 0.026866,
+      "costCNY": 0.003346,
+      "status": "generated",
+      "code": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let line = ArrayQueue<Int64>()\n    for (i in 0..a) { line.add(3*i-4) }\n    let first = line.peek() ?? -11\n    for (_ in 0..b) {\n        if (line.size > 0) { line.remove() }\n    }\n    line.add(b-a)\n    let last = line.peek() ?? 0\n    return 100*first+10*last+line.size\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "96092808-927c-4947-be45-422133d271f9",
+      "usage": {
+        "prompt_tokens": 1137,
+        "completion_tokens": 134,
+        "total_tokens": 1271,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 241
+      },
+      "answer": "{\"code\":\"import std.collection.*\\nfunc solve(a: Int64, b: Int64): Int64 {\\n    let line = ArrayQueue<Int64>()\\n    for (i in 0..a) { line.add(3*i-4) }\\n    let first = line.peek() ?? -11\\n    for (_ in 0..b) {\\n        if (line.size > 0) { line.remove() }\\n    }\\n    line.add(b-a)\\n    let last = line.peek() ?? 0\\n    return 100*first+10*last+line.size\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "8d480e166429e965d0f39109d3a54dcdebf0d550d5a1308cab6a0a8f25f2524f",
+      "finishedAt": "2026-12-03T03:13:50.162Z"
+    },
+    {
+      "caseId": "parcel-header",
+      "arm": "A",
+      "requestSha256": "cad1096a0cbd7ba9e7216c3daec158e8a94a6dbe22e7329b129da18a27d1d0ba",
+      "startedAt": "2026-12-03T03:13:50.178Z",
+      "reservationCNY": 0.022398,
+      "costCNY": 0.002974,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let lines = [\"  .**界.*\", \"*.*芽*.\", \"  芽..\", \".** .芽\", \"***\", \"\"]\n    let marks: Array<Rune> = if (b == 0) {\n        [r'.', r' ']\n    } else if (b == 1) {\n        [r'.', r'*']\n    } else {\n        [r'.', r'*', r' ']\n    }\n    let line = lines[a]\n    var start = 0\n    let runes = line.toArray()\n    while (start < runes.size && marks.contains(runes[start])) {\n        start += 1\n    }\n    let payload = String(runes[start..runes.size])\n    var value: Int64 = 100 * Int64(payload.size)\n    for (u in payload.toArray()) {\n        value += Int64(u)\n    }\n    return value\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "97389427-0a0f-4132-92f7-d8f4d1141ee8",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 243,
+        "total_tokens": 758,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 515
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let lines = [\\\"  .**界.*\\\", \\\"*.*芽*.\\\", \\\"  芽..\\\", \\\".** .芽\\\", \\\"***\\\", \\\"\\\"]\\n    let marks: Array<Rune> = if (b == 0) {\\n        [r'.', r' ']\\n    } else if (b == 1) {\\n        [r'.', r'*']\\n    } else {\\n        [r'.', r'*', r' ']\\n    }\\n    let line = lines[a]\\n    var start = 0\\n    let runes = line.toArray()\\n    while (start < runes.size && marks.contains(runes[start])) {\\n        start += 1\\n    }\\n    let payload = String(runes[start..runes.size])\\n    var value: Int64 = 100 * Int64(payload.size)\\n    for (u in payload.toArray()) {\\n        value += Int64(u)\\n    }\\n    return value\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "304e8a4228500123fa85d9362370c80ea1a5e9d7e3561b2408fcb017db0a1685",
+      "finishedAt": "2026-12-03T03:13:51.465Z"
+    },
+    {
+      "caseId": "parcel-header",
+      "arm": "C",
+      "requestSha256": "c3735b017ece56541bf85574e28eed8bef4cbaf971f9afa18283d448d028e258",
+      "startedAt": "2026-12-03T03:13:51.481Z",
+      "reservationCNY": 0.027208,
+      "costCNY": 0.00404,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let lines = [\"  .**界.*\",\"*.*芽*.\",\"  芽..\",\".** .芽\",\"***\",\"\"]\n    let marks: Array<Rune> = if (b == 0) {\n        [r'.', r' ']\n    } else if (b == 1) {\n        [r'.', r'*']\n    } else {\n        [r'.', r'*', r' ']\n    }\n    let payload = lines[a].trimStart(marks)\n    var value: Int64 = 100 * Int64(payload.toArray().size)\n    for (u in payload.toArray()) {\n        value += Int64(u)\n    }\n    return value\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "1450171e-0d15-4d39-a0a9-57c7aef41806",
+      "usage": {
+        "prompt_tokens": 1252,
+        "completion_tokens": 192,
+        "total_tokens": 1444,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 996
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let lines = [\\\"  .**界.*\\\",\\\"*.*芽*.\\\",\\\"  芽..\\\",\\\".** .芽\\\",\\\"***\\\",\\\"\\\"]\\n    let marks: Array<Rune> = if (b == 0) {\\n        [r'.', r' ']\\n    } else if (b == 1) {\\n        [r'.', r'*']\\n    } else {\\n        [r'.', r'*', r' ']\\n    }\\n    let payload = lines[a].trimStart(marks)\\n    var value: Int64 = 100 * Int64(payload.toArray().size)\\n    for (u in payload.toArray()) {\\n        value += Int64(u)\\n    }\\n    return value\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "2bf1392389233819489216a12d6da766dcbbbb9296cb4b86c4ee5c2712eec3f9",
+      "finishedAt": "2026-12-03T03:13:52.581Z"
+    },
+    {
+      "caseId": "parcel-header",
+      "arm": "B",
+      "requestSha256": "c3735b017ece56541bf85574e28eed8bef4cbaf971f9afa18283d448d028e258",
+      "startedAt": "2026-12-03T03:13:52.597Z",
+      "reservationCNY": 0.027208,
+      "costCNY": 0.003984,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let lines = [\"  .**界.*\", \"*.*芽*.\", \"  芽..\", \".** .芽\", \"***\", \"\"]\n    let marks: Array<Rune> = if (b == 0) {\n        [r'.', r' ']\n    } else if (b == 1) {\n        [r'.', r'*']\n    } else {\n        [r'.', r'*', r' ']\n    }\n    let payload = lines[a].trimStart(marks)\n    var value: Int64 = 100 * payload.size\n    for (u in payload.toArray()) {\n        value += Int64(u)\n    }\n    return value\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "6b164163-3c88-4964-8909-2c3f03933813",
+      "usage": {
+        "prompt_tokens": 1252,
+        "completion_tokens": 185,
+        "total_tokens": 1437,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 228
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let lines = [\\\"  .**界.*\\\", \\\"*.*芽*.\\\", \\\"  芽..\\\", \\\".** .芽\\\", \\\"***\\\", \\\"\\\"]\\n    let marks: Array<Rune> = if (b == 0) {\\n        [r'.', r' ']\\n    } else if (b == 1) {\\n        [r'.', r'*']\\n    } else {\\n        [r'.', r'*', r' ']\\n    }\\n    let payload = lines[a].trimStart(marks)\\n    var value: Int64 = 100 * payload.size\\n    for (u in payload.toArray()) {\\n        value += Int64(u)\\n    }\\n    return value\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "25a0c219c77d4bd8f16b34ada8ce330e5fc40944bfc626d54b739d610f9d81cc",
+      "finishedAt": "2026-12-03T03:13:53.807Z"
+    },
+    {
+      "caseId": "split-stopwatch",
+      "arm": "C",
+      "requestSha256": "6656a899d25e459f5004a118d8b8d065f3bc1600785892a80b6e2ae127a14550",
+      "startedAt": "2026-12-03T03:13:53.824Z",
+      "reservationCNY": 0.026868,
+      "costCNY": 0.00306,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let bow = Duration.microsecond * (1650 * a)\n    let stern = Duration.microsecond * (720 * b)\n    let gap: Int64 = (bow - stern).abs().toMicroseconds()\n    return 1000 * (gap / 1000) + (gap % 1000) / 50\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "aa13edc3-cd3c-4d70-b18e-628003f4141a",
+      "usage": {
+        "prompt_tokens": 1138,
+        "completion_tokens": 98,
+        "total_tokens": 1236,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1138
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let bow = Duration.microsecond * (1650 * a)\\n    let stern = Duration.microsecond * (720 * b)\\n    let gap: Int64 = (bow - stern).abs().toMicroseconds()\\n    return 1000 * (gap / 1000) + (gap % 1000) / 50\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "023c0b5e826047fadf206be059081b5c1be3a47fca8f58c8dfd2afe2f884a2c2",
+      "finishedAt": "2026-12-03T03:13:54.611Z"
+    },
+    {
+      "caseId": "split-stopwatch",
+      "arm": "B",
+      "requestSha256": "6656a899d25e459f5004a118d8b8d065f3bc1600785892a80b6e2ae127a14550",
+      "startedAt": "2026-12-03T03:13:54.627Z",
+      "reservationCNY": 0.026868,
+      "costCNY": 0.003052,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let bow = Duration.microsecond * (1650 * a)\n    let stern = Duration.microsecond * (720 * b)\n    let gap: Int64 = (bow - stern).abs().toMicroseconds()\n    return 1000 * (gap / 1000) + (gap % 1000) / 50\n}",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "5ef4ebd7-0393-4532-93fe-290902bd7236",
+      "usage": {
+        "prompt_tokens": 1138,
+        "completion_tokens": 97,
+        "total_tokens": 1235,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 242
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let bow = Duration.microsecond * (1650 * a)\\n    let stern = Duration.microsecond * (720 * b)\\n    let gap: Int64 = (bow - stern).abs().toMicroseconds()\\n    return 1000 * (gap / 1000) + (gap % 1000) / 50\\n}\"}",
+      "finishReason": "stop",
+      "codeSha256": "276e693163e852a84a4f42434c5a81af19c30db2b90a382bb30744d058e9839d",
+      "finishedAt": "2026-12-03T03:13:55.178Z"
+    },
+    {
+      "caseId": "split-stopwatch",
+      "arm": "A",
+      "requestSha256": "a9ba73f6af8be8ca094e68867e3948e4ef37eeabf403451d007f3d282d0ab1c3",
+      "startedAt": "2026-12-03T03:13:55.193Z",
+      "reservationCNY": 0.021662,
+      "costCNY": 0.001586,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let bow: Int64 = 1650 * a\n    let stern: Int64 = 720 * b\n    let gap: Int64 = if (bow >= stern) { bow - stern } else { stern - bow }\n    return 1000 * (gap / 1000) + (gap % 1000) / 50\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "e1690990-3240-43ca-b561-eec84f1df4ac",
+      "usage": {
+        "prompt_tokens": 405,
+        "completion_tokens": 97,
+        "total_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 149
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let bow: Int64 = 1650 * a\\n    let stern: Int64 = 720 * b\\n    let gap: Int64 = if (bow >= stern) { bow - stern } else { stern - bow }\\n    return 1000 * (gap / 1000) + (gap % 1000) / 50\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "5428756527022b46fecb5de33cb61634957a3f462c00b7baacafdc03832cdb20",
+      "finishedAt": "2026-12-03T03:13:55.871Z"
+    },
+    {
+      "caseId": "tablet-cycles",
+      "arm": "B",
+      "requestSha256": "d47cb88552bf7373986239f288d4cac2e3e2579f5a92f6f064b1d8254d3cc98f",
+      "startedAt": "2026-12-03T03:13:55.896Z",
+      "reservationCNY": 0.027518,
+      "costCNY": 0.003518,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let mould = [6, -1, 4]\n    let panels = mould.repeat(a + 1)\n    panels[(2 * b + 1) % panels.size] += b\n    var total: Int64 = 0\n    for (i in 0..panels.size) {\n        total += (i + 1) * panels[i]\n    }\n    return 10 * total + mould[1]\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "20b83e6e-8d63-4fb0-bb37-bc8154917b42",
+      "usage": {
+        "prompt_tokens": 1283,
+        "completion_tokens": 119,
+        "total_tokens": 1402,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1283
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let mould = [6, -1, 4]\\n    let panels = mould.repeat(a + 1)\\n    panels[(2 * b + 1) % panels.size] += b\\n    var total: Int64 = 0\\n    for (i in 0..panels.size) {\\n        total += (i + 1) * panels[i]\\n    }\\n    return 10 * total + mould[1]\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "9f151ca0f16cfe74dc6e51290b07b94efec39b8a726dfecc71b50334cb045c1a",
+      "finishedAt": "2026-12-03T03:13:56.702Z"
+    },
+    {
+      "caseId": "tablet-cycles",
+      "arm": "A",
+      "requestSha256": "2e0e37eb2e12407430a892e63a905d9ba6d344939d4ab54f013e530edc3bcf6d",
+      "startedAt": "2026-12-03T03:13:56.718Z",
+      "reservationCNY": 0.021786,
+      "costCNY": 0.002158,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let mould = [6, -1, 4]\n    var panels: Array<Int64> = []\n    for (_ in 0..(a + 1)) {\n        for (x in mould) {\n            panels.append(x)\n        }\n    }\n    let idx = (2 * b + 1) % panels.size\n    panels[idx] += b\n    var total: Int64 = 0\n    for (i in 0..panels.size) {\n        total += (i + 1) * panels[i]\n    }\n    return 10 * total + mould[1]\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "cded9cea-5e85-413f-b061-2187751ec8ce",
+      "usage": {
+        "prompt_tokens": 435,
+        "completion_tokens": 161,
+        "total_tokens": 596,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 179
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let mould = [6, -1, 4]\\n    var panels: Array<Int64> = []\\n    for (_ in 0..(a + 1)) {\\n        for (x in mould) {\\n            panels.append(x)\\n        }\\n    }\\n    let idx = (2 * b + 1) % panels.size\\n    panels[idx] += b\\n    var total: Int64 = 0\\n    for (i in 0..panels.size) {\\n        total += (i + 1) * panels[i]\\n    }\\n    return 10 * total + mould[1]\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "443ad753187226c1cddd882d40abf2863926447013422b67c1b3fbc99e5e2934",
+      "finishedAt": "2026-12-03T03:13:57.796Z"
+    },
+    {
+      "caseId": "tablet-cycles",
+      "arm": "C",
+      "requestSha256": "2e909b089ea81a85382fa17dcda2240149f28bf86f029b3c5ce14b3e17ead93b",
+      "startedAt": "2026-12-03T03:13:57.822Z",
+      "reservationCNY": 0.027518,
+      "costCNY": 0.003518,
+      "status": "generated",
+      "code": "func solve(a: Int64, b: Int64): Int64 {\n    let mould = [6, -1, 4]\n    let panels = mould.repeat(a + 1)\n    panels[(2 * b + 1) % panels.size] += b\n    var total: Int64 = 0\n    for (i in 0..panels.size) {\n        total += (i + 1) * panels[i]\n    }\n    return 10 * total + mould[1]\n}\n",
+      "httpStatus": 200,
+      "model": "deepseek-flash",
+      "responseId": "b7286094-c114-4e45-ad2f-c5462e3e307c",
+      "usage": {
+        "prompt_tokens": 1283,
+        "completion_tokens": 119,
+        "total_tokens": 1402,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 899
+      },
+      "answer": "{\"code\":\"func solve(a: Int64, b: Int64): Int64 {\\n    let mould = [6, -1, 4]\\n    let panels = mould.repeat(a + 1)\\n    panels[(2 * b + 1) % panels.size] += b\\n    var total: Int64 = 0\\n    for (i in 0..panels.size) {\\n        total += (i + 1) * panels[i]\\n    }\\n    return 10 * total + mould[1]\\n}\\n\"}",
+      "finishReason": "stop",
+      "codeSha256": "9f151ca0f16cfe74dc6e51290b07b94efec39b8a726dfecc71b50334cb045c1a",
+      "finishedAt": "2026-12-03T03:13:58.689Z"
+    }
+  ]
+}
