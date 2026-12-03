@@ -6,7 +6,7 @@ import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {verifyPublic,validateVerification} from './sandbox-verify.mjs';
 import {candidate} from './pilot-common.mjs';
-import {pairedRepairStudy} from './paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const requireThat = (ok,detail) => { if (!ok) throw new Error(detail); };
@@ -111,7 +111,7 @@ export function matchesFrozenErrors(actual,expected) {
 async function main() {
   const {values,positionals}=parseArgs({allowPositionals:true,options:{study:{type:'string'}}});
   const study=pairedRepairStudy(values.study);
-  const typeApi=study.id==='type-api-repair';
+  const {arms,standalone}=study;
   const file = name => readFile(join(study.folder,name));
   const [image,...extra] = positionals;
   requireThat(process.platform === 'linux' && /^sha256:[a-f0-9]{64}$/.test(image) && !extra.length,
@@ -132,7 +132,7 @@ async function main() {
   const materials=await file('materials.json.gz');
   checkedDigest(materials,freeze.materialsSha256,'Material receipts');
   const originals=new Map();
-  if (typeApi) {
+  if (standalone) {
     for (const {caseId,record} of JSON.parse(gunzipSync(materials))) {
       const errors=errorSignatures(record.normalized.diagnostics);
       requireThat(errors.length && record.normalized.status==='compile_failed' && !originals.has(caseId),'Invalid frozen diagnosis');
@@ -142,7 +142,7 @@ async function main() {
   }
   const controls = parsePrivate(sealed,key,freeze.controlsSha256);
   let amendment=null;
-  if (typeApi) {
+  if (study.id==='type-api-repair') {
     const [manifest,encrypted]=await Promise.all(['controls-amendment.json','controls-amendment.enc.json'].map(name=>optionalFile(file,name)));
     requireThat(Boolean(manifest)===Boolean(encrypted),'Incomplete reference amendment');
     if (manifest) amendment=validateReferenceAmendment(manifest,encrypted,key,{
@@ -155,14 +155,16 @@ async function main() {
   requireThat(new Set(tasks.map(t=>t.id)).size === tasks.length,'Duplicate task');
   requireThat(Array.isArray(controls) && controls.length === tasks.length,'Unexpected control count');
   const byId = new Map(controls.map(c=>[c.id,c]));
-  const inputs = new Map(JSON.parse(inputsBytes).map(input=>[input.caseId,input]));
+  const inputRows=JSON.parse(inputsBytes);
+  checkSignatureDesign(study,freeze,tasks,inputRows);
+  const inputs = new Map(inputRows.map(input=>[input.caseId,input]));
   const candidates = new Map();
-  requireThat(Array.isArray(pack.results) && pack.results.length === tasks.length*2,'Incomplete candidate pairs');
+  requireThat(Array.isArray(pack.results) && pack.results.length === tasks.length*arms.length,'Incomplete candidate arms');
   requireThat(freeze.cases === tasks.length && freeze.calls === pack.results.length &&
     freeze.schedule.length === freeze.calls && inputs.size === tasks.length,'Schedule or prompt coverage mismatch');
   for (const [i,row] of pack.results.entries()) {
     const id = row.caseId+'/'+row.arm;
-    requireThat(['A','B'].includes(row.arm) && !candidates.has(id),'Duplicate or unknown arm');
+    requireThat(arms.includes(row.arm) && !candidates.has(id),'Duplicate or unknown arm');
     const planned = freeze.schedule[i], prompt = inputs.get(row.caseId)?.[row.arm];
     requireThat(row.caseId === planned.caseId && row.arm === planned.arm && typeof prompt === 'string','Schedule mismatch');
     const body = {...freeze.settings,messages:[{role:'system',content:freeze.systemPrompt},{role:'user',content:prompt}]};
@@ -176,7 +178,7 @@ async function main() {
     candidates.set(id,row);
   }
   for (const task of tasks) {
-    requireThat(byId.has(task.id) && ['A','B'].every(arm=>candidates.has(task.id+'/'+arm)),'Task coverage mismatch');
+    requireThat(byId.has(task.id) && arms.every(arm=>candidates.has(task.id+'/'+arm)),'Task coverage mismatch');
   }
   const runnerTemp = process.env.RUNNER_TEMP;
   requireThat(runnerTemp,'Private runner workspace missing');
@@ -185,7 +187,7 @@ async function main() {
   async function execute(caseId,label,program,tests) {
     const request = {source:{name:'input.cj',text:program},tests};
     try { validateVerification(request); } catch {
-      requireThat(['A','B'].includes(label),'Reference or original exceeds verifier limits');
+      requireThat(arms.includes(label),'Reference or original exceeds verifier limits');
       return noRun('harness_limit',tests);
     }
     let report;
@@ -197,13 +199,13 @@ async function main() {
       && report.source.sha256 === hash(request.source.text),'Incomplete sandbox evidence for '+caseId+'/'+label);
     if (label === 'original') {
       const errors = report.compile.normalized?.diagnostics.filter(d=>d.severity==='error') || [];
-      const matches = typeApi ? matchesFrozenErrors(errors,originals.get(caseId).errors) :
+      const matches = standalone ? matchesFrozenErrors(errors,originals.get(caseId).errors) :
         errors.length===1 && errors[0].code==='sema_undeclared_identifier';
       requireThat(report.status === 'compile_failed' && matches,'Original diagnosis did not reproduce for '+caseId);
     }
     requireThat(report.tests.length === tests.length,'Incomplete test list');
     return {status:report.status,compileStatus:report.compile.status,passed:report.status === 'passed',
-      ...(typeApi && ['A','B'].includes(label) && report.compile.status==='compile_failed' && !tests.length
+      ...(standalone && arms.includes(label) && report.compile.status==='compile_failed' && !tests.length
         ? {errors:report.compile.normalized.diagnostics.filter(d=>d.severity==='error')
           .map(({code,message,hint,line,column})=>({code,message,hint,line,column}))} : {}),
       reportId:report.id,tests:report.tests.map((t,i) => {
@@ -214,26 +216,26 @@ async function main() {
       })};
   }
   async function evaluate(caseId,label,code,tests) {
-    if (!typeApi) return execute(caseId,label,driver(code),tests);
+    if (!standalone) return execute(caseId,label,driver(code),tests);
     // Imports added by a stdin harness can accidentally repair an import error.
     // Require the actual submission to compile in the original naming context.
-    const standalone=await execute(caseId,label,code.trimEnd()+'\nmain() {}\n',[]);
-    if (standalone.compileStatus!=='compile_passed') {
-      return {...standalone,tests:noRun(standalone.status,tests).tests};
+    const bare=await execute(caseId,label,code.trimEnd()+'\nmain() {}\n',[]);
+    if (bare.compileStatus!=='compile_passed') {
+      return {...bare,tests:noRun(bare.status,tests).tests};
     }
     const tested=await execute(caseId,label,driver(code),tests);
     requireThat(tested.compileStatus==='compile_passed','Verified source conflicted with the stdin harness for '+caseId+'/'+label);
-    return {...tested,standaloneReportId:standalone.reportId};
+    return {...tested,standaloneReportId:bare.reportId};
   }
   const rows = [], startedAt = new Date().toISOString();
   // Finish material validation on all cases before observing candidate results.
   for (const task of tasks) {
     const control = byId.get(task.id), tests = testsFor(control);
-    const originalSource = typeApi ? task.source.trimEnd()+'\nmain() {}\n' : driver(task.source);
-    if (typeApi) requireThat(originals.get(task.id)?.source===originalSource,'Original source does not match frozen program');
+    const originalSource = standalone ? task.source.trimEnd()+'\nmain() {}\n' : driver(task.source);
+    if (standalone) requireThat(originals.get(task.id)?.source===originalSource,'Original source does not match frozen program');
     const original = await execute(task.id,'original',originalSource,[]);
     const reference = await evaluate(task.id,'reference',control.reference,tests);
-    if (typeApi) reportReferenceFailure(task.id,'original-reference',reference);
+    if (standalone) reportReferenceFailure(task.id,'original-reference',reference);
     if (!amendment) requireThat(reference.passed,'Reference failed hidden checks for '+task.id);
     rows.push({caseId:task.id,original,reference});
   }
@@ -248,10 +250,12 @@ async function main() {
       requireThat(row.reference.passed,'Amended reference failed hidden checks for '+row.caseId);
     }
   }
-  const summary = {cases:tasks.length,A:0,B:0,bothPassed:0,aOnly:0,bOnly:0,neither:0};
+  // The four historical concordance counts describe A vs B; each named arm
+  // also has its own total, and all contrasts can be recomputed from the rows.
+  const summary = {cases:tasks.length,...Object.fromEntries(arms.map(a=>[a,0])),bothPassed:0,aOnly:0,bOnly:0,neither:0};
   for (const r of rows) {
     const tests = testsFor(byId.get(r.caseId));
-    for (const arm of ['A','B']) {
+    for (const arm of arms) {
       const answer = candidates.get(r.caseId+'/'+arm);
       r[arm] = answer.status === 'generated' ? await evaluate(r.caseId,arm,answer.code,tests) : noRun(answer.status,tests);
       if (r[arm].passed) summary[arm]++;

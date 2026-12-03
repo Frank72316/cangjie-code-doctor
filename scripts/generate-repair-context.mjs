@@ -5,10 +5,10 @@ import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {loadAIConfig} from './ai-service.mjs';
 import {SYSTEM,SETTINGS,sha,candidate} from './pilot-common.mjs';
-import {pairedRepairStudy} from './paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
 
 const unit = 1_000_000; // micro-CNY: peak uncached input 2, output 8 per token
-const cap = unit, developmentReserve = unit;
+const developmentReserve = unit;
 const now = () => new Date().toISOString();
 const json = value => JSON.stringify(value,null,2)+'\n';
 async function optionalFile(file) {
@@ -24,14 +24,15 @@ export async function prepare(folder,study=pairedRepairStudy()) {
   assert.deepEqual(freeze.settings,SETTINGS);
   assert.equal(freeze.systemPrompt,SYSTEM);
   assert.ok(tasks.length >= 8 && tasks.length <= 12 && tasks.length === inputs.length);
-  if (study.id==='type-api-repair') assert.equal(tasks.length,12);
+  if (study.standalone) assert.equal(tasks.length,12);
+  checkSignatureDesign(study,freeze,tasks,inputs);
   assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
   const jobs = [];
   for (const [i,task] of tasks.entries()) {
     assert.match(task.id,/^[a-z][a-z0-9_-]{0,63}$/);
     const input = inputs.find(r=>r.caseId===task.id);
     assert.ok(input,'Missing prompt pair: '+task.id);
-    for (const arm of (i%2===0?['A','B']:['B','A'])) {
+    for (const arm of study.orderAt(i)) {
       assert.ok(typeof input[arm]==='string' && input[arm].trim().length);
       const body = {...SETTINGS,messages:[{role:'system',content:SYSTEM},{role:'user',content:input[arm]}]};
       const reserve = (Buffer.byteLength(JSON.stringify(body))+1024)*2 + SETTINGS.max_tokens*8;
@@ -39,10 +40,11 @@ export async function prepare(folder,study=pairedRepairStudy()) {
     }
   }
   const maximum = jobs.reduce((sum,j)=>sum+j.reserve,0);
+  const cap=study.capMicros;
   assert.equal(freeze.capCNY,cap/unit);
   assert.deepEqual(jobs.map(({caseId,arm})=>({caseId,arm})),freeze.schedule);
   assert.ok(maximum<=cap && study.priorMicros+developmentReserve+maximum<=20*unit,'Full run exceeds budget');
-  return {jobs,maximum,prior:study.priorMicros,freezeSha256:sha(rawFreeze)};
+  return {jobs,maximum,cap,prior:study.priorMicros,freezeSha256:sha(rawFreeze)};
 }
 
 async function request(job,key,fetcher) {
@@ -90,6 +92,7 @@ function ownerIsAlive(pid) {
 }
 
 export async function generate(plan,{folder,ledger,key,fetcher=fetch}) {
+  const {cap}=plan;
   await mkdir(ledger,{recursive:true});
   const final = join(folder,'candidates.json');
   const existing = await optionalFile(final);
@@ -97,7 +100,11 @@ export async function generate(plan,{folder,ledger,key,fetcher=fetch}) {
     const pack = JSON.parse(existing);
     assert.equal(pack.freezeSha256,plan.freezeSha256);
     assert.equal(pack.results.length,plan.jobs.length);
-    pack.results.forEach((r,i)=>assert.equal(r.requestSha256,plan.jobs[i].requestSha256));
+    pack.results.forEach((r,i)=>{
+      const job=plan.jobs[i];
+      assert.equal(r.caseId,job.caseId);assert.equal(r.arm,job.arm);
+      assert.equal(r.requestSha256,job.requestSha256);
+    });
     return pack;
   }
   let charged = 0, halted = false;
@@ -132,15 +139,20 @@ export async function generate(plan,{folder,ledger,key,fetcher=fetch}) {
       await writeFile(temp,json({freezeSha256:plan.freezeSha256,row}),{flush:true});
       await rename(temp,base+'.json');
     }
+    assert.equal(row.caseId,job.caseId);assert.equal(row.arm,job.arm);
     assert.equal(row.requestSha256,job.requestSha256);
     charged+=Math.round(row.costCNY*unit);
     results.push(row);
     halted ||= Boolean(row.stopBatch);
     console.log(job.caseId,job.arm,row.status,charged/unit);
   }
+  // Derive the finish time from the last attempted call so recovering a lost
+  // publication from the same ledger reproduces its exact candidate lock.
+  const finishedAt=results.findLast(r=>r.finishedAt)?.finishedAt;
+  assert.ok(finishedAt,'Missing timestamp on all model receipts');
   const pack={freezeSha256:plan.freezeSha256,model:SETTINGS.model,maximumReservedCNY:plan.maximum/unit,
     priorEstimatedCNY:plan.prior/unit,capCNY:cap/unit,estimatedOrReservedCNY:charged/unit,
-    cumulativeEstimatedOrReservedCNY:(plan.prior+charged)/unit,finishedAt:now(),results};
+    cumulativeEstimatedOrReservedCNY:(plan.prior+charged)/unit,finishedAt,results};
   // If publication was interrupted, reconstruct from per-request receipts.
   const pending=join(folder,'.candidates-'+process.pid+'.pending');
   await writeFile(pending,json(pack),{flush:true});await rename(pending,final);

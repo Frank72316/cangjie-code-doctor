@@ -6,26 +6,63 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {prepare,generate} from '../scripts/generate-repair-context.mjs';
 import {SYSTEM,SETTINGS,sha} from '../scripts/pilot-common.mjs';
-import {pairedRepairStudy} from '../scripts/paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign} from '../scripts/paired-repair-study.mjs';
 import {matchesFrozenErrors,validateReferenceAmendment,verifyReferenceFailureSet} from '../scripts/score-repair-context.mjs';
 
 async function setup(t,count=8,study=pairedRepairStudy()) {
   const folder=await mkdtemp(join(tmpdir(),'doctor-generator-'));
   t.after(()=>rm(folder,{recursive:true,force:true}));
   const ledger=join(folder,'ledger');await mkdir(ledger);
-  const tasks=Array.from({length:count},(_,i)=>({id:'task-'+i}));
-  const inputs=tasks.map(t=>({caseId:t.id,A:'baseline '+t.id,B:'treatment '+t.id}));
+  const tasks=Array.from({length:count},(_,i)=>({id:'task-'+i,source:'source '+i,requirement:'requirement '+i}));
+  const inputs=tasks.map(t=>{
+    if (study.id!=='signature-repair') return {caseId:t.id,A:'baseline '+t.id,B:'treatment '+t.id};
+    const shared={sdk:'仓颉 1.0.5',requirement:t.requirement,source:t.source,diagnostics:[],output:'code'};
+    const docs=['a','b','c'].map(id=>({id,text:'excerpt '+id}));
+    const withDocs=JSON.stringify({...shared,documents:docs});
+    return {caseId:t.id,A:JSON.stringify({...shared,documents:[]}),B:withDocs,C:withDocs};
+  });
   const taskText=JSON.stringify(tasks)+'\n', inputText=JSON.stringify(inputs)+'\n';
-  const freeze={tasksSha256:sha(taskText),inputsSha256:sha(inputText),settings:SETTINGS,systemPrompt:SYSTEM,capCNY:1,
-    schedule:tasks.flatMap((t,i)=>(i%2?['B','A']:['A','B']).map(arm=>({caseId:t.id,arm})))};
+  const freeze={tasksSha256:sha(taskText),inputsSha256:sha(inputText),settings:SETTINGS,systemPrompt:SYSTEM,
+    capCNY:study.capMicros/1e6,cases:tasks.length,calls:tasks.length*study.arms.length,
+    ...(study.id==='signature-repair'?{kind:'signature-repair-three-arm'}:{}),
+    schedule:tasks.flatMap((t,i)=>study.orderAt(i).map(arm=>({caseId:t.id,arm})))};
   for (const [file,text] of [['freeze',JSON.stringify(freeze)],['tasks',taskText],['inputs',inputText]]) {
     await writeFile(join(folder,file+'.json'),text);
   }
   const plan=await prepare(folder,study);
-  return {folder,ledger,plan,key:'synthetic-key-never-contact-provider'};
+  return {folder,ledger,plan,freeze,tasks,inputs,key:'synthetic-key-never-contact-provider'};
 }
 const reply={model:'deepseek-flash',id:'fixture',usage:{prompt_tokens:120,completion_tokens:45},
   choices:[{finish_reason:'stop',message:{content:JSON.stringify({code:'func solve(a: Int64,b: Int64): Int64 { a+b }'})}}]};
+test('three conditions preserve independent reservations even when two arms have identical prompts',async t=>{
+  const study=pairedRepairStudy('signature-repair'), config=await setup(t,12,study);
+  const orders=Array.from({length:6},(_,i)=>config.plan.jobs.slice(i*3,i*3+3).map(r=>r.arm).join(''));
+  assert.deepEqual(orders,['ABC','BCA','CAB','ACB','CBA','BAC']);
+  assert.equal(study.secretName,'DOCTOR_SIGNATURE_REPAIR_KEY');
+  assert.equal(study.folder,'docs/experiments/2026-12-03-signature-repair');
+  const [a,b,c]=config.plan.jobs;
+  assert.notEqual(a.requestSha256,b.requestSha256);
+  assert.equal(b.requestSha256,c.requestSha256);
+  let n=0;
+  const fetcher=async()=>({ok:true,status:200,json:async()=>({...reply,id:'independent-'+(++n)})});
+  const pack=await generate(config.plan,{...config,fetcher});
+  assert.equal(n,36);assert.equal(new Set(pack.results.map(r=>r.responseId)).size,36);
+  assert.equal(pack.capCNY,1.5);assert.equal(pack.priorEstimatedCNY,7.822024);
+  assert.equal(pack.cumulativeEstimatedOrReservedCNY,(7_822_024+36*600)/1e6);
+  await unlink(join(config.folder,'candidates.json'));
+  assert.deepEqual(await generate(config.plan,{...config,fetcher}),pack);
+  assert.equal(n,36);
+});
+test('signature design rejects changed feedback, missing or duplicated evidence, and a reordered condition',async t=>{
+  const study=pairedRepairStudy('signature-repair'),{tasks,inputs,freeze}=await setup(t,12,study);
+  for(const change of [p=>p.diagnostics.push('extra'),p=>p.documents.pop(),
+    p=>p.documents[2]=p.documents[1],p=>p.requirement='different']) {
+    const rows=structuredClone(inputs), prompt=JSON.parse(rows[0].C);
+    change(prompt);rows[0].C=JSON.stringify(prompt);
+    assert.throws(()=>checkSignatureDesign(study,freeze,tasks,rows));
+  }
+  assert.throws(()=>checkSignatureDesign(study,{...freeze,schedule:[...freeze.schedule].reverse()},tasks,inputs));
+});
 test('type/API study uses a separate key, ledger and cumulative budget',async t=>{
   const previous=pairedRepairStudy(), study=pairedRepairStudy('type-api-repair');
   assert.throws(()=>pairedRepairStudy('other'));

@@ -7,7 +7,7 @@ on:
         type: choice
         required: true
         default: repair-context
-        options: [repair-context, type-api-repair]
+        options: [repair-context, type-api-repair, signature-repair]
 permissions:
   contents: read
 concurrency:
@@ -28,11 +28,12 @@ jobs:
           mkdir -p target/debug
           cjc -p src -o target/debug/doctor --diagnostic-format=noColor
           bash scripts/build-sandbox-image.sh "$RUNNER_TEMP/sdk/cangjie" "$RUNNER_TEMP/repair-image.json"
-      - name: Verify the lock, references and both candidate arms
+      - name: Verify the lock, references and candidate arms
         env:
           STUDY: ${{ inputs.study }}
           DOCTOR_REPAIR_CONTEXT_KEY: ${{ inputs.study == 'repair-context' && secrets.DOCTOR_REPAIR_CONTEXT_KEY || '' }}
           DOCTOR_TYPE_API_REPAIR_KEY: ${{ inputs.study == 'type-api-repair' && secrets.DOCTOR_TYPE_API_REPAIR_KEY || '' }}
+          DOCTOR_SIGNATURE_REPAIR_KEY: ${{ inputs.study == 'signature-repair' && secrets.DOCTOR_SIGNATURE_REPAIR_KEY || '' }}
         run: |
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
           image=$(node -p "require(process.env.RUNNER_TEMP+'/repair-image.json').image")

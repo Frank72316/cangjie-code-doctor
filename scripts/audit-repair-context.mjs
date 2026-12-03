@@ -4,7 +4,7 @@ import {createHash,createHmac,createDecipheriv} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
-import {pairedRepairStudy} from './paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
 
 const args = process.argv.slice(2);
 const study = args[0] === '--study' ? pairedRepairStudy(args.splice(0,2)[1]) : pairedRepairStudy();
@@ -33,6 +33,7 @@ const taskBytes = await read('tasks.json'), inputBytes = await read('inputs.json
 check(hash(taskBytes)===freeze.tasksSha256 && hash(inputBytes)===freeze.inputsSha256 && hash(sealed)===freeze.encryptedSha256,'Task, prompt or envelope changed');
 check(hash(await read('protocol.md'))===freeze.protocolSha256 && hash(await read('materials.json.gz'))===freeze.materialsSha256,'Protocol or compilation receipts changed');
 const tasks = JSON.parse(taskBytes), inputs = JSON.parse(inputBytes);
+checkSignatureDesign(study,freeze,tasks,inputs);
 const ids = tasks.map(t=>t.id);
 const sameIds = (rows,field) => rows.length===ids.length && rows.every((r,i)=>r[field]===ids[i]);
 check(new Set(ids).size===ids.length && ids.length===freeze.cases && sameIds(inputs,'caseId') && sameIds(score.rows,'caseId'),'Task coverage or order mismatch');
@@ -75,17 +76,17 @@ try {
 finally {rawKey.fill(0);}
 check(sameIds(controls,'id'),'Private task coverage mismatch');
 
-const total = {cases:ids.length,A:0,B:0,bothPassed:0,aOnly:0,bOnly:0,neither:0};
-const arms=['reference','A','B'];
+const total = {cases:ids.length,...Object.fromEntries(study.arms.map(a=>[a,0])),bothPassed:0,aOnly:0,bOnly:0,neither:0};
+const arms=['reference',...study.arms];
 const metrics = Object.fromEntries((replacedIds.length?[...arms,'originalReference']:arms).map(arm=>[arm,{compiled:0,passed:0,wrongOutput:0,abnormal:0,notRun:0,matchingOutputOnAbnormal:0}]));
-const tokens = Object.fromEntries(['A','B'].map(arm=>[arm,{prompt:0,completion:0,costMicros:0}]));
+const tokens = Object.fromEntries(study.arms.map(arm=>[arm,{prompt:0,completion:0,costMicros:0}]));
 let sameSource = 0, reservedMaximum = 0;
 const pairs = new Map();
-check(freeze.calls===ids.length*2 && freeze.schedule.length===freeze.calls && pack.results.length===freeze.calls && lock.attempts===freeze.calls,'Incomplete candidate pack');
+check(freeze.calls===ids.length*study.arms.length && freeze.schedule.length===freeze.calls && pack.results.length===freeze.calls && lock.attempts===freeze.calls,'Incomplete candidate pack');
 for (const [i,r] of pack.results.entries()) {
   const planned = freeze.schedule[i], idx = ids.indexOf(r.caseId);
   const label = r.caseId+'/'+r.arm;
-  check(idx>=0 && ['A','B'].includes(r.arm) && !pairs.has(label) && planned.caseId===r.caseId && planned.arm===r.arm,'Candidate identity mismatch');
+  check(idx>=0 && study.arms.includes(r.arm) && !pairs.has(label) && planned.caseId===r.caseId && planned.arm===r.arm,'Candidate identity mismatch');
   const request = JSON.stringify({...freeze.settings,messages:[{role:'system',content:freeze.systemPrompt},{role:'user',content:inputs[idx][r.arm]}]});
   check(hash(request)===r.requestSha256,'Prompt checksum mismatch: '+label);
   const reserve = (Buffer.byteLength(request)+1024)*2 + freeze.settings.max_tokens*8;
@@ -104,7 +105,8 @@ for (const [i,r] of pack.results.entries()) {
   } else check(['service_failed','invalid','budget_stopped'].includes(r.status) && r.code===null,'Unexpected candidate state: '+label);
   pairs.set(label,r);
 }
-const billed = tokens.A.costMicros+tokens.B.costMicros;
+const billed = Object.values(tokens).reduce((sum,usage)=>sum+usage.costMicros,0);
+check(money(pack.priorEstimatedCNY)===study.priorMicros && money(freeze.capCNY)===study.capMicros,'Study budget binding mismatch');
 check(money(pack.maximumReservedCNY)===reservedMaximum && money(pack.capCNY)===money(freeze.capCNY) && reservedMaximum<=money(freeze.capCNY)
   && money(pack.estimatedOrReservedCNY)===billed && billed+money(pack.priorEstimatedCNY)===money(pack.cumulativeEstimatedOrReservedCNY),'Budget ledger mismatch');
 for (const [i,row] of score.rows.entries()) {
@@ -118,7 +120,7 @@ for (const [i,row] of score.rows.entries()) {
   check(Boolean(row.originalReference)===amended,'Missing or unexpected previous reference run: '+id);
   for (const arm of (amended?[...arms,'originalReference']:arms)) {
     const r = row[arm], m = metrics[arm], label = id+'/'+arm;
-    const generated = arm==='A'||arm==='B'?pairs.get(label).status:'generated';
+    const generated = study.arms.includes(arm)?pairs.get(label).status:'generated';
     const compiled = r.compileStatus==='compile_passed';
     if (compiled) m.compiled++;
     check(compiled || ['compile_failed','not_run'].includes(r.compileStatus),'Unknown compile state: '+label);
@@ -149,11 +151,12 @@ for (const [i,row] of score.rows.entries()) {
     check((generated==='generated' || r.compileStatus==='not_run') && r.passed===passes[arm] && r.status===expectedStatus,'Candidate verdict mismatch: '+label);
   }
   check(passes.reference && (!amended || !passes.originalReference),'Reference expectation failed: '+id);
-  total.A+=Number(passes.A); total.B+=Number(passes.B);
+  for (const arm of study.arms) total[arm]+=Number(passes[arm]);
   total[passes.A?(passes.B?'bothPassed':'aOnly'):(passes.B?'bOnly':'neither')]++;
 }
 proofKey.fill(0);
 check(Object.keys(total).every(k=>score.summary[k]===total[k]),'Aggregate score mismatch');
 console.log(JSON.stringify({runId:score.runId,commit:score.commit,scoreSha256:scoreHash,paired:total,metrics,
-  identicalCandidatePrograms:sameSource,tokens,estimatedOrReservedCNY:billed/1e6,roundCapCNY:freeze.capCNY,
+  ...(study.arms.length===2?{identicalCandidatePrograms:sameSource}:{identicalCandidateProgramsAB:sameSource}),
+  tokens,estimatedOrReservedCNY:billed/1e6,roundCapCNY:freeze.capCNY,
   cumulativeEstimatedOrReservedCNY:pack.cumulativeEstimatedOrReservedCNY},null,2));

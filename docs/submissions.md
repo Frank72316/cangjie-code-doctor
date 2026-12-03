@@ -707,3 +707,7 @@
 ## 第一百三十四轮　先提交项目主线与三组实验方案
 
 上轮检索成绩提交 4565eef2c27b40a0c023cea4eb6062a80ae884dc 于北京时间 2026-12-02 18:25:43 提交，两平台 main 已核对；[仓库检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46861115970) 与 [Linux 独立检索复算](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46861115554) 均通过。本节所在提交预先登记本轮对照方式、终点和统计方法。
+
+## 第一百三十五轮　封存资格验证、原始编译记录与同题三种请求
+
+预先方案提交 08d0efd0851dd22441d4612ced4c632735bc410d 于北京时间 2026-12-03 11:09:29 提交，两平台 main 已核对；[提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47025487883) 已触发。本节所在提交在模型作答前封存真实输入及评分材料密文。
