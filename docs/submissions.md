@@ -703,3 +703,7 @@
 ## 第一百三十三轮　归档真实编译诊断的文档签名盲测
 
 冻结提交 00328f6017e7cbb68eaeb5aae1eec432e16d715e 于北京时间 2026-12-02 18:19:56 提交，GitCode、GitHub 两平台的 main 已核对，[冻结提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46860115894) 通过。首次本机复算在排序前因旧辅助脚本工作副本的 CRLF 与 Git 内容摘要不一致而停下，核对仅有换行不同后恢复与该提交相同的字节，随后完成盲测与独立重编。未改动冻结题目、算法或标注。本节所在提交归档逐题排名、分层统计、答辩图与跨系统复现入口。
+
+## 第一百三十四轮　先提交项目主线与三组实验方案
+
+上轮检索成绩提交 4565eef2c27b40a0c023cea4eb6062a80ae884dc 于北京时间 2026-12-02 18:25:43 提交，两平台 main 已核对；[仓库检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46861115970) 与 [Linux 独立检索复算](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/46861115554) 均通过。本节所在提交预先登记本轮对照方式、终点和统计方法。
