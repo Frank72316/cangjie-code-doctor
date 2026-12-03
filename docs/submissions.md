@@ -719,3 +719,7 @@
 ## 第一百三十七轮　汇总同题程序修复结果
 
 候选锁 a03a89a0f4a20a5cfa2053a881db1eedc68ea610 于北京时间 2026-12-03 11:14:54 提交，GitCode、GitHub main 已分别核对。[候选提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47026192649) 与[真实隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47026219213) 均成功。另核实[预登记提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47025487883) 成功，[材料冻结的常规检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47026041219) 被后续提交取消。本节所在提交归档已复核的分臂成绩、失败实例、答辩图和复现入口。
+
+## 第一百三十八轮　提交学生试用空白材料
+
+上一轮成果提交 7394164e2995b82589dad6333380e8dfbf9e8eee 于北京时间 2026-12-03 11:25:06 提交，GitCode、GitHub main 均已核对，[提交检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/47027599163)成功。包含本节的提交记录主持指南、学生任务与问卷、现场观察表和本机预检结果。此时尚未招募学生。
