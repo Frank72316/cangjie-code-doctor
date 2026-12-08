@@ -17,10 +17,10 @@ function stopTree(child) {
     try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
   }
 }
-export function runNative(executable, args, {timeout = 70000, signal, cwd} = {}) {
+export function runNative(executable, args, {timeout = 70000, signal, cwd, env} = {}) {
   if (signal?.aborted) return Promise.resolve({code:null,signal:null,stdout:'',stderr:'',reason:'cancelled'});
   return new Promise(resolveResult => {
-    const child = spawn(executable, args, {cwd, shell:false, windowsHide:true, detached:process.platform !== 'win32', stdio:['ignore','pipe','pipe']});
+    const child = spawn(executable, args, {cwd, env, shell:false, windowsHide:true, detached:process.platform !== 'win32', stdio:['ignore','pipe','pipe']});
     let stdout = '', stderr = '', size = 0, reason = '', exited = false;
     const stop = why => { if (!reason) { reason = why; stopTree(child); } };
     const timer = setTimeout(() => stop('timeout'), timeout);

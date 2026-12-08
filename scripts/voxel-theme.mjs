@@ -33,14 +33,15 @@ const landscape = `<figure class="voxel-scene" aria-label="草地方块、矿石
   <figcaption><span aria-hidden="true">◆</span> 一条报错，一条新线索</figcaption>
 </figure>`;
 
-export function applyVoxelTheme(html, {preview = true} = {}) {
+export function applyVoxelTheme(html, {preview = true, studentTrial = false} = {}) {
+  const workbenchStatus = studentTrial ? '学生试用 · 本场独立记录' : '正式工作台 · 本地服务';
   const themed = html
     .replace('</head>', '<link rel="stylesheet" href="/voxel-preview.css"></head>')
     .replace(/<body data-page="([a-z]+)">/, '<body data-page="$1" data-theme="voxel">')
     .replace(/(<a class="nav-item[^>]*href="\/([a-z]+)"[^>]*>)<svg[^>]*>[\s\S]*?<\/svg>/g, (match, link, page) => navItems[page] ? link + inventoryIcon(navItems[page]) : match)
     .replace('<div class="sidebar-bottom">', `<div class="sidebar-bottom">${sidebarGarden}`)
     .replace(/<p class="eyebrow">([^<]+)<\/p>/g, (match, label) => headingMaterials[label] ? `<p class="eyebrow"><span class="voxel-heading-blocks" aria-hidden="true">${miniCube(headingMaterials[label])}${miniCube('stone')}</span>${label}</p>` : match)
-    .replace('本地运行 · 副本编辑', preview ? '方块风格 · 独立预览' : '正式工作台 · 本地服务')
+    .replace('本地运行 · 副本编辑', preview ? '方块风格 · 独立预览' : workbenchStatus)
     .replace('DOCTOR / 你的程序诊断手记', 'DOCTOR / 方块工作台')
     .replace(/<figure class="sketch-scene"[\s\S]*?<\/figure>/, landscape)
     .replace('/assets/doodles/pencil.svg', '/assets/voxel/pickaxe.png')

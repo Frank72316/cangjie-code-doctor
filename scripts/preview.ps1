@@ -1,4 +1,4 @@
-param([string]$NodePath, [string]$SdkRoot = $env:CANGJIE_HOME)
+param([string]$NodePath, [string]$SdkRoot = $env:CANGJIE_HOME, [switch]$StudentTrial, [switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 if (-not $SdkRoot) {
     $compilerCommand = Get-Command cjc -ErrorAction SilentlyContinue
@@ -14,5 +14,8 @@ if (-not $NodePath) {
     if (Test-Path -LiteralPath $bundled) { $NodePath = $bundled }
 }
 if (-not $NodePath) { throw 'Install Node.js 22 or newer, or pass -NodePath with a node.exe path.' }
-& $NodePath (Join-Path $PSScriptRoot 'preview.mjs')
+$launchOptions = @()
+if ($StudentTrial) { $launchOptions += '--student-trial' }
+if ($NoBrowser) { $launchOptions += '--no-browser' }
+& $NodePath (Join-Path $PSScriptRoot 'preview.mjs') @launchOptions
 if ($LASTEXITCODE -ne 0) { throw "Preview stopped with exit $LASTEXITCODE" }

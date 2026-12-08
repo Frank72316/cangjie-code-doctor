@@ -3,7 +3,10 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
-import { NativeBridge, EXAMPLE_IDS } from './native-bridge.mjs';
+import { spawn } from 'node:child_process';
+import { NativeBridge, EXAMPLE_IDS, runNative } from './native-bridge.mjs';
+import { localEnvironment } from './local-process.mjs';
+import { createStudentWorkspace } from './student-trial.mjs';
 import { PAGE_ROUTES } from '../web/navigation.mjs';
 import { RevisionStore } from './revision-store.mjs';
 import { MAX_REVISION_BYTES } from '../web/revision.mjs';
@@ -52,7 +55,7 @@ const routes = new Map([
   ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'scope_example', 'call_example'].map(name =>
     [`/fixtures/${name}.json`, [`tests/fixtures/${name}.json`, 'application/json; charset=utf-8']])
 ]);
-export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null,
+export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null, studentTrial = false,
   storageService = bridge?.root ? new StorageService({root:bridge.root,revisionStore,verificationService}) : null} = {}) {
   if (previewTheme !== null && previewTheme !== 'voxel') throw new Error('Unknown preview theme');
   if (workbenchTheme !== null && workbenchTheme !== 'voxel') throw new Error('Unknown workbench theme');
@@ -252,7 +255,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
       let body = await readFile(resolve(root, route[0]));
       const page = pageRoutes.get(path);
       if (page) body = body.toString('utf8').replace(/(<body\b[^>]*\bdata-page=")[^"]*(")/, `$1${page.path.slice(1)}$2`);
-      if (page && voxel) body = applyVoxelTheme(body, {preview:previewTheme === 'voxel'});
+      if (page && voxel) body = applyVoxelTheme(body, {preview:previewTheme === 'voxel', studentTrial});
       if (page) body = applyCompanion(body, root);
       res.writeHead(200, {...headers, 'Content-Type': route[1]});
       res.end(req.method === 'HEAD' ? undefined : body);
@@ -260,22 +263,46 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
   });
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.DOCTOR_PREVIEW_PORT || 8765);
-  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid preview port');
+  const studentTrial = process.argv.includes('--student-trial');
+  if (studentTrial && (process.platform !== 'win32' || !process.env.LOCALAPPDATA)) {
+    throw new Error('学生试用需要 Windows 本机运行环境。');
+  }
+  const port = studentTrial ? 0 : Number(process.env.DOCTOR_PREVIEW_PORT || 8765);
+  if (!studentTrial && (!Number.isInteger(port) || port < 1024 || port > 65535)) throw new Error('Invalid preview port');
+  const workspace = studentTrial
+    ? await createStudentWorkspace(join(process.env.LOCALAPPDATA, 'CangjieDoctor', 'student-trials'))
+    : root;
   const executable = process.env.DOCTOR_BINARY || join(root, 'target/debug', process.platform === 'win32' ? 'doctor.exe' : 'doctor');
   const compiler = process.env.DOCTOR_COMPILER || (process.env.CANGJIE_HOME ? join(process.env.CANGJIE_HOME, 'bin', process.platform === 'win32' ? 'cjc.exe' : 'cjc') : null);
-  const bridge = new NativeBridge({root, executable, compiler});
+  const executor = studentTrial
+    ? (exe, args, options) => runNative(exe, args, {...options, env:localEnvironment()})
+    : runNative;
+  const bridge = new NativeBridge({root:workspace, executable, compiler, executor});
   await bridge.probe();
-  const revisionStore = new RevisionStore(root);
-  const verificationService = new VerificationService({root,revisionStore,core:executable,image:process.env.DOCTOR_SANDBOX_IMAGE,bridge});
+  const revisionStore = new RevisionStore(workspace);
+  const verificationService = new VerificationService({root:workspace,revisionStore,core:executable,image:studentTrial ? undefined : process.env.DOCTOR_SANDBOX_IMAGE,bridge});
   await verificationService.probe();
-  const localCheckService = new LocalCheckService({root,bridge,revisionStore,enabled:process.env.DOCTOR_LOCAL_CHECK !== '0'});
+  const localCheckService = new LocalCheckService({root:workspace,bridge,revisionStore,enabled:process.env.DOCTOR_LOCAL_CHECK !== '0'});
+  if (studentTrial && !localCheckService.health.available) {
+    throw new Error('学生试用未开始。' + (bridge.health.available ? '本机修改验证已关闭，请检查 DOCTOR_LOCAL_CHECK 设置。' : bridge.health.detail));
+  }
   await localCheckService.loadExamples();
-  const workbenchTheme = process.env.DOCTOR_WORKBENCH_THEME || 'voxel';
-  const aiService = new AIService({root,config:await loadAIConfig(root)});
-  const server = makeServer({bridge,revisionStore,verificationService,localCheckService,workbenchTheme,aiService});
+  const workbenchTheme = studentTrial ? 'voxel' : process.env.DOCTOR_WORKBENCH_THEME || 'voxel';
+  const config = studentTrial ? {ready:false, detail:'学生试用使用离线文档，本场未启用模型。'} : await loadAIConfig(root);
+  const aiService = new AIService({root:workspace,config});
+  const server = makeServer({bridge,revisionStore,verificationService,localCheckService,workbenchTheme,aiService,studentTrial});
   server.on('error', e => { console.error(e.message); process.exitCode = 1; });
   server.listen(port, '127.0.0.1', () => {
+    if (studentTrial) {
+      const url = `http://127.0.0.1:${server.address().port}/diagnostics`;
+      console.log(`学生试用入口  ${url}\n本场文件夹    ${workspace}\n结束后关闭本场标签，按 Ctrl+C 停止服务。下一位同学请重新启动。`);
+      if (!process.argv.includes('--no-browser')) {
+        const browser = spawn(join(process.env.SystemRoot, 'explorer.exe'), [url], {stdio:'ignore', windowsHide:true});
+        browser.once('error', () => console.error('请复制上方试用网址，在本机浏览器打开。'));
+        browser.unref();
+      }
+      return;
+    }
     console.log(`Doctor workbench: http://127.0.0.1:${port}/tutorial (Ctrl+C to stop)`);
     console.log(`Native compiler: ${bridge.health.available ? 'ready' : 'unavailable'}; trusted local check: ${localCheckService.health.available ? 'ready' : 'unavailable'}`);
     console.log(`Isolated container tests: ${verificationService.health.available ? 'ready' : 'not configured (optional; local check is separate)'}`);
