@@ -1,0 +1,9 @@
+{
+  "lockedAt": "2026-12-12T16:12:19.875Z",
+  "freezeCommit": "f74ac459e62d5c52217017af9b1d49969d486b43",
+  "freezeSha256": "1a39fbfe1c845d954f00ba9712cc8c7b2b3379c8a387a82baeeee39e99457017",
+  "qualificationRun": "48991651008",
+  "referencesSha256": "c5df4603c554e4c490cd86b35bf5e38bc6a8996ba74ad17d3b5d16b17690c249",
+  "candidatesSha256": "91688ed4564dd680ebc9991aaf62190d7462eb401e4403e013985364bbd7ea95",
+  "attempts": 96
+}
