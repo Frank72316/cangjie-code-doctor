@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {loadAIConfig} from './ai-service.mjs';
 import {SYSTEM,SETTINGS,sha,candidate} from './pilot-common.mjs';
-import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign,studyFile} from './paired-repair-study.mjs';
 
 const unit = 1_000_000; // micro-CNY: peak uncached input 2, output 8 per token
 const developmentReserve = unit;
@@ -18,7 +18,7 @@ async function optionalFile(file) {
 }
 
 export async function prepare(folder,study=pairedRepairStudy()) {
-  const [rawFreeze,rawTasks,rawInputs] = await Promise.all(['freeze','tasks','inputs'].map(name=>readFile(join(folder,name+'.json'),'utf8')));
+  const [rawFreeze,rawTasks,rawInputs] = await Promise.all(['freeze','tasks','inputs'].map(name=>readFile(studyFile(study,name+'.json',folder),'utf8')));
   const freeze = JSON.parse(rawFreeze), tasks = JSON.parse(rawTasks), inputs = JSON.parse(rawInputs);
   assert.equal(sha(rawTasks),freeze.tasksSha256,'Frozen tasks changed');
   assert.equal(sha(rawInputs),freeze.inputsSha256,'Frozen prompts changed');
@@ -30,11 +30,15 @@ export async function prepare(folder,study=pairedRepairStudy()) {
   if (study.replication) {
     for(const name of ['protocol.md','labels.json','materials.json.gz','controls.enc.json','qualification.json']){
       const field={'protocol.md':'protocol','labels.json':'labels','materials.json.gz':'materials','controls.enc.json':'encrypted','qualification.json':'qualification'}[name];
-      const data=await readFile(join(folder,name));
+      const data=await readFile(studyFile(study,name,folder));
       assert.equal(createHash('sha256').update(data).digest('hex'),freeze[field+'Sha256'],name);
     }
   }
   checkSignatureDesign(study,freeze,tasks,inputs);
+  if (study.compressed) {
+    const {verifyLineInputs}=await import('./signature-line.mjs');
+    await verifyLineInputs(study,freeze,inputs);
+  }
   assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
   const jobs = [];
   for (const [i,task] of tasks.entries()) {
@@ -176,7 +180,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1]))
   if (values.live) {
     if (study.replication) {
       const {auditReferences}=await import('./audit-replication-references.mjs');
-      assert.equal((await auditReferences()).freezeSha256,plan.freezeSha256,'Complete reference audit before generation');
+      assert.equal((await auditReferences()).freezeSha256,study.parentFreeze??plan.freezeSha256,'Complete reference audit before generation');
     }
     const {key,ready}=await loadAIConfig(process.cwd());
     assert.ok(ready,'Local DeepSeek configuration unavailable');

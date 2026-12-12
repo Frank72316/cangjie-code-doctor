@@ -1,6 +1,8 @@
 import { readRecord, compileView, sourceIsCurrent, validateSource, lineRange, MAX_REPORT_BYTES, MAX_SOURCE_BYTES } from './report.mjs';
 import { validateTask, taskLabel } from './task.mjs';
-import { initNavigation } from './navigation.mjs';
+import { initResearch } from './research.mjs';
+import { initSignatureHints } from './signature-hints.mjs';
+import { initNavigation, updateJourney } from './navigation.mjs';
 import { lineDiff, validateRevision } from './revision.mjs';
 import { initVerificationUI } from './verification-ui.mjs';
 import { validateDocumentEvidence, officialDocumentURL } from './document-evidence.mjs';
@@ -48,7 +50,7 @@ function selectSample(name) {
   $('sample-select').value = name || '';
 }
 function canRecompileSample() {
-  return ['type_mismatch','undefined_name','argument_count','hello'].includes(selectedCase);
+  return ['type_mismatch','undefined_name','argument_count','hello','api_slice'].includes(selectedCase);
 }
 function current() { return sourceIsCurrent(record, currentName, $('source').value); }
 function matchesEditor(snapshot) {
@@ -206,6 +208,7 @@ function resetDocumentEvidence(clearQuery = false) {
   aiUI?.refresh();
 }
 function refreshDocumentControls() {
+  signatureUI.refresh();
   const sameSource = current();
   if (!sameSource && (retrievingDocuments || documentEvidence)) resetDocumentEvidence();
   const ready = health.available && health.token && record && sameSource && !compiling && !health.busy && !loadingSample;
@@ -320,6 +323,9 @@ function refreshBeginnerGuide() {
     : health.token
       ? '本机编译尚未就绪：仍可看已有报错、改代码和单独保存，但当前不能完成运行步骤。'
       : '可以查看已有报错、定位和编辑副本。当前未连接保存服务，需要保留修改时请在“源码操作”中下载副本。';
+  const original=record && current();
+  document.querySelector('.practice-inline').hidden=selectedCase!=='type_mismatch'||!original;
+  updateJourney(Boolean(record && (!original || documentEvidence)));
   let title, detail;
   if (loadingSample || !record) {
     title = '先选择一个样例'; detail = '建议从“类型不匹配”开始。样例载入后，会同时显示代码和已有报错。';
@@ -331,9 +337,13 @@ function refreshBeginnerGuide() {
       : '当前未连接保存服务。在“源码操作”中选择“下载当前副本”保留修改；右侧仍是原诊断。';
   } else if (compiling || health.busy || retrievingDocuments) {
     title = '正在处理，请稍等'; detail = '结果返回后再查看报错位置；这时不需要重复点击编译。';
+  } else if (selectedCase==='api_slice') {
+    title='取中间两个成绩'; detail='需要逐行输出 81 和 94。对照第 3 行的参数说明，想想第二个数代表位置还是长度。';
+  } else if (documentEvidence) {
+    title='对照依据改代码'; detail='编辑左边的源码副本，在代码框下保存并验证。';
   } else if (compileView(record).diagnostics.some(d => d.canLocate)) {
-    title = '下一步：点击报错行号'; detail = health.available
-      ? '定位后点击“查找文档依据”，先阅读规则，再改代码。当前显示的是已有记录；重新编译需点击“重新编译原始样例”。'
+    title = '先点报错行号'; detail = health.available
+      ? '定位后查找文档依据，再编辑源码。样例已带编译记录，可直接开始。'
       : '编译暂不可用，但已有记录仍能定位和阅读。先点击诊断卡片中的行号；新手可对照教程编辑副本。';
   } else {
     title = '先读当前诊断结果'; detail = compileView(record).status === 'compile_passed'
@@ -718,6 +728,11 @@ $('compile-example').addEventListener('click', async () => {
 });
 localCheckUI = initLocalCheckUI({context:() => ({health,record,source:{name:currentName,text:$('source').value},changed:record && !current(),saved:savedCurrent(),loading:loadingSample || savingRevision}),saveRevision:saveCurrentRevision,refreshHealth:() => refreshHealth(),download});
 const navigation = initNavigation();
+initResearch({download});
+const signatureUI=initSignatureHints({
+  context:()=>({record,current:current() && !loadingSample,token:health.token,enabled:health.signatureHints}),
+  locate:line=>{navigation.navigate('/diagnostics');$('diagnostics').querySelector('[data-location="'+line+'"]')?.click();}
+});
 aiUI = initAISettings({context:() => ({health,record,current:current(),loading:loadingSample,evidence:documentEvidence}),download});
 verificationUI = initVerificationUI({getHealth:() => health, refreshHealth:() => refreshHealth(), download,
   onActivityChange:active => { if (active) health.busy = true; refreshSource(); }});

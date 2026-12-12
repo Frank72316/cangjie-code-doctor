@@ -33,6 +33,10 @@ const routes = new Map([
   ...['phosphor-MIT.txt', 'jetbrains-mono-OFL.txt', 'rough-MIT.txt', 'mega-doodles-CC-BY-SA-4.0.txt'].map(name =>
     [`/assets/licenses/${name}`, [`web/assets/licenses/${name}`, 'text/plain; charset=utf-8']]),
   ['/app.mjs', ['web/app.mjs', 'text/javascript; charset=utf-8']],
+  ['/research.mjs', ['web/research.mjs','text/javascript; charset=utf-8']],
+  ['/research.css', ['web/research.css','text/css; charset=utf-8']],
+  ['/signature-hints.mjs', ['web/signature-hints.mjs', 'text/javascript; charset=utf-8']],
+  ['/signature-hints.css', ['web/signature-hints.css', 'text/css; charset=utf-8']],
   ['/navigation.mjs', ['web/navigation.mjs', 'text/javascript; charset=utf-8']],
   ['/ai-settings.mjs', ['web/ai-settings.mjs', 'text/javascript; charset=utf-8']],
   ['/report.mjs', ['web/report.mjs', 'text/javascript; charset=utf-8']],
@@ -52,7 +56,7 @@ const routes = new Map([
   ['/process-evidence.mjs', ['web/process-evidence.mjs', 'text/javascript; charset=utf-8']],
   ['/evidence-bundle.mjs', ['web/evidence-bundle.mjs', 'text/javascript; charset=utf-8']],
   ['/task.mjs', ['web/task.mjs', 'text/javascript; charset=utf-8']],
-  ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'scope_example', 'call_example'].map(name =>
+  ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice', 'scope_example', 'call_example'].map(name =>
     [`/fixtures/${name}.json`, [`tests/fixtures/${name}.json`, 'application/json; charset=utf-8']])
 ]);
 export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null, studentTrial = false,
@@ -63,6 +67,9 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
   if (previewTheme && (bridge || revisionStore || verificationService || localCheckService || storageService || aiService)) throw new Error('Design previews cannot connect to workbench services');
   const voxel = previewTheme === 'voxel' || workbenchTheme === 'voxel';
   const activeRoutes = voxel ? new Map([...routes, ...voxelRoutes]) : routes;
+  let signatureService;
+  const showResearch=Boolean(bridge && !studentTrial && !previewTheme);
+  let researchRead;
   let storageExporting = false, storageScanning = false, activeWrites = 0;
   return createServer(async (req, res) => {
     const headers = {'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
@@ -76,7 +83,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
       let writeHeld = false, exportHeld = false, scanHeld = false;
       try {
         if (req.method === 'GET' && req.url === '/api/health') {
-          send(200, {...(bridge?.health ?? {available:false, code:'preview_only', detail:previewTheme ? '这是独立界面试稿，未连接编译与保存服务。请通过页面顶部“原工作台”继续实际操作；此处未检测本机 SDK。' : '静态记录预览，未配置仓颉核心。'}), token:bridge?.token, busy:bridge?.busy ?? false,
+          send(200, {...(bridge?.health ?? {available:false, code:'preview_only', detail:previewTheme ? '这是独立界面试稿，未连接编译与保存服务。请通过页面顶部“原工作台”继续实际操作；此处未检测本机 SDK。' : '静态记录预览，未配置仓颉核心。'}), token:bridge?.token, signatureHints:Boolean(bridge && !studentTrial), busy:bridge?.busy ?? false,
             localCheck:localCheckService?.health ?? {available:false},
             verification:verificationService?.health ?? {available:false,code:'not_configured',detail:'当前服务尚未配置 Linux 容器验证；已保存修改仍可浏览。'}}); return;
         }
@@ -85,6 +92,18 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
         if (!bridge || req.headers['x-doctor-token'] !== bridge.token ||
             (req.headers.origin && req.headers.origin !== `http://${expectedHost}`)) {
           send(403, {error:'请从本地 Doctor 页面操作。'}); return;
+        }
+        if (req.url==='/api/research') {
+          if (!showResearch) {send(404,{error:'当前模式不提供实验复核。'});return;}
+          if (req.method!=='GET') {send(405,{error:'实验回执只读。'});return;}
+          try {
+            researchRead??=import('./replication-results.mjs').then(module=>module.loadResults(root));
+            send(200,await researchRead);
+          } catch {
+            researchRead=undefined;
+            send(503,{error:'实验材料不完整或校验失败，已停止显示。请使用含完整实验记录的正式项目。'});
+          }
+          return;
         }
         const writes = ['/api/probe','/api/compile-example','/api/retrieve','/api/revisions','/api/verifications','/api/local-checks','/api/ai/explain'];
         if (req.method === 'POST' && writes.includes(req.url)) {
@@ -205,7 +224,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           }
           send(404,{error:'Unknown revision API'}); return;
         }
-        if (req.method === 'POST' && ['/api/retrieve','/api/retrieval-history'].includes(req.url)) {
+        if (req.method === 'POST' && ['/api/retrieve','/api/retrieval-history','/api/signatures'].includes(req.url)) {
           if (req.headers['content-type'] !== 'application/json') { send(415,{error:'Expected JSON'}); return; }
           const chunks = []; let bytes = 0;
           for await (const chunk of req) {
@@ -216,6 +235,11 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           let input;
           try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
           catch { send(400,{error:'Invalid JSON'}); return; }
+          if(req.url==='/api/signatures'){
+            if(studentTrial){ send(404,{error:'当前模式不提供签名匹配。'}); return; }
+            signatureService??=(await import('./signature-hints.mjs')).createSignatureHints();
+            send(200,await signatureService(input));return;
+          }
           if(req.url==='/api/retrieval-history'){
             if(!bridge.root){send(503,{error:'未配置本机记录目录。'});return;}
             send(200,await recoverRetrieval(bridge.root,input));return;
@@ -249,12 +273,16 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, {...headers, Allow: 'GET, HEAD'}).end(); return; }
     const path = req.url?.split('?')[0];
+    if (path==='/research' && !showResearch) {res.writeHead(404,headers).end('Not found');return;}
     const route = activeRoutes.get(path);
     if (!route) { res.writeHead(404, headers).end('Not found'); return; }
     try {
       let body = await readFile(resolve(root, route[0]));
       const page = pageRoutes.get(path);
       if (page) body = body.toString('utf8').replace(/(<body\b[^>]*\bdata-page=")[^"]*(")/, `$1${page.path.slice(1)}$2`);
+      if (page && !showResearch) body=body.replace(/<!-- research-nav -->[\s\S]*?<!-- end-research-nav -->/,'')
+        .replace(/<!-- research-page -->[\s\S]*?<!-- end-research-page -->/,'');
+      if (page && studentTrial) body=body.replace(/<option value="api_slice">[^<]*<\/option>/,'');
       if (page && voxel) body = applyVoxelTheme(body, {preview:previewTheme === 'voxel', studentTrial});
       if (page) body = applyCompanion(body, root);
       res.writeHead(200, {...headers, 'Content-Type': route[1]});

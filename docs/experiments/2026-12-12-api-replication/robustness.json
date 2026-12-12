@@ -1,0 +1,3101 @@
+{
+  "kind": "exploratory-comment-sensitivity",
+  "freezeSha256": "67859083144317bd9e26fe9dd9554209e661c5ee5c39dbfd0cdf2abeb2a38c8a",
+  "tasks": 48,
+  "newCompilerRuns": 96,
+  "identicalDiagnostics": 96,
+  "markers": {
+    "neutral": "// Notes: zAxxxxx zBxxxx zCxxxxxxx zDxxxxxx zExxxxxxxx zFxxxxx zGxx zHxxxxx zIxxxxx zJxxxxxxxxx zKxxxxxxxx zLxxxxxx zMxxxxxxxxx",
+    "api": "// Notes: TreeMap retain addBefore removeIf ArrayDeque reserve peek addLast flatMap removeFirst ArrayStack splitOff lastIndexOf"
+  },
+  "stats": {
+    "B": {
+      "original": {
+        "first": 12,
+        "top3": 21,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "neutral": {
+        "first": 12,
+        "top3": 21,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "api": {
+        "first": 12,
+        "top3": 20,
+        "changedFirst": 8,
+        "changedList": 25
+      },
+      "noisyVsNeutral": {
+        "n": 48,
+        "both": 20,
+        "wins": 0,
+        "losses": 1,
+        "neither": 27,
+        "exposed": 20,
+        "control": 21,
+        "deltaPP": -2.083333,
+        "exactP": 1
+      }
+    },
+    "C": {
+      "original": {
+        "first": 42,
+        "top3": 47,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "neutral": {
+        "first": 42,
+        "top3": 47,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "api": {
+        "first": 42,
+        "top3": 47,
+        "changedFirst": 2,
+        "changedList": 18
+      },
+      "noisyVsNeutral": {
+        "n": 48,
+        "both": 47,
+        "wins": 0,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 47,
+        "control": 47,
+        "deltaPP": 0,
+        "exactP": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "stamp-transfer",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-192",
+            "structs-174",
+            "structs-476"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-192",
+            "structs-174",
+            "structs-476"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "7e53c4649219b09837dd479459c9f8bbb34f16e0eeffdc05c129b4b645b373ef",
+        "diagnosticsSha256": "22016293e0fb85ec69f545d0d8bdb4a2197f79192edc38704b2861a86c113acc",
+        "querySha256": "7b316c7796504d8db6a36aab0085ab4a785bea490e3021b75ab7b06a4a98670a",
+        "B": {
+          "ids": [
+            "structs-192",
+            "structs-174",
+            "structs-476"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-192",
+            "structs-174",
+            "structs-476"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "48141fad55cf65f040a8f106c6e9da77f98a7a9a178a33aa4a6d5347971b5d17",
+        "diagnosticsSha256": "22016293e0fb85ec69f545d0d8bdb4a2197f79192edc38704b2861a86c113acc",
+        "querySha256": "0705bf1e25c5f7456efd9988dfc082a0d405d30e39001f5dc11fc79f8af816c1",
+        "B": {
+          "ids": [
+            "structs-192",
+            "structs-174",
+            "structs-476"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-192",
+            "structs-174",
+            "structs-476"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "tape-window",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-476",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-393",
+            "structs-1848",
+            "structs-476"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "65746bd26c28c5d5645abda979a4494e4707fda1e6f4dde03c18ae6578cf540e",
+        "diagnosticsSha256": "62079468560487bcfaa4d559f80ad6ba63e4e77a487a280b2e08e3564329b13d",
+        "querySha256": "0dbeb56555786d556a4de1d56d18cdd6c2f786b73a134a2bc0f8b289c191230d",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-476",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-393",
+            "structs-1848",
+            "structs-476"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "42e547d965335657b6feb5dc49a18db687c447717612be89a24c16884d53f14a",
+        "diagnosticsSha256": "62079468560487bcfaa4d559f80ad6ba63e4e77a487a280b2e08e3564329b13d",
+        "querySha256": "584ef71255d2341ce93674f89f0dbe0b4cb6ebc068f93a3a4c9083e4ad4fbc35",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-162",
+            "structs-476"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-393",
+            "structs-1848",
+            "collections-162"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "route-seam",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-454",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-454",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "3b6eeccba09b1cee4751033ab9dc15081614255506d72294fdc07ec62b50ca8f",
+        "diagnosticsSha256": "b8a13361859321a7855600890fc38f2f564fe655d03e0da733bf7549fc6e95b2",
+        "querySha256": "fd05d98087b58d0580579b92ffca7ca95b951df28400c04df0034dfa3fdc74d9",
+        "B": {
+          "ids": [
+            "structs-454",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-454",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "3763edc23bdb8dd25844ee81c45a9a767925f975b06596ce761ce88a7461ecb5",
+        "diagnosticsSha256": "b8a13361859321a7855600890fc38f2f564fe655d03e0da733bf7549fc6e95b2",
+        "querySha256": "52b79b92481be8b776739e92009ed6b6e59487cfd3ff529107c8f1a8de22a82b",
+        "B": {
+          "ids": [
+            "structs-454",
+            "collections-176",
+            "collections-114"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-454",
+            "collections-176",
+            "collections-114"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "rotor-bands",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-476",
+            "enums-226",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-330",
+            "structs-476",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "ddc316c769838464a689d8693b6b446d38b7ff9e50b5a44e1b82a7f7b8f9004c",
+        "diagnosticsSha256": "5ae5f7a0910f1c7c1a41f3aa7c274922af40bf49a13aaf6570cbf951267ab896",
+        "querySha256": "70fe3a5cc10cdca8b108f60d8f0bb3ab062895b961c267d70e14e40dd230eab9",
+        "B": {
+          "ids": [
+            "structs-476",
+            "enums-226",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-330",
+            "structs-476",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "d4099d9023b29e115620e6691d226723d9adf13ba84534e61a2762e3a49fd732",
+        "diagnosticsSha256": "5ae5f7a0910f1c7c1a41f3aa7c274922af40bf49a13aaf6570cbf951267ab896",
+        "querySha256": "591896dedce592f489a4c37393fd1e82c58230b6fe356328ac55e341b1ca3a98",
+        "B": {
+          "ids": [
+            "structs-476",
+            "enums-226",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-330",
+            "structs-476",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "archive-divider",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-2542",
+            "structs-2982",
+            "structs-3193"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-2542",
+            "structs-2982",
+            "structs-3193"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "532c309534816a9a5e6ec53f199fadf350635937cc6c6ad242c6757862ba74b3",
+        "diagnosticsSha256": "3f08647964f4fa6a8a848c235593e2c966f254a657c25917a69ff2abbe9d36af",
+        "querySha256": "d4bd4dac7561278f3c4274205ea8539c76447ac3097a09f33a29af091c0fcead",
+        "B": {
+          "ids": [
+            "structs-2542",
+            "structs-2982",
+            "structs-3193"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-2542",
+            "structs-2982",
+            "structs-3193"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "7a47bd3b2f8788a8867c9922fcbf03e7be29dcd60dd4bb4c96cec9f1c199efbd",
+        "diagnosticsSha256": "3f08647964f4fa6a8a848c235593e2c966f254a657c25917a69ff2abbe9d36af",
+        "querySha256": "67bc9e1a8cab3c404942bd9f2254c2fba4a492e4686c3170456a5f9aad39b2d8",
+        "B": {
+          "ids": [
+            "structs-2542",
+            "structs-2982",
+            "structs-3193"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-2542",
+            "structs-2982",
+            "structs-3193"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "parcel-padding",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-3043",
+            "structs-3066",
+            "enums-226"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-3043",
+            "structs-3066",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "50b17c3d906c610fa7f7243ab41751ecc25f419baf630e0964d4a028fcd94013",
+        "diagnosticsSha256": "125b8e63640ac972bd37c81637141e02ad28e32fca1cc1b37f57cef78e040cd2",
+        "querySha256": "ff746701b583352d55086026acf9abb5a2ed63eec7d9b4bdb3a8b4f0183d0ac9",
+        "B": {
+          "ids": [
+            "structs-3043",
+            "structs-3066",
+            "enums-226"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-3043",
+            "structs-3066",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "a9a6156f88b181c02795a2b90421030f68bdc75719d41399e7fbfed2b4b85762",
+        "diagnosticsSha256": "125b8e63640ac972bd37c81637141e02ad28e32fca1cc1b37f57cef78e040cd2",
+        "querySha256": "ed478637fabcc126d4f59c22a19d31e7f6207b3a6dae13f6347dc43103c7e184",
+        "B": {
+          "ids": [
+            "structs-3043",
+            "structs-3066",
+            "enums-210"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-3043",
+            "structs-3066",
+            "enums-210"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "radio-fields",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-45",
+            "structs-64",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-2939",
+            "structs-2982",
+            "structs-45"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "0eadb69d946f14a5a8d26604a492700dac6595be17f9110096e6eb14096b6b70",
+        "diagnosticsSha256": "4e2fd91f4f060043179c34dc2f8d82555310097c2ff2777076833e452e99388b",
+        "querySha256": "9676ee8bf61e648876bafcdb364dd252fc9a19bfd909fbdd1c5934c4ef5fdfbd",
+        "B": {
+          "ids": [
+            "structs-45",
+            "structs-64",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-2939",
+            "structs-2982",
+            "structs-45"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "2a219622803291f4d2be58ae50a11710b20da714f27ea0320a1930b358ec7c8d",
+        "diagnosticsSha256": "4e2fd91f4f060043179c34dc2f8d82555310097c2ff2777076833e452e99388b",
+        "querySha256": "7eb4b5b8ed9fb7f0e18b53a450690ab76b30ce3b8e464cf027f14dcc96dc2be6",
+        "B": {
+          "ids": [
+            "structs-45",
+            "structs-64",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-2939",
+            "structs-2982",
+            "structs-45"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "trail-search",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-476",
+            "structs-192",
+            "structs-3258"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-2753",
+            "structs-2786",
+            "structs-2737"
+          ],
+          "rank": 2
+        }
+      },
+      "neutral": {
+        "sourceSha256": "aacf00daeca5672f5d0a0f7702657493ccc3066df8651005cb23db7139b9e79f",
+        "diagnosticsSha256": "74055895552cfbf48faa0d0d76127b0e41e31afc0c9c55efc4302d6b05ca8cc0",
+        "querySha256": "4a4681c85649caca9e1424216ac7099c87aa309a432c8e4fe8f133a901912daf",
+        "B": {
+          "ids": [
+            "structs-476",
+            "structs-192",
+            "structs-3258"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-2753",
+            "structs-2786",
+            "structs-2737"
+          ],
+          "rank": 2
+        }
+      },
+      "api": {
+        "sourceSha256": "0b9e6379103de5e8853cd52bcf62b3a05a188e394d52596e3ebbb7a57bed66ab",
+        "diagnosticsSha256": "74055895552cfbf48faa0d0d76127b0e41e31afc0c9c55efc4302d6b05ca8cc0",
+        "querySha256": "aaac57610cb689956265b9ae60133aae1eec0849c081100655679a1a4824d023",
+        "B": {
+          "ids": [
+            "structs-476",
+            "structs-192",
+            "structs-3258"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-2753",
+            "structs-2786",
+            "structs-2737"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "night-interval",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1698"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-1708",
+            "structs-1808",
+            "structs-1678"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "6153ae5e3aa004a37ae3899e7266de2a46139b92f655dd5eda68c6ea92ff356c",
+        "diagnosticsSha256": "c52aadd439987f9450a7068dc6b6abacfc0b86b0ff290ae97e59a5e47ae9e584",
+        "querySha256": "b5da8dc08d6b6dd49874df896c22cca85dfd9e91e8b209dada8a7c715ba5e641",
+        "B": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1698"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-1708",
+            "structs-1808",
+            "structs-1678"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "eedc8d9c3cb00356188262ed452482623933215e2c69e0162d66cb4ac27ae2b4",
+        "diagnosticsSha256": "c52aadd439987f9450a7068dc6b6abacfc0b86b0ff290ae97e59a5e47ae9e584",
+        "querySha256": "8912c44a1e05dd483c8e494094e6444daaac0f304ec4f8bd07486fa189846e57",
+        "B": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "structs-1708",
+            "structs-1808",
+            "structs-1678"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "fractional-ticks",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1792",
+            "structs-1658",
+            "structs-1668"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-1792",
+            "structs-1658",
+            "structs-1668"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "a19b6496312dd94e9daa8ddef800991f691a8279de17bcf252331e09f5109793",
+        "diagnosticsSha256": "9a423dc903573047d698823708556a4f15bd832fc7a4c558b2dc2210748bdb80",
+        "querySha256": "940c4356743d097249d8447dca73c0c37874b54286d661c3a28f54354d6d50d8",
+        "B": {
+          "ids": [
+            "structs-1792",
+            "structs-1658",
+            "structs-1668"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-1792",
+            "structs-1658",
+            "structs-1668"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "b73f1f6966e8fc84cbeb24dfd50a184a7378c626803b86a85b765b55221b2518",
+        "diagnosticsSha256": "9a423dc903573047d698823708556a4f15bd832fc7a4c558b2dc2210748bdb80",
+        "querySha256": "359eee24cb8aea519ca5e0feda14cb3d2e49f577962050cbdc6d7753811b83d5",
+        "B": {
+          "ids": [
+            "structs-1792",
+            "structs-1658",
+            "structs-1668"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "structs-1792",
+            "structs-1658",
+            "structs-1668"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "cooling-cycles",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1764"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1764"
+          ],
+          "rank": 3
+        }
+      },
+      "neutral": {
+        "sourceSha256": "ee808cc86ec2a62f3fbb1eaa1ae11335e113dd786fa6c03a57ad3dc6520f10fc",
+        "diagnosticsSha256": "767c004d5bb8f9ec5ca8054ecef128f3168d575515edadc545c75fc9e16f888d",
+        "querySha256": "727595a47ae9ebb01d27c6a1eb9e62234df0edc4dd2c486423de6edb079ef0f2",
+        "B": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1764"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1764"
+          ],
+          "rank": 3
+        }
+      },
+      "api": {
+        "sourceSha256": "a4cf9d32e1b658e73333ea096fe42fc2d3e9c5af0503af29904c4c3f820c4438",
+        "diagnosticsSha256": "767c004d5bb8f9ec5ca8054ecef128f3168d575515edadc545c75fc9e16f888d",
+        "querySha256": "bcdbdc8c1c5ac2fcd8247e724dd694bb6de35b2768ff409fd08b98f916974f4f",
+        "B": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1764"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "structs-1808",
+            "structs-1678",
+            "structs-1764"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "packaging-delay",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-1776",
+            "structs-1688"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "structs-1776",
+            "structs-1848",
+            "structs-1688"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "82b1ca10ce39b4fe0485545fb73e9a9f0f2252dbb6299b2f7f1ed43e7f5be22f",
+        "diagnosticsSha256": "4f41ce032ea88c1d4cbcc1d913331290360b4ce1129406655c749e24568144a2",
+        "querySha256": "d35de17bfdb4f37a69e39bd05ff2fc79e22e838ad5bb7dae504a2c4e74074ca6",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-1776",
+            "structs-1688"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "structs-1776",
+            "structs-1848",
+            "structs-1688"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "e181ce8ba211cc94e3e435e952798ad0b87e9d46800a22b63519ba674aaa2d11",
+        "diagnosticsSha256": "4f41ce032ea88c1d4cbcc1d913331290360b4ce1129406655c749e24568144a2",
+        "querySha256": "37c9da20c601dd96664cb8db874e083c26dbee9e7203e09e72d4369b1cedaa5b",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-1776",
+            "structs-1688"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "structs-1776",
+            "structs-1848",
+            "structs-1688"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "sensor-screen",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-2709",
+            "structs-45",
+            "structs-476"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-194",
+            "structs-2709",
+            "structs-45"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "742c3cc8c8d5d376005fbbcef428843c4224308e7a7d769940158f9f270e1f76",
+        "diagnosticsSha256": "2d8bea1240fd450f95deb9cb24545631963f174298d0d73b53f06233fa5c1eae",
+        "querySha256": "96c13367fb2516570394e34aed5a4b40fe146f339cf98497e9da3c5d0e1d42c3",
+        "B": {
+          "ids": [
+            "structs-2709",
+            "structs-45",
+            "structs-476"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-194",
+            "structs-2709",
+            "structs-45"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "f097a179b2bdc3f946896db931da63592fe3e74f2d6c97a445ee1aba2292a982",
+        "diagnosticsSha256": "2d8bea1240fd450f95deb9cb24545631963f174298d0d73b53f06233fa5c1eae",
+        "querySha256": "2a27cae8c0fd737340438f301dd76a8e30916de92d52ca2bd00d6c9ce3a939db",
+        "B": {
+          "ids": [
+            "structs-2709",
+            "structs-45",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-194",
+            "structs-2709",
+            "structs-45"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "shelf-dereference",
+      "original": {
+        "B": {
+          "ids": [
+            "enums-226",
+            "structs-2873",
+            "collections-332"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-210",
+            "enums-226",
+            "structs-2873"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "be47f53f2784b062c7ad9858970bf2631eb8889844f6371e154ffeb48e2057f4",
+        "diagnosticsSha256": "44e69387959f67dc58c48bf4a86b4b52ad7c2bb07a951d4d9777a305f94d7f37",
+        "querySha256": "4cdc94a0d1506b541d763d9e769b22fb2eec8717294f260155472ac727db95f8",
+        "B": {
+          "ids": [
+            "enums-226",
+            "structs-2873",
+            "collections-332"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-210",
+            "enums-226",
+            "structs-2873"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "9f9362a5001b8a2c6ee34795938e40fb52b6802c56e6c201c9ca58fb3b8b5e00",
+        "diagnosticsSha256": "44e69387959f67dc58c48bf4a86b4b52ad7c2bb07a951d4d9777a305f94d7f37",
+        "querySha256": "ac88ad9f6e90ed006c033a7401f5be6698f41f9d0e3742a69eaf81af814aa2d5",
+        "B": {
+          "ids": [
+            "enums-226",
+            "structs-2873",
+            "structs-2906"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-210",
+            "enums-226",
+            "structs-2873"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "meter-recovery",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-513",
+            "structs-259",
+            "structs-476"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-226",
+            "structs-513",
+            "structs-259"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "6341314f17706427501893507fbbd452cd75fe179cf1ae42e538e875e2cadf9c",
+        "diagnosticsSha256": "7e18ada07c6445c33854175d92f9a0b8b20cb4564052fc9fcd6a251516a27d05",
+        "querySha256": "533cf733f7837b073d85de9966160f48320a4235c1eae0f339ad860aef04af3f",
+        "B": {
+          "ids": [
+            "structs-513",
+            "structs-259",
+            "structs-476"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-226",
+            "structs-513",
+            "structs-259"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "99f2e0afea5c8a1607070b57c4fcbac6d26e686c88770ff35059bb0c6e3b0513",
+        "diagnosticsSha256": "7e18ada07c6445c33854175d92f9a0b8b20cb4564052fc9fcd6a251516a27d05",
+        "querySha256": "bbe2bc8583d5915a421e35a60d77fa349960b4e442a0e265d298395c7a783048",
+        "B": {
+          "ids": [
+            "structs-513",
+            "structs-259",
+            "structs-476"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-226",
+            "structs-513",
+            "structs-259"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "invoice-rebate",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-332",
+            "structs-1764"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-322",
+            "structs-1848",
+            "collections-332"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "aafcdb363b3e9e25b272a55d81c991a8861fe3cbe805a75831a5ba7980519a46",
+        "diagnosticsSha256": "0e462c60f68ba4d4da358d1beb17a9ebf649f37cfe8883504853e191a267f043",
+        "querySha256": "8571910dcd7d169f00f971f335918550d7347d6639786a6eb0c5f16e88b30e52",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-332",
+            "structs-1764"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-322",
+            "structs-1848",
+            "collections-332"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "0e80c78415b698347b12ea64e6332a3aa8a1fb12cb54ed995741b181219fbd88",
+        "diagnosticsSha256": "0e462c60f68ba4d4da358d1beb17a9ebf649f37cfe8883504853e191a267f043",
+        "querySha256": "479e0b1bb3980ec8df5493322918df3e0fd3648ac7743099948889174454a045",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-332",
+            "structs-1764"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "enums-322",
+            "structs-1848",
+            "collections-332"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "buffer-stitch",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-352",
+            "collections-368"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-403",
+            "collections-382",
+            "collections-368"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "5d6381ec4fc7f9d69c32287db5575f1a3d3a0d469a3bd690554e016f5127c58e",
+        "diagnosticsSha256": "79242d0b445cadaa9b536bcecbda7eb384a70d314d87fecdb6ef2529d8dc91f9",
+        "querySha256": "6cf0eb4a414572d8a1b5744f7b7d20b5f8ccce9c7a3b91c837efadd8ef8863d0",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-352",
+            "collections-368"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-403",
+            "collections-382",
+            "collections-368"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "0908d0a84b828701bb96fe5998942e2d3b1478a53647dc8b6f9006ac6ddff7f4",
+        "diagnosticsSha256": "79242d0b445cadaa9b536bcecbda7eb384a70d314d87fecdb6ef2529d8dc91f9",
+        "querySha256": "297cb2e22d8d82c0f3744ccfc81a77a70f6cab7cd4ca185de0b0cb045fdc12ff",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-352",
+            "collections-368"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-403",
+            "collections-382",
+            "collections-368"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "punch-card",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-476",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-512",
+            "collections-536",
+            "structs-1848"
+          ],
+          "rank": 2
+        }
+      },
+      "neutral": {
+        "sourceSha256": "4aeac6e01bc3aea93be82648f5ca4750fab4e8b67885840e3aa47ad7f4f7f1e5",
+        "diagnosticsSha256": "feacf1b3d3b1aca8e21634d047fdd333c92b8a412f48071102149e76f688f52b",
+        "querySha256": "e412111b8e47cd2c61ce5944ef0828e4ddcb250096f2a0c204ec985913ea1f4b",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-476",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-512",
+            "collections-536",
+            "structs-1848"
+          ],
+          "rank": 2
+        }
+      },
+      "api": {
+        "sourceSha256": "ed3e77d497d3e718fd51d0ff28e8a2328f605d34e7dddd9bc5a0c4ebe660069a",
+        "diagnosticsSha256": "feacf1b3d3b1aca8e21634d047fdd333c92b8a412f48071102149e76f688f52b",
+        "querySha256": "1eea99daeb268dbc2b58b113f4b00737ad0698e5710af6a922267422df4014ec",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "structs-476",
+            "structs-454"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-512",
+            "collections-536",
+            "structs-1848"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "platform-window",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-599",
+            "enums-226"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-599",
+            "structs-1848",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "df41ca116f162557e7a3ac6c233729b82ec3cf70dabde59f11c1c23c259eb7f1",
+        "diagnosticsSha256": "0e00907a4bb9888b209661ca32ccc742d32018669ba4fbbbbbacb53384b0756a",
+        "querySha256": "8d7d9702c78fbea85ad04c24d9b20782174fb70bd0a1c92ed7114dda6c1a45fd",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-599",
+            "enums-226"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-599",
+            "structs-1848",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "fe345cb4de860f5f97ecc6323d8e5fbcd5fa33e465eff613830f3d867af609e3",
+        "diagnosticsSha256": "0e00907a4bb9888b209661ca32ccc742d32018669ba4fbbbbbacb53384b0756a",
+        "querySha256": "6b9cc82e5d343d2ba98702e4ca6bb30b0b310580298f736abac19d794c0381a3",
+        "B": {
+          "ids": [
+            "structs-1848",
+            "collections-599",
+            "enums-226"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-599",
+            "structs-1848",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "relay-checkpoint",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-454",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-315",
+            "collections-299",
+            "collections-287"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "ad2bae862a31139114f9820871466aea978e01e524c1143c730582402ad816cf",
+        "diagnosticsSha256": "b6d04f26e60a8a3e8d9c670765f26f8df2e4767d5a97e8a6562e9a716ff7109c",
+        "querySha256": "37a94e05ee4021ea68208663e8d50663c5b453c9baa05c52ed02c75c4371758f",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-454",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-315",
+            "collections-299",
+            "collections-287"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "3e4c892652f61dc358543c5035fd9f309072c6240b62513250696a2da4fdf918",
+        "diagnosticsSha256": "b6d04f26e60a8a3e8d9c670765f26f8df2e4767d5a97e8a6562e9a716ff7109c",
+        "querySha256": "ea7b8c21c05b1f220d67f24e44219563d28bb153a221170d021ff649b4463873",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-454",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-315",
+            "collections-299",
+            "collections-287"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "supply-audit",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-1659",
+            "collections-2844",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1641",
+            "collections-1659",
+            "collections-2844"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "a1092bf56cac1683a60b23e52076f8020052ec4cea91995dacbe051d11a0fca3",
+        "diagnosticsSha256": "7e7c23ef26d63b7e86c19bdc650fbca866f1d2ec502274149731904ca6c67ca8",
+        "querySha256": "b3f0106afbeafd09c3bc2d662b1b8d5d972b73fd0db4dab2edb17e95ddf73191",
+        "B": {
+          "ids": [
+            "collections-1659",
+            "collections-2844",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1641",
+            "collections-1659",
+            "collections-2844"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "89585bb658817f7316f7e5759b1cb6a0fa6427573f392a3c28aa8e48fc466925",
+        "diagnosticsSha256": "7e7c23ef26d63b7e86c19bdc650fbca866f1d2ec502274149731904ca6c67ca8",
+        "querySha256": "6446f1cfa1d092cd9418e61b2e4ba9b496baea4a11f56595ca202f4fb243e898",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1659",
+            "collections-2844"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1641",
+            "collections-162",
+            "collections-1659"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "ledger-exchange",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-1436",
+            "structs-3137",
+            "collections-2561"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-1436",
+            "collections-1459",
+            "structs-3137"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "cc45294b6b70d7e00a35ab9612d3e5371b0fc8fd27b9a9a8235ff4d2cf19ec20",
+        "diagnosticsSha256": "47b6bf3d2c78e0c0eda7e95e2dfdefd77f4dfd673db0b4ae5390ceda248a81a3",
+        "querySha256": "7768944f61ae0c664faec0aeb72f734d2409d51b7c4885da868814b37eb61c96",
+        "B": {
+          "ids": [
+            "collections-1436",
+            "structs-3137",
+            "collections-2561"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-1436",
+            "collections-1459",
+            "structs-3137"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "654dbd17d403f2452db1d5481df670d1760e4a7b723ec7da4c5229fc4ab9258c",
+        "diagnosticsSha256": "47b6bf3d2c78e0c0eda7e95e2dfdefd77f4dfd673db0b4ae5390ceda248a81a3",
+        "querySha256": "b32ddc3a4ab706d11d8f97bdd13ad92683ea769acbf5e379bb44c73b09555b41",
+        "B": {
+          "ids": [
+            "collections-1436",
+            "collections-2875",
+            "structs-3137"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-1436",
+            "collections-1459",
+            "collections-2875"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "lane-membership",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-64",
+            "collections-2561",
+            "collections-315"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1521",
+            "collections-1501",
+            "structs-64"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "e291e9f559584018d40e28508295702854ce2763e9bbbb3ca71e7aee07dceb64",
+        "diagnosticsSha256": "11bd28bd28c065efb4275af882ae2e00a093f6175a582a374a9c68cfb426a48f",
+        "querySha256": "785e0346a42be8bcc9bb3c6956537ca8e2e89163a8b85d4f630c120199a47aed",
+        "B": {
+          "ids": [
+            "structs-64",
+            "collections-2561",
+            "collections-315"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1521",
+            "collections-1501",
+            "structs-64"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "ec44e8690a6403d5a8f918ade3fda18ef7336f06b9572be080cd13c2b855cd0e",
+        "diagnosticsSha256": "11bd28bd28c065efb4275af882ae2e00a093f6175a582a374a9c68cfb426a48f",
+        "querySha256": "b9d891c4aa83980e93cdb9dee9d2cf88fc286ff5c125f97e79d1207264730808",
+        "B": {
+          "ids": [
+            "structs-64",
+            "collections-2561",
+            "collections-315"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1521",
+            "collections-1501",
+            "structs-64"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "quota-builder",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-176",
+            "structs-45"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1417",
+            "collections-1401",
+            "collections-1373"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "75464394a065d3522b9acc1bc30a18c7bacb9028a060a7774cb1cff099da41a7",
+        "diagnosticsSha256": "ec7f661988f0b622e20197347b6f146e85470a1d93330f5c561c461393673543",
+        "querySha256": "4c898e47854c0fb48fc7e5abbfff1a6a5546d100017225933fd1a2936cb5876b",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-176",
+            "structs-45"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1417",
+            "collections-1401",
+            "collections-1373"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "ba6732fdbf869a8ec4c5e0b0d2061fca9881581d7dae1bf0eea408f0b8effff8",
+        "diagnosticsSha256": "ec7f661988f0b622e20197347b6f146e85470a1d93330f5c561c461393673543",
+        "querySha256": "ee9518c5028ffc36b0a488eebdba7c009199aaca62ba367ea0396661889c3ecc",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-176",
+            "collections-2858"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1417",
+            "collections-1401",
+            "collections-1373"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "overlap-weights",
+      "original": {
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-2137",
+            "structs-1848"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2097",
+            "enums-226",
+            "collections-2137"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "891ac95b12df9a92bd9b25254bed589d91ba04e337c37dcf20f7711f1fbcfc3c",
+        "diagnosticsSha256": "83ec6959dd287122901ae505877f36501215cd898e59c2f70726be0bf3ae6f13",
+        "querySha256": "13d534a3de7c49354438b6110c349714fd971babb4e5ea97d691ee9212c9ba96",
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-2137",
+            "structs-1848"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2097",
+            "enums-226",
+            "collections-2137"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "842b72d8890dce06575c22bfa48d50063d84ac1e30395a89e94413407f4e2644",
+        "diagnosticsSha256": "83ec6959dd287122901ae505877f36501215cd898e59c2f70726be0bf3ae6f13",
+        "querySha256": "3cb26bcef082a180463ecc643caf8600568d5daa6679fb7a1cfb4d2e2962d342",
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-2137",
+            "structs-1848"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2097",
+            "enums-226",
+            "collections-2137"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "duplicate-beacon",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-45",
+            "structs-2889"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1905",
+            "collections-1925",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "ac0c0c614741978267b9ee3999a1d59fde344167b00a82c1ced71bdefefd31bd",
+        "diagnosticsSha256": "0faafd44203638021c81f592cbf1cc17d8a90b84952cd4807577d6fb4cdf5627",
+        "querySha256": "689308deb6b4546555c46c2e05071389d2b9d54c33c150b31fed44afe87fc341",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-45",
+            "structs-2889"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1905",
+            "collections-1925",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "0d3f6499b3f6e0205959d5d9689936ba2d2ce9d4c10e2705e3218f76fdfb13f9",
+        "diagnosticsSha256": "0faafd44203638021c81f592cbf1cc17d8a90b84952cd4807577d6fb4cdf5627",
+        "querySha256": "e229d4bfcf64f68f1f7e5c3f3b632c614c0471cdff7f0b14e39b3aebad249d28",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-2889",
+            "structs-45"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1905",
+            "collections-1925",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "filtered-pass",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-64",
+            "collections-2844"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2065",
+            "collections-2561",
+            "structs-64"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "92afe7e7161b6b86e755cefedfabb8b732d5f2dc8bebff10d42483fe0c0eff6b",
+        "diagnosticsSha256": "4156716a4cdd79ff6edd82fa82ec1227a681fa59d3c86199f4928dfe1c0a1307",
+        "querySha256": "0077600cd5f47cab9dd066fa9b0bf6cd3e6fcb7d8f4ed4ab3461630b5a4f683d",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "structs-64",
+            "collections-2844"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2065",
+            "collections-2561",
+            "structs-64"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "d5fe5fcb2dc66f1672ea5f5dbade1b857d73a447aed115361b14f49ad9359d40",
+        "diagnosticsSha256": "4156716a4cdd79ff6edd82fa82ec1227a681fa59d3c86199f4928dfe1c0a1307",
+        "querySha256": "9533ac184cbfc6a56f683e29fba8dc362bbe94abb91aede5ced61bc0cc3c8ad7",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-2844",
+            "collections-2561"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2065",
+            "collections-162",
+            "collections-2844"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "route-clearance",
+      "original": {
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-1925",
+            "structs-1848"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2109",
+            "enums-226",
+            "collections-1925"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "fe8b6510d7048896ec68c26be9882021f275a66250a51c24499b073d9c7cb01d",
+        "diagnosticsSha256": "59ca074ebcb9b0c06450138715e01e41f2edd5531b8d95cada62eaccf705ac44",
+        "querySha256": "d8e5c28a40c864e1b9683740a4f2aea59bd46a250569b0c5c9fd466884ad0c8a",
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-1925",
+            "structs-1848"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2109",
+            "enums-226",
+            "collections-1925"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "5f691a8b912ec46e4a9d9049409922833ec40ce41fb0a0a80c1b02550bc077bc",
+        "diagnosticsSha256": "59ca074ebcb9b0c06450138715e01e41f2edd5531b8d95cada62eaccf705ac44",
+        "querySha256": "4ef6265c9f292f259b03e107e0d8c4cf6529622346e72a1cbf932388e86f4af4",
+        "B": {
+          "ids": [
+            "enums-226",
+            "enums-210",
+            "collections-1925"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2109",
+            "enums-226",
+            "enums-210"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "forked-log",
+      "original": {
+        "B": {
+          "ids": [
+            "structs-476",
+            "collections-2431",
+            "collections-2663"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "collections-2663",
+            "structs-476",
+            "collections-2431"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "8d950323c958344d6a473f69d39f27bef54f7aa83242e09723f00d7af26f8794",
+        "diagnosticsSha256": "09e9654ce11c235138d02116478b12a6499232288360730f08dac9a0d6a4e7b8",
+        "querySha256": "f0518d2d006e62f2803a0eec56fcbbfa18da149142c590d0ee2129c2bb61f91b",
+        "B": {
+          "ids": [
+            "structs-476",
+            "collections-2431",
+            "collections-2663"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "collections-2663",
+            "structs-476",
+            "collections-2431"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "5023195e4f3fdafe1a9b39cdba05ee7cada7a5151f8a294ae3d20ee75f067ee9",
+        "diagnosticsSha256": "09e9654ce11c235138d02116478b12a6499232288360730f08dac9a0d6a4e7b8",
+        "querySha256": "f902a6546d6c0dd6f2dc5bb20d60319d15d51b773f6eae8a0b9b3915d8321a9d",
+        "B": {
+          "ids": [
+            "structs-476",
+            "collections-2431",
+            "collections-2663"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "collections-2663",
+            "structs-476",
+            "collections-2431"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "reverse-compass",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2447",
+            "collections-3382",
+            "collections-2904"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-2447",
+            "collections-3382",
+            "collections-2904"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "c7fbfcbf1e20cbebe30cd7df4d5e2c6a45a65dbaa6a6490f3e5612714a663e97",
+        "diagnosticsSha256": "b22806c6f87c674e1a62e119d98a2e3e4dbda8bef4f01e9193a82f1466de7261",
+        "querySha256": "7366f2975ceb63f28067756f6b1ca1fd867ff0409a12bc5a9f6eaae04934ce2a",
+        "B": {
+          "ids": [
+            "collections-2447",
+            "collections-3382",
+            "collections-2904"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-2447",
+            "collections-3382",
+            "collections-2904"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "99f6cca8e19f6702a241f2d8132f6c5eb5b27bb657d42882e63e26752105b518",
+        "diagnosticsSha256": "b22806c6f87c674e1a62e119d98a2e3e4dbda8bef4f01e9193a82f1466de7261",
+        "querySha256": "27f9be6edd6b30ad26c6e62308f8502dd8cd205dd8544397fde340bc389554ba",
+        "B": {
+          "ids": [
+            "collections-2447",
+            "collections-2904",
+            "collections-2663"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-2447",
+            "collections-2904",
+            "collections-2663"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "feed-cutout",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-2603",
+            "collections-2619"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "collections-2619",
+            "collections-403",
+            "collections-2603"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "ccecf2321c23d304b445bbcc88f8f042ad16a3ad80616739f9489deba6aa91c6",
+        "diagnosticsSha256": "f9ea63da1ab53cd4dff876adc95824ba04a4be5904a2bf508caaa7f2842ff8f3",
+        "querySha256": "0476584dcf284c31aca0d9edcdc47fdde0e775c9e363aed708085d0e50d287f7",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-2603",
+            "collections-2619"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "collections-2619",
+            "collections-403",
+            "collections-2603"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "d80a18e3fc9768d1f4d108ce0f2df6f19f68a224dee400d84bd17cb68d7b2138",
+        "diagnosticsSha256": "f9ea63da1ab53cd4dff876adc95824ba04a4be5904a2bf508caaa7f2842ff8f3",
+        "querySha256": "09eb8410aa6f7000417bf7283818f23866a6c4ce86c8e38a909d8ba335eb578e",
+        "B": {
+          "ids": [
+            "collections-2663",
+            "collections-2431",
+            "collections-403"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2619",
+            "collections-2663",
+            "collections-2431"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "signal-anchor",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-2516",
+            "collections-3382"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-2516",
+            "collections-2561",
+            "collections-3382"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "4f183d66f29ec11b3b4516ca306f18a3b321362f843e7d557872d5a7fff17e19",
+        "diagnosticsSha256": "95bdb45129c56a6ad719aece6bbe0b611c4254945fff40e8e3481972dc95403e",
+        "querySha256": "a23a658925a4dc4fb4d3eb2530d130e0828bef3e88e81076bd11f81bc2c61a83",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-2516",
+            "collections-3382"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-2516",
+            "collections-2561",
+            "collections-3382"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "ef8784d7ae5af404124f31f42b480bc4e372904bf65adea31bf9779cc349aac5",
+        "diagnosticsSha256": "95bdb45129c56a6ad719aece6bbe0b611c4254945fff40e8e3481972dc95403e",
+        "querySha256": "3db41ae3a95eff4be73c5baa60212573e291989b58bd618493b69b87822595d7",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-2516",
+            "collections-2904"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-2516",
+            "collections-2561",
+            "collections-2904"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "auction-round",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2989",
+            "collections-3451",
+            "collections-2561"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-2989",
+            "collections-3451",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "75e040b8c8412abe8c50b0cbb314f19549d5a45b6db7ad2acc2aaa04d33fb85f",
+        "diagnosticsSha256": "65c9f6943305a8482c4d955d3165123a0a08c120832b3216e9f984407499eac1",
+        "querySha256": "47b9154188eff699e495be3d49ecef92bc30ad7332399142d12c22ef20df802a",
+        "B": {
+          "ids": [
+            "collections-2989",
+            "collections-3451",
+            "collections-2561"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-2989",
+            "collections-3451",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "10e4d1b02bb0ba8ebde59c5631e8b2f0d62bb81750e8012f54511d97b91c4dcc",
+        "diagnosticsSha256": "65c9f6943305a8482c4d955d3165123a0a08c120832b3216e9f984407499eac1",
+        "querySha256": "580f230c19d959ab009ebca60a3d06c1f11c7cadfb588c5022057f5addde6804",
+        "B": {
+          "ids": [
+            "collections-2989",
+            "collections-3451",
+            "collections-162"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-2989",
+            "collections-3451",
+            "collections-162"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "last-bid",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-1659",
+            "collections-2561",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3070",
+            "collections-1659",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "40f97301418021d53dd6033b565737de93f3afd52bea564f513a622b63aecc0b",
+        "diagnosticsSha256": "582c6054cd3811d4ecb7d2b1e2abf084ea31477854b249f60402f0aadde9c303",
+        "querySha256": "1604b1d1cb41b7fe244e2c8120410bbb833c5a4979c6766f837420357701011d",
+        "B": {
+          "ids": [
+            "collections-1659",
+            "collections-2561",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3070",
+            "collections-1659",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "ab2dcf08d5b0d37f4b9da145b0fbc5d97cb448318fe6b2e4a2024b88408d7e8b",
+        "diagnosticsSha256": "582c6054cd3811d4ecb7d2b1e2abf084ea31477854b249f60402f0aadde9c303",
+        "querySha256": "c111ccead8821978a0b0adc977ea814d16cc208edd504124265035cd38ae9a6c",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1659",
+            "collections-1032"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3070",
+            "collections-162",
+            "collections-1659"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "clock-queue",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2858",
+            "enums-226",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2858",
+            "enums-226",
+            "collections-162"
+          ],
+          "rank": 0
+        }
+      },
+      "neutral": {
+        "sourceSha256": "e85a3f7f3ddfd97d7f01df72523ffe1eb4356f9aa92fa97052c092cbda87582c",
+        "diagnosticsSha256": "8d43deace306b60dfd16c3fcff248fb127e6f6a0cd7de87c78ddeffc0f5648d6",
+        "querySha256": "218f2dfa09c2eaf47025134ae37a3434a49c582187c375c6047797045e482ca8",
+        "B": {
+          "ids": [
+            "collections-2858",
+            "enums-226",
+            "collections-162"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2858",
+            "enums-226",
+            "collections-162"
+          ],
+          "rank": 0
+        }
+      },
+      "api": {
+        "sourceSha256": "3f1d42d457a528e7b656826ce47e54f037404a3a19ec76f0f08eec25c45178f7",
+        "diagnosticsSha256": "8d43deace306b60dfd16c3fcff248fb127e6f6a0cd7de87c78ddeffc0f5648d6",
+        "querySha256": "47bc2635b360ac725c689f751c51a9f2d5fe2dd9342df7910bc95ad90ce1e72b",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1659",
+            "collections-2858"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-162",
+            "collections-1659",
+            "collections-2858"
+          ],
+          "rank": 0
+        }
+      }
+    },
+    {
+      "id": "price-import",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-1459",
+            "collections-2844"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2892",
+            "collections-2875",
+            "collections-403"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "e205ad27e8bc91ebd333c407f0ea7afb6b1ab90f84c0120e872e7333dc1a017c",
+        "diagnosticsSha256": "b9e723d174ca4b36c2dba9ce8d482db75ca9ccdcf64114ec882b83a61090d111",
+        "querySha256": "062c5343def98630371a4d6d77d49ac7a57276a79fa9457e8d1fba08ea9055c1",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-1459",
+            "collections-2844"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2892",
+            "collections-2875",
+            "collections-403"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "eae919c2b2d010534ab2bbe592d8b596f49047b7b758c8e03082f09ac5899610",
+        "diagnosticsSha256": "b9e723d174ca4b36c2dba9ce8d482db75ca9ccdcf64114ec882b83a61090d111",
+        "querySha256": "db8d91225ee9e4c77a721037fe95c5ac2da202557809a8e34251797c1374ebe6",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-1459",
+            "collections-2844"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-2892",
+            "collections-2875",
+            "collections-403"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "dock-priority",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-3382",
+            "collections-2904",
+            "enums-226"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-3382",
+            "collections-2904",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "09b803fd474304c2f4e821e4ce3a567c1cb72fc43f403ce3dedb44ac824d6fa7",
+        "diagnosticsSha256": "f45cfd903ce1d1da6c0755b81922572919b3abdf861c8c363b2863ee3b24931b",
+        "querySha256": "90797b936d00b7051378281bb40fec39c24ba5b3a5528558050c76f53c446f28",
+        "B": {
+          "ids": [
+            "collections-3382",
+            "collections-2904",
+            "enums-226"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-3382",
+            "collections-2904",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "da6a283346923c232552730a866e4b21d8b335f113796e3ab9f31db8172db46b",
+        "diagnosticsSha256": "f45cfd903ce1d1da6c0755b81922572919b3abdf861c8c363b2863ee3b24931b",
+        "querySha256": "ee6d61745db70bc0fba0f9abbece6be87c671f82130da17e135cb32c5aaf7c68",
+        "B": {
+          "ids": [
+            "collections-3382",
+            "collections-2904",
+            "structs-2889"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-3382",
+            "collections-2904",
+            "structs-2889"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "pool-merge",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-667",
+            "collections-287"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3370",
+            "collections-3354",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "5936c8005570be91f433d6e0c348eb018f1226bcce331e8d6a5df872645cfce1",
+        "diagnosticsSha256": "bf24dd849e336647a4c690e3f876eb00095b5d81b86db2f53adaf55dce3a5a3b",
+        "querySha256": "16c2bc34a575157590985819b385a0c317a17219ed007da0ba047028c6699650",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-667",
+            "collections-287"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3370",
+            "collections-3354",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "257f68852f834eff7bdbec47bde7e390cb384bfadd97dc9bb0e760ee24f5a822",
+        "diagnosticsSha256": "bf24dd849e336647a4c690e3f876eb00095b5d81b86db2f53adaf55dce3a5a3b",
+        "querySha256": "0554eb1289b3ddc445814f67d6c463e053ff4d05351b623d5c574920175f44ac",
+        "B": {
+          "ids": [
+            "collections-2561",
+            "collections-667",
+            "collections-287"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3370",
+            "collections-3354",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "license-filter",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-3560",
+            "collections-3332"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-403",
+            "collections-3560",
+            "collections-3332"
+          ],
+          "rank": 2
+        }
+      },
+      "neutral": {
+        "sourceSha256": "b0a15927f7fad0dda7254d904f0f39db9a9200d5268270bf0b86e6596ed51e02",
+        "diagnosticsSha256": "7137460566a35d7f117cf98ecfb44df30a0cde7d3397049913117ffc3f288531",
+        "querySha256": "fe4a0c619e5dcd16b565c2be2c18fb8dc5a950027681d130bcbe3c53362fc624",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-3560",
+            "collections-3332"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-403",
+            "collections-3560",
+            "collections-3332"
+          ],
+          "rank": 2
+        }
+      },
+      "api": {
+        "sourceSha256": "1de2c8e3bfbe17cdb28587988eaf9cbd187a07d0d35d46d18bfb3c5020ec5435",
+        "diagnosticsSha256": "7137460566a35d7f117cf98ecfb44df30a0cde7d3397049913117ffc3f288531",
+        "querySha256": "3854160d0dd92c47cebd64e31a3787ede444fc363524a0c4f5ed28185cc3fe28",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-3560",
+            "collections-3332"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-403",
+            "collections-3560",
+            "collections-3332"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "empty-podium",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "collections-2561"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3492",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "c89720c2fc63feff23b9a4e57d0d924e4efbb8192bc596625ac330c659f84d66",
+        "diagnosticsSha256": "19e9491d2181cdca2452e0351b695143d7e4f66ee06b2fc2ee6e6063333024b0",
+        "querySha256": "42ffd7106d59695864a564f67c9793af151c0bb083ba6c7cb38f049e00a3caaa",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "collections-2561"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3492",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "edea4f115169c07810eda116223b00df07cce560434ec9b271af20225c7836d2",
+        "diagnosticsSha256": "19e9491d2181cdca2452e0351b695143d7e4f66ee06b2fc2ee6e6063333024b0",
+        "querySha256": "955cab4f62978c15ceb372ffd83932ff1f9d030a434dbcec5497ab9ad69d65fe",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "collections-573"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-3492",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "return-tokens",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-38",
+            "collections-94"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-138",
+            "collections-162",
+            "collections-38"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "b1f144c2186edf421f2094e72b8551e7d735c7963cedb141342091bda1672c52",
+        "diagnosticsSha256": "be23e07c452f2ecd93a87502b208cf84f71d2f1c11c2036c8e072061ada9fc70",
+        "querySha256": "1e21a1786397406c05405af9ec41ae112e382b187cabae10e3ac1c52cb814e3e",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-38",
+            "collections-94"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-138",
+            "collections-162",
+            "collections-38"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "8b3716e7656e323f2b620ed50be8e73c2b5d2bd7fc26cf2ea8ea424731951945",
+        "diagnosticsSha256": "be23e07c452f2ecd93a87502b208cf84f71d2f1c11c2036c8e072061ada9fc70",
+        "querySha256": "c8e1efcdbf0a8907cac3d09502a450e1e43674c975994e62bec131571dc5db99",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-38",
+            "collections-94"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-138",
+            "collections-162",
+            "collections-38"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "carousel-stop",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-94",
+            "collections-38",
+            "collections-162"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-94",
+            "collections-38",
+            "collections-162"
+          ],
+          "rank": 2
+        }
+      },
+      "neutral": {
+        "sourceSha256": "6524fb339724776ae391721e18e05b2a188e4f05ea5edae3c45ac7443939344a",
+        "diagnosticsSha256": "a5af28d10c8e060a5de4e218455a2560e7193bc7c21fa89c3b06c3fe73cc6557",
+        "querySha256": "48db153b53569bca8d636a548cf98cad0042fa55f92cd59281d0a69116b8a99d",
+        "B": {
+          "ids": [
+            "collections-94",
+            "collections-38",
+            "collections-162"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-94",
+            "collections-38",
+            "collections-162"
+          ],
+          "rank": 2
+        }
+      },
+      "api": {
+        "sourceSha256": "f21fe4399d0d2a9c9dc38e23233218730911b86a2011a889aae831246975ff4b",
+        "diagnosticsSha256": "a5af28d10c8e060a5de4e218455a2560e7193bc7c21fa89c3b06c3fe73cc6557",
+        "querySha256": "da6c4c200eebdbae1fb2c4c51a904dccde64f7517c70951a4793d75a0b18c931",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-94",
+            "collections-38"
+          ],
+          "rank": 3
+        },
+        "C": {
+          "ids": [
+            "collections-162",
+            "collections-94",
+            "collections-38"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "bin-flip",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-82",
+            "enums-226",
+            "collections-2561"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-82",
+            "enums-226",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "c8e64e3ca3c01ddf55cf0bc8751996c387a2ad9171d656506f7401d78a4e0d64",
+        "diagnosticsSha256": "ecfe3a9d07249189fc35a408c09adc31145efccd4ef2b2607aba87efe617bf5a",
+        "querySha256": "918932947bf0d43002b92d7be0c3eb015873d195303244fa8e46500bdefddc7a",
+        "B": {
+          "ids": [
+            "collections-82",
+            "enums-226",
+            "collections-2561"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-82",
+            "enums-226",
+            "collections-2561"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "c2106cce5f33235fa30f3cb195bb081545837b3364b7213ed2b979c1c244c770",
+        "diagnosticsSha256": "ecfe3a9d07249189fc35a408c09adc31145efccd4ef2b2607aba87efe617bf5a",
+        "querySha256": "eb7f7d366edc53438655be91e3250e5f5834d321ece021294800462452ac8d32",
+        "B": {
+          "ids": [
+            "collections-82",
+            "collections-94",
+            "enums-226"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-82",
+            "collections-94",
+            "enums-226"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "mirror-buffer",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-176",
+            "collections-403",
+            "collections-1046"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "c6e4dbe091f9a41aa99aa44247d31bbe223b45382c99f1b1273f75f33fea8b9f",
+        "diagnosticsSha256": "d29ea4dd48d0dfa842a56aca893c41b5aa2ffcf75be5162c3f7d4a657da0fe70",
+        "querySha256": "5d16ce7b09ed728fe57874b1f67ea66261988d0153f49e58f920dfbde137e2b7",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-176",
+            "collections-403",
+            "collections-1046"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "acc354048cca19f9d1a846a2758199d53c0146f9701c64b8b7bf53cad38714d4",
+        "diagnosticsSha256": "d29ea4dd48d0dfa842a56aca893c41b5aa2ffcf75be5162c3f7d4a657da0fe70",
+        "querySha256": "581e0d10124e79be42a5f3999d82bf0ceef8e45c7f9c06759737686c457e2173",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-176",
+            "collections-1046"
+          ],
+          "rank": 2
+        },
+        "C": {
+          "ids": [
+            "collections-176",
+            "collections-403",
+            "collections-1046"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "scanner-head",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1008",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "a8e5b7f79f00f4f196f469069ae1587f7760ee4ca752203ea0ed61859db5ed29",
+        "diagnosticsSha256": "649a41073f0291c1b10ce24721b07a68040b720ccc4ccf9b65d358960509608e",
+        "querySha256": "9ff040c455df3953af9398d0136fab8084b2025886395f49f6e5fe0cef83bfbc",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1008",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "263c05ebbd3e6a4151057b9758d766c18f7ed6c0ad3d9a86706dab5b13488139",
+        "diagnosticsSha256": "649a41073f0291c1b10ce24721b07a68040b720ccc4ccf9b65d358960509608e",
+        "querySha256": "7425fb131cc13f8cad9e621afd70a31372a33cba78ceff4b485a0e48093bf11b",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "collections-48"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1008",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "lane-shuffle",
+      "original": {
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1020",
+            "enums-226",
+            "collections-162"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "978a7170d613d294fe32fa89ad7ba6241cd36ec557fd86f3f2194150f9c9fa3a",
+        "diagnosticsSha256": "e9c6445b42dfe5b03b1fed7556f299a040e550e1b5a6d38f1509d5c2a5653be0",
+        "querySha256": "0897cbda55979d7278a9c4641390adbc2dd53da3b4dcd7523a52208c4d7a8e05",
+        "B": {
+          "ids": [
+            "enums-226",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1020",
+            "enums-226",
+            "collections-162"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "debd87a8816ce22c2a5e314ae12af9c5426288dd8dca0cd72567efd7d0bb37ad",
+        "diagnosticsSha256": "e9c6445b42dfe5b03b1fed7556f299a040e550e1b5a6d38f1509d5c2a5653be0",
+        "querySha256": "f5b623e46d2fed38396440deebcf9b3dd289dc997a51b63df7bc93e4c8efdfb2",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1032",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1020",
+            "collections-162",
+            "collections-1032"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "checkpoint-stack",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-1189",
+            "collections-1201",
+            "collections-1008"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-1189",
+            "collections-1201",
+            "collections-1008"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "b742ef81d08708c028f0e555af090a1b75a49dd2d450fccbdd1a4d464a9e7cd7",
+        "diagnosticsSha256": "4a130a8e95c021d09960d0a07c12a5f8df0f5f92f50f27bc32274c3a7aa4b5e3",
+        "querySha256": "75071a18010d67bfe70f69376f426538c916526432addf403218f6d3386760bf",
+        "B": {
+          "ids": [
+            "collections-1189",
+            "collections-1201",
+            "collections-1008"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-1189",
+            "collections-1201",
+            "collections-1008"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "beabebff5cd35b60f1ed5013afdcfe48731ea755ae59da8d1034ab6a48e530ca",
+        "diagnosticsSha256": "4a130a8e95c021d09960d0a07c12a5f8df0f5f92f50f27bc32274c3a7aa4b5e3",
+        "querySha256": "157eef391bba1eacaad815525220f73ccf080c3d4e91ca7983ab9af984ef0ace",
+        "B": {
+          "ids": [
+            "collections-1189",
+            "collections-1201",
+            "collections-1008"
+          ],
+          "rank": 1
+        },
+        "C": {
+          "ids": [
+            "collections-1189",
+            "collections-1201",
+            "collections-1008"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "stack-backtrack",
+      "original": {
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-162",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1201",
+            "collections-403",
+            "collections-162"
+          ],
+          "rank": 1
+        }
+      },
+      "neutral": {
+        "sourceSha256": "e6093f0bc653b82ed9976771837d6a57222b785e168a59598dc5d0d94738a111",
+        "diagnosticsSha256": "e292606598ff08a7e76e0f4fb49efc842aa771a98d144347f64e5209104daf62",
+        "querySha256": "e0eaeb5966f280d5303182c3aba8073c95b001cca2414e84353147a7522ffa4d",
+        "B": {
+          "ids": [
+            "collections-403",
+            "collections-162",
+            "enums-226"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1201",
+            "collections-403",
+            "collections-162"
+          ],
+          "rank": 1
+        }
+      },
+      "api": {
+        "sourceSha256": "2139548811942dde75a9f7b6e9522945e674bc7260d9740087e2dfd03dde946f",
+        "diagnosticsSha256": "e292606598ff08a7e76e0f4fb49efc842aa771a98d144347f64e5209104daf62",
+        "querySha256": "b4f0df93090da142584578d5da1cb5965d5178891fdb7a218e1250f61163a714",
+        "B": {
+          "ids": [
+            "collections-162",
+            "collections-1189",
+            "collections-403"
+          ],
+          "rank": 0
+        },
+        "C": {
+          "ids": [
+            "collections-1201",
+            "collections-162",
+            "collections-1189"
+          ],
+          "rank": 1
+        }
+      }
+    }
+  ]
+}

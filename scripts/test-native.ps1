@@ -10,7 +10,7 @@ if ($LASTEXITCODE -ne 0) { throw "Native self-test did not pass (exit $LASTEXITC
 $run = Join-Path $root ('runs/native-tests-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $run | Out-Null
 $utf8 = New-Object Text.UTF8Encoding($false)
-foreach ($name in @('type_mismatch', 'undefined_name', 'argument_count', 'hello')) {
+foreach ($name in @('type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice')) {
     $record = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/$name.json") -Raw -Encoding UTF8 | ConvertFrom-Json
     $inputPath = Join-Path $run "$name.json"
     [IO.File]::WriteAllText($inputPath, ($record.compiler.stderr + $record.compiler.stdout), $utf8)

@@ -6,10 +6,23 @@ export const PAGE_ROUTES = Object.freeze([
   {path:'/verify', id:'verification-page', label:'测试验证', title:'已保存修改测试验证'},
   {path:'/ai', id:'ai-assistant', label:'AI 助手', title:'AI 助手与连接设置'},
   {path:'/records', id:'evidence', label:'记录与报告', title:'记录与报告'},
+  {path:'/research', id:'research', label:'实验复核', title:'文档检索与修复实验'},
   {path:'/history', id:'task-history', label:'任务历史', title:'本机编译历史'}
 ].map(Object.freeze));
 
 export function initNavigation() {
+  const toggle=document.getElementById('nav-toggle');
+  const mobile=window.matchMedia('(max-width:590px)');
+  function menu(open) {
+    document.querySelector('.sidebar').classList.toggle('nav-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'收起导航':'打开导航';
+  }
+  toggle.addEventListener('click',()=>menu(toggle.getAttribute('aria-expanded')!=='true'));
+  mobile.addEventListener('change',()=>menu(false));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus();}
+  });
   const byPath = new Map(PAGE_ROUTES.map(route => [route.path, route]));
   const byHash = new Map(PAGE_ROUTES.map(route => [`#${route.id}`, route]));
   const resolveRoute = value => {
@@ -21,8 +34,11 @@ export function initNavigation() {
     return byPath.get(url.pathname === '/' ? PAGE_ROUTES[0].path : url.pathname) ?? null;
   };
   const render = route => {
+    menu(false);
+    if(document.body.dataset.page!==route.path.slice(1))document.getElementById('feedback').hidden=true;
     document.querySelectorAll('.action-menu[open]').forEach(menu => { menu.open = false; });
     document.body.dataset.page = route.path.slice(1);
+    document.dispatchEvent(new CustomEvent('doctor-page',{detail:route.path}));
     for (const page of document.querySelectorAll('[data-page-view]')) page.hidden = page.id !== route.id;
     for (const link of document.querySelectorAll('.nav-item[data-route]')) {
       const active = resolveRoute(link.href) === route;
@@ -31,10 +47,7 @@ export function initNavigation() {
       else link.removeAttribute('aria-current');
     }
     document.getElementById('section-name').textContent = route.label;
-    for (const link of document.querySelectorAll('[data-journey-path]')) {
-      if (link.dataset.journeyPath === route.path) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-    }
+    updateJourney();
     document.title = `${route.title} · Doctor`;
     document.getElementById('main-content').focus({preventScroll:true});
     window.scrollTo({top:0, left:0, behavior:'instant'});
@@ -62,6 +75,11 @@ export function initNavigation() {
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self') || !resolveRoute(link.href)) return;
     event.preventDefault();
     navigate(link.href);
+    if(link.hasAttribute('data-edit-step')) {
+      const editor=document.getElementById('source');
+      editor.focus({preventScroll:true});
+      editor.scrollIntoView({block:'center'});
+    }
   });
   window.addEventListener('popstate', showLocation);
   window.addEventListener('hashchange', () => {
@@ -69,4 +87,16 @@ export function initNavigation() {
   });
   showLocation();
   return {navigate};
+}
+
+let editing=false;
+export function updateJourney(changed=editing) {
+  editing=changed;
+  const path='/'+document.body.dataset.page;
+  for (const item of document.querySelectorAll('[data-journey-path]')) {
+    const here=item.dataset.journeyPath===path;
+    const active=here && (path!=='/diagnostics' || item.hasAttribute('data-edit-step')===editing);
+    if(active)item.setAttribute('aria-current','step');
+    else item.removeAttribute('aria-current');
+  }
 }

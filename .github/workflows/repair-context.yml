@@ -7,7 +7,7 @@ on:
         type: choice
         required: true
         default: repair-context
-        options: [repair-context, type-api-repair, signature-repair, api-replication]
+        options: [repair-context, type-api-repair, signature-repair, api-replication, signature-line]
       references:
         description: Only qualify original programs and sealed controls before generation
         type: boolean
@@ -38,7 +38,7 @@ jobs:
           DOCTOR_REPAIR_CONTEXT_KEY: ${{ inputs.study == 'repair-context' && secrets.DOCTOR_REPAIR_CONTEXT_KEY || '' }}
           DOCTOR_TYPE_API_REPAIR_KEY: ${{ inputs.study == 'type-api-repair' && secrets.DOCTOR_TYPE_API_REPAIR_KEY || '' }}
           ONLY_REFERENCES: ${{ inputs.references }}
-          DOCTOR_API_REPLICATION_KEY: ${{ inputs.study == 'api-replication' && secrets.DOCTOR_API_REPLICATION_KEY || '' }}
+          DOCTOR_API_REPLICATION_KEY: ${{ (inputs.study == 'api-replication' || inputs.study == 'signature-line') && secrets.DOCTOR_API_REPLICATION_KEY || '' }}
           DOCTOR_SIGNATURE_REPAIR_KEY: ${{ inputs.study == 'signature-repair' && secrets.DOCTOR_SIGNATURE_REPAIR_KEY || '' }}
         run: |
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"

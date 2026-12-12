@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {verifyPublic,validateVerification} from './sandbox-verify.mjs';
 import {candidate} from './pilot-common.mjs';
 import {domainBatches,domainDriver} from './replication-domain.mjs';
-import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign,studyFile} from './paired-repair-study.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const requireThat = (ok,detail) => { if (!ok) throw new Error(detail); };
@@ -117,7 +117,7 @@ async function main() {
   requireThat(!preparatory || study.replication,'Unsupported reference-only study');
   const driver=study.replication?domainDriver:pairDriver;
   const testsFor=study.replication?control=>domainBatches(control.checks):pairTests;
-  const file = name => readFile(join(study.folder,name));
+  const file = name => readFile(studyFile(study,name));
   const [image,...extra] = positionals;
   requireThat(process.platform === 'linux' && /^sha256:[a-f0-9]{64}$/.test(image) && !extra.length,
     'Use the Linux scoring workflow with the fixed locally built image ID.');
@@ -168,6 +168,10 @@ async function main() {
   const byId = new Map(controls.map(c=>[c.id,c]));
   const inputRows=JSON.parse(inputsBytes);
   checkSignatureDesign(study,freeze,tasks,inputRows);
+  if(study.compressed) {
+    const {verifyLineInputs}=await import('./signature-line.mjs');
+    await verifyLineInputs(study,freeze,inputRows);
+  }
   const inputs = new Map(inputRows.map(input=>[input.caseId,input]));
   const candidates = new Map();
   if (!preparatory) {
@@ -274,7 +278,7 @@ async function main() {
       requireThat(row.reference.passed,'Amended reference failed hidden checks for '+row.caseId);
     }
   }
-  // The four historical concordance counts describe A vs B; each named arm
+  // Historical aOnly/bOnly name the first two arms, E/F for signature-line. Each named arm
   // also has its own total, and all contrasts can be recomputed from the rows.
   const summary = {cases:tasks.length,...Object.fromEntries(arms.map(a=>[a,0])),bothPassed:0,aOnly:0,bOnly:0,neither:0};
   for (const r of rows) {
@@ -284,9 +288,10 @@ async function main() {
       r[arm] = answer.status === 'generated' ? await evaluate(r.caseId,arm,answer.code,tests) : noRun(answer.status,tests);
       if (r[arm].passed) summary[arm]++;
     }
-    if (r.A.passed && r.B.passed) summary.bothPassed++;
-    else if (r.A.passed) summary.aOnly++;
-    else if (r.B.passed) summary.bOnly++;
+    const [x,y]=arms;
+    if (r[x].passed && r[y].passed) summary.bothPassed++;
+    else if (r[x].passed) summary.aOnly++;
+    else if (r[y].passed) summary.bOnly++;
     else summary.neither++;
     console.log('Completed '+r.caseId);
   }

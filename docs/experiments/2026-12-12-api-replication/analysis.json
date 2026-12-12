@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "conditions": {
+    "A": {
+      "n": 48,
+      "compiled": 35,
+      "small": 35,
+      "passed": 35,
+      "rate": 72.916667,
+      "compileFailures": 13,
+      "behaviorFailures": 0,
+      "missedBySmall": 0,
+      "abnormal": 0,
+      "promptTokens": 21404,
+      "completionTokens": 6252,
+      "billedUpperCNY": 0.092824,
+      "medianMs": 661.5
+    },
+    "B": {
+      "n": 48,
+      "compiled": 34,
+      "small": 34,
+      "passed": 34,
+      "rate": 70.833333,
+      "compileFailures": 14,
+      "behaviorFailures": 0,
+      "missedBySmall": 0,
+      "abnormal": 0,
+      "promptTokens": 59201,
+      "completionTokens": 6099,
+      "billedUpperCNY": 0.167194,
+      "medianMs": 758
+    },
+    "C": {
+      "n": 48,
+      "compiled": 45,
+      "small": 45,
+      "passed": 45,
+      "rate": 93.75,
+      "compileFailures": 3,
+      "behaviorFailures": 0,
+      "missedBySmall": 0,
+      "abnormal": 0,
+      "promptTokens": 59030,
+      "completionTokens": 6015,
+      "billedUpperCNY": 0.16618,
+      "medianMs": 660.5
+    },
+    "D": {
+      "n": 48,
+      "compiled": 44,
+      "small": 44,
+      "passed": 44,
+      "rate": 91.666667,
+      "compileFailures": 4,
+      "behaviorFailures": 0,
+      "missedBySmall": 0,
+      "abnormal": 0,
+      "promptTokens": 59030,
+      "completionTokens": 5951,
+      "billedUpperCNY": 0.165668,
+      "medianMs": 665.5
+    }
+  },
+  "ranking": {
+    "B": {
+      "first": 12,
+      "top3": 21,
+      "mrr3": 0.333333
+    },
+    "noOwner": {
+      "first": 26,
+      "top3": 41,
+      "mrr3": 0.680556
+    },
+    "C": {
+      "first": 42,
+      "top3": 47,
+      "mrr3": 0.923611
+    }
+  },
+  "primary": {
+    "n": 48,
+    "both": 34,
+    "wins": 11,
+    "losses": 1,
+    "neither": 2,
+    "exposed": 45,
+    "control": 35,
+    "deltaPP": 20.833333,
+    "exactP": 0.00634765625
+  },
+  "family": {
+    "blocks": [
+      {
+        "family": "Array",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "String",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "Duration",
+        "n": 4,
+        "both": 4,
+        "wins": 0,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 4,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "Option",
+        "n": 4,
+        "both": 4,
+        "wins": 0,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 4,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "ArrayList",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "HashMap",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "HashSet",
+        "n": 4,
+        "both": 4,
+        "wins": 0,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 4,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "LinkedList",
+        "n": 4,
+        "both": 2,
+        "wins": 0,
+        "losses": 1,
+        "neither": 1,
+        "exposed": 2,
+        "control": 3,
+        "deltaPP": -25,
+        "exactP": 1
+      },
+      {
+        "family": "TreeMap",
+        "n": 4,
+        "both": 2,
+        "wins": 1,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 3,
+        "control": 2,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "TreeSet",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "ArrayDeque",
+        "n": 4,
+        "both": 2,
+        "wins": 2,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 2,
+        "deltaPP": 50,
+        "exactP": 0.5
+      },
+      {
+        "family": "QueueStack",
+        "n": 4,
+        "both": 1,
+        "wins": 3,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 1,
+        "deltaPP": 75,
+        "exactP": 0.25
+      }
+    ],
+    "flips": 4096,
+    "exactSignFlipP": 0.03125,
+    "draws": 50000,
+    "seed": 20261212,
+    "percentile95PP": [
+      6.25,
+      35.416667
+    ],
+    "leaveOut": [
+      {
+        "removed": "Array",
+        "deltaPP": 20.454545
+      },
+      {
+        "removed": "String",
+        "deltaPP": 20.454545
+      },
+      {
+        "removed": "Duration",
+        "deltaPP": 22.727273
+      },
+      {
+        "removed": "Option",
+        "deltaPP": 22.727273
+      },
+      {
+        "removed": "ArrayList",
+        "deltaPP": 20.454545
+      },
+      {
+        "removed": "HashMap",
+        "deltaPP": 20.454545
+      },
+      {
+        "removed": "HashSet",
+        "deltaPP": 22.727273
+      },
+      {
+        "removed": "LinkedList",
+        "deltaPP": 25
+      },
+      {
+        "removed": "TreeMap",
+        "deltaPP": 20.454545
+      },
+      {
+        "removed": "TreeSet",
+        "deltaPP": 20.454545
+      },
+      {
+        "removed": "ArrayDeque",
+        "deltaPP": 18.181818
+      },
+      {
+        "removed": "QueueStack",
+        "deltaPP": 15.909091
+      }
+    ],
+    "leaveOutRangePP": [
+      15.909091,
+      25
+    ]
+  },
+  "secondary": {
+    "BA": {
+      "n": 48,
+      "both": 33,
+      "wins": 1,
+      "losses": 2,
+      "neither": 12,
+      "exposed": 34,
+      "control": 35,
+      "deltaPP": -2.083333,
+      "exactP": 1,
+      "holmP": 1
+    },
+    "CB": {
+      "n": 48,
+      "both": 34,
+      "wins": 11,
+      "losses": 0,
+      "neither": 3,
+      "exposed": 45,
+      "control": 34,
+      "deltaPP": 22.916667,
+      "exactP": 0.0009765625,
+      "holmP": 0.001953125
+    },
+    "first": {
+      "n": 48,
+      "both": 12,
+      "wins": 30,
+      "losses": 0,
+      "neither": 6,
+      "exposed": 42,
+      "control": 12,
+      "deltaPP": 62.5,
+      "exactP": 1.862645149230957e-9,
+      "holmP": 7.450580596923828e-9
+    },
+    "top3": {
+      "n": 48,
+      "both": 21,
+      "wins": 26,
+      "losses": 0,
+      "neither": 1,
+      "exposed": 47,
+      "control": 21,
+      "deltaPP": 54.166667,
+      "exactP": 2.9802322387695312e-8,
+      "holmP": 8.940696716308594e-8
+    }
+  },
+  "promptChanges": {
+    "same": {
+      "n": 14,
+      "both": 12,
+      "wins": 0,
+      "losses": 0,
+      "neither": 2,
+      "exposed": 12,
+      "control": 12,
+      "deltaPP": 0,
+      "exactP": 1
+    },
+    "order": {
+      "n": 6,
+      "both": 5,
+      "wins": 0,
+      "losses": 0,
+      "neither": 1,
+      "exposed": 5,
+      "control": 5,
+      "deltaPP": 0,
+      "exactP": 1
+    },
+    "set": {
+      "n": 28,
+      "both": 17,
+      "wins": 11,
+      "losses": 0,
+      "neither": 0,
+      "exposed": 28,
+      "control": 17,
+      "deltaPP": 39.285714,
+      "exactP": 0.0009765625
+    }
+  },
+  "repeat": {
+    "DA": {
+      "n": 48,
+      "both": 33,
+      "wins": 11,
+      "losses": 2,
+      "neither": 2,
+      "exposed": 44,
+      "control": 35,
+      "deltaPP": 18.75,
+      "exactP": 0.0224609375
+    },
+    "DB": {
+      "n": 48,
+      "both": 33,
+      "wins": 11,
+      "losses": 1,
+      "neither": 3,
+      "exposed": 44,
+      "control": 34,
+      "deltaPP": 20.833333,
+      "exactP": 0.00634765625
+    },
+    "DC": {
+      "n": 48,
+      "both": 44,
+      "wins": 0,
+      "losses": 1,
+      "neither": 3,
+      "exposed": 44,
+      "control": 45,
+      "deltaPP": -2.083333,
+      "exactP": 1
+    },
+    "sameCode": 37,
+    "codePairs": 48,
+    "discordance": 1,
+    "meanReplicatedDeltaVsA": 19.791666
+  },
+  "mechanism": {
+    "hitsGained": [
+      "tape-window",
+      "rotor-bands",
+      "radio-fields",
+      "trail-search",
+      "night-interval",
+      "sensor-screen",
+      "shelf-dereference",
+      "meter-recovery",
+      "invoice-rebate",
+      "punch-card",
+      "relay-checkpoint",
+      "supply-audit",
+      "lane-membership",
+      "quota-builder",
+      "overlap-weights",
+      "duplicate-beacon",
+      "filtered-pass",
+      "route-clearance",
+      "last-bid",
+      "price-import",
+      "pool-merge",
+      "empty-podium",
+      "return-tokens",
+      "scanner-head",
+      "lane-shuffle",
+      "stack-backtrack"
+    ],
+    "hitLost": [],
+    "top3GainedAndOnlyC": [
+      "rotor-bands",
+      "radio-fields",
+      "punch-card",
+      "relay-checkpoint",
+      "supply-audit",
+      "last-bid",
+      "empty-podium",
+      "return-tokens",
+      "scanner-head",
+      "lane-shuffle",
+      "stack-backtrack"
+    ],
+    "top3GainedAndOnlyB": [],
+    "samePromptDisagreements": [],
+    "repeatsDisagree": [
+      "route-seam"
+    ],
+    "fallback": [
+      "route-seam",
+      "cooling-cycles",
+      "clock-queue",
+      "license-filter",
+      "carousel-stop"
+    ],
+    "signatureMissed": [
+      "clock-queue"
+    ]
+  },
+  "receipts": {
+    "model": "deepseek-flash",
+    "sdk": "1.0.5",
+    "corpusEntries": 339,
+    "attempts": 192,
+    "firstCall": "2026-12-12T15:36:13.492Z",
+    "lastCall": "2026-12-12T15:38:36.711Z",
+    "freezeSha256": "67859083144317bd9e26fe9dd9554209e661c5ee5c39dbfd0cdf2abeb2a38c8a",
+    "freezeCommit": "871f4842a7ef32235d408332dad48be1a654b05c",
+    "lockedAt": "2026-12-12T15:38:50.748Z",
+    "candidatesSha256": "1d024988c7249fb014ee1a4c500f2189e1ff47f8b8f99250d7f4772f7ece2640",
+    "referenceRun": "48991651008",
+    "scoreCommit": "60d6db1f8e464bbc2f3101d0188652e1abe8ccb0",
+    "scoreRun": "48992898493",
+    "scoreSha256": "688bfdaf6ca5e82d7ac228bce080ed3c992717b8f8b9dddda05f0561895ed6b3",
+    "scoredAt": "2026-12-12T15:56:08.736Z",
+    "priorCNY": 7.937456,
+    "estimateCNY": 0.591866,
+    "cumulativeEstimateCNY": 8.529322,
+    "batchSizes": [
+      8,
+      30,
+      30,
+      32
+    ]
+  },
+  "robustness": {
+    "B": {
+      "original": {
+        "first": 12,
+        "top3": 21,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "neutral": {
+        "first": 12,
+        "top3": 21,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "api": {
+        "first": 12,
+        "top3": 20,
+        "changedFirst": 8,
+        "changedList": 25
+      },
+      "noisyVsNeutral": {
+        "n": 48,
+        "both": 20,
+        "wins": 0,
+        "losses": 1,
+        "neither": 27,
+        "exposed": 20,
+        "control": 21,
+        "deltaPP": -2.083333,
+        "exactP": 1
+      }
+    },
+    "C": {
+      "original": {
+        "first": 42,
+        "top3": 47,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "neutral": {
+        "first": 42,
+        "top3": 47,
+        "changedFirst": 0,
+        "changedList": 0
+      },
+      "api": {
+        "first": 42,
+        "top3": 47,
+        "changedFirst": 2,
+        "changedList": 18
+      },
+      "noisyVsNeutral": {
+        "n": 48,
+        "both": 47,
+        "wins": 0,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 47,
+        "control": 47,
+        "deltaPP": 0,
+        "exactP": 1
+      }
+    }
+  }
+}

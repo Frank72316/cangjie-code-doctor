@@ -41,3 +41,25 @@ test('frozen 48-task design has balanced positions and neighbours, with an exact
   assert.throws(()=>validateLabels(labels.toReversed(),tasks,snapshot.corpus));
   assert.throws(()=>checkSignatureDesign(study,{...f,batchSizes:[8,92]},tasks,inputs));
 });
+
+test('single-declaration extension uses only frozen prompts, not answers or new tasks',async()=>{
+  const {reducePrompt,verifyLineInputs}=await import('../scripts/signature-line.mjs');
+  const ext=pairedRepairStudy('signature-line');
+  const plan=await prepare(ext.folder,ext);
+  const f=JSON.parse(await readFile(join(ext.folder,'freeze.json'))), lights=JSON.parse(await readFile(join(ext.folder,'inputs.json')));
+  const raw=await read('inputs');
+  assert.equal(plan.jobs.length,96);
+  assert.equal(plan.prior,8529322);
+  assert.equal(plan.maximum,2111600);
+  assert.equal(lights.filter(t=>t.E===t.F).length,16);
+  for(const [i,t] of lights.entries()){
+    for(const [k,old] of [['E','B'],['F','C']]){
+      assert.equal(t[k],reducePrompt(raw[i][old]));
+      assert.equal(JSON.parse(t[k]).documents.length,1);
+      assert.deepEqual(Object.keys(JSON.parse(t[k]).documents[0]),['title','text']);
+    }
+  }
+  lights[1].E+=' ';
+  await assert.rejects(verifyLineInputs(ext,f,lights));
+  assert.throws(()=>reducePrompt(JSON.stringify({documents:[{text:'no declaration'}]})));
+});

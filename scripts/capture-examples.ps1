@@ -12,7 +12,7 @@ if ($LASTEXITCODE -ne 0 -or $version -notmatch 'Compiler: 1\.0\.5\b') { throw "E
 $manifest = Get-Content -LiteralPath (Join-Path $root 'examples/manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $fixtureDir = Join-Path $root 'tests/fixtures'
 New-Item -ItemType Directory -Path $fixtureDir -Force | Out-Null
-foreach ($name in @('type_mismatch.cj', 'undefined_name.cj', 'argument_count.cj', 'hello.cj')) {
+foreach ($name in @('type_mismatch.cj', 'undefined_name.cj', 'argument_count.cj', 'hello.cj', 'api_slice.cj')) {
     $original = Join-Path $root "examples/$name"
     $bytes = [IO.File]::ReadAllBytes($original)
     $hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-', '').ToLowerInvariant()

@@ -739,3 +739,7 @@
 ## 第一百四十二轮　核验参考回执并锁定全部 192 份候选（2026-12-12）
 
 冻结提交 871f4842a7ef32235d408332dad48be1a654b05c 于北京时间 2026-12-12 23:26:57 形成，GitCode 与 GitHub 均已核对。[自动检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/48991557531)创建于 23:27:54 并成功。[单独参考验收](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/48991651008)创建于 23:28:51 并成功。本节所在提交锁定首次生成的完整候选包 1d024988c7249fb014ee1a4c500f2189e1ff47f8b8f99250d7f4772f7ece2640。
+
+## 第一百四十三轮　发布主实验实测结果、改进诊断界面并冻结单行对照（2026-12-13）
+
+192 份候选锁定提交 60d6db1f8e464bbc2f3101d0188652e1abe8ccb0 形成于北京时间 2026-12-12 23:39:22。GitCode 同步成功，GitHub 首次连接重置，使用 HTTP/1.1 正常重试后两端 main 均核对一致。[自动检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/48992870405)创建于 23:40:46，[隔离评分](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/48992898493)创建于 23:41:02，均成功。本节所在提交发布主结果、工作台更新并冻结单行对照。

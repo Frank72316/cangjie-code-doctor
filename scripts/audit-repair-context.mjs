@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {domainBatches} from './replication-domain.mjs';
-import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
+import {pairedRepairStudy,checkSignatureDesign,studyFile} from './paired-repair-study.mjs';
 
 const args = process.argv.slice(2);
 const study = args[0] === '--study' ? pairedRepairStudy(args.splice(0,2)[1]) : pairedRepairStudy();
@@ -15,7 +15,7 @@ const check = (ok,msg) => { if (!ok) throw new Error(msg); };
 const hash = value => createHash('sha256').update(value).digest('hex');
 const hex = /^[a-f0-9]{64}$/;
 const money = n => Math.round(n*1_000_000);
-const read = name => readFile(join(folder,name));
+const read = name => readFile(studyFile(study,name));
 check(!extra.length && (!expectedScoreHash || hex.test(expectedScoreHash)),'Usage: node scripts/audit-repair-context.mjs [score.json] [score SHA-256]');
 const [scoreBytes,lockBytes,freezeBytes,packBytes,sealed] = await Promise.all([
   readFile(scorePath),read('lock.json'),read('freeze.json'),read('candidates.json'),read('controls.enc.json')]);
@@ -35,6 +35,10 @@ check(hash(taskBytes)===freeze.tasksSha256 && hash(inputBytes)===freeze.inputsSh
 check(hash(await read('protocol.md'))===freeze.protocolSha256 && hash(await read('materials.json.gz'))===freeze.materialsSha256,'Protocol or compilation receipts changed');
 const tasks = JSON.parse(taskBytes), inputs = JSON.parse(inputBytes);
 checkSignatureDesign(study,freeze,tasks,inputs);
+if(study.compressed) {
+  const {verifyLineInputs}=await import('./signature-line.mjs');
+  await verifyLineInputs(study,freeze,inputs);
+}
 const ids = tasks.map(t=>t.id);
 const sameIds = (rows,field) => rows.length===ids.length && rows.every((r,i)=>r[field]===ids[i]);
 check(new Set(ids).size===ids.length && ids.length===freeze.cases && sameIds(inputs,'caseId') && sameIds(score.rows,'caseId'),'Task coverage or order mismatch');
@@ -114,7 +118,8 @@ for (const [i,row] of score.rows.entries()) {
   const id = row.caseId, checks = study.replication?domainBatches(controls[i].checks):controls[i].checks;
   if(!study.replication) check(checks.length>=4 && checks.length<=8 && checks.every(t=>[t.a,t.b,t.expected].every(Number.isSafeInteger)) && new Set(checks.map(t=>JSON.stringify([t.a,t.b]))).size===checks.length,'Malformed hidden cases');
   check(row.original?.status==='compile_failed' && row.original.compileStatus==='compile_failed' && row.original.passed===false && row.original.tests.length===0,'Original failed to reproduce: '+id);
-  const a = pairs.get(id+'/A'), b = pairs.get(id+'/B');
+  const [first,second]=study.arms;
+  const a = pairs.get(id+'/'+first), b = pairs.get(id+'/'+second);
   if (a.status==='generated' && b.status==='generated' && a.code===b.code) sameSource++;
   const passes = {};
   const amended=replacedIds.includes(id);
@@ -153,7 +158,7 @@ for (const [i,row] of score.rows.entries()) {
   }
   check(passes.reference && (!amended || !passes.originalReference),'Reference expectation failed: '+id);
   for (const arm of study.arms) total[arm]+=Number(passes[arm]);
-  total[passes.A?(passes.B?'bothPassed':'aOnly'):(passes.B?'bOnly':'neither')]++;
+  total[passes[first]?(passes[second]?'bothPassed':'aOnly'):(passes[second]?'bOnly':'neither')]++;
 }
 proofKey.fill(0);
 check(Object.keys(total).every(k=>score.summary[k]===total[k]),'Aggregate score mismatch');

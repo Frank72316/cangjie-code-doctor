@@ -16,7 +16,7 @@ assert.match(run(['--version']), /Cangjie Code Doctor/);
 assert.match(run(['--self-test']), /PASS:/);
 mkdirSync('runs', {recursive:true});
 const directory = await mkdtemp('runs/native-check-');
-for (const name of ['type_mismatch', 'undefined_name', 'argument_count', 'hello']) {
+for (const name of ['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice']) {
   const record = JSON.parse(await readFile(`tests/fixtures/${name}.json`, 'utf8'));
   const input = join(directory, `${name}.json`);
   await writeFile(input, record.compiler.stderr + record.compiler.stdout, 'utf8');

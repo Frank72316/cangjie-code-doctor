@@ -16,7 +16,7 @@ function run(root, name, taskId, expected = 0) {
   return JSON.parse(p.stdout);
 }
 await mkdir('runs', {recursive:true});
-for (const name of ['type_mismatch', 'undefined_name', 'argument_count', 'hello']) {
+for (const name of ['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice']) {
   const original = await readFile(`examples/${name}.cj`);
   const taskId = id();
   const r = run(process.cwd(), name, taskId);

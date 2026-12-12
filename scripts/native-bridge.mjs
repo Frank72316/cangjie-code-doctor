@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { TaskStore, logExcerpt } from './task-store.mjs';
 import { retrieveEvidence } from './retrieval.mjs';
 
-export const EXAMPLE_IDS = ['type_mismatch', 'undefined_name', 'argument_count', 'hello'];
+export const EXAMPLE_IDS = ['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice'];
 function stopTree(child) {
   if (!child.pid) return;
   if (process.platform === 'win32') {

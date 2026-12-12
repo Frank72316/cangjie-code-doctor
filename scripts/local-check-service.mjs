@@ -20,6 +20,9 @@ export class LocalCheckService{
   async loadExamples(){
     const c=JSON.parse(await readFile(join(this.root,'data/cases/catalog.json'),'utf8'));
     this.examples=c.cases.filter(x=>['type_mismatch','undefined_name','argument_count','hello'].includes(x.id)).map(x=>({sourceSha256:x.sourceSha256,task:x.task,test:x.publicTests[0]}));
+    // A workbench exercise only. Keep the frozen case catalogue unchanged.
+    this.examples.push({sourceSha256:'d8f41598287f22fc2a5d40655964cccf9d71f2b96e39da22b056405a718aa694',
+      task:'取第 2、3 个成绩，按原顺序逐行输出 81、94，不多取一项。',test:{stdin:'',expectedStdout:'81\n94\n'}});
   }
   async parent(){return directory(await directory(this.root,'runs'),'local-checks');}
   async check(input,signal){

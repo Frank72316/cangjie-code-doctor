@@ -1,0 +1,44 @@
+.signature-spot:not([hidden]), .signature-panel:not([hidden]) {
+  display:grid; gap:10px; min-width:0; margin:0 0 18px; padding:18px 22px;
+  border:1px solid #b5c3ab; border-left:5px solid #547542;
+  background:#f6f9ef; color:#253827; text-align:left;
+}
+.signature-spot:not([hidden]) {margin:0 20px 12px; padding:14px 16px; gap:7px; font-size:14px;}
+.signature-spot code,.signature-panel code {display:block; min-width:0; overflow-wrap:anywhere; white-space:pre-wrap; font-size:13px; line-height:1.6; font-family:"JetBrains Mono",Consolas,monospace;}
+.signature-panel h2,.signature-panel h3,.signature-panel p {margin:0;}
+.signature-panel h2 {font-size:20px;}
+.signature-panel h3 {font-size:15px;}
+.signature-line {display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid #c0cdb2;}
+.signature-panel .signature-locate {font-size:13px; min-height:32px; padding:4px 12px;}
+.signature-entry {margin-top:14px;}
+.signature-entry summary {font-size:14px;font-weight:600;cursor:pointer;}
+.signature-entry summary+h3 {margin-top:10px;}
+.signature-panel .signature-code {background:#25352a;color:#ddf4cb;padding:10px 14px;margin:10px 0;}
+.signature-panel dl {display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:8px 20px;margin:12px 0;font-size:14px;}
+.signature-panel dt {font-family:Consolas,monospace;font-weight:700;overflow-wrap:anywhere;}
+.signature-panel dd {margin:0;}
+.signature-panel .signature-note,.signature-panel .signature-disclosure {font-size:13px;line-height:1.65;color:#4a5c46;margin:6px 0;}
+.signature-panel .signature-disclosure {border-top:1px dashed #b5c3ab;padding-top:12px;}
+@media(max-width:620px){.signature-panel:not([hidden]){padding:16px;}.signature-panel dl{grid-template-columns:1fr;gap:4px;}.signature-spot:not([hidden]){margin:0 10px 10px;}}
+
+.nav-toggle{display:none;}
+#workspace .beginner-guide {display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin:0 0 12px;padding:10px 16px;}
+#workspace .beginner-guide strong {font-size:15px;}
+#workspace .beginner-guide p {font-size:13px;line-height:1.55;margin:0;}
+#workspace .intro,#document-evidence .intro {margin-bottom:14px;}
+#workspace .practice-inline:not([open]) {padding:8px 14px;margin:0 0 12px;}
+#workspace .diagnosis-toolbar {padding:10px 16px;min-height:60px;}
+#workspace .environment {margin:8px 0 13px;}
+#workspace .intro .lead,#workspace .intro .eyebrow {display:none;}
+#workspace .intro h1 {font-size:28px;margin:0;}
+body[data-page=diagnostics] .journey-nav,body[data-page=documents] .journey-nav{margin-bottom:16px;}
+#workspace .diagnostic-panel:has(.signature-spot:not([hidden])) .diagnostics {padding-bottom:10px;}
+@media(max-width:590px){
+  .sidebar .nav-toggle {display:inline-flex;position:absolute;top:18px;right:15px;font-size:13px;min-height:32px;align-items:center;padding:4px 12px;background:#e5eddb;color:#253626;border:1px solid #9aad84;box-shadow:2px 2px #1a2317;}
+  .sidebar:not(.nav-open) #workspace-links {display:none;}
+  .sidebar:not(.nav-open) .brand {margin-bottom:0;}
+  #workspace .intro h1 {font-size:23px;}
+  #workspace .beginner-guide {gap:4px;}
+  #workspace .diagnosis-toolbar {padding:10px;}
+  #workspace .sample-picker select {width:100%;max-width:100%;}
+}
