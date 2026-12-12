@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -23,8 +24,16 @@ export async function prepare(folder,study=pairedRepairStudy()) {
   assert.equal(sha(rawInputs),freeze.inputsSha256,'Frozen prompts changed');
   assert.deepEqual(freeze.settings,SETTINGS);
   assert.equal(freeze.systemPrompt,SYSTEM);
-  assert.ok(tasks.length >= 8 && tasks.length <= 12 && tasks.length === inputs.length);
-  if (study.standalone) assert.equal(tasks.length,12);
+  assert.equal(tasks.length,inputs.length);
+  if (study.standalone) assert.equal(tasks.length,study.replication?48:12);
+  else assert.ok(tasks.length>=8 && tasks.length<=12);
+  if (study.replication) {
+    for(const name of ['protocol.md','labels.json','materials.json.gz','controls.enc.json','qualification.json']){
+      const field={'protocol.md':'protocol','labels.json':'labels','materials.json.gz':'materials','controls.enc.json':'encrypted','qualification.json':'qualification'}[name];
+      const data=await readFile(join(folder,name));
+      assert.equal(createHash('sha256').update(data).digest('hex'),freeze[field+'Sha256'],name);
+    }
+  }
   checkSignatureDesign(study,freeze,tasks,inputs);
   assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);
   const jobs = [];
@@ -165,6 +174,10 @@ if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1]))
   const plan=await prepare(study.folder,study);
   console.log(JSON.stringify({jobs:plan.jobs.length,freezeSha256:plan.freezeSha256,maxReservationCNY:plan.maximum/unit}));
   if (values.live) {
+    if (study.replication) {
+      const {auditReferences}=await import('./audit-replication-references.mjs');
+      assert.equal((await auditReferences()).freezeSha256,plan.freezeSha256,'Complete reference audit before generation');
+    }
     const {key,ready}=await loadAIConfig(process.cwd());
     assert.ok(ready,'Local DeepSeek configuration unavailable');
     const result=await generate(plan,{folder:study.folder,ledger:study.ledger,key});

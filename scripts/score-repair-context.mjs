@@ -6,6 +6,7 @@ import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {verifyPublic,validateVerification} from './sandbox-verify.mjs';
 import {candidate} from './pilot-common.mjs';
+import {domainBatches,domainDriver} from './replication-domain.mjs';
 import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -14,9 +15,9 @@ function checkedDigest(bytes,expected,label) {
   requireThat(hash(bytes) === expected,label+' digest mismatch');
 }
 
-// The wrapper has no stored cases or expected values. Each hidden input is fed
-// to a new container. Compiling a candidate or its wrapper never runs it on the host.
-function driver(code) {
+// The wrapper has no stored cases or expected values. Each test (one pair
+// or one predefined batch) is fed to a new container. Compiling a candidate or its wrapper never runs it on the host.
+function pairDriver(code) {
   return 'import std.convert.*\nimport std.env.*\n'+code+'\n\nmain() {\n'
     +'    let a: Int64 = Int64.parse(getStdIn().readln().getOrThrow())\n'
     +'    let b: Int64 = Int64.parse(getStdIn().readln().getOrThrow())\n'
@@ -80,7 +81,7 @@ function reportReferenceFailure(caseId,label,reference) {
   for (const test of reference.tests) testStatuses[test.status]=(testStatuses[test.status]??0)+1;
   console.log('Reference check '+JSON.stringify({caseId,label,status:reference.status,compileStatus:reference.compileStatus,testStatuses}));
 }
-function testsFor(control) {
+function pairTests(control) {
   const checks = control.checks;
   requireThat(Array.isArray(checks) && checks.length >= 4 && checks.length <= 8,'Hidden check count out of range');
   const inputs = new Set();
@@ -109,9 +110,13 @@ export function matchesFrozenErrors(actual,expected) {
   return observed.length===expected.length && observed.every((signature,i)=>signature===expected[i]);
 }
 async function main() {
-  const {values,positionals}=parseArgs({allowPositionals:true,options:{study:{type:'string'}}});
+  const {values,positionals}=parseArgs({allowPositionals:true,options:{study:{type:'string'},references:{type:'boolean'}}});
   const study=pairedRepairStudy(values.study);
   const {arms,standalone}=study;
+  const preparatory=values.references===true;
+  requireThat(!preparatory || study.replication,'Unsupported reference-only study');
+  const driver=study.replication?domainDriver:pairDriver;
+  const testsFor=study.replication?control=>domainBatches(control.checks):pairTests;
   const file = name => readFile(join(study.folder,name));
   const [image,...extra] = positionals;
   requireThat(process.platform === 'linux' && /^sha256:[a-f0-9]{64}$/.test(image) && !extra.length,
@@ -120,11 +125,17 @@ async function main() {
   delete process.env[study.secretName];
   requireThat(key.length === 32,'Missing or invalid scoring key');
   const [freezeBytes,lockBytes,tasksBytes,inputsBytes,protocolBytes,packBytes,sealed] = await Promise.all(
-    ['freeze.json','lock.json','tasks.json','inputs.json','protocol.md','candidates.json','controls.enc.json'].map(file));
-  const freeze = JSON.parse(freezeBytes), lock = JSON.parse(lockBytes), pack = JSON.parse(packBytes);
-  checkedDigest(freezeBytes,lock.freezeSha256,'Locked freeze');
-  checkedDigest(freezeBytes,pack.freezeSha256,'Candidate freeze');
-  checkedDigest(packBytes,lock.candidatesSha256,'Candidate pack');
+    ['freeze.json','lock.json','tasks.json','inputs.json','protocol.md','candidates.json','controls.enc.json'].map(name=>preparatory && ['lock.json','candidates.json'].includes(name)?null:file(name)));
+  const freeze = JSON.parse(freezeBytes), lock = preparatory?null:JSON.parse(lockBytes), pack = preparatory?null:JSON.parse(packBytes);
+  if (!preparatory) {
+    checkedDigest(freezeBytes,lock.freezeSha256,'Locked freeze');
+    checkedDigest(freezeBytes,pack.freezeSha256,'Candidate freeze');
+    checkedDigest(packBytes,lock.candidatesSha256,'Candidate pack');
+  }
+  if (study.replication) {
+    checkedDigest(await file('labels.json'),freeze.labelsSha256,'Reference entries');
+    checkedDigest(await file('qualification.json'),freeze.qualificationSha256,'Qualification');
+  }
   checkedDigest(tasksBytes,freeze.tasksSha256,'Tasks');
   checkedDigest(inputsBytes,freeze.inputsSha256,'Model inputs');
   checkedDigest(protocolBytes,freeze.protocolSha256,'Protocol');
@@ -159,27 +170,30 @@ async function main() {
   checkSignatureDesign(study,freeze,tasks,inputRows);
   const inputs = new Map(inputRows.map(input=>[input.caseId,input]));
   const candidates = new Map();
-  requireThat(Array.isArray(pack.results) && pack.results.length === tasks.length*arms.length,'Incomplete candidate arms');
-  requireThat(freeze.cases === tasks.length && freeze.calls === pack.results.length &&
-    freeze.schedule.length === freeze.calls && inputs.size === tasks.length,'Schedule or prompt coverage mismatch');
-  for (const [i,row] of pack.results.entries()) {
-    const id = row.caseId+'/'+row.arm;
-    requireThat(arms.includes(row.arm) && !candidates.has(id),'Duplicate or unknown arm');
-    const planned = freeze.schedule[i], prompt = inputs.get(row.caseId)?.[row.arm];
-    requireThat(row.caseId === planned.caseId && row.arm === planned.arm && typeof prompt === 'string','Schedule mismatch');
-    const body = {...freeze.settings,messages:[{role:'system',content:freeze.systemPrompt},{role:'user',content:prompt}]};
-    checkedDigest(JSON.stringify(body),row.requestSha256,'Model request');
-    if (row.status === 'generated') {
-      requireThat(typeof row.code === 'string' && hash(row.code) === row.codeSha256,'Generated source digest mismatch');
-      requireThat(candidate(row.answer) === row.code,'Stored candidate differs from model answer');
-    } else {
-      requireThat(['invalid','service_failed','budget_stopped'].includes(row.status) && row.code === null,'Invalid generation state');
+  if (!preparatory) {
+    requireThat(Array.isArray(pack.results) && pack.results.length === tasks.length*arms.length,'Incomplete candidate arms');
+    requireThat(freeze.cases === tasks.length && freeze.calls === pack.results.length &&
+      freeze.schedule.length === freeze.calls && inputs.size === tasks.length,'Schedule or prompt coverage mismatch');
+    for (const [i,row] of pack.results.entries()) {
+      const id = row.caseId+'/'+row.arm;
+      requireThat(arms.includes(row.arm) && !candidates.has(id),'Duplicate or unknown arm');
+      const planned = freeze.schedule[i], prompt = inputs.get(row.caseId)?.[row.arm];
+      requireThat(row.caseId === planned.caseId && row.arm === planned.arm && typeof prompt === 'string','Schedule mismatch');
+      const body = {...freeze.settings,messages:[{role:'system',content:freeze.systemPrompt},{role:'user',content:prompt}]};
+      checkedDigest(JSON.stringify(body),row.requestSha256,'Model request');
+      if (row.status === 'generated') {
+        requireThat(typeof row.code === 'string' && hash(row.code) === row.codeSha256,'Generated source digest mismatch');
+        requireThat(candidate(row.answer) === row.code,'Stored candidate differs from model answer');
+      } else {
+        requireThat(['invalid','service_failed','budget_stopped'].includes(row.status) && row.code === null,'Invalid generation state');
+      }
+      candidates.set(id,row);
     }
-    candidates.set(id,row);
+    for (const task of tasks) {
+      requireThat(byId.has(task.id) && arms.every(arm=>candidates.has(task.id+'/'+arm)),'Task coverage mismatch');
+    }
   }
-  for (const task of tasks) {
-    requireThat(byId.has(task.id) && arms.every(arm=>candidates.has(task.id+'/'+arm)),'Task coverage mismatch');
-  }
+  requireThat(controls.every((c,i)=>c.id===tasks[i].id),'Control order differs from frozen tasks');
   const runnerTemp = process.env.RUNNER_TEMP;
   requireThat(runnerTemp,'Private runner workspace missing');
   const root = await mkdtemp(join(runnerTemp,'doctor-private-repair-'));
@@ -236,8 +250,18 @@ async function main() {
     const original = await execute(task.id,'original',originalSource,[]);
     const reference = await evaluate(task.id,'reference',control.reference,tests);
     if (standalone) reportReferenceFailure(task.id,'original-reference',reference);
-    if (!amendment) requireThat(reference.passed,'Reference failed hidden checks for '+task.id);
+    if (!amendment && !preparatory) requireThat(reference.passed,'Reference failed hidden checks for '+task.id);
     rows.push({caseId:task.id,original,reference});
+  }
+  if (preparatory) {
+    requireThat(rows.every(r=>r.reference.passed),'Reference validation failed. No candidate was inspected.');
+    const receipt={schemaVersion:1,mode:'reference-only',commit:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,
+      attempt:process.env.GITHUB_RUN_ATTEMPT,image,sdk:'1.0.5',startedAt,finishedAt:new Date().toISOString(),
+      freezeSha256:hash(freezeBytes),rows};
+    await mkdir(study.scoreFolder,{recursive:true});
+    await writeFile(join(study.scoreFolder,'references.json'),JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
+    console.log('Original and reference checks completed for '+rows.length+' tasks.');
+    return;
   }
   if (amendment) {
     verifyReferenceFailureSet(rows,amendment.replacements);

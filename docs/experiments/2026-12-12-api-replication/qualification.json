@@ -1,0 +1,1075 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-12-12T15:20:59.327398+00:00",
+  "compilerVersion": "Cangjie Compiler: 1.0.5 (cjnative)\nTarget: x86_64-w64-mingw32",
+  "compilerArguments": [
+    "--diagnostic-format=json",
+    "--error-count-limit",
+    "8",
+    "input.cj",
+    "-o",
+    "app.exe"
+  ],
+  "sourceEncoding": "UTF-8, LF",
+  "executionAttempted": false,
+  "tasksSha256": "1f9163ac63fb0d78082d086b74b63b201d65a68566215490797f0e0a1df97e90",
+  "labelsSha256": "46ff7a0c10d3d8cf1c85e3a3f7415d399933a2930da3a0bb792b6ab11511fd15",
+  "cases": [
+    {
+      "id": "stamp-transfer",
+      "original": {
+        "sha256": "5a8dc8a35b1e1c8bf1284dd13177ad4f7edcb0229043434b10700574103d34b7",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "894e79d255f478855a101868026e352df93909822667b28aeb7c2a9944d8b1ac",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "tape-window",
+      "original": {
+        "sha256": "96fa1b76377c13196c6c2f7d05765df68a5965fdb126bc8352608210cbe30165",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "0378696114ad268f68fa46f73a468ccceaf965dafc102c835b807db1afaf7d5a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "route-seam",
+      "original": {
+        "sha256": "644bc602f6c55ebbd7a47f20c67bc331b1d3a85be96a3b7f7c1476016c780626",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_tuple_pattern_with_correct_size_expected",
+            "line": 3
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "90c6cf295ee68abf0772158d9f35e8c7cef5f76cec255e3a5fa6c9d55292730f",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "rotor-bands",
+      "original": {
+        "sha256": "084894af6a6473d826d2d173ea84756fe69ff0ea1957299bbc3bf5b4993b1421",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_unknown_named_argument",
+            "line": 3
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "cd341d6acdbbb2a7ff5822941708736cac68aa2a525c9cf682961557a3e77d7b",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "archive-divider",
+      "original": {
+        "sha256": "51d15b7417444b2bbd8b41809738c6ebf65f8454836ca1e839fdfd3fbf3033e8",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "84161d7b7d5c42f472c7ba0b766c9521b94a2af1601ec8c78740926d14aaaa8a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "parcel-padding",
+      "original": {
+        "sha256": "75b019fcf845732e0c20a2171ea4b9d8f7f53778a0e6b4d1f782e10e92fff8be",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "336707dc12cb1c941af4440dede4a71e065e8f18226cd2de9b6f4f3e8bea1f39",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "radio-fields",
+      "original": {
+        "sha256": "2e06689ad29df0485a9af0ecefaf51e646d453c0e791cf128c46ed6f6f935aab",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "1c16e64bb0102657c448d9ed410c7b977f8030ec0a798c88f4862a633c636f3a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "trail-search",
+      "original": {
+        "sha256": "02de8eb3fb8bbcff7fe2c4e33de52f9ad6c683817d9b9d348b55d8d59ad7cb58",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "cf8c56a08f37a8b39c781277241e6c62cbd0dffecce2c0b93de21fc4d8525313",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "night-interval",
+      "original": {
+        "sha256": "adbdac09518bc84ed8be798f4b66a9c735926bba63f8a1a6262ca015d721bd97",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 3
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "42c97b08652d368b02cf30ca85aa2de305d20b019b72f8310d48057b15ef065f",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "fractional-ticks",
+      "original": {
+        "sha256": "970fc270ddc012fc138309397ab87a6074174a1f9ca8755ae7b27c955c27477b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 3
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "05fb613660c420be860cf53f2313b0ca5fc7a1639719aacda2fb9262f44a54f6",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "cooling-cycles",
+      "original": {
+        "sha256": "7ccf9b07ec867534c869c6fb16b35e8abb3352c5df0e9999f71dc3ce1e052399",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "63145e7075a1bc7f7ff091a0c22d11ee1d6edfbb777d41876c384030fd988cf2",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "packaging-delay",
+      "original": {
+        "sha256": "a27fed00428ca933940fd76aecd8094237d0a422cca3a127e1c1c84f731a7fd7",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_tuple_pattern_not_match",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "eeaffbdc2c149e9a529e3620aa465d8e49bc8f57318654f023052de8338273e2",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "sensor-screen",
+      "original": {
+        "sha256": "d83fbba76a7e2a8b07e4c4add6fdc1985a8ffae8ef3deb0e300dc26fc7efd301",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "209812983cd566ceb05b085e5bd07ff266a3fcf4d48d7c3cbe965cc13fdce6db",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "shelf-dereference",
+      "original": {
+        "sha256": "25f1d54db1022ca93d44dc7ee06bbb4bddb112ad9223c7291e276dc96fed5cfe",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_unable_to_infer_generic_func",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "a07b07f3301473010f6cc79b08eee6608f2c2ac73545f396b4ae4ae9cc8a480d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "meter-recovery",
+      "original": {
+        "sha256": "532a1da96a8d8710b8963bbe68d5918516adcb0a61d6834102cbf1deacf11856",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "d8f77d823ab0de3fa8e31c3b720549c9d6124653b91b9b9f6d5e69dab33328db",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "invoice-rebate",
+      "original": {
+        "sha256": "fb0c357cb6b36823b1741ec471ff05c3bc7ad3e583386e0d87c3ba558ee2453b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_unable_to_infer_generic_func",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "e4a99d948d530752bc8c9d19ff385053f56c3eb280061b582ea5cc06c65ef419",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "buffer-stitch",
+      "original": {
+        "sha256": "a4af7f394abe9524d936cc41b396b9d04fda15fdaf95f6580b94db143ee3ea76",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "abaf78fe693c64a2fb9f30bc02c00cd8cc446f4bea4eea23c0ae2d33e068d637",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "punch-card",
+      "original": {
+        "sha256": "049498f6c9d0261931e8bffa217a8b2876e6376fdbf6529e028f2ca9d15e3b36",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "cad81e914a0a2a16a2e09b3062a93144b7eed147a08369fc28b3f4ba391c80cb",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "platform-window",
+      "original": {
+        "sha256": "b761c26e48e95f80824d58b42fd77ee28d82496a4d5e70e580587c7844957c60",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "0535e3102f90aa7df3bfea19bbf4bae5c1a4cabea73ba6b54abc1ead7d08aad3",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "relay-checkpoint",
+      "original": {
+        "sha256": "f86e9b4ef4c06c543faae547f1db645318a8f4991c023017ad0d4379333c74e3",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_invalid_named_arguments",
+            "line": 3
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "e8b661f9ff0d430a9bdfc8448b371e77341f14b5c1e900aaf353e768827ece00",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "supply-audit",
+      "original": {
+        "sha256": "b26ee1914018779f189a9c033d3fd5a5a0548bb24f00887cffa504a778fcc0aa",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "f476ce2f228cf2c0c063b7a804ffc98a16c4acd935abff36dc69a5ab477e1f7c",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "ledger-exchange",
+      "original": {
+        "sha256": "02227aeefdff5726e330767769414c38acc521860499bd9fd342416b73cf40d1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "5d68098d80d9ac7aa7575cd4d3694563cae37f9849fe725278e32d7d02c9dd3d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "lane-membership",
+      "original": {
+        "sha256": "af4a2f77e513cafc144c9cc0527f43d1fddee87351678c38ac8249c71ce37dc2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "e5254e6876c069a33696fa4b474d327946d1418697ffec243f9e8fa5865addd5",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "quota-builder",
+      "original": {
+        "sha256": "7550bb0914286db9a6b1ea8c8718a9512273cc1e973eb1033fd34a25e7e03c10",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 3
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "aae425ca938676437d44badac95310f18e54826cc44af15117ed7e14f62235e5",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "overlap-weights",
+      "original": {
+        "sha256": "23c66bc7469541159574918c25230e526369962d1db0f39452bf08afef165f6c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "83e96d7e11f9f8582711230eed111a6e6f02fca86608437e14da7ed0bd26fb6c",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "duplicate-beacon",
+      "original": {
+        "sha256": "c14caa04c411fcafd0bedecb98d2b08ad8dedeeaf00ca10a655d80ee02e43990",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "63bbc96bc49eb40ddbe8d33c01cc29dc3937d2c229dd90bb0a9ee6ba1fd64c5f",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "filtered-pass",
+      "original": {
+        "sha256": "7efa815dc5b68ac8eb75749a10a6213b2094bfeb3114c8b3ccc7d17b42d69da6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "59e55936030a13691cf821fe752fc9262a3145f45491e8a8309e3f6ae49f7edc",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "route-clearance",
+      "original": {
+        "sha256": "a62e2bc10d26cd4e9a72f6d49cde18e558b4636b7dc371f735ed2c4238db593d",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_unknown_named_argument",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "d1d3f995a5f697849805dc1830ec7ed61495a9dbd1340404045a386ff2fb3c35",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "forked-log",
+      "original": {
+        "sha256": "5c9268e64c2765c0c91900df0de80f77a492a524d361f16213b0f13cb3debf66",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "ec471ea41152c2f53312add58af4f1d7bf9a919aa675580873e261222f9c9c74",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "reverse-compass",
+      "original": {
+        "sha256": "e555af716cafeb19080410393366642d52f473b94edc0971a3a60506fdb86cca",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "7e8333fe91126e0a8bf8eee1c6a5f89a82461884c717804beface687b6dbf094",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "feed-cutout",
+      "original": {
+        "sha256": "a532cf0c7fff528a875cd2289a7fa2c2d40653f48ec5a8bcb5219ae59b447374",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_unknown_named_argument",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "3a2dccc87d4cedfb1cee5d18115bb4b4cecd6315906203a2df055a3ee8944f1b",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "signal-anchor",
+      "original": {
+        "sha256": "53c505831390d7d7cf9c088af4cf4fee26c240997fbddc757964d06ffda7d5a2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_invalid_named_arguments",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "641fa94bb05eb6cd3fbf842617991226218d4e4333d274b0f0bc4a254e45fe52",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "auction-round",
+      "original": {
+        "sha256": "7b24ab24e05248a62bba166c262144e2b2fcc49d927f3121bbbfb19ca25968aa",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 7
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "a5a47ec593ec9545c4a4859c8427fed641400898726faa9a944fb3932c370469",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "last-bid",
+      "original": {
+        "sha256": "ee6e996a7bee16d77c02fd1b60530e3086f1669b331a7e874eb018a67a6ba5dd",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_tuple_pattern_not_match",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "212a886a169508669b90634d5d3f2fc229184ea5e00282c42c2a4f314f87feb2",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "clock-queue",
+      "original": {
+        "sha256": "0543930601108a859e03591fe15d075d715d6bc6d82034a2b4bcf9a0cb842fcc",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_no_match_operator_function_call",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "420c6bf32c2ad6997aa2e5f81fa80931857f48aefb87ab33db12a9dfd8adb963",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "price-import",
+      "original": {
+        "sha256": "0c5009124fa52a4066b479d52e0c2ca3a5b1e79820eb33cda6a24d4a04ee5d4f",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "89667f79c35fef14eb2a717bed68e538403f85f11bcae493ff8bc0e861a69bf5",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "dock-priority",
+      "original": {
+        "sha256": "d3f1e2d521d6701df8d96e41d54adf4f0f8cdce366d820ddf8366123d0590911",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_need_named_argument",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "4ec9290fa4bb27a9c871253146f2af99f4a743e95760769550fe45bf0f8dc789",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "pool-merge",
+      "original": {
+        "sha256": "a82bf1becfc22d160b233971d83107751cb32bc2993c9d66d95dc20298b022a9",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 5
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "3998446afe92377027be72c9f49c50981f86f484ab3ecb46861acd4102976f3a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "license-filter",
+      "original": {
+        "sha256": "9bb096b95fad057074fd6374e8b3d084070ba350f843f475b5f2f79d18719eec",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_expr_in_forin_must_has_iterator",
+            "line": 8
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "be012cd8ad5e66a5da8bc47acaf2601af8a32fb0b74e7efc1d5aa5c73e8b439a",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "empty-podium",
+      "original": {
+        "sha256": "daeff066fc9c738c04135b5782cfec4be00b01cf0a59ec046339e68e42354680",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "47f335db908df635e5159b1a456cc2e9b8fe14500eeadc786782442f60e204b3",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "return-tokens",
+      "original": {
+        "sha256": "7fa5adf9eb0247e2872346c1678078dd63ebe04928c2e5f428e18502c35541cc",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 11
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "d3ee38c2bb3b2d46990061ee1f72888fd3912fb827984d27d095f3554cc89831",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "carousel-stop",
+      "original": {
+        "sha256": "ba7e1fdbe73e200fbb7a64d265f1d943407a27177ba5a7d2473562ea80d028af",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_no_match_operator_function_call",
+            "line": 7
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "8d2d8fe61014634732c11b5ad046f4b690490d3c98d10a1378c135410c2f1254",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "bin-flip",
+      "original": {
+        "sha256": "595438ea6b9375bdac94ad4de81fbd60530198db551a3d3d39a4e5c6a9ec0844",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_invalid_named_arguments",
+            "line": 4
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "78959ccb3699001abc345fe5849c2ac836e4f498afc69157c58c966ba9c1e7e4",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "mirror-buffer",
+      "original": {
+        "sha256": "7af5d1ddf8aa73ef9ce88a8d8a1d9159e1e85cff22179ada21056c15e56031b9",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 7
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "4caee398bc91fccc047697d6de8139c3d35bc8ae305f589a589f7c9a080a5658",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "scanner-head",
+      "original": {
+        "sha256": "c047fea629e16f20d35b3d90893a248008c9014fb418bda72a3c1e4141fd5fa3",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "9327bf5356ddbd3d2d11afbc4f72f0c076ed02d7991b4065a9291a30a4d3e494",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "lane-shuffle",
+      "original": {
+        "sha256": "cb56bd5adb8882625f552fdfbb86f65dfce8a5778f859f5ccb70258058d06df5",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "9ddbd823a8a1c6e4e4161ae1ef7b2208337456dce22e3df0cf5c9246c62084de",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "checkpoint-stack",
+      "original": {
+        "sha256": "fbde3377aa300e208a33dd23ed5ae43c02fb4af5c2417033e0f52a44b9ca8fd0",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_mismatched_types",
+            "line": 6
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "4cd25a06ed3a46611aa0a507c9b45fdbd1bf3d769b6f9c4f597c76ee89cb1974",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    },
+    {
+      "id": "stack-backtrack",
+      "original": {
+        "sha256": "c55706b99c1ab163599d78da92dc7501f13f865da9b752f06597997d05ee05e3",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "errors": [
+          {
+            "code": "sema_wrong_number_of_arguments",
+            "line": 7
+          }
+        ],
+        "ok": true
+      },
+      "reference": {
+        "sha256": "f425f065ed550470dcfeb8ff5760a924ee286cdecb1386a9db5169dbc979bffd",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "errors": [],
+        "ok": true
+      }
+    }
+  ]
+}

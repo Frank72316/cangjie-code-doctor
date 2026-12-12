@@ -1,0 +1,242 @@
+[
+  {
+    "id": "stamp-transfer",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。把源带 [8,1,6,3,9,5,0] 从下标 a%5 起的连续三格覆盖到目标带 [10,20,30,40,50,60] 从 b%4 起的三格。下标从 0 起。返回 100×W(目标带)+W(源带)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let src = [8,1,6,3,9,5,0]\n    let dst = [10,20,30,40,50,60]\n    src.copyTo(a%5, dst, b%4, 3)\n    var total: Int64 = 0\n    for (i in 0..src.size) { total += (i+1)*src[i] }\n    for (i in 0..dst.size) { total += 100*(i+1)*dst[i] }\n    return total\n}\n"
+  },
+  {
+    "id": "tape-window",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。在带子 [6,2,9,5,4,7,1,3] 上选从下标 1+a%5 起连续三格的共享窗口。首格增加 b，末格减少 b+1。下标从 0 起。返回 10×W(更新后整带)+W(更新后窗口)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let tape = [6,2,9,5,4,7,1,3]\n    let s = 1+a%5\n    let view = tape.slice(s..s+3)\n    view[0] += b\n    view[2] -= b+1\n    var total: Int64 = 0\n    for (i in 0..tape.size) { total += 10*(i+1)*tape[i] }\n    for (i in 0..view.size) { total += (i+1)*view[i] }\n    return total\n}\n"
+  },
+  {
+    "id": "route-seam",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。把 [a,6,2,b,4,7] 从前面分出 (a+b)%7 个元素。把前段倒序，后段保持原序。返回 100×W(倒序前段)+W(后段)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let line = [a,6,2,b,4,7]\n    let (left, right, pivot) = line.splitAt((a+b)%7)\n    left.reverse()\n    var s: Int64 = 0\n    for (i in 0..left.size) { s += 100*(i+1)*left[i] }\n    for (i in 0..right.size) { s += (i+1)*right[i] }\n    return s\n}\n"
+  },
+  {
+    "id": "rotor-bands",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。将 [b,3,a,b+1] 整体串联 1+a%4 份，交换结果的第一和倒数第二格后，返回 W(结果)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let tile = [b,3,a,b+1]\n    let row = tile.repeat(times: 1+a%4)\n    row.swap(0,row.size-2)\n    var z: Int64 = 0\n    for (i in 0..row.size) { z += (i+1)*row[i] }\n    return z\n}\n"
+  },
+  {
+    "id": "archive-divider",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。用分隔符连接四段 [\"sk\",\"\",\"T\",\"xy\"]。a 为偶数时分隔符为 \"::\"，否则为 \"|\"。从 0 起，返回 100×总字节数 + 第 (b%总字节数) 个字节的无符号值。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let parts = [\"sk\",\"\",\"T\",\"xy\"]\n    let mark = if (a%2 == 0) { \"::\" } else { \"|\" }\n    let line = String.join(parts,mark)\n    return 100*line.size+Int64(line[b%line.size])\n}\n"
+  },
+  {
+    "id": "parcel-padding",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。把 \"P3\" 的右边用单个 ASCII 字符补至 a+1 字节，已够长则不截断。b 为偶数用点号，奇数用井号。返回 W(结果的 ASCII 码序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let label = \"P3\"\n    let fill = if (b%2 == 0) { \".\" } else { \"#\" }\n    let line = label.padEnd(a+1,fill)\n    var r: Int64 = 0\n    for (i in 0..line.size) { r += (i+1)*Int64(line[i]) }\n    return r\n}\n"
+  },
+  {
+    "id": "radio-fields",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。把 \":u::vw:x:\" 按冒号分段。b 为偶数保留所有空段（含两端），否则跳过空段。对得到的每段以从 0 起的序号 i 累计 (i+a+1)×(段长+1)。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let text = \":u::vw:x:\"\n    var i = a+1\n    var n: Int64 = 0\n    for (x in text.lazySplit(\":\",b%2 == 1)) {\n        n += i*(x.size+1)\n        i += 1\n    }\n    return n\n}\n"
+  },
+  {
+    "id": "trail-search",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。在 ASCII 串 \"xxabxxabxa\" 从下标 a（包括）向右找第一个目标子串。b 为偶数时目标为 \"ab\"，否则为 \"x\"。返回从 0 起的位置，找不到时返回 −1−b。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let text = \"xxabxxabxa\"\n    let part = if (b%2 == 0) { \"ab\" } else { \"x\" }\n    let pos = text.indexOf(a,part)\n    return pos ?? (-1-b)\n}\n"
+  },
+  {
+    "id": "night-interval",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。两次读数为 43a 秒与 67b 秒。返回无符号时间差的整分钟数乘 100，再加剩余秒数。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let span = Duration.second*(43*a) - Duration.second*(67*b)\n    let gap = span.abs(true)\n    return gap.toMinutes()*100+gap.toSeconds()%60\n}\n"
+  },
+  {
+    "id": "fractional-ticks",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从计时器读得 3a 秒、125b 毫秒和 987 微秒之和。取完整毫秒数 n，返回 n×10+n%7。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let elapsed = Duration.second*(3*a) + Duration.millisecond*(125*b) + Duration.microsecond*987\n    let whole: Int64 = elapsed.toMilliseconds(0)\n    return whole*10+whole%7\n}\n"
+  },
+  {
+    "id": "cooling-cycles",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。每个循环 47 分钟，共 a+1 个。再加 b×29 分钟。求总时长所含的完整小时数 h 和余下的分钟数 m，返回 100h+m。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let cycle = Duration.minute*47\n    let span = cycle*(a+1) + Duration.minute*(b*29)\n    let h: Int64 = span.toHours\n    return 100*h+span.toMinutes()%60\n}\n"
+  },
+  {
+    "id": "packaging-delay",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。每批延迟由 a 毫秒和 275b 纳秒组成。先累加 7 批，再丢弃不足 1 微秒部分。返回完整微秒数。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let batch = Duration.millisecond*a + Duration.nanosecond*(275*b)\n    let total = batch*7\n    let (count, rest) = total.toMicroseconds()\n    return count\n}\n"
+  },
+  {
+    "id": "sensor-screen",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从 [6,0,8,3,5,2] 读取下标 a（从 0 起）。若存在且不小于 b，返回读数乘 3 加 2，否则返回 −9。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let table = [6,0,8,3,5,2]\n    let sample: ?Int64 = table.get(a)\n    let kept = sample.filter(b)\n    return (kept ?? (-4))*3+2+if (kept.isNone()) { 1 } else { 0 }\n}\n"
+  },
+  {
+    "id": "shelf-dereference",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从表 [2,4,7,1,0] 查询下标 a 得到 x，再从 [3,5,9,2,0,4] 查询下标 x+b%3。均从 0 起。如任一次查不到，返回 −1−b，否则返回最后查到的值。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let tags = [2,4,7,1,0]\n    let bins = [3,5,9,2,0,4]\n    let key: ?Int64 = tags.get(a)\n    let answer: ?Int64 = key.flatMap({ x: Int64, offset: Int64 => bins.get(x+offset) })\n    return answer ?? (-1-b)\n}\n"
+  },
+  {
+    "id": "meter-recovery",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。在 [2,0,5,1,9,6,3] 中按从 0 起的下标 a 取值。越界时才取替代值 2b+1 并把警告位从 0 置 1。返回 10×取到的值+警告位。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let meter = [2,0,5,1,9,6,3]\n    let item: ?Int64 = meter.get(a)\n    let alert = [0]\n    let fallback = { => alert[0] = 1; 2*b+1 }\n    let reading = item.getOrDefault(fallback())\n    return 10*reading+alert[0]\n}\n"
+  },
+  {
+    "id": "invoice-rebate",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。查找从 0 起的第 a 个折扣单位，序列为 [2,0,3,1,4]。有记录时从 100 中扣去单位数×(b+1)，无记录时返回 −7。",
+    "source": "func solve(a: Int64, b: Int64): Int64 {\n    let units = [2,0,3,1,4]\n    let hit: ?Int64 = units.get(a)\n    let bill: ?Int64 = hit.map({ x: Int64, i: Int64 => 100-x*(b+1) })\n    return bill ?? (-7)\n}\n"
+  },
+  {
+    "id": "buffer-stitch",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。将 [b,9−b] 插入 [6,1,8,0,4] 的第 a%6 个空隙，0 表示开头，5 表示末尾，保持其他顺序。返回 H(最终序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let buffer = ArrayList<Int64>([6,1,8,0,4])\n    let part = ArrayList<Int64>([b,9-b])\n    buffer.add(part,at: a%6)\n    var z: Int64 = 0\n    for (x in buffer) { z = 11*z+x }\n    return z\n}\n"
+  },
+  {
+    "id": "punch-card",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从 [0,4,a,1,7,b,3,9,5] 下标 a%4 起删除 1+b%5 格（下标从 0 起），返回 W(删除后序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let points = ArrayList<Int64>([0,4,a,1,7,b,3,9,5])\n    let start = a%4\n    let stop = start+1+b%5\n    points.remove(start,stop)\n    var v: Int64 = 0\n    for (i in 0..points.size) { v += (i+1)*points[i] }\n    return v\n}\n"
+  },
+  {
+    "id": "platform-window",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从 [a,9,5,2,4,b,6,3,1] 的 0 起下标 a%4 起取 2+b%4 个元素，取出的序列倒序后返回 H(结果)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let stock = ArrayList<Int64>([a,9,5,2,4,b,6,3,1])\n    let start = a%4\n    let len = 2+b%4\n    let segment = stock.slice(start,len)\n    segment.reverse()\n    var c: Int64 = 0\n    for (val in segment) { c = 11*c+val }\n    return c\n}\n"
+  },
+  {
+    "id": "relay-checkpoint",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从 0 起依次写入 a+2 个编号，第 i 个为 (3i+b)%11。最后把首个编号加 1。返回 W(编号序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let path = ArrayList<Int64>(a+2, initElement: { i: Int64 => (3*i+b)%11 })\n    path[0] += 1\n    var result: Int64 = 0\n    for (i in 0..path.size) { result += (i+1)*path[i] }\n    return result\n}\n"
+  },
+  {
+    "id": "supply-audit",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。初始库存为 0→4、3→8、6→9、8→0。以 a 为键写入 b（已有则覆盖）。删除所有 (键+值)%3 等于 b%3 的项。返回 100×剩余项数+各项 (键+1)×值 之和。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let store = HashMap<Int64,Int64>([(0,4),(3,8),(6,9),(8,0)])\n    store[a] = b\n    store.removeIf({ p: (Int64,Int64) => (p[0]+p[1])%3 == b%3 })\n    var count = 100*store.size\n    for ((k,v) in store) { count += (k+1)*v }\n    return count\n}\n"
+  },
+  {
+    "id": "ledger-exchange",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。现有货架 1→8、5→0、7→4。用 b 替换编号 a 的旧数量，未登记时新建。返回旧数量乘 100（无旧值视为 −1），再加总编号数乘 10 和写入的新数量。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let shelf = HashMap<Int64,Int64>([(1,8),(5,0),(7,4)])\n    let old: Int64 = shelf.add(a,b)\n    return 100*old+10*shelf.size+shelf[a]\n}\n"
+  },
+  {
+    "id": "lane-membership",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。许可表中登记了编号 0、2、4、5、8 以及 a。问 b 和 (a+b)%10 是否都已登记。若是返回 10+不同编号数，否则返回不同编号数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let allowed = HashMap<Int64,Int64>([(0,0),(2,3),(4,0),(5,1),(8,1)])\n    allowed[a] = 0\n    let wanted = ArrayList<Int64>([b,(a+b)%10])\n    let valid = allowed.contains(wanted)\n    return allowed.size + if (valid) { 10 } else { 0 }\n}\n"
+  },
+  {
+    "id": "quota-builder",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。为从 0 起的 a+1 个摊位建表，第 i 个的编号是 2i+1，初始配额为 (b+2i)%7。将编号 b 的配额改成 12（无则新建）。返回所有 (编号+1)×配额 的总和。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let table = HashMap<Int64,Int64>(a+1, { i: Int64 => [2*i+1,(b+2*i)%7] })\n    table[b] = 12\n    var s: Int64 = 0\n    for ((k,v) in table) { s += (k+1)*v }\n    return s\n}\n"
+  },
+  {
+    "id": "overlap-weights",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。名单一由 [a,1,4,7,2,b] 去重得到，名单二由 [b,3,a%5,7] 去重得到。返回两名单交集中每个编号的平方加 1 的总和。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let first = HashSet<Int64>([a,1,4,7,2,b])\n    let next = HashSet<Int64>([b,3,a%5,7])\n    first.retain(next)\n    var z: Int64 = 0\n    for (x in first) { z += x*x+1 }\n    return z\n}\n"
+  },
+  {
+    "id": "duplicate-beacon",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。已登记的编号为 2、6、8。依次登记 a 和 b。首次登记成功的 a 计 100 分，首次登记成功的 b 计 10 分，重复计 0。再加最终不同编号数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let seen = HashSet<Int64>([2,6,8])\n    let first: ?Int64 = seen.add(a)\n    let second = seen.add(b)\n    var r = seen.size\n    if (first.isSome()) { r += 100 }\n    if (second) { r += 10 }\n    return r\n}\n"
+  },
+  {
+    "id": "filtered-pass",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。对 [a,b,6,2,3,9,0,a%4] 去重。去掉所有编号对 4 取余与 b 相同的项。返回所有剩余编号的 (编号+1)² 之和。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tags = HashSet<Int64>([a,b,6,2,3,9,0,a%4])\n    tags.removeIf({ index: Int64, x: Int64 => x%4 == b%4 })\n    var cost: Int64 = 0\n    for (x in tags) { cost += (x+1)*(x+1) }\n    return cost\n}\n"
+  },
+  {
+    "id": "route-clearance",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。某路线需要的不重复站点来自 [a,b,(a+b)%4]，开放站点是 [0,1,3,5,7,9]。如果所有所需站点开放，返回 10+所需站点数，否则返回所需站点数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let required = HashSet<Int64>([a,b,(a+b)%4])\n    let open = HashSet<Int64>([0,1,3,5,7,9])\n    let ok = required.subsetOf(all: open)\n    return required.size + if (ok) { 10 } else { 0 }\n}\n"
+  },
+  {
+    "id": "forked-log",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。把 [a,7,1,0,b,5,2] 从下标 a%7 处拆成两段，该位置归右段（从 0 起）。向左段末尾追加 b，把右段倒序。返回 1000×W(左段)+W(右段)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let chain = LinkedList<Int64>([a,7,1,0,b,5,2])\n    let mark = chain.nodeAt(a%7)\n    let tail = chain.splitOff(mark)\n    chain.addLast(b)\n    tail.reverse()\n    var r: Int64 = 0\n    var w: Int64 = 1\n    for (x in chain) { r += 1000*x*w; w += 1 }\n    w = 1\n    for (x in tail) { r += x*w; w += 1 }\n    return r\n}\n"
+  },
+  {
+    "id": "reverse-compass",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。序列 [b,9,a,2,7,5,0,6] 从下标 (2a+b)%8 所在节点（含该节点）倒着走到开头，下标从 0 起。返回 H(途经序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let route = LinkedList<Int64>([b,9,a,2,7,5,0,6])\n    let pos = (2*a+b)%8\n    var score: Int64 = 0\n    for (x in route.backward(pos)) { score = 11*score+x }\n    return score\n}\n"
+  },
+  {
+    "id": "feed-cutout",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从 [6,8,1,b,0,4,2] 删除下标 a%7 的节点（从 0 起），再把取下的值加 b 后放到队首。返回 W(最后序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let feed = LinkedList<Int64>([6,8,1,b,0,4,2])\n    let pos = a%7\n    let lifted = feed.remove(at: pos)\n    feed.addFirst(lifted+b)\n    var v: Int64 = 0\n    var n: Int64 = 1\n    for (x in feed) { v += n*x; n += 1 }\n    return v\n}\n"
+  },
+  {
+    "id": "signal-anchor",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。在 [a,3,0,4,1,7] 的下标 b%6 节点前插入 b，再在新插入的节点前放入 9−a，下标从 0 起。返回 H(最终序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let signal = LinkedList<Int64>([a,3,0,4,1,7])\n    let mark = signal.nodeAt(b%6).getOrThrow()\n    let x = signal.addBefore(mark,b)\n    signal.addBefore(x,element: 9-a)\n    var h: Int64 = 0\n    for (val in signal) { h = h*11+val }\n    return h\n}\n"
+  },
+  {
+    "id": "auction-round",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。按编号升序排列 2→5、4→0、5→6、7→9，写入 a→b（有则覆盖）。只保留编号大于 b 的项，a 为偶数时还保留编号等于 b 的项。将每项编码为 10×编号+值，返回 W(保留项的编码序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let lots = TreeMap<Int64,Int64>([(2,5),(4,0),(5,6),(7,9)])\n    lots[a] = b\n    var z: Int64 = 0\n    var n: Int64 = 1\n    for ((k,v) in lots.forward(b, a%2 == 0)) { z += n*(10*k+v); n += 1 }\n    return z\n}\n"
+  },
+  {
+    "id": "last-bid",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。起始编号及价格 2→5、4→0、5→6、7→9，写入 a→b（有则覆盖）。取出并删除编号最大的项。返回 100×取出编号+10×其价格+剩余项数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let bids = TreeMap<Int64,Int64>([(2,5),(4,0),(5,6),(7,9)])\n    bids[a] = b\n    let (k,v) = bids.removeLast()\n    return k*100+v*10+bids.size\n}\n"
+  },
+  {
+    "id": "clock-queue",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。初始时间与人数是 0→2、3→a、8→b，删除时间 a 和 b（不存在则跳过）。取剩余最早的时间 t 与人数 v，返回 100t+10v+剩余不同时间个数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let slots = TreeMap<Int64,Int64>([(0,2),(3,a),(8,b)])\n    slots.remove(a)\n    slots.remove(b)\n    let (t,v) = slots.first().getOrThrow()\n    return 100*t+10*v+slots.size\n}\n"
+  },
+  {
+    "id": "price-import",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。起始价目表有 1→5、4→3、6→7。批量写入 a→b 和 (a+1)%10→4，已有则覆盖。按键升序，每项编码为 10×值+键。返回 W(编码序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let prices = TreeMap<Int64,Int64>([(1,5),(4,3),(6,7)])\n    let offers = ArrayList<(Int64,Int64)>([(a,b),((a+1)%10,4)])\n    prices.add(offers)\n    var z: Int64 = 0\n    var n: Int64 = 1\n    for ((k,v) in prices) { z += n*(10*v+k); n += 1 }\n    return z\n}\n"
+  },
+  {
+    "id": "dock-priority",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。将 [a,4,2,0,7,8,9] 去重后降序扫描。只统计编号小于 b 的项，若 a 为奇数，还统计等于 b 的项。返回 H(被统计的序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let dock = TreeSet<Int64>([a,4,2,0,7,8,9])\n    var h: Int64 = 0\n    for (x in dock.backward(b,a%2 == 1)) { h = 11*h+x }\n    return h\n}\n"
+  },
+  {
+    "id": "pool-merge",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。第一批编号 [0,2,5,a]，第二批编号 [b,9−a,3,(a+b)%6]。合并并去重后升序排列。返回 H(所得序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let slots = TreeSet<Int64>([0,2,5,a])\n    let rest = ArrayList<Int64>([b,9-a,3,(a+b)%6])\n    slots.add(rest)\n    var x: Int64 = 0\n    for (v in slots) { x = x*11+v }\n    return x\n}\n"
+  },
+  {
+    "id": "license-filter",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。将初始编号 [2,8,0,a,5,b,7] 去重，只保留同时在许可名单 [0,7,b,9−a] 中的编号。返回升序排列后的 W(保留编号序列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let available = TreeSet<Int64>([2,8,0,a,5,b,7])\n    let eligible = TreeSet<Int64>([0,7,b,9-a])\n    let kept = available.retain(all: eligible)\n    var h: Int64 = 0\n    var i: Int64 = 1\n    for (v in kept) { h += i*v; i += 1 }\n    return h\n}\n"
+  },
+  {
+    "id": "empty-podium",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。候选编号 [a,b,2,5,7] 去重。共 1+b%6 轮，每轮拿走剩余最小编号，拿空后每轮记 9。返回 H(每轮记录序列)+10×最终剩余人数。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let pool = TreeSet<Int64>([a,b,2,5,7])\n    var h: Int64 = 0\n    for (i in 0..(1+b%6)) {\n        let draw: Int64 = pool.removeFirst(9)\n        h = 11*h+draw\n    }\n    return h+10*pool.size\n}\n"
+  },
+  {
+    "id": "return-tokens",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。双端队列初始为空。依次处理从 0 起的 1+a%6 张卡，第 i 张编号是 (b+3i)%10。i 为偶数插到队首，奇数插到队尾。从队首取 1+b%7 次，每次移除，已空记 9。返回 H(取出记录)+100×剩余卡数。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let row = ArrayDeque<Int64>()\n    for (i in 0..(1+a%6)) {\n        let x = (b+3*i)%10\n        if (i%2 == 0) { row.addFirst(x) } else { row.addLast(x) }\n    }\n\n    var r: Int64 = 0\n    for (i in 0..(1+b%7)) {\n        let top: Int64 = row.removeFirst()\n        r = r*11+top\n    }\n    return r+100*row.size\n}\n"
+  },
+  {
+    "id": "carousel-stop",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。依次把 [a,4,1,b,3,6] 放入双端队列尾部。循环 a 次把队首移到队尾，再从队尾移去 b%5 个。返回当前队尾编号乘 10 加剩余个数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let row = ArrayDeque<Int64>()\n    for (x in [a,4,1,b,3,6]) { row.addLast(x) }\n    for (i in 0..a) { row.addLast(row.removeFirst().getOrThrow()) }\n    for (i in 0..(b%5)) { row.removeLast() }\n    return 10*row.last().getOrThrow()+row.size\n}\n"
+  },
+  {
+    "id": "bin-flip",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。依次将 [2,5,a,b,9] 插入队首。若 b 为偶数，再将队尾取出并插回队首。返回 H(从头到尾的编号序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let tray = ArrayDeque<Int64>()\n    for (v in [2,5,a,b,9]) { tray.addFirst(element: v) }\n    if (b%2 == 0) { tray.addFirst(tray.removeLast().getOrThrow()) }\n    var z: Int64 = 0\n    for (x in tray) { z = z*11+x }\n    return z\n}\n"
+  },
+  {
+    "id": "mirror-buffer",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。把 [b,3,a,7,9,2] 中所有偶数从队首逐个插入，奇数从队尾逐个插入（按给定顺序处理各项）。按队首在前复制成快照，然后将队尾卡移到队首。返回 1000×W(原快照)+W(移动后队列)。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let row = ArrayDeque<Int64>()\n    for (x in [b,3,a,7,9,2]) {\n        if (x%2 == 0) { row.addFirst(x) } else { row.addLast(x) }\n    }\n    let image = row.toArray(0)\n    row.addFirst(row.removeLast().getOrThrow())\n    var n: Int64 = 0\n    for (j in 0..image.size) { n += 1000*(j+1)*image[j] }\n    var i: Int64 = 1\n    for (x in row) { n += i*x; i += 1 }\n    return n\n}\n"
+  },
+  {
+    "id": "scanner-head",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。按 [8,a,4,b,2] 依次入先进先出队列。尝试移除 a%7 次，遇空跳过。读队首但不移除，空时读 b+1。返回 10×读数+剩余个数。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let q = ArrayQueue<Int64>()\n    for (x in [8,a,4,b,2]) { q.add(x) }\n    for (i in 0..(a%7)) { q.remove() }\n    let read = q.peek(b+1)\n    return 10*read+q.size\n}\n"
+  },
+  {
+    "id": "lane-shuffle",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。依次将 [a,1,b,9,0,6] 加入先进先出队列。连续 a+b 次取队首，将取出值加 3 后对 10 取余并放回队尾。返回 H(队首到队尾的最终序列)。 H(X) 从 0 开始，依次乘 11 再加当前项，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let q = ArrayQueue<Int64>()\n    for (v in [a,1,b,9,0,6]) { q.add(v) }\n    for (i in 0..(a+b)) {\n        let first = q.remove(0)\n        q.add((first+3)%10)\n    }\n    var r: Int64 = 0\n    for (v in q) { r = r*11+v }\n    return r\n}\n"
+  },
+  {
+    "id": "checkpoint-stack",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。向空栈按 [a,1,4,b,2,9] 的顺序压入。尝试弹出 b%8 次，空时无操作。查看栈顶，空时取 a+2。再压入这个值，返回 100×查看值+压入后的栈深。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let stk = ArrayStack<Int64>()\n    for (v in [a,1,4,b,2,9]) { stk.add(v) }\n    for (i in 0..(b%8)) { stk.remove() }\n    let t: Int64 = stk.peek()\n    stk.add(t)\n    return t*100+stk.size\n}\n"
+  },
+  {
+    "id": "stack-backtrack",
+    "requirement": "func solve(a: Int64, b: Int64): Int64。a、b 均为 0 到 9 的整数（含两端）。从 0 到 a 依次向空栈压入 (i+b)%10，再从栈顶弹出 1+b%5 次，空栈每次记 0。返回 W(弹出记录)+100×剩余栈深。 W(X) 是按顺序用 X 的各项乘以从 1 起的位置再求和，空序列取 0。",
+    "source": "import std.collection.*\nfunc solve(a: Int64, b: Int64): Int64 {\n    let stack = ArrayStack<Int64>()\n    for (i in 0..(a+1)) { stack.add((i+b)%10) }\n    var out: Int64 = 0\n    for (i in 0..(1+b%5)) {\n        let x = stack.remove(default: 0)\n        out += (i+1)*x\n    }\n    return out+100*stack.size\n}\n"
+  }
+]

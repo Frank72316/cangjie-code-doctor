@@ -4,6 +4,7 @@ import {createHash,createHmac,createDecipheriv} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
+import {domainBatches} from './replication-domain.mjs';
 import {pairedRepairStudy,checkSignatureDesign} from './paired-repair-study.mjs';
 
 const args = process.argv.slice(2);
@@ -110,8 +111,8 @@ check(money(pack.priorEstimatedCNY)===study.priorMicros && money(freeze.capCNY)=
 check(money(pack.maximumReservedCNY)===reservedMaximum && money(pack.capCNY)===money(freeze.capCNY) && reservedMaximum<=money(freeze.capCNY)
   && money(pack.estimatedOrReservedCNY)===billed && billed+money(pack.priorEstimatedCNY)===money(pack.cumulativeEstimatedOrReservedCNY),'Budget ledger mismatch');
 for (const [i,row] of score.rows.entries()) {
-  const id = row.caseId, checks = controls[i].checks;
-  check(checks.length>=4 && checks.length<=8 && checks.every(t=>[t.a,t.b,t.expected].every(Number.isSafeInteger)) && new Set(checks.map(t=>JSON.stringify([t.a,t.b]))).size===checks.length,'Malformed hidden cases');
+  const id = row.caseId, checks = study.replication?domainBatches(controls[i].checks):controls[i].checks;
+  if(!study.replication) check(checks.length>=4 && checks.length<=8 && checks.every(t=>[t.a,t.b,t.expected].every(Number.isSafeInteger)) && new Set(checks.map(t=>JSON.stringify([t.a,t.b]))).size===checks.length,'Malformed hidden cases');
   check(row.original?.status==='compile_failed' && row.original.compileStatus==='compile_failed' && row.original.passed===false && row.original.tests.length===0,'Original failed to reproduce: '+id);
   const a = pairs.get(id+'/A'), b = pairs.get(id+'/B');
   if (a.status==='generated' && b.status==='generated' && a.code===b.code) sameSource++;
@@ -128,7 +129,7 @@ for (const [i,row] of score.rows.entries()) {
     let passed = 0;
     for (const [j,t] of r.tests.entries()) {
       check(t.id==='check-'+(j+1),'Test order changed: '+label);
-      const expectedHmac = createHmac('sha256',proofKey).update(id+'\n'+t.id+'\n'+String(checks[j].expected)+'\n').digest('hex');
+      const expectedHmac = createHmac('sha256',proofKey).update(id+'\n'+t.id+'\n'+(study.replication?checks[j].expectedStdout:String(checks[j].expected)+'\n')).digest('hex');
       if (t.status==='not_run') {
         check(!compiled && t.passed===null && t.stdoutHmacSha256===null,'Invalid unexecuted verdict: '+label);
         m.notRun++;
