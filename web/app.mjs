@@ -327,13 +327,16 @@ function refreshBeginnerGuide() {
   document.querySelector('.practice-inline').hidden=selectedCase!=='type_mismatch'||!original;
   updateJourney(Boolean(record && (!original || documentEvidence)));
   let title, detail;
+  const liveGuide = localCheckUI?.guidance();
   if (loadingSample || !record) {
     title = '先选择一个样例'; detail = '建议从“类型不匹配”开始。样例载入后，会同时显示代码和已有报错。';
+  } else if (liveGuide) {
+    [title, detail] = liveGuide;
   } else if (savedCurrent()) {
-    title = '这份修改已保存'; detail = '点击代码框下“验证这份修改”，实际结果会直接显示在按钮下。已有结果在“记录与报告 → 本机修改验证”。';
+    title = '这份修改已保存'; detail = '点击代码框下“验证这份修改”，在“当前验证结果”里查看实际输出。已有结果在“记录与报告 → 本机修改验证”。';
   } else if (!current()) {
     title = '下一步：验证当前修改'; detail = health.token
-      ? '点击代码框下“保存并验证这份修改”，查看实际输出。右侧保留修改前报错供对照。'
+      ? '点击代码框下“保存并验证这份修改”。运行结束后，可对照期望与实际输出。'
       : '当前未连接保存服务。在“源码操作”中选择“下载当前副本”保留修改；右侧仍是原诊断。';
   } else if (compiling || health.busy || retrievingDocuments) {
     title = '正在处理，请稍等'; detail = '结果返回后再查看报错位置；这时不需要重复点击编译。';
@@ -532,7 +535,7 @@ async function saveCurrentRevision() {
       throw new Error('返回的文档依据与本次确认不一致，未标记为已保存。');
     if (matchesEditor(snapshot) && (chosenReference()?.retrievalId || null) === (reference?.retrievalId || null)) {
       savedRevision = {...snapshot,revisionId:revision.revisionId,retrievalId:reference?.retrievalId};
-      revisionStatus(`已保存到本机${reference ? '，并附带原诊断文档依据' : ''}。点击本页“验证这份修改”查看实际运行结果。单独保存不代表通过验证。`);
+      revisionStatus(`已保存到本机${reference ? '，并附带原诊断文档依据' : ''}。可在“记录与报告”中找回这份修改。`);
     } else feedback('刚才确认的版本已保存到“记录与报告”。当前编辑内容另有变化，请重新审阅后保存。');
     await refreshRevisions();
     return matchesEditor(snapshot) ? savedRevision : null;
@@ -726,7 +729,7 @@ $('compile-example').addEventListener('click', async () => {
   } catch (e) { feedback(e.name === 'AbortError' ? '已请求取消，正在确认最终状态；若任务先完成，会保留实际结果。请到任务历史页查看。' : e.message); }
   finally { compiling = false; compileController = null; refreshSource(); await refreshHistory(); }
 });
-localCheckUI = initLocalCheckUI({context:() => ({health,record,source:{name:currentName,text:$('source').value},changed:record && !current(),saved:savedCurrent(),loading:loadingSample || savingRevision}),saveRevision:saveCurrentRevision,refreshHealth:() => refreshHealth(),download});
+localCheckUI = initLocalCheckUI({context:() => ({health,record,source:{name:currentName,text:$('source').value},changed:record && !current(),saved:savedCurrent(),savedId:savedCurrent() ? savedRevision.revisionId : null,loading:loadingSample || savingRevision}),onStateChange:refreshBeginnerGuide,saveRevision:saveCurrentRevision,refreshHealth:() => refreshHealth(),download});
 const navigation = initNavigation();
 initResearch({download});
 const signatureUI=initSignatureHints({

@@ -767,3 +767,7 @@
 ## 第一百四十九轮　发布外部类程序检查与分开复核的研究页面（2026-12-13）
 
 上一轮预先锁定提交 91588d873d405803525719239c26c8a511cf494b 形成于北京时间 2026-12-13 15:19:46，GitCode 和 GitHub 两端 main 均核对成功。[自动检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/49081255294)创建于 15:20:15，已成功。外部编译回执 SHA-256 为 37d1f29958b92a8e1cd31e4b6d4ea67d3e1c7b23b3ea42137008028bcbfaeacb，结果 SHA-256 为 fc014988e3a8fd257469fd1b8da42de1cad10a9951944d3bc45da0bd16cf8316。本节所在提交包含复核页、结果和独立跨平台工作流。
+
+## 第一百五十轮　让本机修改结果和当前代码对得上（2026-12-13）
+
+上一轮外部类程序结果提交 72a535d0ea6eb6103dd0508c047aab93c7155253 形成于北京时间 2026-12-13 15:31:41，两端 main 已核对一致。[自动检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/49082277942)与 [Linux 跨平台复核](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/49082277970)均创建于 15:31:56，均已成功。Linux 对冻结的 54 份类程序各三个版本重新编译，162 份编译诊断和检索检查与 Windows 记录相符。本节所在提交改进本机验证结果与过期状态说明，不改研究样本和判定。

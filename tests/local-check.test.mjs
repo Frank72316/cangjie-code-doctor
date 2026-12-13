@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {RevisionStore} from '../scripts/revision-store.mjs';
 import {LocalCheckService} from '../scripts/local-check-service.mjs';
 import {runLocalProcess,localEnvironment} from '../scripts/local-process.mjs';
-import {validateLocalCheck,outputText} from '../web/local-check.mjs';
+import {validateLocalCheck,outputText,localOutcome,localOutputDiff,localCheckHTML} from '../web/local-check.mjs';
 import {makeServer} from '../scripts/preview.mjs';
 const original=JSON.parse(await readFile(new URL('./fixtures/type_mismatch.json',import.meta.url),'utf8'));
 const catalog=JSON.parse(await readFile(new URL('../data/cases/catalog.json',import.meta.url),'utf8'));
@@ -73,4 +73,35 @@ test('real process helper sends stdin, retains failure output, limits time/outpu
  const timed=await runLocalProcess(process.execPath,['-e','setInterval(()=>{},1000)'],{timeout:300});assert.equal(timed.reason,'timeout');
  const full=await runLocalProcess(process.execPath,['-e','setInterval(()=>process.stdout.write("x".repeat(4096)),1)'],{maxOutput:1000});assert.equal(full.reason,'output_limit');assert.equal(outputText(full.stdout).length,1000);
  const controller=new AbortController();controller.abort();assert.equal((await runLocalProcess(process.execPath,[],{signal:controller.signal})).reason,'cancelled');
+});
+
+test('first output difference uses the same line endings, whitespace and byte rules as local scoring',()=>{
+  for(const [actual,expected,hint,line] of [
+    ['81\r\n94\r\n','81\n94\n',null],['','',null],['anything',null,null],
+    ['81\r\n94\r\n66\r\n','81\n94\n',/第 3 行.*66/,3],
+    ['81\n','81\n94\n',/第 2 行.*94/,2],['你好','你好\n',/少了一个换行/,1],
+    ['3\n','3',/多了一个换行/,1],['3 \n','3\n',/应为换行，实际是空格/,1],
+    ['分数🎯4','分数🎯3',/第 4 个字符.*3.*4/,1],['\uFEFF3\n','3\n',/BOM/,1],
+    ['\r','\n',/应为换行，实际是回车/,1],['\t3',' 3',/制表符/,1],
+    [Buffer.from([255]),'3\n',/UTF-8/,null],['','一'.repeat(100),/…/,1],
+  ]){
+    const run=result(0,actual);
+    const diff=localOutputDiff(run.stdout,expected);
+    assert.equal(localOutcome(result(),run,expected),expected===null?'ran':hint?'output_mismatch':'passed');
+    if(!hint)assert.equal(diff,null);
+    else { assert.equal(diff.line,line);assert.match(diff.message,hint); }
+  }
+});
+test('HTML includes escaped first difference only for actual mismatches, never invents a verdict',async t=>{
+  let calls=0;
+  const s=await setup(t,async(exe,args,o)=>{
+    if(++calls%2){await writeFile(join(o.cwd,'program.exe'),'test');return result();}
+    return result(0,'3\n<script>bad()</script>\n');
+  });
+  const mismatch=await s.service.check(s.input);
+  const html=localCheckHTML(mismatch);
+  assert.match(html,/首处差异.*第 2 行.*&lt;script&gt;/);
+  assert.doesNotMatch(html,/<script>/i);
+  const ran=await s.service.check({...s.input,test:{stdin:'',expectedStdout:null}});
+  assert.doesNotMatch(localCheckHTML(ran),/首处差异|本次检查通过/);
 });
