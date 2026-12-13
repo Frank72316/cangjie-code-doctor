@@ -5,7 +5,8 @@ import test from 'node:test';
 import {makeServer} from '../scripts/preview.mjs';
 import {pairedRepairStudy} from '../scripts/paired-repair-study.mjs';
 import {loadResults,readDesign,checkScore} from '../scripts/replication-results.mjs';
-import {studyCSV} from '../web/research.mjs';
+import {studyCSV,lineCSV} from '../web/research.mjs';
+import {loadResearch} from '../scripts/signature-line-results.mjs';
 const study=pairedRepairStudy('api-replication');
 const read=name=>readFile(join(study.folder,name),'utf8');
 test('recomputing locked study on a clean checkout reproduces public tables, outcome controls and CSV',async()=>{
@@ -49,7 +50,34 @@ test('the formal study viewer needs same-origin token, never serves the raw arch
       const text=await resp.text(), view=JSON.parse(text);
       assert.equal(view.rows.length,48);
       assert.equal(view.summary.conditions.D.passed,44);
+      assert.equal(view.supplement.conditions.F.passed,42);
+      assert.equal(view.rows[0].line.id,view.rows[0].id);
+      assert.equal((await doGet('/'+pairedRepairStudy('signature-line').folder+'/candidates.json')).status,404);
       assert.doesNotMatch(text,/stdoutHmacSha256|ciphertext|secretName|responseId|expectedStdout|authorization|key\.b64/i);
     }
   }
+});
+
+test('compressed prompts keep the primary counts and exports separate and use exact official declarations',async()=>{
+  const {rows,summary,supplement:s}=await loadResearch();
+  const {folder}=pairedRepairStudy('signature-line');
+  assert.deepEqual(summary,JSON.parse(await read('analysis.json')));
+  assert.deepEqual(s,JSON.parse(await readFile(join(folder,'analysis.json'),'utf8')));
+  assert.equal(studyCSV(rows),await read('paired.csv'));
+  assert.equal(lineCSV(rows),await readFile(join(folder,'paired.csv'),'utf8'));
+  assert.deepEqual([s.contrast.wins,s.contrast.losses,s.contrast.exactP,s.family.exactSignFlipP],
+    [7,1,0.0703125,0.0625]);
+  assert.deepEqual([s.identical.n,s.identical.wins,s.identical.losses,s.identical.sameCode],[16,0,0,11]);
+  assert.deepEqual(s.eOnly,['trail-search']);
+  assert.equal(s.conditions.F.promptTokens-s.conditions.E.promptTokens,16);
+  for(const t of rows){
+    assert.equal(t.id,t.line.id);
+    assert.equal(t.line.declarations.F.text,t.documents.C[0].declaration);
+    assert.equal(t.line.declarations.E.text,t.documents.B[0].declaration);
+    assert.deepEqual(Object.keys(t.line.arms),['E','F']);
+  }
+  const bad=structuredClone(rows[0]);
+  bad.line.declarations.E.text='=test';
+  assert.throws(()=>lineCSV([bad]));
+  assert.throws(()=>lineCSV([{...rows[0],family:'@test'}]));
 });

@@ -67,7 +67,7 @@ function overview({summary:s,rows},choose) {
   if(!wins && !losses)explore.textContent='逐题查看 →';
   result.append(headline,uncertainty,explore);
   const caveat=node('p',exactP<.05
-    ? '这批题的差异达到预设阈值，主要出现在编译阶段。按类型分组后的不确定性见“方法与凭据”。'
+    ? '这批题的差异达到预设阈值，差异全部来自编译阶段。按类型分组后的不确定性见“方法与凭据”。'
     : '主要比较未达到预设的 0.05 阈值。现有结果不足以断言效果稳定，也不能说明两种方法等效。','study-caution');
   const blocks=box(label('03 / 配对结果'),title('每格代表一道题'));
   const cases=node('div','','study-matrix');
@@ -93,7 +93,7 @@ function methods({summary:s}) {
   const p=s.receipts, families=s.family, c=s.conditions, g=s.ranking;
   const steps=box(label('01 / 研究问题'),title('同版本文档能否提高一次修复的通过率？'),
     node('p','固定 48 道自建 API 误用题，按类型分为 12 块。每题的两个输入都是 0 至 9 的整数，按 8、30、30、32 对分四批核对。统计单位是题，每题全部通过才计 1。'),
-    node('p','同一模型 '+p.model+'，关闭思考，温度 0，每题每组只生成一次。A 不带文档，B 取 BM25 前三条，C 优先匹配报错位置和 API 签名，D 原样重复 C。每四题轮换一次完整顺序。'),
+    node('p','模型为 '+p.model+'，关闭思考，温度 0，每题每组只生成一次。A 不带文档，B 取 BM25 前三条，C 优先匹配报错位置和 API 签名，D 原样重复 C。每四题轮换一次完整顺序。'),
     note('先冻结题面、诊断、官方快照和密文，独立核验参考解。全部候选锁定后才在 Linux 容器内计分。全域仅指本题规定的 100 组输入。'));
   const outcomes=box(label('02 / 通过条件'),title('从编译到全域验证'),
     table(['条件','编译通过','首批 8 对','全部 100 对','整题通过率','费用上估'],
@@ -105,7 +105,7 @@ function methods({summary:s}) {
        ['C 对 B · 首位命中',s.secondary.first],['C 对 B · 前三命中',s.secondary.top3]].map(([name,v])=>[
         name,delta(v.deltaPP),v.wins+' / '+v.losses,probability(v.exactP),v.holmP===undefined?'主比较':probability(v.holmP)])),
     node('p','主要比较采用配对双侧精确 McNemar 检验，其余四项做 Holm 校正。12 个类型块整体翻转的双侧 p '+probability(families.exactSignFlipP)+'。逐块删除后的差值范围为 '+families.leaveOutRangePP.map(delta).join(' 至 ')+' 个百分点。'),
-    note('这些题来自同一批编题与标注，存在同类题相关性。结果不代表真实作业、学生学习效果或其他模型。'));
+    note('这些题由同一方编写和标注，存在同类题相关性。结果不代表真实作业、学生学习效果或其他模型。'));
   const ablation=box(label('04 / 检索机制'),title('识别调用对象有什么用？'),
     table(['方法','首位命中','前三命中','前三名倒数排名均值'],[['B 普通检索',g.B],['不限制接收类型',g.noOwner],['C 签名检索',g.C]]
       .map(([k,v])=>[k,v.first,v.top3,v.mrr3.toFixed(3)])),
@@ -191,10 +191,97 @@ export function studyCSV(rows) {
   return '\uFEFF'+content.join('\r\n')+'\r\n';
 }
 
+// Supplement stays separate from A–D. E/F are new requests on the same tasks.
+function singleLine({supplement:s,rows}){
+  const {contrast:v,conditions:c,family,receipts}=s;
+  const brief=box(label('补充实验  /  同一批 48 题'),title('只给一行声明，还有帮助吗？'),
+    node('p','取普通检索或签名检索排在第一的条目，只留类型名和一行声明。模型、题目和评分方式不变。每组重新请求 48 次。'),
+    bar('E  普通首条',c.E.passed,v.n,'b'),bar('F  签名首条',c.F.passed,v.n,'c'),
+    note('E 输入 '+c.E.promptTokens.toLocaleString('en-US')+' tokens，F 输入 '+c.F.promptTokens.toLocaleString('en-US')+' tokens，两组相差 '+Math.abs(c.F.promptTokens-c.E.promptTokens)+'。'));
+  const compare=box(label('探索性比较  /  F 对 E'),title('净多通过 '+(v.wins-v.losses)+' 题，未达显著性阈值'),
+    node('p','仅 F 通过 '+v.wins+' 题，仅 E 通过 '+v.losses+' 题。双侧精确检验 p '+probability(v.exactP)+'，按类型块翻转 p '+probability(family.exactSignFlipP)+'。'),
+    node('p',s.identical.n+' 题提示相同，判定均一致。其余 '+s.different.n+' 题提示不同，E 通过 '+s.different.control+' 题，F 通过 '+s.different.exposed+' 题。'),
+    note('看过主实验后提出的问题。结果有方向性，证据不足以认定单行提示有效或能替代完整片段。'));
+  const main=node('div','','study-summary-grid');
+  main.append(brief,compare);
+  const selector=node('select'),filter=node('select'),result=node('div');
+  selector.id='study-line-item';filter.id='study-line-filter';
+  filter.add(new Option('所有分歧题 · '+(v.wins+v.losses),'unequal'));
+  filter.add(new Option('仅 E 通过 · '+v.losses,'loss'));
+  filter.add(new Option('提示相同 · '+s.identical.n,'same'));
+  filter.add(new Option('全部题目 · '+rows.length,'all'));
+  const lower=box(label('逐题核对  /  只读'),title('两种检索各给了哪一行？'));
+  const picker=node('div','','study-picker');
+  const p=node('label','筛选题目'),q=node('label','选择题目');p.append(filter);q.append(selector);
+  const move=d=>{const idx=selector.selectedIndex+d;if(idx>=0&&idx<selector.options.length){selector.selectedIndex=idx;render();}};
+  const prev=act('←',()=>move(-1)),next=act('→',()=>move(1));
+  prev.setAttribute('aria-label','上一道单行题');next.setAttribute('aria-label','下一道单行题');
+  picker.append(p,q,prev,next);
+  const render=()=>{
+    prev.disabled=selector.selectedIndex<=0;next.disabled=selector.selectedIndex===selector.options.length-1;
+    const t=rows.find(r=>r.id===selector.value);
+    if(!t){result.replaceChildren(note('本条件没有题目。'));return;}
+    const grid=node('div','','study-doc-grid');
+    for(const key of ['E','F']){
+      const arm=t.line.arms[key],d=t.line.declarations[key],col=node('section','','study-single-doc');
+      col.append(node('b',key+' · '+(key==='E'?'普通检索':'签名检索')+'   /   '+verdict(arm),arm.passed?'study-pass':'study-fail'),
+        node('pre',d.title+'\n'+d.text,'study-source study-decl'));
+      const details=node('details');
+      details.append(node('summary','查看本组代码和编译结果'));
+      for(const err of arm.errors)details.append(node('p','第 '+err.line+' 行 · '+err.message,'study-error'));
+      details.append(node('pre',arm.code.trim(),'study-source'),note('输入 '+arm.promptTokens+' tokens，输出 '+arm.completionTokens+' tokens。'));
+      col.append(details);grid.append(col);
+    }
+    const orig=node('details');orig.append(node('summary','查看错误原程序'),node('pre',t.source.trim(),'study-source'));
+    result.replaceChildren(node('p',t.requirement),orig,grid);
+  };
+  const select=()=>{
+    selector.replaceChildren();
+    for(const [i,t] of rows.entries()){
+      const {E,F}=t.line.arms;
+      const keep={all:true,same:t.line.identical,loss:E.passed&&!F.passed,unequal:E.passed!==F.passed};
+      if(keep[filter.value])selector.add(new Option((i+1)+' · '+t.id+' · '+t.owner,t.id));
+    }
+    render();
+  };
+  filter.onchange=select;selector.onchange=render;select();
+  result.setAttribute('aria-live','polite');
+  lower.append(picker,result);
+  const base='https://github.com/Frank72316/cangjie-code-doctor/';
+  const links=box(label('复核凭据'),title('96 份单独锁定的响应'),
+    link(base+'tree/'+receipts.freezeCommit+'/docs/experiments/2026-12-13-signature-line','单行实验方案与输入'),
+    link(base+'tree/'+receipts.scoreCommit+'/docs/experiments/2026-12-13-signature-line','候选锁'),
+    link(base+'actions/runs/'+receipts.scoreRun,'隔离评分'),
+    note('外部链接前往 GitHub。两轮共用同一批题，不能将它们相加扩大样本量。'),
+    node('code','score.json · SHA-256 · '+receipts.scoreSha256,'study-hash'));
+  $('study-line').replaceChildren(main,lower,links);
+}
+
+export function lineCSV(rows) {
+  const keys=['E','F'];
+  const csv=cells=>cells.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',');
+  const lines=[csv(['序号','题目','类型块','提示相同',...keys.flatMap(a=>
+    [a+'类型',a+'声明',a+'编译通过',a+'首批8对',a+'全域100对',a+'状态',a+'输入tokens',a+'输出tokens'])])];
+  for(const [i,t] of rows.entries()){
+    if(![t.id,t.family].every(v=>/^[A-Za-z][\w-]*$/.test(v)))throw Error('无效的题号或类型');
+    lines.push(csv([i+1,t.id,t.family,+t.line.identical,...keys.flatMap(k=>{
+      const a=t.line.arms[k],d=t.line.declarations[k];
+      if(!/^\w+$/.test(d.title)||!/^public [^\r\n]+$/.test(d.text))throw Error('声明格式有误');
+      return [d.title,d.text,+a.compiled,a.compiled?+a.firstBatch:'未执行',+a.passed,verdict(a),a.promptTokens,a.completionTokens];
+    })]));
+  }
+  return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+
 function bind(data,download){
   const {rows}=data;
-  const tabs=['overview','cases','method'];
+  const tabs=['overview','cases','method','line'];
+  const csv=$('study-export');
   const go=view=>{
+    const isLine=view==='line';
+    csv.textContent=isLine?'下载单行对照 CSV ↓':'下载主实验 CSV ↓';
+    csv.onclick=()=>download(isLine?'Doctor-48-declarations.csv':'Doctor-48-paired-results.csv',
+      isLine?lineCSV(rows):studyCSV(rows),'text/csv;charset=utf-8');
     for(const k of tabs){
       $('study-'+k+'-tab').setAttribute('aria-pressed',String(k===view));
       $('study-'+k).hidden=k!==view;
@@ -230,10 +317,10 @@ function bind(data,download){
     select(k,id);go('cases');$('study-cases-tab').scrollIntoView({block:'center'});
   });
   methods(data);
+  singleLine(data);
   select('all');
-  const csv=$('study-export');
+  go('overview');
   csv.hidden=false;
-  csv.onclick=()=>download('Doctor-48-paired-results.csv',studyCSV(rows),'text/csv;charset=utf-8');
   $('study-status').hidden=true;
   $('study-body').hidden=false;
 }

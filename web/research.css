@@ -107,3 +107,14 @@ body[data-page="research"] #research {display:block;}
   body:has(#research) .sidebar nav {grid-template-columns:repeat(2,minmax(0,1fr));}
   body:has(#research) .sidebar .nav-item[href="/ai"]{grid-column:auto;}
 }
+
+#research #study-line {display:grid;gap:20px;}
+#research #study-line .study-doc-grid {margin-top:18px;}
+#research .study-single-doc {min-width:0;}
+#research .study-single-doc .study-decl {white-space:pre-wrap;overflow-wrap:anywhere;}
+#research #study-line summary {cursor:pointer;color:#405d35;font-weight:600;line-height:1.6;padding:5px 0;}
+#research #study-line summary:focus-visible {outline:2px solid #597a42;outline-offset:2px;}
+@media(max-width:520px) {
+  #research .study-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  #research .study-tabs button {width:100%;}
+}

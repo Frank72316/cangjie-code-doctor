@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "conditions": {
+    "E": {
+      "n": 48,
+      "compiled": 36,
+      "small": 36,
+      "passed": 36,
+      "rate": 75,
+      "compileFailures": 12,
+      "behaviorFailures": 0,
+      "missedBySmall": 0,
+      "abnormal": 0,
+      "promptTokens": 22401,
+      "completionTokens": 6157,
+      "billedUpperCNY": 0.094058,
+      "medianMs": 771.5
+    },
+    "F": {
+      "n": 48,
+      "compiled": 42,
+      "small": 42,
+      "passed": 42,
+      "rate": 87.5,
+      "compileFailures": 6,
+      "behaviorFailures": 0,
+      "missedBySmall": 0,
+      "abnormal": 0,
+      "promptTokens": 22417,
+      "completionTokens": 6029,
+      "billedUpperCNY": 0.093066,
+      "medianMs": 682.5
+    }
+  },
+  "contrast": {
+    "n": 48,
+    "both": 35,
+    "wins": 7,
+    "losses": 1,
+    "neither": 5,
+    "exposed": 42,
+    "control": 36,
+    "deltaPP": 12.5,
+    "exactP": 0.0703125
+  },
+  "family": {
+    "blocks": [
+      {
+        "family": "Array",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "String",
+        "n": 4,
+        "both": 2,
+        "wins": 1,
+        "losses": 1,
+        "neither": 0,
+        "exposed": 3,
+        "control": 3,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "Duration",
+        "n": 4,
+        "both": 4,
+        "wins": 0,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 4,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "Option",
+        "n": 4,
+        "both": 4,
+        "wins": 0,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 4,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "ArrayList",
+        "n": 4,
+        "both": 3,
+        "wins": 0,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 3,
+        "control": 3,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "HashMap",
+        "n": 4,
+        "both": 4,
+        "wins": 0,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 4,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "HashSet",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "LinkedList",
+        "n": 4,
+        "both": 3,
+        "wins": 0,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 3,
+        "control": 3,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "TreeMap",
+        "n": 4,
+        "both": 2,
+        "wins": 1,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 3,
+        "control": 2,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "TreeSet",
+        "n": 4,
+        "both": 3,
+        "wins": 1,
+        "losses": 0,
+        "neither": 0,
+        "exposed": 4,
+        "control": 3,
+        "deltaPP": 25,
+        "exactP": 1
+      },
+      {
+        "family": "ArrayDeque",
+        "n": 4,
+        "both": 3,
+        "wins": 0,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 3,
+        "control": 3,
+        "deltaPP": 0,
+        "exactP": 1
+      },
+      {
+        "family": "QueueStack",
+        "n": 4,
+        "both": 1,
+        "wins": 2,
+        "losses": 0,
+        "neither": 1,
+        "exposed": 3,
+        "control": 1,
+        "deltaPP": 50,
+        "exactP": 0.5
+      }
+    ],
+    "flips": 4096,
+    "exactSignFlipP": 0.0625,
+    "draws": 50000,
+    "seed": 20261212,
+    "percentile95PP": [
+      4.166667,
+      22.916667
+    ],
+    "leaveOut": [
+      {
+        "removed": "Array",
+        "deltaPP": 11.363636
+      },
+      {
+        "removed": "String",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "Duration",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "Option",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "ArrayList",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "HashMap",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "HashSet",
+        "deltaPP": 11.363636
+      },
+      {
+        "removed": "LinkedList",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "TreeMap",
+        "deltaPP": 11.363636
+      },
+      {
+        "removed": "TreeSet",
+        "deltaPP": 11.363636
+      },
+      {
+        "removed": "ArrayDeque",
+        "deltaPP": 13.636364
+      },
+      {
+        "removed": "QueueStack",
+        "deltaPP": 9.090909
+      }
+    ],
+    "leaveOutRangePP": [
+      9.090909,
+      13.636364
+    ]
+  },
+  "identical": {
+    "n": 16,
+    "both": 14,
+    "wins": 0,
+    "losses": 0,
+    "neither": 2,
+    "exposed": 14,
+    "control": 14,
+    "deltaPP": 0,
+    "exactP": 1,
+    "sameCode": 11
+  },
+  "different": {
+    "n": 32,
+    "both": 21,
+    "wins": 7,
+    "losses": 1,
+    "neither": 3,
+    "exposed": 28,
+    "control": 22,
+    "deltaPP": 18.75,
+    "exactP": 0.0703125,
+    "sameCode": 10
+  },
+  "fOnly": [
+    "rotor-bands",
+    "radio-fields",
+    "duplicate-beacon",
+    "last-bid",
+    "empty-podium",
+    "scanner-head",
+    "stack-backtrack"
+  ],
+  "eOnly": [
+    "trail-search"
+  ],
+  "receipts": {
+    "model": "deepseek-flash",
+    "sdk": "1.0.5",
+    "attempts": 96,
+    "freezeCommit": "f74ac459e62d5c52217017af9b1d49969d486b43",
+    "freezeSha256": "1a39fbfe1c845d954f00ba9712cc8c7b2b3379c8a387a82baeeee39e99457017",
+    "firstCall": "2026-12-12T16:10:17.847Z",
+    "lastCall": "2026-12-12T16:11:35.847Z",
+    "lockedAt": "2026-12-12T16:12:19.875Z",
+    "candidatesSha256": "91688ed4564dd680ebc9991aaf62190d7462eb401e4403e013985364bbd7ea95",
+    "scoreCommit": "29c066fc1f71fcd4983ba22e2a967573c4e44554",
+    "scoreRun": "48996504373",
+    "scoreSha256": "9ea01042f3ce204fb1ec57a5e055a961a4076821c1c7ca32f65ba73d3310a8fe",
+    "scoredAt": "2026-12-12T16:31:01.341Z",
+    "estimateCNY": 0.187124,
+    "cumulativeEstimateCNY": 8.716446
+  }
+}

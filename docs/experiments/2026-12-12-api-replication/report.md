@@ -56,4 +56,4 @@ node scripts/check-retrieval-robustness.mjs --audit
 
 本机另可使用 `node scripts/audit-replication-references.mjs` 和 `node scripts/audit-repair-context.mjs --study api-replication`，结合被忽略的独立密钥验证原始预期输出。公开复算交叉核对候选和参考回执中的输出摘要，无法凭公开文件解密控制材料。模型密钥从未交给评分工作流。费用采用 [DeepSeek 官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 的高峰未命中价格估算，本轮 0.591866 元。
 
-原主实验结论在这里固定。后续[首条声明补充对照](../2026-12-13-signature-line/protocol.md)是观察原结果后提出的新问题，仍用这 48 题。
+原主实验结论在这里固定。后续[首条声明补充对照](../2026-12-13-signature-line/report.md)是观察原结果后提出的新问题，仍用这 48 题。仅保留一行声明时 E 过 36 题，F 过 42 题，双侧精确 p = 0.07031。

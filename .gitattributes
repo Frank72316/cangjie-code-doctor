@@ -19,3 +19,5 @@ docs/experiments/2026-12-03-signature-repair/protocol.md text eol=lf
 docs/experiments/2026-12-12-api-replication/protocol.md text eol=lf
 docs/experiments/2026-12-13-signature-line/protocol.md text eol=lf
 docs/experiments/2026-12-12-api-replication/paired.csv -text whitespace=cr-at-eol
+docs/experiments/2026-12-13-signature-line/paired.csv -text whitespace=cr-at-eol
+scripts/independent-research-check.py text eol=lf

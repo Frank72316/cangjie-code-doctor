@@ -87,9 +87,10 @@ export async function readDesign(base=root) {
   return {items,candidates,ranking,f,p,l,ref,lockHash:sha(lock),read};
 }
 
-export function checkScore(score,data) {
+export function checkScore(score,data,armKeys=study.arms,commit='60d6db1f8e464bbc2f3101d0188652e1abe8ccb0') {
   const {items,f,l,ref,lockHash}=data;
-  assert.equal(score.commit,'60d6db1f8e464bbc2f3101d0188652e1abe8ccb0');
+  assert.equal(score.commit,commit);
+  assert.deepEqual(f.arms,armKeys);
   assert.equal(score.freezeSha256,l.freezeSha256);
   assert.equal(score.lockSha256,lockHash);
   assert.equal(score.candidatesSha256,l.candidatesSha256);
@@ -101,7 +102,7 @@ export function checkScore(score,data) {
     assert.equal(row.original.status,'compile_failed');
     assert.equal(ref.rows[i].original.status,'compile_failed');
     assert.ok(ref.rows[i].reference.passed && row.reference.passed);
-    for(const a of ['reference',...study.arms]){
+    for(const a of ['reference',...armKeys]){
       const r=row[a];
       assert.equal(r.tests.length,4);
       assert.ok(['compile_passed','compile_failed'].includes(r.compileStatus));
@@ -122,12 +123,13 @@ export function checkScore(score,data) {
       assert.equal(r.status,r.passed?'passed':r.compileStatus==='compile_passed'?'test_failed':'compile_failed');
     }
   }
-  for (const a of study.arms) assert.equal(count(score.rows,r=>r[a].passed),score.summary[a]);
-  const ab=paired(score.rows,r=>r.A.passed,r=>r.B.passed);
+  for (const a of armKeys) assert.equal(count(score.rows,r=>r[a].passed),score.summary[a]);
+  const [first,second]=armKeys;
+  const ab=paired(score.rows,r=>r[first].passed,r=>r[second].passed);
   assert.deepEqual([score.summary.bothPassed,score.summary.aOnly,score.summary.bOnly,score.summary.neither],[ab.both,ab.wins,ab.losses,ab.neither]);
 }
 
-function armSummary(rows,key) {
+export function armSummary(rows,key) {
   const arms=rows.map(r=>r.arms[key]), n=arms.length;
   const good=count(arms,a=>a.passed), small=count(arms,a=>a.firstBatch), compiled=count(arms,a=>a.compiled);
   const promptTokens=sum(arms,a=>a.promptTokens), completionTokens=sum(arms,a=>a.completionTokens);
@@ -138,14 +140,10 @@ function armSummary(rows,key) {
     billedUpperCNY:micros/1e6,medianMs:median(arms.map(a=>a.durationMs))};
 }
 
-export function assembleResults(data,score,robustness,scoreSha256) {
-  checkScore(score,data);
-  const {items,candidates,ranking,f,p,l,ref}=data;
-  assert.equal(robustness.freezeSha256,l.freezeSha256);
-  assert.deepEqual(robustness.rows.map(r=>r.id),items.map(t=>t.id));
-  const rows=items.map((t,i)=>{
+export function projectRows(items,candidates,score,armKeys) {
+  return items.map((t,i)=>{
     const arms={};
-    for(const arm of study.arms){
+    for(const arm of armKeys){
       const r=score.rows[i][arm], c=candidates.get(t.id+'/'+arm);
       const abnormal=r.tests.some(x=>['runtime_error','oom','output_limit','timeout'].includes(x.status));
       arms[arm]={code:c.code,codeSha256:c.codeSha256,compiled:r.compileStatus==='compile_passed',passed:r.passed,
@@ -156,6 +154,14 @@ export function assembleResults(data,score,robustness,scoreSha256) {
     }
     return {...t,arms};
   });
+}
+
+export function assembleResults(data,score,robustness,scoreSha256) {
+  checkScore(score,data);
+  const {items,candidates,ranking,f,p,l,ref}=data;
+  assert.equal(robustness.freezeSha256,l.freezeSha256);
+  assert.deepEqual(robustness.rows.map(r=>r.id),items.map(t=>t.id));
+  const rows=projectRows(items,candidates,score,study.arms);
   const conditions=Object.fromEntries(study.arms.map(a=>[a,armSummary(rows,a)]));
   const cost=rounded(sum(Object.values(conditions),a=>a.billedUpperCNY));
   assert.equal(cost,p.estimatedOrReservedCNY);

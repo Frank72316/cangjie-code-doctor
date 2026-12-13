@@ -97,7 +97,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           if (!showResearch) {send(404,{error:'当前模式不提供实验复核。'});return;}
           if (req.method!=='GET') {send(405,{error:'实验回执只读。'});return;}
           try {
-            researchRead??=import('./replication-results.mjs').then(module=>module.loadResults(root));
+            researchRead??=import('./signature-line-results.mjs').then(module=>module.loadResearch(root));
             send(200,await researchRead);
           } catch {
             researchRead=undefined;

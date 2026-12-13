@@ -6,12 +6,25 @@
 
 **给定同一个仓颉错误，提供同版本文档，能否让一次修改后的程序通过更多原先看不到的测试？** 为了让对照可以重复，研究中固定修复模型、SDK、题目和评分输入。模型实验测的是程序修复表现；学生自己使用工作台的效果需要另行评估。
 
+## 终期研究和复核
+
+在 48 道自建的仓颉 1.0.5 API 误用题上，模型不带文档通过 35 题，普通检索通过 34 题，按报错位置和接收类型检索通过 45 题，同提示独立重复通过 44 题。预先指定的签名检索与无文档比较为 11 胜 1 负，净增 20.83 个百分点，双侧精确 p = 0.00635。差异出现在编译阶段，尚无真实学生成效结论。
+
+- [主实验与失败案例](docs/experiments/2026-12-12-api-replication/report.md) · [48 题明细](docs/experiments/2026-12-12-api-replication/paired.csv) · [单行声明补充对照](docs/experiments/2026-12-13-signature-line/report.md)。补充对照为 42 对 36，双侧 p = 0.07031，未达 0.05。
+- 启动正式工作台后打开[实验复核](http://127.0.0.1:8765/research)。按题切换可检查诊断、文档、模型源码和通过情况。主实验与单行对照分开导出，界面不能执行候选。
+- 在项目根目录运行 `python scripts/independent-research-check.py`（Python 3.9+，仅标准库），或依次运行 `node scripts/publish-replication.mjs` 与 `node scripts/publish-signature-line.mjs`。无需 API Key，公开复核不启动编译器。
+
+<details>
+<summary>早期试用材料与先导实验</summary>
+
 学生试用材料已备好，尚待招募。每人约 15 分钟，观察定位报错、核对文档、修改副本和判断运行结果的过程。[主持指南](docs/student-trial/01_主持指南.docx) · [学生任务卡与体验问卷](docs/student-trial/02_学生任务卡与体验问卷.docx) · [现场观察记录](docs/student-trial/03_现场观察记录.docx)
 
 在配好项目的 Windows 电脑上，双击材料目录中的 [开始学生试用.cmd](docs/student-trial/开始学生试用.cmd)，浏览器会打开“编译诊断”。页面右上角显示“学生试用 · 本场独立记录”，终端显示本场网址和本机记录文件夹。结束时关闭网页和启动窗口，下一位同学再双击一次。每场从原始样例开始，使用离线官方文档，运行记录保存在仓库外。
 
 - **文档有没有找对？** 在 24 道有明确目标签名的新题上，常规检索的前三条命中 16 题，按报错位置和接收类型检索命中 22 题。[签名检索实验](docs/experiments/2026-12-02-api-signature-ranking/report.md)
 - **程序有没有修对？** 在另一批 12 道行为题上，DeepSeek Flash 只看源码和报错修对 9 题，加常规检索文档修对 10 题，加定位签名文档修对 12 题。后两组的两道分歧中，只有一道实际换了文档。每个程序以编译和八组保留输入验收，这是一轮小样本结果。[三组修复实验](docs/experiments/2026-12-03-signature-repair/report.md) · [逐题成绩](docs/experiments/2026-12-03-signature-repair/analysis.json)
+
+</details>
 
 <details>
 <summary>展开较早的实验和开发记录</summary>
