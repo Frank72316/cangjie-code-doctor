@@ -3,6 +3,7 @@
 import {readRecord,compileView} from '../web/report.mjs';
 import {signatureSnapshot,signatureDigest,briefEntry} from './signature-snapshot.mjs';
 import {rankApiSignatures} from './api-signature-ranking.mjs';
+import {fieldSignature} from './class-signature-hints.mjs';
 import {scanCangjieSource} from '../web/scope-guidance.mjs';
 
 const invalid=(message,status=400)=>Object.assign(new Error(message),{status});
@@ -40,8 +41,13 @@ function propertySite(source,d,corpus,entries) {
 
 function readingCue(d,candidates,site,property) {
   if(property)return '官方声明中的 prop 表示属性。先核对 .'+site.member+' 后面是否多写了空括号，再检查返回值的类型。';
+  if(site.field){
+    const scope='这里调用的是类中声明为 '+site.owner+' 的字段。';
+    return scope+(candidates.length>1?'同名方法有多个重载。请根据要传入的值，核对每个重载的参数名和类型。':'请按字段类型核对 '+site.member+' 的参数和返回值。');
+  }
   const counts=d.hint?.match(/^expected (\d+) arguments?, found (\d+)$/);
   if(d.code==='sema_wrong_number_of_arguments' && counts){
+    if(candidates.length>1)return '当前给了 '+counts[2]+' 个参数。这个方法有多个重载，先根据要传入的值确定声明，再核对数量和参数名。';
     let hint='编译器需要 '+counts[1]+' 个参数，当前给了 '+counts[2]+' 个。';
     if(candidates.length===1 && candidates[0].parameters.length===Number(counts[1]) && counts[1]!=='0'){
       const parts=candidates[0].parameters.map(p=>p.name);
@@ -83,14 +89,14 @@ export function createSignatureHints(load=signatureSnapshot) {
       const seen=new Set();
       for(const d of diagnostics) {
         const {evidence}=rankApiSignatures({source,diagnostics:[d],corpus,baseline:[]});
-        const site=evidence[0]??propertySite(source,d,corpus,entries);
+        const site=evidence[0]??fieldSignature(source,d,corpus)??propertySite(source,d,corpus,entries);
         if(!site)continue;
         const key=[site.line,site.owner,site.member,site.ids.join(',')].join('/');
         if(seen.has(key))continue;
         seen.add(key);
         const candidates=site.ids.map(id=>entries.get(id)).filter(doc=>doc?.title===site.owner).map(explainEntry);
         if(candidates.length){
-          const cue=readingCue(d,candidates,site,!evidence.length);
+          const cue=readingCue(d,candidates,site,!evidence.length&&!site.field);
           result.matches.push({line:site.line,owner:site.owner,member:site.member,candidates,cue});
         }
         if(result.matches.length===3)break;

@@ -1,0 +1,1130 @@
+{
+  "version": 1,
+  "study": "class-transfer",
+  "sdk": "1.0.5",
+  "corpusSha256": "2ccdad13f6cfb36310ad71fe96d44d06362cfc6ba9e3767f9962731470bf098f",
+  "sourceRevision": "68ed8f1cd96d5139a10de8da55561dcf7fd82dc3",
+  "original": 84,
+  "excluded": [
+    "7",
+    "8",
+    "11",
+    "13",
+    "18",
+    "22",
+    "24",
+    "42",
+    "68",
+    "73"
+  ],
+  "available": 74,
+  "selected": [
+    "0",
+    "2",
+    "3",
+    "4",
+    "5",
+    "10",
+    "12",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "21",
+    "26",
+    "27",
+    "29",
+    "31",
+    "32",
+    "35",
+    "36",
+    "37",
+    "39",
+    "41",
+    "43",
+    "46",
+    "47",
+    "49",
+    "54",
+    "57",
+    "58",
+    "59",
+    "61",
+    "62",
+    "63",
+    "65",
+    "67",
+    "71",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "86",
+    "90",
+    "91",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97"
+  ],
+  "methods": [
+    {
+      "id": "structs-85",
+      "owner": "Array",
+      "member": "clone"
+    },
+    {
+      "id": "structs-97",
+      "owner": "Array",
+      "member": "clone"
+    },
+    {
+      "id": "structs-141",
+      "owner": "Array",
+      "member": "concat"
+    },
+    {
+      "id": "structs-174",
+      "owner": "Array",
+      "member": "copyTo"
+    },
+    {
+      "id": "structs-192",
+      "owner": "Array",
+      "member": "copyTo"
+    },
+    {
+      "id": "structs-230",
+      "owner": "Array",
+      "member": "fill"
+    },
+    {
+      "id": "structs-259",
+      "owner": "Array",
+      "member": "get"
+    },
+    {
+      "id": "structs-330",
+      "owner": "Array",
+      "member": "repeat"
+    },
+    {
+      "id": "structs-368",
+      "owner": "Array",
+      "member": "reverse"
+    },
+    {
+      "id": "structs-393",
+      "owner": "Array",
+      "member": "slice"
+    },
+    {
+      "id": "structs-454",
+      "owner": "Array",
+      "member": "splitAt"
+    },
+    {
+      "id": "structs-476",
+      "owner": "Array",
+      "member": "swap"
+    },
+    {
+      "id": "structs-1708",
+      "owner": "Duration",
+      "member": "abs"
+    },
+    {
+      "id": "structs-1724",
+      "owner": "Duration",
+      "member": "compare"
+    },
+    {
+      "id": "structs-1740",
+      "owner": "Duration",
+      "member": "hashCode"
+    },
+    {
+      "id": "structs-1752",
+      "owner": "Duration",
+      "member": "toDays"
+    },
+    {
+      "id": "structs-1764",
+      "owner": "Duration",
+      "member": "toHours"
+    },
+    {
+      "id": "structs-1776",
+      "owner": "Duration",
+      "member": "toMicroseconds"
+    },
+    {
+      "id": "structs-1792",
+      "owner": "Duration",
+      "member": "toMilliseconds"
+    },
+    {
+      "id": "structs-1808",
+      "owner": "Duration",
+      "member": "toMinutes"
+    },
+    {
+      "id": "structs-1820",
+      "owner": "Duration",
+      "member": "toNanoseconds"
+    },
+    {
+      "id": "structs-1836",
+      "owner": "Duration",
+      "member": "toSeconds"
+    },
+    {
+      "id": "structs-1848",
+      "owner": "Duration",
+      "member": "toString"
+    },
+    {
+      "id": "structs-2613",
+      "owner": "String",
+      "member": "clone"
+    },
+    {
+      "id": "structs-2625",
+      "owner": "String",
+      "member": "compare"
+    },
+    {
+      "id": "structs-2645",
+      "owner": "String",
+      "member": "contains"
+    },
+    {
+      "id": "structs-2661",
+      "owner": "String",
+      "member": "count"
+    },
+    {
+      "id": "structs-2677",
+      "owner": "String",
+      "member": "endsWith"
+    },
+    {
+      "id": "structs-2693",
+      "owner": "String",
+      "member": "equalsIgnoreAsciiCase"
+    },
+    {
+      "id": "structs-2709",
+      "owner": "String",
+      "member": "get"
+    },
+    {
+      "id": "structs-2725",
+      "owner": "String",
+      "member": "hashCode"
+    },
+    {
+      "id": "structs-2737",
+      "owner": "String",
+      "member": "indexOf"
+    },
+    {
+      "id": "structs-2753",
+      "owner": "String",
+      "member": "indexOf"
+    },
+    {
+      "id": "structs-2770",
+      "owner": "String",
+      "member": "indexOf"
+    },
+    {
+      "id": "structs-2786",
+      "owner": "String",
+      "member": "indexOf"
+    },
+    {
+      "id": "structs-2803",
+      "owner": "String",
+      "member": "isAscii"
+    },
+    {
+      "id": "structs-2815",
+      "owner": "String",
+      "member": "isAsciiBlank"
+    },
+    {
+      "id": "structs-2827",
+      "owner": "String",
+      "member": "isEmpty"
+    },
+    {
+      "id": "structs-2839",
+      "owner": "String",
+      "member": "iterator"
+    },
+    {
+      "id": "structs-2873",
+      "owner": "String",
+      "member": "lastIndexOf"
+    },
+    {
+      "id": "structs-2889",
+      "owner": "String",
+      "member": "lastIndexOf"
+    },
+    {
+      "id": "structs-2906",
+      "owner": "String",
+      "member": "lastIndexOf"
+    },
+    {
+      "id": "structs-2922",
+      "owner": "String",
+      "member": "lastIndexOf"
+    },
+    {
+      "id": "structs-2939",
+      "owner": "String",
+      "member": "lazySplit"
+    },
+    {
+      "id": "structs-2982",
+      "owner": "String",
+      "member": "lazySplit"
+    },
+    {
+      "id": "structs-3007",
+      "owner": "String",
+      "member": "lines"
+    },
+    {
+      "id": "structs-3043",
+      "owner": "String",
+      "member": "padEnd"
+    },
+    {
+      "id": "structs-3066",
+      "owner": "String",
+      "member": "padStart"
+    },
+    {
+      "id": "structs-3089",
+      "owner": "String",
+      "member": "rawData"
+    },
+    {
+      "id": "structs-3105",
+      "owner": "String",
+      "member": "removePrefix"
+    },
+    {
+      "id": "structs-3121",
+      "owner": "String",
+      "member": "removeSuffix"
+    },
+    {
+      "id": "structs-3137",
+      "owner": "String",
+      "member": "replace"
+    },
+    {
+      "id": "structs-3158",
+      "owner": "String",
+      "member": "runes"
+    },
+    {
+      "id": "structs-3174",
+      "owner": "String",
+      "member": "split"
+    },
+    {
+      "id": "structs-3193",
+      "owner": "String",
+      "member": "split"
+    },
+    {
+      "id": "structs-3218",
+      "owner": "String",
+      "member": "startsWith"
+    },
+    {
+      "id": "structs-3234",
+      "owner": "String",
+      "member": "toArray"
+    },
+    {
+      "id": "structs-3246",
+      "owner": "String",
+      "member": "toAsciiLower"
+    },
+    {
+      "id": "structs-3258",
+      "owner": "String",
+      "member": "toAsciiTitle"
+    },
+    {
+      "id": "structs-3272",
+      "owner": "String",
+      "member": "toAsciiUpper"
+    },
+    {
+      "id": "structs-3284",
+      "owner": "String",
+      "member": "toRuneArray"
+    },
+    {
+      "id": "structs-3296",
+      "owner": "String",
+      "member": "toString"
+    },
+    {
+      "id": "structs-3308",
+      "owner": "String",
+      "member": "trimAscii"
+    },
+    {
+      "id": "structs-3331",
+      "owner": "String",
+      "member": "trimAsciiEnd"
+    },
+    {
+      "id": "structs-3345",
+      "owner": "String",
+      "member": "trimAsciiStart"
+    },
+    {
+      "id": "structs-3359",
+      "owner": "String",
+      "member": "trimEnd"
+    },
+    {
+      "id": "structs-3392",
+      "owner": "String",
+      "member": "trimEnd"
+    },
+    {
+      "id": "structs-3425",
+      "owner": "String",
+      "member": "trimEnd"
+    },
+    {
+      "id": "structs-3458",
+      "owner": "String",
+      "member": "trimStart"
+    },
+    {
+      "id": "structs-3474",
+      "owner": "String",
+      "member": "trimStart"
+    },
+    {
+      "id": "structs-3492",
+      "owner": "String",
+      "member": "trimStart"
+    },
+    {
+      "id": "collections-352",
+      "owner": "ArrayList",
+      "member": "add"
+    },
+    {
+      "id": "collections-368",
+      "owner": "ArrayList",
+      "member": "add"
+    },
+    {
+      "id": "collections-382",
+      "owner": "ArrayList",
+      "member": "add"
+    },
+    {
+      "id": "collections-403",
+      "owner": "ArrayList",
+      "member": "add"
+    },
+    {
+      "id": "collections-426",
+      "owner": "ArrayList",
+      "member": "clear"
+    },
+    {
+      "id": "collections-438",
+      "owner": "ArrayList",
+      "member": "clone"
+    },
+    {
+      "id": "collections-450",
+      "owner": "ArrayList",
+      "member": "get"
+    },
+    {
+      "id": "collections-470",
+      "owner": "ArrayList",
+      "member": "getRawArray"
+    },
+    {
+      "id": "collections-488",
+      "owner": "ArrayList",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-500",
+      "owner": "ArrayList",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-512",
+      "owner": "ArrayList",
+      "member": "remove"
+    },
+    {
+      "id": "collections-536",
+      "owner": "ArrayList",
+      "member": "remove"
+    },
+    {
+      "id": "collections-557",
+      "owner": "ArrayList",
+      "member": "removeIf"
+    },
+    {
+      "id": "collections-573",
+      "owner": "ArrayList",
+      "member": "reserve"
+    },
+    {
+      "id": "collections-591",
+      "owner": "ArrayList",
+      "member": "reverse"
+    },
+    {
+      "id": "collections-599",
+      "owner": "ArrayList",
+      "member": "slice"
+    },
+    {
+      "id": "collections-631",
+      "owner": "ArrayList",
+      "member": "sortBy"
+    },
+    {
+      "id": "collections-648",
+      "owner": "ArrayList",
+      "member": "sortBy"
+    },
+    {
+      "id": "collections-667",
+      "owner": "ArrayList",
+      "member": "toArray"
+    },
+    {
+      "id": "collections-1436",
+      "owner": "HashMap",
+      "member": "add"
+    },
+    {
+      "id": "collections-1459",
+      "owner": "HashMap",
+      "member": "add"
+    },
+    {
+      "id": "collections-1477",
+      "owner": "HashMap",
+      "member": "clear"
+    },
+    {
+      "id": "collections-1489",
+      "owner": "HashMap",
+      "member": "clone"
+    },
+    {
+      "id": "collections-1501",
+      "owner": "HashMap",
+      "member": "contains"
+    },
+    {
+      "id": "collections-1521",
+      "owner": "HashMap",
+      "member": "contains"
+    },
+    {
+      "id": "collections-1537",
+      "owner": "HashMap",
+      "member": "entryView"
+    },
+    {
+      "id": "collections-1553",
+      "owner": "HashMap",
+      "member": "get"
+    },
+    {
+      "id": "collections-1573",
+      "owner": "HashMap",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-1585",
+      "owner": "HashMap",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-1597",
+      "owner": "HashMap",
+      "member": "keys"
+    },
+    {
+      "id": "collections-1609",
+      "owner": "HashMap",
+      "member": "remove"
+    },
+    {
+      "id": "collections-1621",
+      "owner": "HashMap",
+      "member": "remove"
+    },
+    {
+      "id": "collections-1641",
+      "owner": "HashMap",
+      "member": "removeIf"
+    },
+    {
+      "id": "collections-1659",
+      "owner": "HashMap",
+      "member": "reserve"
+    },
+    {
+      "id": "collections-1677",
+      "owner": "HashMap",
+      "member": "toArray"
+    },
+    {
+      "id": "collections-1689",
+      "owner": "HashMap",
+      "member": "values"
+    },
+    {
+      "id": "collections-1905",
+      "owner": "HashSet",
+      "member": "add"
+    },
+    {
+      "id": "collections-1925",
+      "owner": "HashSet",
+      "member": "add"
+    },
+    {
+      "id": "collections-1953",
+      "owner": "HashSet",
+      "member": "clear"
+    },
+    {
+      "id": "collections-1961",
+      "owner": "HashSet",
+      "member": "clone"
+    },
+    {
+      "id": "collections-1973",
+      "owner": "HashSet",
+      "member": "contains"
+    },
+    {
+      "id": "collections-1989",
+      "owner": "HashSet",
+      "member": "contains"
+    },
+    {
+      "id": "collections-2005",
+      "owner": "HashSet",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-2017",
+      "owner": "HashSet",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-2033",
+      "owner": "HashSet",
+      "member": "remove"
+    },
+    {
+      "id": "collections-2053",
+      "owner": "HashSet",
+      "member": "remove"
+    },
+    {
+      "id": "collections-2065",
+      "owner": "HashSet",
+      "member": "removeIf"
+    },
+    {
+      "id": "collections-2081",
+      "owner": "HashSet",
+      "member": "reserve"
+    },
+    {
+      "id": "collections-2097",
+      "owner": "HashSet",
+      "member": "retain"
+    },
+    {
+      "id": "collections-2109",
+      "owner": "HashSet",
+      "member": "subsetOf"
+    },
+    {
+      "id": "collections-2125",
+      "owner": "HashSet",
+      "member": "toArray"
+    },
+    {
+      "id": "enums-194",
+      "owner": "Option",
+      "member": "filter"
+    },
+    {
+      "id": "enums-226",
+      "owner": "Option",
+      "member": "getOrDefault"
+    },
+    {
+      "id": "enums-262",
+      "owner": "Option",
+      "member": "getOrThrow"
+    },
+    {
+      "id": "enums-282",
+      "owner": "Option",
+      "member": "getOrThrow"
+    },
+    {
+      "id": "enums-298",
+      "owner": "Option",
+      "member": "isNone"
+    },
+    {
+      "id": "enums-310",
+      "owner": "Option",
+      "member": "isSome"
+    },
+    {
+      "id": "collections-82",
+      "owner": "ArrayDeque",
+      "member": "addFirst"
+    },
+    {
+      "id": "collections-94",
+      "owner": "ArrayDeque",
+      "member": "addLast"
+    },
+    {
+      "id": "collections-106",
+      "owner": "ArrayDeque",
+      "member": "clear"
+    },
+    {
+      "id": "collections-114",
+      "owner": "ArrayDeque",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-126",
+      "owner": "ArrayDeque",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-138",
+      "owner": "ArrayDeque",
+      "member": "removeFirst"
+    },
+    {
+      "id": "collections-150",
+      "owner": "ArrayDeque",
+      "member": "removeLast"
+    },
+    {
+      "id": "collections-162",
+      "owner": "ArrayDeque",
+      "member": "reserve"
+    },
+    {
+      "id": "collections-176",
+      "owner": "ArrayDeque",
+      "member": "toArray"
+    },
+    {
+      "id": "collections-964",
+      "owner": "ArrayQueue",
+      "member": "add"
+    },
+    {
+      "id": "collections-976",
+      "owner": "ArrayQueue",
+      "member": "clear"
+    },
+    {
+      "id": "collections-984",
+      "owner": "ArrayQueue",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-996",
+      "owner": "ArrayQueue",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-1008",
+      "owner": "ArrayQueue",
+      "member": "peek"
+    },
+    {
+      "id": "collections-1020",
+      "owner": "ArrayQueue",
+      "member": "remove"
+    },
+    {
+      "id": "collections-1032",
+      "owner": "ArrayQueue",
+      "member": "reserve"
+    },
+    {
+      "id": "collections-1046",
+      "owner": "ArrayQueue",
+      "member": "toArray"
+    },
+    {
+      "id": "collections-1145",
+      "owner": "ArrayStack",
+      "member": "add"
+    },
+    {
+      "id": "collections-1157",
+      "owner": "ArrayStack",
+      "member": "clear"
+    },
+    {
+      "id": "collections-1165",
+      "owner": "ArrayStack",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-1177",
+      "owner": "ArrayStack",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-1189",
+      "owner": "ArrayStack",
+      "member": "peek"
+    },
+    {
+      "id": "collections-1201",
+      "owner": "ArrayStack",
+      "member": "remove"
+    },
+    {
+      "id": "collections-1213",
+      "owner": "ArrayStack",
+      "member": "reserve"
+    },
+    {
+      "id": "collections-1225",
+      "owner": "ArrayStack",
+      "member": "toArray"
+    },
+    {
+      "id": "collections-2431",
+      "owner": "LinkedList",
+      "member": "addLast"
+    },
+    {
+      "id": "collections-2447",
+      "owner": "LinkedList",
+      "member": "backward"
+    },
+    {
+      "id": "collections-2467",
+      "owner": "LinkedList",
+      "member": "clear"
+    },
+    {
+      "id": "collections-2475",
+      "owner": "LinkedList",
+      "member": "forward"
+    },
+    {
+      "id": "collections-2495",
+      "owner": "LinkedList",
+      "member": "addAfter"
+    },
+    {
+      "id": "collections-2516",
+      "owner": "LinkedList",
+      "member": "addBefore"
+    },
+    {
+      "id": "collections-2537",
+      "owner": "LinkedList",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-2549",
+      "owner": "LinkedList",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-2561",
+      "owner": "LinkedList",
+      "member": "nodeAt"
+    },
+    {
+      "id": "collections-2579",
+      "owner": "LinkedList",
+      "member": "removeFirst"
+    },
+    {
+      "id": "collections-2591",
+      "owner": "LinkedList",
+      "member": "removeLast"
+    },
+    {
+      "id": "collections-2603",
+      "owner": "LinkedList",
+      "member": "addFirst"
+    },
+    {
+      "id": "collections-2619",
+      "owner": "LinkedList",
+      "member": "remove"
+    },
+    {
+      "id": "collections-2639",
+      "owner": "LinkedList",
+      "member": "removeIf"
+    },
+    {
+      "id": "collections-2655",
+      "owner": "LinkedList",
+      "member": "reverse"
+    },
+    {
+      "id": "collections-2663",
+      "owner": "LinkedList",
+      "member": "splitOff"
+    },
+    {
+      "id": "collections-2683",
+      "owner": "LinkedList",
+      "member": "toArray"
+    },
+    {
+      "id": "collections-2875",
+      "owner": "TreeMap",
+      "member": "add"
+    },
+    {
+      "id": "collections-2892",
+      "owner": "TreeMap",
+      "member": "add"
+    },
+    {
+      "id": "collections-2904",
+      "owner": "TreeMap",
+      "member": "backward"
+    },
+    {
+      "id": "collections-2921",
+      "owner": "TreeMap",
+      "member": "clear"
+    },
+    {
+      "id": "collections-2929",
+      "owner": "TreeMap",
+      "member": "clone"
+    },
+    {
+      "id": "collections-2941",
+      "owner": "TreeMap",
+      "member": "contains"
+    },
+    {
+      "id": "collections-2957",
+      "owner": "TreeMap",
+      "member": "contains"
+    },
+    {
+      "id": "collections-2973",
+      "owner": "TreeMap",
+      "member": "entryView"
+    },
+    {
+      "id": "collections-2989",
+      "owner": "TreeMap",
+      "member": "forward"
+    },
+    {
+      "id": "collections-3006",
+      "owner": "TreeMap",
+      "member": "get"
+    },
+    {
+      "id": "collections-3022",
+      "owner": "TreeMap",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-3034",
+      "owner": "TreeMap",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-3046",
+      "owner": "TreeMap",
+      "member": "keys"
+    },
+    {
+      "id": "collections-3058",
+      "owner": "TreeMap",
+      "member": "removeFirst"
+    },
+    {
+      "id": "collections-3070",
+      "owner": "TreeMap",
+      "member": "removeLast"
+    },
+    {
+      "id": "collections-3082",
+      "owner": "TreeMap",
+      "member": "remove"
+    },
+    {
+      "id": "collections-3098",
+      "owner": "TreeMap",
+      "member": "remove"
+    },
+    {
+      "id": "collections-3110",
+      "owner": "TreeMap",
+      "member": "removeIf"
+    },
+    {
+      "id": "collections-3126",
+      "owner": "TreeMap",
+      "member": "values"
+    },
+    {
+      "id": "collections-3354",
+      "owner": "TreeSet",
+      "member": "add"
+    },
+    {
+      "id": "collections-3370",
+      "owner": "TreeSet",
+      "member": "add"
+    },
+    {
+      "id": "collections-3382",
+      "owner": "TreeSet",
+      "member": "backward"
+    },
+    {
+      "id": "collections-3399",
+      "owner": "TreeSet",
+      "member": "clear"
+    },
+    {
+      "id": "collections-3407",
+      "owner": "TreeSet",
+      "member": "clone"
+    },
+    {
+      "id": "collections-3419",
+      "owner": "TreeSet",
+      "member": "contains"
+    },
+    {
+      "id": "collections-3435",
+      "owner": "TreeSet",
+      "member": "contains"
+    },
+    {
+      "id": "collections-3451",
+      "owner": "TreeSet",
+      "member": "forward"
+    },
+    {
+      "id": "collections-3468",
+      "owner": "TreeSet",
+      "member": "isEmpty"
+    },
+    {
+      "id": "collections-3480",
+      "owner": "TreeSet",
+      "member": "iterator"
+    },
+    {
+      "id": "collections-3492",
+      "owner": "TreeSet",
+      "member": "removeFirst"
+    },
+    {
+      "id": "collections-3504",
+      "owner": "TreeSet",
+      "member": "removeLast"
+    },
+    {
+      "id": "collections-3516",
+      "owner": "TreeSet",
+      "member": "remove"
+    },
+    {
+      "id": "collections-3532",
+      "owner": "TreeSet",
+      "member": "remove"
+    },
+    {
+      "id": "collections-3544",
+      "owner": "TreeSet",
+      "member": "removeIf"
+    },
+    {
+      "id": "collections-3560",
+      "owner": "TreeSet",
+      "member": "retain"
+    },
+    {
+      "id": "collections-3572",
+      "owner": "TreeSet",
+      "member": "subsetOf"
+    },
+    {
+      "id": "collections-3588",
+      "owner": "TreeSet",
+      "member": "toArray"
+    }
+  ],
+  "fileHashes": {
+    "scripts/api-signature-ranking.mjs": "da29ea8644af71fc347bc2f2bc6d364ed3d5edcce3faab6675c8f9204b4fbd34",
+    "scripts/signature-snapshot.mjs": "fbce2225bc1807e33d3117eb4add3a1121868c03ac61cf19895206251f8ffb07",
+    "web/scope-guidance.mjs": "ea5e17597145cbe57746d5c63e5adeb7a615480bbc770b4b0b90ca046033d9bf",
+    "scripts/challenge-design.mjs": "65afc2adcca3fc784bf27e9a984804112aa799f4f066efa13a132399a23ff0f6",
+    "scripts/class-transfer-materials.mjs": "256a74bdff06944b9a211fc10c2bd7bc3d32645627d8e236274388611d3ac92a",
+    "scripts/class-transfer.mjs": "dcf1c9728767a76a684da83f5b6d9f223efbf9a6433031e46a14f5a0e9408a9f",
+    "scripts/class-signature-hints.mjs": "fbdd7a812e39c11009afec808aa99905e89ece754f9e775d23f394a0e4a635a8",
+    "scripts/replication-statistics.mjs": "3af47fa480742dc8958cedb61bbbc4ef4e1fb1a58ca5f545cabf7580768ad783",
+    "scripts/native-api-ranking.mjs": "3d47f2aba06988af34ef33bf75665d44667822a19cc44b6d22f5aaa7afee9f15",
+    "src/main.cj": "e3e224e2beede7d1d3a8825de74939f83bd1c6f31a71bb506220dc21f4df3c0a",
+    "src/retrieval.cj": "b691ce4ed0f2ed1ad6fdfe53672c786ab252ea9f9ec7b7069475e2f50e33fac0",
+    "src/json.cj": "729638f3dd329dfbbf171e3f7460176b01859f6ec15c3c1d0d8c0ce02d3c4604",
+    "docs/experiments/2026-12-13-class-transfer/protocol.md": "b3815db615f77099b8b7ac187bf15964df132bd187a66fd7a7e35f17f68d2a55",
+    "docs/experiments/2026-12-13-class-transfer/inputs.json": "7aa2192a42a65a5d0a14a0e8af2268e1f13e0bffb67c16fc4e62f5a07c1fe163"
+  }
+}
