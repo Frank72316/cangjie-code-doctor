@@ -1,0 +1,2085 @@
+{
+  "freezeSha256": "067a28ea06e1993eb0948140db99ee6379c0d94efeaa4f0eb2b4eb33b063bfe4",
+  "checksSha256": "37d1f29958b92a8e1cd31e4b6d4ea67d3e1c7b23b3ea42137008028bcbfaeacb",
+  "compileCount": 162,
+  "flow": {
+    "included": [
+      "0",
+      "2",
+      "3",
+      "4",
+      "5",
+      "10",
+      "12",
+      "15",
+      "16",
+      "17",
+      "19",
+      "20",
+      "21",
+      "26",
+      "27",
+      "29",
+      "31",
+      "32",
+      "35",
+      "36",
+      "37",
+      "39",
+      "41",
+      "43",
+      "46",
+      "47",
+      "49",
+      "54",
+      "57",
+      "58",
+      "59",
+      "61",
+      "62",
+      "63",
+      "65",
+      "67",
+      "71",
+      "74",
+      "75",
+      "76",
+      "79",
+      "80",
+      "81",
+      "82",
+      "90",
+      "91",
+      "93",
+      "94",
+      "95",
+      "96",
+      "97"
+    ],
+    "no-site": [
+      "1",
+      "6",
+      "9",
+      "23",
+      "30",
+      "33",
+      "40",
+      "48",
+      "51",
+      "53",
+      "55",
+      "56",
+      "64",
+      "66",
+      "70",
+      "72",
+      "85",
+      "87",
+      "88",
+      "89"
+    ],
+    "out-of-snapshot": [
+      "77",
+      "78",
+      "86"
+    ]
+  },
+  "stats": {
+    "total": {
+      "B": {
+        "n": 51,
+        "first": 1,
+        "top3": 13
+      },
+      "C": {
+        "n": 51,
+        "first": 24,
+        "top3": 29
+      },
+      "G": {
+        "n": 51,
+        "first": 42,
+        "top3": 43
+      }
+    },
+    "primary": {
+      "n": 51,
+      "both": 13,
+      "wins": 16,
+      "losses": 0,
+      "neither": 22,
+      "exposed": 29,
+      "control": 13,
+      "deltaPP": 31.372549,
+      "exactP": 0.000030517578125
+    },
+    "extension": {
+      "n": 51,
+      "both": 29,
+      "wins": 14,
+      "losses": 0,
+      "neither": 8,
+      "exposed": 43,
+      "control": 29,
+      "deltaPP": 27.45098,
+      "exactP": 0.0001220703125
+    },
+    "unchanged": 27,
+    "field": 18,
+    "byFamily": {
+      "ArrayList.add": {
+        "B": {
+          "n": 22,
+          "first": 0,
+          "top3": 8
+        },
+        "C": {
+          "n": 22,
+          "first": 16,
+          "top3": 18
+        },
+        "G": {
+          "n": 22,
+          "first": 20,
+          "top3": 20
+        }
+      },
+      "ArrayList.remove": {
+        "B": {
+          "n": 5,
+          "first": 0,
+          "top3": 2
+        },
+        "C": {
+          "n": 5,
+          "first": 2,
+          "top3": 4
+        },
+        "G": {
+          "n": 5,
+          "first": 5,
+          "top3": 5
+        }
+      },
+      "ArrayList.removeIf": {
+        "B": {
+          "n": 2,
+          "first": 0,
+          "top3": 0
+        },
+        "C": {
+          "n": 2,
+          "first": 0,
+          "top3": 0
+        },
+        "G": {
+          "n": 2,
+          "first": 2,
+          "top3": 2
+        }
+      },
+      "HashMap.add": {
+        "B": {
+          "n": 3,
+          "first": 0,
+          "top3": 0
+        },
+        "C": {
+          "n": 3,
+          "first": 2,
+          "top3": 2
+        },
+        "G": {
+          "n": 3,
+          "first": 2,
+          "top3": 2
+        }
+      },
+      "HashMap.contains": {
+        "B": {
+          "n": 10,
+          "first": 0,
+          "top3": 0
+        },
+        "C": {
+          "n": 10,
+          "first": 2,
+          "top3": 2
+        },
+        "G": {
+          "n": 10,
+          "first": 8,
+          "top3": 8
+        }
+      },
+      "HashSet.add": {
+        "B": {
+          "n": 1,
+          "first": 0,
+          "top3": 0
+        },
+        "C": {
+          "n": 1,
+          "first": 0,
+          "top3": 0
+        },
+        "G": {
+          "n": 1,
+          "first": 1,
+          "top3": 1
+        }
+      },
+      "String.count": {
+        "B": {
+          "n": 1,
+          "first": 0,
+          "top3": 0
+        },
+        "C": {
+          "n": 1,
+          "first": 0,
+          "top3": 0
+        },
+        "G": {
+          "n": 1,
+          "first": 1,
+          "top3": 1
+        }
+      },
+      "String.replace": {
+        "B": {
+          "n": 1,
+          "first": 0,
+          "top3": 1
+        },
+        "C": {
+          "n": 1,
+          "first": 0,
+          "top3": 1
+        },
+        "G": {
+          "n": 1,
+          "first": 0,
+          "top3": 1
+        }
+      },
+      "String.split": {
+        "B": {
+          "n": 5,
+          "first": 0,
+          "top3": 1
+        },
+        "C": {
+          "n": 5,
+          "first": 1,
+          "top3": 1
+        },
+        "G": {
+          "n": 5,
+          "first": 2,
+          "top3": 2
+        }
+      },
+      "String.startsWith": {
+        "B": {
+          "n": 1,
+          "first": 1,
+          "top3": 1
+        },
+        "C": {
+          "n": 1,
+          "first": 1,
+          "top3": 1
+        },
+        "G": {
+          "n": 1,
+          "first": 1,
+          "top3": 1
+        }
+      }
+    },
+    "familyCount": 10,
+    "familySignFlipP": 0.125,
+    "positive": 4,
+    "negative": 0,
+    "leaveOneOutPP": [
+      20.689655,
+      34.782609
+    ]
+  },
+  "records": [
+    {
+      "id": "0",
+      "line": 33,
+      "querySha256": "d4ffae908651db5940352dd5047ee594fc75ec4a57f46fe8ce96515d024132c5",
+      "reason": "included",
+      "owner": "String",
+      "member": "startsWith",
+      "target": [
+        "structs-3218"
+      ],
+      "B": [
+        "structs-3218",
+        "enums-226",
+        "structs-3174"
+      ],
+      "C": [
+        "structs-3218",
+        "enums-226",
+        "structs-3174"
+      ],
+      "G": [
+        "structs-3218",
+        "enums-226",
+        "structs-3174"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 1,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "2",
+      "line": 55,
+      "querySha256": "75eb18fa1a2e00360a605fa903d15a7a1c2c3d029153bb82e6b0646258c8ed6f",
+      "reason": "included",
+      "owner": "HashSet",
+      "member": "add",
+      "target": [
+        "collections-1905",
+        "collections-1925"
+      ],
+      "B": [
+        "collections-1877",
+        "collections-1840",
+        "structs-45"
+      ],
+      "C": [
+        "collections-1877",
+        "collections-1840",
+        "structs-45"
+      ],
+      "G": [
+        "collections-1905",
+        "collections-1925",
+        "collections-1877"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "3",
+      "line": 62,
+      "querySha256": "b335ed85163b0285c15c9b981560f0f2331a6c4d0f6fd85ce1d8491dd35fc8fc",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "remove",
+      "target": [
+        "collections-512",
+        "collections-536"
+      ],
+      "B": [
+        "enums-226",
+        "enums-322",
+        "enums-210"
+      ],
+      "C": [
+        "collections-512",
+        "collections-536",
+        "enums-226"
+      ],
+      "G": [
+        "collections-512",
+        "collections-536",
+        "enums-226"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "4",
+      "line": 75,
+      "querySha256": "9cf9416600a1896bf479564a35b2c16c353a5c710c52dd1c7ba38ef51a406473",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-2858",
+        "structs-45"
+      ],
+      "C": [
+        "enums-226",
+        "collections-2858",
+        "structs-45"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "5",
+      "line": 18,
+      "querySha256": "c7ef11b956fb83ff305fe0a8eab6036cbc787ac4b4eeab2669534cd52c79fab9",
+      "reason": "included",
+      "owner": "String",
+      "member": "split",
+      "target": [
+        "structs-3174",
+        "structs-3193"
+      ],
+      "B": [
+        "convert-775",
+        "convert-795",
+        "structs-45"
+      ],
+      "C": [
+        "convert-775",
+        "convert-795",
+        "structs-45"
+      ],
+      "G": [
+        "convert-775",
+        "convert-795",
+        "structs-45"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "10",
+      "line": 24,
+      "querySha256": "53a9aef018a4989d00efde527f2c1b2ccd74ba0e922c4896a5237cdf30b75884",
+      "reason": "included",
+      "owner": "String",
+      "member": "count",
+      "target": [
+        "structs-2661"
+      ],
+      "B": [
+        "structs-2580",
+        "structs-3284",
+        "structs-2520"
+      ],
+      "C": [
+        "structs-2580",
+        "structs-3284",
+        "structs-2520"
+      ],
+      "G": [
+        "structs-2661",
+        "structs-2580",
+        "structs-3284"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "12",
+      "line": 35,
+      "querySha256": "7377f04ca2c409334ae2ca04fd95ee4be8207c7bdbfdea7daa474b0c78c6e43a",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-1877"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "15",
+      "line": 41,
+      "querySha256": "4ac74a08665bfe39dc2ed1930ac42422f6fc4f309749a2b01677889f5d2be73f",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-1877"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "16",
+      "line": 15,
+      "querySha256": "56044a464fc4b9732e94c9c0f0ee39d2c98dc1cdc51d9a41a835d691920abad0",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "add",
+      "target": [
+        "collections-1436",
+        "collections-1459"
+      ],
+      "B": [
+        "enums-226",
+        "collections-2858",
+        "collections-1877"
+      ],
+      "C": [
+        "collections-1459",
+        "collections-1436",
+        "enums-226"
+      ],
+      "G": [
+        "collections-1459",
+        "collections-1436",
+        "enums-226"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "17",
+      "line": 39,
+      "querySha256": "f67cae022a8868f6b36623ee9a108524c801c63c18245842aad895b2ab069750",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "removeIf",
+      "target": [
+        "collections-557"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1877",
+        "collections-332"
+      ],
+      "C": [
+        "enums-226",
+        "collections-1877",
+        "collections-332"
+      ],
+      "G": [
+        "collections-557",
+        "enums-226",
+        "collections-1877"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "19",
+      "line": 35,
+      "querySha256": "0c6bf76ff173b7e3123fb630e1dedf2a4c5fbf1f987aa797e7b8f5eafadaf2d6",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "structs-330"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "20",
+      "line": 37,
+      "querySha256": "7578c488bb2943b0a8cef1631312199a4b7a5ac63d0eb0f86071256a4a301024",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1877",
+        "collections-2858"
+      ],
+      "C": [
+        "enums-226",
+        "collections-1877",
+        "collections-2858"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "21",
+      "line": 37,
+      "querySha256": "b41642dbe877caf5380993ccc2cfbb6a71fb66e52b669f988169c74d66743641",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-403",
+        "collections-699"
+      ],
+      "C": [
+        "enums-226",
+        "collections-403",
+        "collections-699"
+      ],
+      "G": [
+        "collections-403",
+        "collections-352",
+        "collections-368"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 2,
+        "C": 2,
+        "G": 1
+      }
+    },
+    {
+      "id": "26",
+      "line": 54,
+      "querySha256": "e28d40b0f81a9ebef292d7b392f20b81ec639dab259650dc24ab382c65b4ddd0",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "enums-262"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "27",
+      "line": 11,
+      "querySha256": "52a4ba23884e9a54455ae3e3b4f132052dc20417a9bc22391d3aaca4d3fa4c54",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "add",
+      "target": [
+        "collections-1436",
+        "collections-1459"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1521",
+        "collections-2892"
+      ],
+      "C": [
+        "collections-1459",
+        "collections-1436",
+        "enums-226"
+      ],
+      "G": [
+        "collections-1459",
+        "collections-1436",
+        "enums-226"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "29",
+      "line": 48,
+      "querySha256": "1074297dd3605c40216baa402075a8f1958a890f63483523583118d3809f0362",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-2858",
+        "collections-403"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 3,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "31",
+      "line": 90,
+      "querySha256": "b9fab062a9a272f6c7c7ce904a4a33cc5e13a10a8c949338bf236300e695825c",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-403",
+        "structs-64"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 2,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "32",
+      "line": 65,
+      "querySha256": "2cdf859ae36eee3c9bedc9a4e82b951c88f69eefd3f4b683d2b6774723f983be",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-1877"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "35",
+      "line": 89,
+      "querySha256": "3b1ad51478fa49337355d7423b966af5a66c13319400e96a397fb9eb73a56827",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-403",
+        "structs-64"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 2,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "36",
+      "line": 73,
+      "querySha256": "15799edf099d0249f04267560256f1bf8941ed762a9f64cabc5d8d4e30e0bce9",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "remove",
+      "target": [
+        "collections-512",
+        "collections-536"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-536"
+      ],
+      "C": [
+        "enums-226",
+        "structs-64",
+        "collections-536"
+      ],
+      "G": [
+        "collections-536",
+        "collections-512",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 3,
+        "C": 3,
+        "G": 1
+      }
+    },
+    {
+      "id": "37",
+      "line": 63,
+      "querySha256": "b96732d43f4141779fa957bfb46e73bdcddd8cc4d7eddeb9c64b188af10cd44e",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-1877"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "39",
+      "line": 24,
+      "querySha256": "588dd85f4d530c96a4ee21f21f3eded39fab2f36be172959cb413699cb02b7f6",
+      "reason": "included",
+      "owner": "String",
+      "member": "replace",
+      "target": [
+        "structs-3137"
+      ],
+      "B": [
+        "structs-3526",
+        "structs-2468",
+        "structs-3137"
+      ],
+      "C": [
+        "structs-3526",
+        "structs-2468",
+        "structs-3137"
+      ],
+      "G": [
+        "structs-3526",
+        "structs-2468",
+        "structs-3137"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 3,
+        "C": 3,
+        "G": 3
+      }
+    },
+    {
+      "id": "41",
+      "line": 16,
+      "querySha256": "e85d4864c9506c7ade677e1db352a7e61e0176e0982e67522edfe2cf01ae5073",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "enums-322",
+        "enums-210"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "43",
+      "line": 54,
+      "querySha256": "994318357e5ac08d64ff6c0f36c8e632b938ba18159f5673694efc5e9e68fe6b",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1621",
+        "collections-3082"
+      ],
+      "C": [
+        "enums-226",
+        "collections-1621",
+        "collections-3082"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "46",
+      "line": 11,
+      "querySha256": "b5827091cf36f0e9edda24f76ded2965bc76d5e3099a3da91be152b348ea050e",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-403",
+        "structs-64"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 2,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "47",
+      "line": 28,
+      "querySha256": "e52c3e7e6a215a19c2321ebae2a61212ece271f037023f17e9db0ad6d0e76879",
+      "reason": "included",
+      "owner": "String",
+      "member": "split",
+      "target": [
+        "structs-3174",
+        "structs-3193"
+      ],
+      "B": [
+        "structs-2542",
+        "convert-795",
+        "convert-775"
+      ],
+      "C": [
+        "structs-2542",
+        "convert-795",
+        "convert-775"
+      ],
+      "G": [
+        "structs-3174",
+        "structs-3193",
+        "structs-2542"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "49",
+      "line": 85,
+      "querySha256": "9e8f3021af9bcb60cb97eb8025a088312fa59152d83e63b22e0f9aa91cf98e1c",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "remove",
+      "target": [
+        "collections-512",
+        "collections-536"
+      ],
+      "B": [
+        "enums-226",
+        "structs-513",
+        "collections-403"
+      ],
+      "C": [
+        "enums-226",
+        "structs-513",
+        "collections-403"
+      ],
+      "G": [
+        "collections-512",
+        "collections-536",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "54",
+      "line": 65,
+      "querySha256": "2d1bd6fc21faf0bbfc192dd764b9b30663475ec3fdbd9294dd06f28d83706ceb",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "remove",
+      "target": [
+        "collections-512",
+        "collections-536"
+      ],
+      "B": [
+        "collections-1840",
+        "structs-45",
+        "collections-315"
+      ],
+      "C": [
+        "collections-512",
+        "collections-352",
+        "collections-536"
+      ],
+      "G": [
+        "collections-512",
+        "collections-352",
+        "collections-536"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "57",
+      "line": 142,
+      "querySha256": "5d83e0713f643950d70e1a3058691974d43b766b220db6af3ab4dbfd3c4f5d06",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-332",
+        "structs-64"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "58",
+      "line": 101,
+      "querySha256": "3d2a41345b94850cafebe53a98c41a209ee9b84ac5363c63274b4def0bd3ad85",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "enums-322",
+        "structs-296"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "59",
+      "line": 29,
+      "querySha256": "7594512b88e31cccd4ba10917dc3a548556f89115e6699091f83f729d82933d7",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-45",
+        "structs-64"
+      ],
+      "C": [
+        "enums-226",
+        "structs-45",
+        "structs-64"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "61",
+      "line": 22,
+      "querySha256": "6a1a5340cbc0ecb38facbb96960ca4f6cc5dca4dbdb3ad31488cd18cab7b9b48",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "removeIf",
+      "target": [
+        "collections-557"
+      ],
+      "B": [
+        "enums-226",
+        "enums-210",
+        "enums-322"
+      ],
+      "C": [
+        "enums-226",
+        "enums-210",
+        "enums-322"
+      ],
+      "G": [
+        "collections-557",
+        "enums-226",
+        "enums-210"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "62",
+      "line": 20,
+      "querySha256": "df11c6bca4962ce89e0875c079aaa25845f32f7aa79f0f1ce3bb2716edc28979",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-403",
+        "collections-368"
+      ],
+      "C": [
+        "collections-368",
+        "collections-352",
+        "collections-403"
+      ],
+      "G": [
+        "collections-368",
+        "collections-352",
+        "collections-403"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 2,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "63",
+      "line": 31,
+      "querySha256": "7ad2b68c573213d0d8996fd48bd454257c7da179bcdcd1c50e043e667bb6f77b",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "add",
+      "target": [
+        "collections-1436",
+        "collections-1459"
+      ],
+      "B": [
+        "enums-226",
+        "collections-2892",
+        "collections-2858"
+      ],
+      "C": [
+        "enums-226",
+        "collections-2892",
+        "collections-2858"
+      ],
+      "G": [
+        "enums-226",
+        "collections-2892",
+        "collections-2858"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "65",
+      "line": 31,
+      "querySha256": "385a826fbf5af17ed87d97641093cb07b1b60b2246c17a498c7642c15ccaa747",
+      "reason": "included",
+      "owner": "String",
+      "member": "split",
+      "target": [
+        "structs-3174",
+        "structs-3193"
+      ],
+      "B": [
+        "convert-775",
+        "structs-64",
+        "convert-795"
+      ],
+      "C": [
+        "convert-775",
+        "structs-64",
+        "convert-795"
+      ],
+      "G": [
+        "convert-775",
+        "structs-64",
+        "convert-795"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "67",
+      "line": 48,
+      "querySha256": "5ffd83b4fdd5f14a905fcc7bec9982c0f3c94e44f3447c50cdcf08464d46d38b",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "enums-322"
+      ],
+      "C": [
+        "enums-226",
+        "structs-64",
+        "enums-322"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "71",
+      "line": 80,
+      "querySha256": "3e62464a9030509a1cce57da1d0de53c898e6c8f21c1be539e3ceae6ff37e3ea",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "remove",
+      "target": [
+        "collections-512",
+        "collections-536"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-536"
+      ],
+      "C": [
+        "enums-226",
+        "structs-64",
+        "collections-536"
+      ],
+      "G": [
+        "collections-536",
+        "collections-512",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 3,
+        "C": 3,
+        "G": 1
+      }
+    },
+    {
+      "id": "74",
+      "line": 51,
+      "querySha256": "db446da8465d340d9ca5aa6b5f690287854d7bfc41657962a4c492451bbbf169",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "structs-45",
+        "collections-2858"
+      ],
+      "C": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "75",
+      "line": 32,
+      "querySha256": "10e045af0391942da2211c5d3b2f22028c33f4f8ebf6d1e39abcc465c950b445",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1877",
+        "collections-2858"
+      ],
+      "C": [
+        "enums-226",
+        "collections-1877",
+        "collections-2858"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "76",
+      "line": 31,
+      "querySha256": "347aa4f348122f8fea202040946513742c9c037d6024119b49363161f42911f8",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1689",
+        "collections-3126"
+      ],
+      "C": [
+        "enums-226",
+        "collections-1689",
+        "collections-3126"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "79",
+      "line": 41,
+      "querySha256": "c787ad512a07bf276ae91357ccf4a2be82a1c84a87c902a70466dd7f172e3d8d",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1877",
+        "structs-64"
+      ],
+      "C": [
+        "enums-226",
+        "collections-1877",
+        "structs-64"
+      ],
+      "G": [
+        "enums-226",
+        "collections-1877",
+        "structs-64"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "80",
+      "line": 18,
+      "querySha256": "272ada8656fe88382ea6d92fb45167aade113933ff64353bc1f82eacda633722",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "enums-194",
+        "enums-322"
+      ],
+      "C": [
+        "enums-226",
+        "enums-194",
+        "enums-322"
+      ],
+      "G": [
+        "enums-226",
+        "enums-194",
+        "enums-322"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "81",
+      "line": 89,
+      "querySha256": "301bc6ed216701e12794065fbbe47b7e7b0d4f65f3a81f9fa1c2f5d939c1ecfb",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "enums-322",
+        "enums-210"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-382"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "82",
+      "line": 43,
+      "querySha256": "46f62bdc06ab3f7b62d75b6173ff2a10efcc73be3a18993df6812a8e700d10c2",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "collections-699",
+        "collections-403"
+      ],
+      "C": [
+        "enums-226",
+        "collections-699",
+        "collections-403"
+      ],
+      "G": [
+        "collections-403",
+        "collections-352",
+        "collections-368"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 3,
+        "C": 3,
+        "G": 1
+      }
+    },
+    {
+      "id": "90",
+      "line": 53,
+      "querySha256": "a5e43e4dd6d4b1e61366b80e26fdf6092c92e1c065aab63841e722e6b5a20410",
+      "reason": "included",
+      "owner": "String",
+      "member": "split",
+      "target": [
+        "structs-3174",
+        "structs-3193"
+      ],
+      "B": [
+        "enums-226",
+        "structs-2786",
+        "structs-2770"
+      ],
+      "C": [
+        "enums-226",
+        "structs-2786",
+        "structs-2770"
+      ],
+      "G": [
+        "enums-226",
+        "structs-2786",
+        "structs-2770"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "91",
+      "line": 25,
+      "querySha256": "86385b03b545c6a802f268afb734c48aa49fcc648336ddad62545e4ac5721d50",
+      "reason": "included",
+      "owner": "String",
+      "member": "split",
+      "target": [
+        "structs-3174",
+        "structs-3193"
+      ],
+      "B": [
+        "convert-775",
+        "structs-2677",
+        "structs-3193"
+      ],
+      "C": [
+        "structs-3174",
+        "structs-3193",
+        "convert-775"
+      ],
+      "G": [
+        "structs-3174",
+        "structs-3193",
+        "convert-775"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 3,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "93",
+      "line": 48,
+      "querySha256": "38d2faea54d11925bcb53657356f00a5bab78b98efd2933bc56ab8ae7f6b8b20",
+      "reason": "included",
+      "owner": "ArrayList",
+      "member": "add",
+      "target": [
+        "collections-352",
+        "collections-368",
+        "collections-382",
+        "collections-403"
+      ],
+      "B": [
+        "enums-226",
+        "structs-64",
+        "collections-403"
+      ],
+      "C": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "G": [
+        "collections-352",
+        "collections-368",
+        "collections-403"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 3,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "94",
+      "line": 60,
+      "querySha256": "9860a1061b30e3e9c594026f305ec91fa6e11f49beb4dd7884252b39949663e6",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "structs-2542",
+        "collections-1877"
+      ],
+      "C": [
+        "enums-226",
+        "structs-2542",
+        "collections-1877"
+      ],
+      "G": [
+        "enums-226",
+        "structs-2542",
+        "collections-1877"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    },
+    {
+      "id": "95",
+      "line": 95,
+      "querySha256": "bd08184fbe2ae08cbb3970a6eab56a271761985be9a96656b6c941d0f7c01328",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "structs-259",
+        "structs-513"
+      ],
+      "C": [
+        "enums-226",
+        "structs-259",
+        "structs-513"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": false,
+      "field": "this-field",
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 1
+      }
+    },
+    {
+      "id": "96",
+      "line": 33,
+      "querySha256": "a5ec749581bb44a93d84736dcf4bd378c683047aa7c346336c3d763a14ef5417",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-1877",
+        "collections-2858"
+      ],
+      "C": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "G": [
+        "collections-1501",
+        "collections-1521",
+        "enums-226"
+      ],
+      "legacyEvidence": true,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 1,
+        "G": 1
+      }
+    },
+    {
+      "id": "97",
+      "line": 90,
+      "querySha256": "84b26020323b1c2a60349f6337daea8e02e9d344546f12b41b1a3ce1fbcc03cf",
+      "reason": "included",
+      "owner": "HashMap",
+      "member": "contains",
+      "target": [
+        "collections-1501",
+        "collections-1521"
+      ],
+      "B": [
+        "enums-226",
+        "collections-2858",
+        "collections-1877"
+      ],
+      "C": [
+        "enums-226",
+        "collections-2858",
+        "collections-1877"
+      ],
+      "G": [
+        "enums-226",
+        "collections-2858",
+        "collections-1877"
+      ],
+      "legacyEvidence": false,
+      "field": null,
+      "rank": {
+        "B": 0,
+        "C": 0,
+        "G": 0
+      }
+    }
+  ]
+}

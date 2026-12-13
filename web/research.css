@@ -124,3 +124,26 @@ body[data-page="research"] #research {display:block;}
 #research .strength-control select{min-height:42px;padding:6px 12px;background:#fff;border:1px solid #9aa991;font:inherit;color:inherit;}
 #research .strength-live>strong{font-size:18px;line-height:1.45;}
 @media(max-width:760px){#research .strength-explore{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px;}}
+
+#research #study-strength,#research #study-transfer{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;}
+#research .study-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;}
+#research .study-tabs button{width:100%;padding:12px 6px;}
+#research .transfer-sample>label{display:flex;align-items:center;gap:16px;color:#344d38;font-size:14px;}
+#research .transfer-sample select{flex:1;min-width:0;max-width:470px;color:#173021;background:#f4f7ed;padding:9px 14px;border:1px solid #95aa88;font:inherit;}
+#research .transfer-record details{padding-top:13px;border-top:1px solid #cdd7c4;margin-top:16px;}
+#research .transfer-record summary{cursor:pointer;color:#37582e;font-weight:600;font-size:14px;}
+#research .transfer-record code{display:block;background:#eef1e9;margin:3px 0;padding:7px 14px;color:#303630;font:14px/1.6 Consolas,monospace;word-break:break-word;white-space:pre-wrap;}
+#research .transfer-record .transfer-hit{color:#183817;background:#e0edd4;border-left:3px solid #568044;}
+#research #study-transfer .study-bar{grid-template-columns:8.4em minmax(26px,1fr) 4.5em;gap:8px;}
+@media(max-width:1040px){
+  #research .study-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #research .study-tabs button{padding:9px 4px;}
+}
+@media(max-width:640px){
+  #research .transfer-sample>label{display:grid;gap:5px;}
+  #research .transfer-sample select{width:100%;max-width:none;}
+  #research #study-transfer .study-bar{grid-template-columns:minmax(0,1fr) auto;gap:5px;}
+  #research #study-transfer .study-track{grid-column:1/-1;grid-row:2;}
+  #research #study-transfer .study-bar b{grid-row:1;grid-column:2;}
+}
+@media(max-width:390px){#research .study-tabs button{font-size:13px;padding:10px 2px;}}

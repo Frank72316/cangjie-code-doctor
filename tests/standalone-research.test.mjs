@@ -15,7 +15,7 @@ test('portable viewer binds inert records to exact, offline-only style and modul
   }
   const text=html.match(/id="records">([\s\S]*?)<\/script>/)[1];
   assert.doesNotMatch(text,/[<>&]/);
-  const {rows,summary,supplement,strength}=JSON.parse(text);
+  const {rows,summary,supplement,strength,transfer}=JSON.parse(text);
   assert.equal(rows.length,48);
   assert.ok(rows.every(t=>t.line));
   assert.equal(summary.primary.wins,11);
@@ -23,5 +23,8 @@ test('portable viewer binds inert records to exact, offline-only style and modul
   assert.equal(strength.stages.at(-1).total,130);
   assert.equal(strength.total.compiled.n,138);
   assert.equal(strength.rows,undefined);
+  assert.equal(transfer.stats.primary.n,51);
+  assert.equal(transfer.stats.familySignFlipP,0.125);
+  assert.match(script,/transfer-case/);
   assert.match(script,/strength-stage/);
 });

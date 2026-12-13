@@ -1,0 +1,26 @@
+name: Reproduce external class diagnostics and retrieval
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/experiments/2026-12-13-class-transfer/result.json
+      - scripts/replay-class-transfer.mjs
+      - .github/workflows/class-transfer.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/doctor-sdk"
+      - name: Recheck the 162 compiles without running external binaries, then rerank
+        run: |
+          source "$RUNNER_TEMP/doctor-sdk/cangjie/envsetup.sh"
+          mkdir -p target/debug
+          cjc -p src -o target/debug/doctor --diagnostic-format=noColor
+          node scripts/replay-class-transfer.mjs --recompile

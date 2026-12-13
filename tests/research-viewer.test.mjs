@@ -55,6 +55,9 @@ test('the formal study viewer needs same-origin token, never serves the raw arch
       assert.deepEqual(view.strength.stages.map(r=>r.total),[113,127,130,130]);
       assert.equal(view.strength.total.additionalTasks,16);
       assert.equal(view.strength.rows,undefined);
+      assert.equal(view.transfer.rows.length,51);
+      assert.equal(view.transfer.stats.total.G.top3,43);
+      assert.equal((await doGet('/docs/experiments/2026-12-13-class-transfer/inputs.json')).status,404);
       assert.equal((await doGet('/docs/experiments/2026-12-13-test-strength/score.json')).status,404);
       assert.equal((await doGet('/'+pairedRepairStudy('signature-line').folder+'/candidates.json')).status,404);
       assert.doesNotMatch(text,/stdoutHmacSha256|ciphertext|secretName|responseId|expectedStdout|authorization|key\.b64/i);

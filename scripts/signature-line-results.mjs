@@ -9,6 +9,7 @@ import {pairedRepairStudy} from './paired-repair-study.mjs';
 import {verifyLineInputs} from './signature-line.mjs';
 import {armSummary,checkScore,loadResults,projectRows} from './replication-results.mjs';
 import {byBlock,paired,rounded} from './replication-statistics.mjs';
+import {transferView} from './class-transfer-results.mjs';
 import {strengthView} from './analyze-test-strength.mjs';
 
 const self=fileURLToPath(new URL('../',import.meta.url));
@@ -97,7 +98,7 @@ async function loadSupplement(base,main) {
 
 export async function loadResearch(base=self) {
   const main=await loadResults(base);
-  const [supplement,strength]=await Promise.all([loadSupplement(base,main),strengthView(base)]);
-  return {summary:main.summary,supplement:supplement.summary,strength,
+  const [supplement,strength,transfer]=await Promise.all([loadSupplement(base,main),strengthView(base),transferView(base)]);
+  return {summary:main.summary,supplement:supplement.summary,strength,transfer,
     rows:main.rows.map((row,i)=>({...row,line:supplement.rows[i]}))};
 }

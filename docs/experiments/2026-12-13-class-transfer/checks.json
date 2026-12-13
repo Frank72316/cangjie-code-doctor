@@ -1,0 +1,2335 @@
+{
+  "freezeSha256": "067a28ea06e1993eb0948140db99ee6379c0d94efeaa4f0eb2b4eb33b063bfe4",
+  "startedAt": "2026-12-13T07:20:32.088Z",
+  "finishedAt": "2026-12-13T07:21:43.987Z",
+  "sdk": "1.0.5",
+  "platform": "win32",
+  "compiler": "Cangjie Compiler: 1.0.5 (cjnative)\r\nTarget: x86_64-w64-mingw32",
+  "args": [
+    "--diagnostic-format=json",
+    "--error-count-limit",
+    "8",
+    "input.cj",
+    "-o",
+    "program.exe"
+  ],
+  "executed": false,
+  "rows": [
+    {
+      "id": "0",
+      "original": {
+        "sha256": "203f791638ccbfed28e2d9c6ddb2bf1a9568fa9144ec86e610fba34dcc8f42da",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "0e5107d8d90405d395732b20095054940cca309f0a61ac1d1e4f48e2c933e4e6",
+        "errors": []
+      },
+      "type": {
+        "sha256": "ad0d47be834ced137a43e6543889c9d7c7844c0c9b6f4c1628df8323a4d50afb",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "71dff0fd99318a227fb80fd0893d7db7d08e3e9145fd5bec37931c3873044409",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 33,
+            "column": 29
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "c75414be2227edbe45daac2be056c19b56985507f045efd9eacf36d632c05a21",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "a8fc21039094fcdb434b5d5862195432ef548b2173f03088706524ed4d707705",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-String)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 33,
+            "column": 39
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "original": {
+        "sha256": "c39fd96254d69f9bb232375fbe7ac002833e754fd194d075e7533fc090b01e1f",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "cdfd0a81c0f42f9e4730a95b9c93a604141a267aa64a9cb3bc0d3bd270a1d238",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "a2d15c481c92e0c526e4be4457c6bb173d3a77494b2f540bc542cde53a1e20bd",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashSet<Struct-String>'",
+            "hint": "",
+            "line": 55,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "5431de3f332283580daa2517493ae13a7183e82c399e0e7185574d70a05b5b8c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5e2e75fe32f91682dc60ba1dcaeb245544494af6947a30c931d83b925b5b2e69",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Interface-Collection<Generics-T>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 55,
+            "column": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "original": {
+        "sha256": "252eed9b274e5f5f56956759fad287553d45bbceed0f9e3c33883bdd91b0d034",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "37dc9044e830ba5797df195d49ddfb0e8acd2b5d16739bc8b8de72535d46f270",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d2173154389670ed6629b2b8ba59b1f3cc7c7a0039e5e11a44631db64568b4b7",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Int64>'",
+            "hint": "",
+            "line": 62,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "6cd9b0bab4ab28faf40c3d3cad8ac626f93f336a7b3226718221d571e75b14db",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "46d1eaeb7448b0ec689551f3434a7adced45456c27bc6e8ab99f12fac77822f1",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-Range<Int64>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 62,
+            "column": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "original": {
+        "sha256": "d4db5bf1125d98d6ebfb73a9f3fbf47d98731c08e879b426b569edb260cb86f8",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "127aa918329a7c15c737bae6d3d28b3404f94611ebfe629df1dcc4035a790089",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "bbe895c65c1d8edfd7411fe30ce0f1307dda997d2250b86afa462395d95638a7",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Class-Student>'",
+            "hint": "",
+            "line": 75,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "88b692d6d388d3ca79190853d6e177163087d258303571373fea1f258f2788da",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "c24122ac5439d7b310f37c96d6ee63c6761b9095bae2ae48a39ad92300b3b01f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 75,
+            "column": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "original": {
+        "sha256": "95d39735a164af20fa32eb9a7862be1b2cf9a36954bcaea44fd76ef2fc65ec17",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "49cc18a3fca6504cdef48f839958570bcbd52fb1696cd11e4880165c151014eb",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "e1a23f45d5055d178ca91641251ba975de7ab28d3825ca45488a7c7637360e0d",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 18,
+            "column": 44
+          },
+          {
+            "severity": "error",
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Tuple<Struct-String, Struct-String>', found 'Array'",
+            "line": 30,
+            "column": 55
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "03f94d57ef2d16e070bd6c35a18b1cb7e5b5504e15d86e51ad72c1850dd9cae2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "63d4e65a5caf2344002d0507a74988eed9f856e707f2d113c7f706c130a74b39",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Int64, Bool)' in call",
+            "hint": "expected 3 arguments, found 0",
+            "line": 18,
+            "column": 49
+          },
+          {
+            "severity": "error",
+            "code": "sema_mismatched_types",
+            "message": "mismatched types",
+            "hint": "expected 'Tuple<Struct-String, Struct-String>', found 'Array'",
+            "line": 30,
+            "column": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "10",
+      "original": {
+        "sha256": "000873db5dfbbfc1f9adad6e6aacbeff91bfba4e864cbe4f69d563ccca95bbc5",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "b9a78259cb7ee5f9ae2b494a629911be40881a9287b7f19c51a66821291645dd",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "83fac5926962b0aea2ad9d324d6b3cb21446ed6b7ab4dac7e34392d37cdc8c4c",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 24,
+            "column": 47
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "3f207015ac3e6885fa7526eb7b4118a325b8b860515c39dcee569ab5748e618c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "9611a6bfcb60e4fcfe974c5294fa6e876b449a3749009179e1c1dde6c6a76e5b",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-String)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 24,
+            "column": 52
+          }
+        ]
+      }
+    },
+    {
+      "id": "12",
+      "original": {
+        "sha256": "2bb1b15dff840b83eaf41cbc28825bfbf961f1e12c88617c06d3ba79710ade5b",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "34ec68304d95c045c0b87031f22a72aef79e177a85763b1a0a9e8299d5ec6a7e",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "6aeb9885e5332ad49708b660b149fd2f672615bbd2500629e7daaa1f4853d0a0",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 35,
+            "column": 22
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "47bba90c65455a993072c6fa8e2c59ec9367c34fa6a75816a4d2ec89f5743abf",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "0fea71c8b918cd095898a5df2a347e36bb1eb0b531ea20d36537aaec701d817b",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 35,
+            "column": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "15",
+      "original": {
+        "sha256": "057570c08ade3ad57b156f10b9c4a27e4b9f3c5e1f229431f3dd7d48628b432d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "86b43af709a60d3c295b85ff642018e2ccc27deb1772deed9e24e4475c812ce6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d013b4f48dce17fe533bf0ffac4dbcfce384363ab232192e5d76d7967c896f68",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Int64>'",
+            "hint": "",
+            "line": 41,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "7fedb5d5aefae1658120cfd5ffd07debf33c9a6757f4bea9f128c04bd24039b2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "c30937630a6933c151909650f2bdb338e8790b462f984d88f43c7f8497ab4dea",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 41,
+            "column": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "16",
+      "original": {
+        "sha256": "b7be0fd77b84ca8c24dd1ddc8df38d5105fc5e44754461244b9801bf7fd92727",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "b90c22a75a3dde148216c3ada885769bbb88ea304ba766f8650184d9c273c876",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "aa3e25426db31880586f60bf8e09ecb93c11fc03cec6f05e438b9cd66eeeca8e",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, (Float64, Float64) -> Float64>'",
+            "hint": "",
+            "line": 15,
+            "column": 19
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "37d7d8ef4ea3d4c852c76149290dcf6aad1585b938fab8ee79525b9ccda9e5f8",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "309826f90ed0d9075283fabd1acd2cf8f70304a751fa6281d0894469c77fb191",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Interface-Collection<Tuple<Generics-K, Generics-V>>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 15,
+            "column": 22
+          }
+        ]
+      }
+    },
+    {
+      "id": "17",
+      "original": {
+        "sha256": "f5efed504aa21ec7684ace90c5ea583b23c2b2ecb027461ea275da10eda13066",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "6f1c486a0a0826dc8483c7ee3e0b656d72ed33a6bbc5ca4cc6097615f20a3fff",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "b16dfa57e131551ab52edfd768e2ee097ab74ca4841f8ad53fbb46df87b87988",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-Event>'",
+            "hint": "",
+            "line": 39,
+            "column": 21
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "019a0c14e01d5c44179111ce6c28738588a5888933acfaeb5e1871ba1c5ff400",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "10bacc28befa78b377b22c2b54f77ea3c8097b3036c36e1927c6df0f5161bf89",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '((Generics-T) -> Bool)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 39,
+            "column": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "19",
+      "original": {
+        "sha256": "2b216855e58dd689f7817355cc81a87af8ad3b17aa4075ffaf2d48b52429a0ca",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "b2a9d33f3b48a727afd7460a0ad39f24b40ae165dc56b0f64208cbe3bfb823bb",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5db0a5c70b238a74f04b04e919faf5f4b78ef16533f315a81f9818fd6b83db47",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Int64>'",
+            "hint": "",
+            "line": 35,
+            "column": 28
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "4580a67eb3877f3813362974b55e220abea5af5b6471b50f503b0eddd8fd730f",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "eab32d42fb0221066f93290af3fb1c7129f477ea9fd9cacbb052ecb6b5f4f167",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 35,
+            "column": 31
+          }
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "original": {
+        "sha256": "a37cb8fd13f4a4f1b207d3da18fa5bfce309588066a5bdab6ae78d0cf8c95358",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "f351f773af2c0ae665f3f2cc59256607fc9ed0f7578770dd91dd63dca793ae94",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5942a3541d8801954252d148db9ad4b5a46c10635684c7139eaebd154e3e4112",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Class-ArrayList<Class-Message>>'",
+            "hint": "",
+            "line": 37,
+            "column": 24
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "253a66057e79c0270d8d92bcad18667653ab8313eb43ee7b9f3d751f637ae369",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5a98b0aaae388f402cfefd0c361a6e1eb335aaa293c3d63ca4c285f1511ad059",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 37,
+            "column": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "21",
+      "original": {
+        "sha256": "d9a0ac313120fbf40cef7afffd9fe5084a8d7fd63cc2d0e0fff5b16d666f97ed",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "ec1b77cce1ab70f7b29b027298a631c333a75f75b32669362971d14f163d11bd",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "0ae192446ba8e5b53c610024b653f0470fb255511bea7609cc068307f7ecd3b7",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-Course>'",
+            "hint": "",
+            "line": 37,
+            "column": 26
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "fb87c7222d5522371194eb3da78898b5faa2ac17f716af2e3fe57ef84f7cd74c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "df3726d202f866dc9ec4f546cd7f277631b3d948cde761aba2fc7b4f3cc10347",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 37,
+            "column": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "26",
+      "original": {
+        "sha256": "7a8242f224eafa4f5595e6ed26970cf0336d05609084379a35030e52c1c59c34",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "813e98eca1fa21cbc453fdeaf481c811f3cb172106c9884f4214a9a796071d03",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "11ca68a87495c2e9507c30294fc05250d5dc89ff8f397076a44653bc33c798b5",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-ArrayList<Struct-String>>'",
+            "hint": "",
+            "line": 54,
+            "column": 18
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "6e773a654fd85c54c5c18f47c0f36e572394f42c43bf565fcb55c74cbdbfe402",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "1724c3fadb5ce18b0420bfaa560832c29018bd08146b8731e6fb1357e15c9068",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 54,
+            "column": 21
+          }
+        ]
+      }
+    },
+    {
+      "id": "27",
+      "original": {
+        "sha256": "9ec363dc30347663d41f75898658c35987a66e69a7ea2b7a552ff06797237d53",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "dff137986f19f933ca414c536ea96e9ed630b18b9324cc455dc9d5b04f6c5ae7",
+        "errors": []
+      },
+      "type": {
+        "sha256": "572ecd013a7ea08ae3a09c549fe7c6dcba4fe06adc767dcb6865e25e206e4349",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "fde41d7ec5a3c3c43a6dcc546b9339d095c794a6ba9d73b4c6209ad1f35dd04a",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Float64>'",
+            "hint": "",
+            "line": 11,
+            "column": 20
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "5a916b1c3ce74df3c8b025462425f76b37e559fd4f8ee90c9c401d15b6e2fdbb",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "c89c95362f0d3c5edafc255887c499c34fd5e9beca04ee4f0f91c28f83bac8b7",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Interface-Collection<Tuple<Generics-K, Generics-V>>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 11,
+            "column": 23
+          }
+        ]
+      }
+    },
+    {
+      "id": "29",
+      "original": {
+        "sha256": "b262e1c26866f2cd6dd5a6af7450fb120beda96100630b31068b594a7a6b2143",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "f9038a613c4c9fc82acf7ba4d2e39170282abc4be1d335466b5cd5fb2eadef02",
+        "errors": []
+      },
+      "type": {
+        "sha256": "751217c4e3845cf444dca4a45fb6b33202f5f908d0fc6fed4f2bacbcdc4e98ef",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5f3af4aa79b54efe512cca5dd3291d35b5048d024aa4083ff37e3e8b9e5e8d77",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Int64>'",
+            "hint": "",
+            "line": 48,
+            "column": 22
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "9411528a0f463933db703ec8e2860524e99c3b2ac4a6e15a84bf33032cf70a40",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "53630e078fcf35e70e142ed99b3205937181101da86a951706feff43f7b66703",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 48,
+            "column": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "31",
+      "original": {
+        "sha256": "93b9e9c7dc838efd0541d722fc1f4c2ae53614a059dbc8a566eb15b9e23d514d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "f9038a613c4c9fc82acf7ba4d2e39170282abc4be1d335466b5cd5fb2eadef02",
+        "errors": []
+      },
+      "type": {
+        "sha256": "b3361387886509ac438bf8ae968373d9f950b53ebd55ed4b7e5bb67fcf51f1c4",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "c531ab564e2681e859b1c6ea65c0dad9504eb375237f5aabc3f86636f546fe80",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Float64>'",
+            "hint": "",
+            "line": 90,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "cf6a3406a7316beb2932015ba1ee6d0d518b8b14096b543b6d87963078166e20",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "afcfee58b0d58237e36f3ee9992be019b908196605b20085a53dde7e9372447f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 90,
+            "column": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "32",
+      "original": {
+        "sha256": "c7172ffaa93c4da494cf1a4907f26013d5e3cd48d2c74f93ec9c0cd9a8c82b45",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "355dfe255da007d10766636f360be7eb63bbbe9c2554705404c4819db1babc75",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "57bbc62083b8d9f93b519aa8a668bc1070abcc880b5273667bc93bc2cdf87b6f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-ArrayList<Struct-String>>'",
+            "hint": "",
+            "line": 65,
+            "column": 19
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "57ab17028da59571d339dc88b8079f3deb4644e13ca8d85460260659f2a715b3",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d78437cc60afcd8c4c667bf7837298dc759260ab30567987d844a14df174fd73",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 65,
+            "column": 22
+          }
+        ]
+      }
+    },
+    {
+      "id": "35",
+      "original": {
+        "sha256": "1ccbbbdda87e6c005620d71026f435e3893562ebbe56bf247dfceceb11ed3311",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "e7be2dfb0280e957166a44b22b046252a26567967212c0d1b6a6212833b31bf0",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5f2cc75e08c629d7e456b3a377c8554e7a951fb92e5fae52041ce39133b3bbd6",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 89,
+            "column": 26
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "5b11fdabfd7581ca33d7bf86ef2ca7b9ddfdff6328996ce0d60fa60238c58160",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "88a01e0db1839ccbc22aa13dfd1c5877b01f9a07e42d666436588745e56035d5",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 89,
+            "column": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "36",
+      "original": {
+        "sha256": "222ccfc2f43cf64db7469a0dfdc06df9d729c9d9f2fd4109e2dc14e39d653449",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "52ad22d05f421d6ed187b49e39ec635c19d156cf06d4e32b809b7afa1e923e86",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "10041a4b2f55e31f28c39b6354ac47f1495c3646b2c9af089ffa92da24a1306b",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-HashMap<Struct-String, Interface-Any>>'",
+            "hint": "",
+            "line": 73,
+            "column": 24
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "ead68a1acc3c9440fce73c88051599567a7bc1c0c65819c2c755c1574e8a34c1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "b31f094b4c03a2103fa44ec106cf8b8060ecde9d14e77dc883a623fc98920789",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-Range<Int64>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 73,
+            "column": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "37",
+      "original": {
+        "sha256": "d8f5134562c3327b1986bec94a0335aaa08ac60896dfa62047bf0661b056959d",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "8f358c28885ad53cc88ced5e56828f821a7c85152b3133f4d491c33b35cb0476",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "26097a848d4d804855a1c3499bbedbe41acf57f8f9eee89d7fdbc214298b49f0",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 63,
+            "column": 19
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "e899e0e52aea8e8d729c62f8af81e94bdc8f0a2c34cc564f62bcf6166d5157ee",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "94ca38df5b48cc89756d9be5df03f88b5e46f4164d7b319d93a029c5f238bc89",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 63,
+            "column": 22
+          }
+        ]
+      }
+    },
+    {
+      "id": "39",
+      "original": {
+        "sha256": "0c92e1b3865fc4bbec92acb50baad94599ed1679264939c12c8d14ea60847e53",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "9adfba3d080739e5ce628fbcdf42e525334fdcff4ab63e8bb44a4b77ec3a05b2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "2faa97a5e3298c7addb172ae6981946ecc2f74888a5269ebc362a4cc70b9e0a6",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 24,
+            "column": 28
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "44d5b3e66fc296b0e74bd25d869f65f13ad297b8fb13efba6db89384d1a6a627",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "fc1e75fa1a198b03f6414ecafe033b29fdc0fc3745559c57da630e1fc9ca1898",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Struct-String)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 24,
+            "column": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "41",
+      "original": {
+        "sha256": "1aa9312106c19dce988d0f673d8664400e8b79bb4a27554e685d976b844d08ed",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "2cae60e5f76eb7b27bd3e839685a8603a065a9cfd2a9c87e4be5604a18c8b66c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "aedf6a48a7917b4d3a8c4a0923727a0ff16ad1beef3b42b2ceb1f552d8c9c1a5",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 16,
+            "column": 21
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "765f58e4dd1e315e5a012fba9a9d89491f772a04f784727611050aeb794e61e5",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d6810e7e7000832a0543ce180fb28ad44cb29dd2e3693f6738466535bfb9e889",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 16,
+            "column": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "43",
+      "original": {
+        "sha256": "7d9e726560b062e413d84886583c5d1b34cf9bd0a0eb1332bb2feb5c3d6857e2",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "c2dd0c4b134bfe0a4bfe5fd9fb2871c324628f8cca32af7ff483f9d10f6e0c5f",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "c444229d91c17730fc6216b3f035629304e74af9789c661d3ccb38583628bd8f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Int64, Class-Employee>'",
+            "hint": "",
+            "line": 54,
+            "column": 29
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "c953f5a90bc6966b0c2023ac407583c0b1d96c0eb9a3ecb38e48ad0b5706c58a",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "9ac13e410e5f2e7da7726f749133c41ecbd3f3c82b15b2c2f999452e922bfe73",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 54,
+            "column": 37
+          }
+        ]
+      }
+    },
+    {
+      "id": "46",
+      "original": {
+        "sha256": "8f5ad9e2bb706a4f60da7ece23eef24139d381433aff33d2fb730a1c67f44bfd",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "f11e375573154b66506f1bccdd7c7651ccce17a6c2dd5f79efa2d31a40a1b622",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "8d25e6ed5fa79afadd67b3071cb3d62fa0d70fce64b0d66e5c66e94a5fa6177c",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Float64>'",
+            "hint": "",
+            "line": 11,
+            "column": 30
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "39b12ed17febfb454b86ba282b8967a5a26994d4620f35045f4811dcdc019014",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5e3bf7fbf071808a5830aee057873a93b6b98a72780e9886c72d1d0183d1ab3f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 11,
+            "column": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "47",
+      "original": {
+        "sha256": "7fd91252c1b00fe9560fb048a9fe4fd2bcf9fe3cbbe1dadc669f474ca7d039ec",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "d7d7d88584ef2fb023358f2562a81c85b489b3db5a6e552620b2702e9f9957ad",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "a54242b3d87efb35726926d609381b3cbcf80d9e0cab24a87253753dacbde6ca",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 28,
+            "column": 54
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "a7fa1648cd37851f1c74bf85ca92b9dfedb2fc28b405823ce9400df6623def59",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "5115dfe561f1e7d4126f73b2d23929b8be6b69c5b0592bdb253f5ba0d2b413b8",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Int64, Bool)' in call",
+            "hint": "expected 3 arguments, found 0",
+            "line": 28,
+            "column": 59
+          }
+        ]
+      }
+    },
+    {
+      "id": "49",
+      "original": {
+        "sha256": "5372c0143f0eaefd2462ce1b539edb540ef417f3a849abdbde9fa63851529af2",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "f114eeaa8fb28c1bf667bccd6d32ced4876fd52963086ba6897609ddf246dd0c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "6d918b4b80c9d932b4ba2dae1229c992257e2f89ecfe4381512703dc823dcc71",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-Resume>'",
+            "hint": "",
+            "line": 85,
+            "column": 26
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "7090ab05c32040ddd5359da4586a837a5dcedb1be99cea9234e519390a8b0ad6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "4ad15740ba2e82313c015104eba23c5bb51e901219d790d149d54db7e8b9dd6e",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-Range<Int64>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 85,
+            "column": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "54",
+      "original": {
+        "sha256": "69fb428285d68804c67fe17be939efc1dac82625d8c5252f22b51c46aeb8cb20",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "5b38e7d207b920b9bbd9cb9c45259bc47e8d1a65dbc0b406a224c7172788da84",
+        "errors": []
+      },
+      "type": {
+        "sha256": "f1c8693f1a8f674f906fa2d420df9f7402790524b741f969d4392a0ca1bb615e",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "e09bf16c7640f7a3994846e6ac5bfc792cbaacaa3f18a5fe5bb4ec0913e94618",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Tuple<Int64, Int64>>'",
+            "hint": "",
+            "line": 65,
+            "column": 37
+          },
+          {
+            "severity": "error",
+            "code": "sema_parameters_and_arguments_mismatch",
+            "message": "parameters and arguments mismatch",
+            "hint": "",
+            "line": 83,
+            "column": 25
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "8edf3e9c30f96dafd5fdd0cb5dfc6c81b774e5e4fd02ee6d8307066563fb6ea1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "c43ef5e1a4d4c32e4d74b05a7e6e6d137ee912a73927ca38370fa51686871ac5",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-Range<Int64>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 65,
+            "column": 43
+          },
+          {
+            "severity": "error",
+            "code": "sema_parameters_and_arguments_mismatch",
+            "message": "parameters and arguments mismatch",
+            "hint": "",
+            "line": 83,
+            "column": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "57",
+      "original": {
+        "sha256": "349f2265b45d3c572c37b06da6abc9ce4d5d9b2c335fbb7e0138ca019739e4b2",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e5aaf70fd9570421f92a7077371e780d7563452102aa3f3b65e2cdaf506ebe34",
+        "errors": []
+      },
+      "type": {
+        "sha256": "c614629a1aedffc66a1a7fd60ecd87a9ff243621f1eee6c4a9d6c8e27f9d8fc5",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "1e6732194bc40b9bb103207242655df1c5be5b40bb3bec0b8a56c5c6e1c894cf",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Float64>'",
+            "hint": "",
+            "line": 142,
+            "column": 33
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "f2018982da8814bd580ffcafd5bdab12e59fa3c84bc8fc0b42c31798ac72dea2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "2c3c1aada09717d5bcb3c1ec94eb71b5f2c28195bdd913777235af53a1069787",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 142,
+            "column": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "58",
+      "original": {
+        "sha256": "0b5a31641a7b6c1c481efeede175a6a33ee1105a61532f27a2a5c0aafc28b1fd",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "5af3c0627044f975645cea35c9f3cc977ec5d215f4debd53b9ce653ac08f01ae",
+        "errors": []
+      },
+      "type": {
+        "sha256": "8a03ba9fd2384df0b14ea6339df960f0451a072701b4f9c1d79547965b56f7c3",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "4f998dd072aae44424e51cc728387e5121f0264ecdaf9333e10f1c082816ad90",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 101,
+            "column": 22
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "216aa9b232a938fc09fe19421da85126fcc34eabe626438b2aee71b237d72386",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "73624c99caf581fb712adccd17deaf5daa760e2f6abe4c4ae00e9538c523a3cc",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 101,
+            "column": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "59",
+      "original": {
+        "sha256": "17ccf1ff878855ff59c9203219106d0e1afd5b01093a85f193f2ef4c35003824",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "d98cf94d3e971a29233585f18d167b0313dc27b66962f505a79bdd11ec040f80",
+        "errors": []
+      },
+      "type": {
+        "sha256": "7363ed54b152237bbe25d19dc04699327db1b685dc4bc290ca450b9f47f8e6fa",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "4723ee6d0f6d52c48be0ca019f2065971f16a0ffe63ad53e1f5d49eb1ec5cd12",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-HashMap<Struct-String, Interface-Any>>'",
+            "hint": "",
+            "line": 29,
+            "column": 21
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "24a9208c99117a93f9d5c7d7aa4a9921e4f268ba324f73b29e692c406c84b327",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "6b38bfbb0cd79ccfbe7e176fcaa3a9fc14654c30a2f1627fb074b484af62c52d",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 29,
+            "column": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "61",
+      "original": {
+        "sha256": "e3a3843c0dd956f0032574a7fa786889761838a8c76fc393031fb5b6e9c66bb8",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "29edb89749df4d28b7becc92a9ae9ef103882db55f7dc645c0d3d7f2631c433a",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "24dc3e655f49728148fdce17287e8353937a907eb31f7385d6426e2ed4840ccd",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 22,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "566513dd6fcf1ef07bd89e1662db8b1c6683272cbecae86d5c19a74234c0def3",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "18d08b2f9c0ffa8e6a7cfcb39db1f41c94924f774614a456dd2d549fd002b38f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '((Generics-T) -> Bool)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 22,
+            "column": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "62",
+      "original": {
+        "sha256": "aaa0925f54fedd08e62a24d4449483297d38f073068bd493f0434667a9a06946",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "17f4a5cc7675471abf8d7dec8ab13572fb99f9671daadbc76b3ba05edb2ad9be",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "fb049f31f4f571ba5c688fa3bfd02b1ef23c97312c970c126eeba47078ab91d2",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-ArrayList<Struct-String>>'",
+            "hint": "",
+            "line": 20,
+            "column": 20
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "78e3b9e4614427a1cb1b50ddae977bdcf778c29cb5d0d210b93dd6f4ede5bd9c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "6048621a41a8b140863ff9fed6da9e88ed1523c56ab62c417b49eb5b9c4c03b2",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 20,
+            "column": 23
+          }
+        ]
+      }
+    },
+    {
+      "id": "63",
+      "original": {
+        "sha256": "9d29b17b8e329364f982ab013527dd0c2adbf028cb52f0482b7545705c85cd1e",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "18b9a48ff5aca5d7448a9cc2995757c5ea049025170d4795f0838488e44273d5",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "cc08b5915a0d8799855a6989c5295f96e2472f7dac5494174b3601e8dc1677ae",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Int64>'",
+            "hint": "",
+            "line": 31,
+            "column": 36
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "3245c261a21b86a100794a0edaae632c485c89e1353a912e533ae7096f525140",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "16cfb2d77bff40d44b26d0a5264c983c986844c141455bbf8766a0134f75eabb",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Interface-Collection<Tuple<Generics-K, Generics-V>>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 31,
+            "column": 39
+          }
+        ]
+      }
+    },
+    {
+      "id": "65",
+      "original": {
+        "sha256": "d1411aeb3a90ce43554f1f8814d3ba7f2d7dd2688d49e9491dcc0ceb844dee5e",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "bdc403c78898c5174bb0546af3bc0afca3be5d877ea1e26bc920447e6dd67ae6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "71ff718639fa57cf1d52bd8da4a650dc831a1ca7972a40c935aa8cd6ced45c2a",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 31,
+            "column": 23
+          },
+          {
+            "severity": "error",
+            "code": "sema_type_incompatible",
+            "message": "type incompatible in this compound assignment expression",
+            "hint": "",
+            "line": 39,
+            "column": 13
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "0b07c0d153d6aa932465d14b6bd40269aad909730a09547f74a123326328b31c",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "81037ee25de8a5a97cca073f4d2a10286da8d830e3ab8fc8400662af17a0e706",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Int64, Bool)' in call",
+            "hint": "expected 3 arguments, found 0",
+            "line": 31,
+            "column": 28
+          },
+          {
+            "severity": "error",
+            "code": "sema_type_incompatible",
+            "message": "type incompatible in this compound assignment expression",
+            "hint": "",
+            "line": 39,
+            "column": 13
+          }
+        ]
+      }
+    },
+    {
+      "id": "67",
+      "original": {
+        "sha256": "ece5b110a4727d9fea9e0d90aa104b21f91caaf5d37d2b91b8a93c3960c74550",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "8bd0513ecb5b237e0c2e93e0ee1e45399d19619ddf81092a9cd52ae07f6c083b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "99959cd5936399697e270e3e5e9a2dcff85712a778599a8b793149006488e687",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-Dish>'",
+            "hint": "",
+            "line": 48,
+            "column": 30
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "02754f46b48a978ba991bc43eb0a53fc3e74e33ca9a56fa1633eea6985b7da73",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d56944f804f8d34e6c26b27ec318750339898d5cd41a44fb0c3ce8500b774f67",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 48,
+            "column": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "71",
+      "original": {
+        "sha256": "e656cbe06848cc51b3b74c903839c4f40d9a8c0e7c3ae37237ff12a540a0ce91",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "40f32d5177ad4953ac8e1741b7cb050acf81bd830eccd81f381d749a144792b2",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "05a4feddeb55ca4cffb57c18e29821d6eff90d438dcd8a240005813c7b00d0e5",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-ArrayList<Int64>>'",
+            "hint": "",
+            "line": 80,
+            "column": 32
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "e118a1bd2150fe5099aea792db7cde9c06b0f7b2b1c31fec81ca0ffeae9e604e",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "08c4f714f43d576828c7ec2510cf50e17aac10cc5b600821026c8f98f0b9516c",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Struct-Range<Int64>)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 80,
+            "column": 38
+          }
+        ]
+      }
+    },
+    {
+      "id": "74",
+      "original": {
+        "sha256": "5d59e83069b2c48511f95ffac496955b97860e5442bb7784c359b4f5b4b39d38",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "a951ca54fb8fd41e7a085f0a65994b47ac17f005368e8cec5e16e0fa6131efe6",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "49fd1aa41baca77d10d40110998b38caadedc035a99bc598e99e6a38dfb43c01",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Interface-Any>'",
+            "hint": "",
+            "line": 51,
+            "column": 37
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "5c0202c5150ff890ea00cf5eb05e119eb04640a746d6208d48ba79c856a7d9bf",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "25dce8d5c37f6033ba430836ffe545bdcb578a0d7b92f0fd10d1f1c3a2d329ab",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 51,
+            "column": 45
+          }
+        ]
+      }
+    },
+    {
+      "id": "75",
+      "original": {
+        "sha256": "a426884f693eb11ae82f2ec000cccdc250dbb9e649f57b66669e8461d881f54f",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e5aaf70fd9570421f92a7077371e780d7563452102aa3f3b65e2cdaf506ebe34",
+        "errors": []
+      },
+      "type": {
+        "sha256": "b47be48f181f476ab5cf691cc59137966678a16f1ffb3cd63fc078b7fe3330a1",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "cca4e429db8f33dbe54773fe1cbc67e9d5cdee0449e87076b1eefe3627f9ec84",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Class-Item>'",
+            "hint": "",
+            "line": 32,
+            "column": 24
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "d0fc34b2114605304649bf560c62a562f8a73ef10445d21a2e3f00151ba31984",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d83576b12cb8dfaef3e462642d7d2dd0369cef0183c9b4d2fd63c3a65bac9e1d",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 32,
+            "column": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "76",
+      "original": {
+        "sha256": "13a3c16451452b651285617752e8f5a2ae6f4f0b3ee3d74a2673e57e83a8d219",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "efcc0249b4634a0fc9e4f31ef66770eafe0596274f074a9729eca633123dc99d",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "baa457a4ce86d7440ea17fb5775268cf363517f0803d1a80a7de883b5b053fb9",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Bool>'",
+            "hint": "",
+            "line": 31,
+            "column": 25
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "dd8c9d3a2cb1614811694b4a86d281d43ad6ed56b8655f56e72039015a867319",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "e4d11d30704d8103fb9a2ce2b9b35d8393df3949f30fda55eed74aa91f71decd",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 31,
+            "column": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "77",
+      "original": {
+        "sha256": "3245da0fc8813753e2bd90a383f6a0db76418107403650efec039096648923f4",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "9f6408baabd53d2483209317cd2185e4dde862e476f634cd50c05aa18bc65e04",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "b8af5f36f984d90712466d12ac91b00c43a57433ba25db1755ad945e2332a22b",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-ArrayList<Int64>>'",
+            "hint": "",
+            "line": 47,
+            "column": 31
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "1f28e48d236fb23802041fc1f430e606942e401fcdfe986bf3ae858b541fdb92",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "0e92a101a2e0340cdbaec18f86c51b8579dcc7e159d616e39d7d8c9d40945e62",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-T)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 47,
+            "column": 39
+          }
+        ]
+      }
+    },
+    {
+      "id": "78",
+      "original": {
+        "sha256": "52b496138dd1f1111d12188952406580c98e8a2095b9cdea595e0cb82b457ea6",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "9c18119f8cf8ce5f2f34f409b0c00ae7829d61b426e4817dd9ecbbaaa2aa256b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "86276a946e2cb5a3023d2cbea3419b49fd0af1b4b766b94f5b8a973a508d0aae",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'Regex'",
+            "hint": "",
+            "line": 9,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "0da8a6f981ef5d8b36e768511eaed2a3baa735cd26412e706f4f1796d9d46588",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "4dcfd32b85a554257a4336d457122ebaca265517dcddcec753cf9a07bf6b6536",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 9,
+            "column": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "79",
+      "original": {
+        "sha256": "64ea90b853df04e79060a0732cb1ac29c97318fa3eb403cb1a52727a264c8e82",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "9d93a5dbceee88cc2b144941711212e01dbe68b50d48cd6e76c31f157d7618ea",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "80a3e0555e3c2fb7433fb8262537df2d86726b7870a00b0c268084369b085646",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 41,
+            "column": 28
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "6cbdf56236770606efaeedecaa9d4f2a59f061b533cba68038aa305ca6bd9731",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "8b4ba8cd58e1e91430de320ae3376317a670482ee40055bb76a06982184c4f5a",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 41,
+            "column": 31
+          }
+        ]
+      }
+    },
+    {
+      "id": "80",
+      "original": {
+        "sha256": "11d1fb8fddba21ac6ba0231ad3eb0e3131be02ec5183e2a0ef029e0f18e5e5ab",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "187d3f72892d7bdad9b145af31f99ae0f2c045d7f59474ee381df42ed8821055",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "ec768fa5fcd9a1d4aab8e573071dd64cb4c5d43064d85f3643ff35a6dc0c1080",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 18,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "ec09963befd214d1fa08f632eaab0802b7b0edfdba9f3e870602ce3795125401",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d7d0bf24a51bd35aaf1f11e0bdc2f0d4e1168c2018da83a4e6bf22fb0e1ea28f",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 18,
+            "column": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "81",
+      "original": {
+        "sha256": "1a7f634f9245020fc8317fb256bb7586f0a49bb2716cef063bad594aa9562ba4",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "dff137986f19f933ca414c536ea96e9ed630b18b9324cc455dc9d5b04f6c5ae7",
+        "errors": []
+      },
+      "type": {
+        "sha256": "27a57e34ff90b26f05a38df77deb02755ce7da3f48bce35decec271f704d28a0",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "05593ca61cd9ccb21ff829a5ceb0d696ef1f2cd5f934087103dffa25f1a52cc6",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Int64>'",
+            "hint": "",
+            "line": 89,
+            "column": 29
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "d3e7cc4d0d31aa74bdfae5cf822c66046865d1dca77538afc7fb72db92ae547b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "405893a2a00fe09add180c6c238510b08daaa887520dd3ea1f02aa91616d79d5",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 89,
+            "column": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "82",
+      "original": {
+        "sha256": "869bbb59ec283dedc852625fc51145d401db5de131609d7c3a563c7a7742d3f7",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "dff137986f19f933ca414c536ea96e9ed630b18b9324cc455dc9d5b04f6c5ae7",
+        "errors": []
+      },
+      "type": {
+        "sha256": "dbffbbd82684f1b0d3bb781817c66526255b94b07e71f19a820d1e7d01bf0e1b",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "7c991b8c4dd0384744b7b7906bb90b95cfa38c1a62b6aa5fdf9e838755ce0ce1",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Class-Stock>'",
+            "hint": "",
+            "line": 43,
+            "column": 24
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "15aeeb141e28cf95d3d69d4878803d3ebb6fb0d3d8d5c227e3d2be3982e2aebb",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "1a5f90a49ef5e64344820448273fb4b6d9c09c976eb0403317b8dfe39edd55e4",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 43,
+            "column": 27
+          }
+        ]
+      }
+    },
+    {
+      "id": "86",
+      "original": {
+        "sha256": "f5a0dbb3334e798c884186f4b53a8e0e4805211006b48ee28c1be36cb9d77f51",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "6182d0baae5446e0c6360242296d913a45615f5fe13460674456f287a2d0813d",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "566a80510ad1d3cf40e5e407cb652cfdf8d3f07169929bae2903049a66f9d44c",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Struct-String>'",
+            "hint": "",
+            "line": 56,
+            "column": 21
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "a7fd01c42c9923fc66b8512591d26a87439e18ccd74d6a458929ffacf3b04c12",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "e99479eb32e7877d435d0cf061cc87e6792aef58e5665ca9d073cdbb159df7bb",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-T)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 56,
+            "column": 29
+          }
+        ]
+      }
+    },
+    {
+      "id": "90",
+      "original": {
+        "sha256": "83f59bba3516ba222e93551bc0b6c009e6dcffb959b416b7992cbb90aa83c507",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "99bc647ff69ecb1c508a61b1a4b67c1ed51fcd7bc4cf23dbac519aa6f6f9a4a0",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "123791e3fe959c3537735157d9af5869762f5189b9aab9fd53b148b7c47a8829",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 53,
+            "column": 42
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "302d5ce3400a5cca84138fe324798fca4c4a92369db6b1cdbea33eaf1b8afd90",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "e513104175ea5aaf273959132c80ea55266cffe0c3e8bb95a0baf84e387dda87",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Int64, Bool)' in call",
+            "hint": "expected 3 arguments, found 0",
+            "line": 53,
+            "column": 47
+          }
+        ]
+      }
+    },
+    {
+      "id": "91",
+      "original": {
+        "sha256": "e2aec7f08214a402080dd219d6a27e4866c8b48c11e6f0e44e3b6fce2988b68c",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "2049126c43dfcc153ba9b5e760e6c2cee34a96b6aca707ed4b4574eab6d8a710",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "85c746b8b8949ce48b303f5040af4e0283bc1860e79de5f12da0d9e72132fe97",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of struct 'String'",
+            "hint": "",
+            "line": 25,
+            "column": 34
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "6402e17c954e8fdc09c8c29b7b7cda12141f328ea8aa6396cd4746803b909859",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "d5fcc154c9882ccce2223bb07d65b623d76adf30891e922a26b0db838fa9b4e4",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Struct-String, Int64, Bool)' in call",
+            "hint": "expected 3 arguments, found 0",
+            "line": 25,
+            "column": 39
+          }
+        ]
+      }
+    },
+    {
+      "id": "93",
+      "original": {
+        "sha256": "59936804ac62f78476dd28c1ce13ac18fb6ffd223cd0e043519a9f276e72054b",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "dff137986f19f933ca414c536ea96e9ed630b18b9324cc455dc9d5b04f6c5ae7",
+        "errors": []
+      },
+      "type": {
+        "sha256": "3f8b4de4e7df36b0a8d80cea8f5159b1161c0a08fc9701f15866ffc43f65d2fd",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "27bbe3c28f121c0a5a2709d918f5a7a302966c0e3f753c943903f73383a374ee",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'ArrayList<Float64>'",
+            "hint": "",
+            "line": 48,
+            "column": 30
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "fbaa24a5786ce360f3df4d971499941accf8a55326aa8415c80507c3f7931741",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "b71bc91d1ecf025f1ccaf6bcc861335e01310a87c18fd979ffbfba269f275203",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing arguments for parameter list '(Interface-Collection<Generics-T>, Int64)' in call",
+            "hint": "expected 2 arguments, found 0",
+            "line": 48,
+            "column": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "94",
+      "original": {
+        "sha256": "e36ac3d6491f7a9709fe349112a258c38ca2cc104fbe8b74c446b486d77c75f0",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "a77faa0d1b2539d6e6295b5c0bb4bcbb79a108c7228d175d06b5b17344b439e8",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "7fa24a0a62c032c7dd0ba73999ce78e5711e633b8997e705fb0692bbc557b6aa",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Class-Product>'",
+            "hint": "",
+            "line": 60,
+            "column": 28
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "096ee102e6fb55c389d4a4d1bcd914aa69ec44bd36bfb6cb02686de7357ea760",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "f755fa362007fc108fd4ee1e169ddc5b286010e5dafed48d6b8aa3c962feb41c",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 60,
+            "column": 36
+          }
+        ]
+      }
+    },
+    {
+      "id": "95",
+      "original": {
+        "sha256": "3ed6ba537dfaad535ab15b0994862bec73afb3395d3b8c5b019ba08df1f97cdc",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "5be83a78d34f4d920009649aaf6275718076b5aed1460c7ce945dd40a9e4caf9",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "555abc01567707b4f86e05f444b1decea2f83cb0365899d780c63fdd823e24fb",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Int64, Class-Order>'",
+            "hint": "",
+            "line": 95,
+            "column": 25
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "01bb2fc30dae2194ce59d5cb19eb4cc6af5eecb5b0a5a8ce89b438afa62e8277",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "4086c2526cee393e4bcf97d8360c0db837dcbb1c9b385950074c43eab4291740",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 95,
+            "column": 33
+          }
+        ]
+      }
+    },
+    {
+      "id": "96",
+      "original": {
+        "sha256": "b79765ed58c7e0dde132b701903447e1a368cafc7d69acf79eb4268855dac576",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e5aaf70fd9570421f92a7077371e780d7563452102aa3f3b65e2cdaf506ebe34",
+        "errors": []
+      },
+      "type": {
+        "sha256": "8bfba9a01295180d76add9da6a9a7562f53baee3adeb43770b3ce9c16487c182",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "20bb33ab7da7f08708c20bc261720fa8e03eaa301ff18e64eb286658c19fc8ce",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Class-Weather>'",
+            "hint": "",
+            "line": 33,
+            "column": 27
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "85b9f659bdba4eb6edef19bb033b1f294dfbd32d4b51e07f5af4f30ed4190764",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "fd16554d90af0d3b43cd020c36ae1309ccfabe32933b1b6bc58f39b33d19b598",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 33,
+            "column": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "97",
+      "original": {
+        "sha256": "ae5b9073fe961e07c5a85fa889e420761b622ee1ee0e779d2ffa96fdc97fd291",
+        "exitCode": 0,
+        "artifactCreated": true,
+        "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "errors": []
+      },
+      "type": {
+        "sha256": "7eb75af413acc26820cd84a88367d00fe57ea3d543bf72d97e076bff2b095121",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "73292ebca1641af3f762de2daf68428182397082000cc2efd376a06b00c3b967",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_not_member_of",
+            "message": "'doctorCheckReceiverType' is not a member of class 'HashMap<Struct-String, Int64>'",
+            "hint": "",
+            "line": 90,
+            "column": 36
+          }
+        ]
+      },
+      "missing": {
+        "sha256": "c9488a88431274f5e967babcb25d5b15acd805b9f0f265899c8def6c9f1f93ed",
+        "exitCode": 1,
+        "artifactCreated": false,
+        "diagnosticSha256": "4241812daebe5277891364a13e7518284527bc67c87c7e0cb375695a91a3d4f2",
+        "errors": [
+          {
+            "severity": "error",
+            "code": "sema_wrong_number_of_arguments",
+            "message": "missing argument for parameter list '(Generics-K)' in call",
+            "hint": "expected 1 argument, found 0",
+            "line": 90,
+            "column": 44
+          }
+        ]
+      }
+    }
+  ]
+}

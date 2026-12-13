@@ -356,6 +356,96 @@ def verify_strength():
                 additionalByOperator={k: r["compiled"]["additional"] for k, r in stats.items()})
 
 
+def verify_transfer():
+    """Rebuild independent compiler-probe labels and paired counts from public data.
+
+    Uses the archived rankings. Native BM25 reproduction is a separate SDK check.
+    """
+    folder = BASE / "2026-12-13-class-transfer"
+    m, inputs, checks, out = [read(folder, k) for k in ("freeze", "inputs", "checks", "result")]
+    h = lambda name: sha((folder/name).read_bytes())
+    require(h("freeze.json") == checks["freezeSha256"] == out["freezeSha256"] ==
+            "067a28ea06e1993eb0948140db99ee6379c0d94efeaa4f0eb2b4eb33b063bfe4", "class lock")
+    require(h("checks.json") == out["checksSha256"] ==
+            "37d1f29958b92a8e1cd31e4b6d4ea67d3e1c7b23b3ea42137008028bcbfaeacb", "class compiles")
+    require(h("result.json") == "fc014988e3a8fd257469fd1b8da42de1cad10a9951944d3bc45da0bd16cf8316", "class ranks")
+    for name in ("protocol.md", "inputs.json"):
+        require(m["fileHashes"]["docs/experiments/"+folder.name+"/"+name] == h(name), "class "+name)
+    items = inputs["items"]
+    require(len(items) == 74 and len(m["excluded"]) == 10 and
+            len(set([r["id"] for r in items]+m["excluded"])) == 84, "external source exclusions")
+    require(checks["executed"] is False and checks["sdk"] == "1.0.5", "compile only")
+    require(m["selected"] == [t["id"] for t in items if t["site"]] ==
+            [row["id"] for row in checks["rows"]], "one source, at most one site")
+    require(len(checks["rows"])*3 == out["compileCount"] == 162, "class check count")
+    by_id = {r["id"]: r for r in checks["rows"]}
+    flow, groups, observed = {}, {}, []
+    probe = "doctorCheckReceiverType"
+    for t in items:
+        ident, src, site = t["id"], t["source"], t["site"]
+        require(sha(src) == t["sourceSha256"], "class source")
+        if not site:
+            flow.setdefault("no-site", []).append(ident)
+            continue
+        rec = by_id[ident]
+        lines = src.split("\n")
+        j = site["line"]-1
+        line = lines[j]
+        def edited(left, right, text):
+            z = lines[:]
+            z[j] = line[:left]+text+line[right:]
+            return "\n".join(z)+"\nmain() {}\n"
+        k = site["memberColumn"]-1
+        call = site["member"]
+        require(line[k:k+len(call)] == call, "method position")
+        variants = dict(original=src+"\nmain() {}\n", type=edited(k, k+len(call), probe),
+                        missing=edited(site["from"]-1, site["to"]-1, ""))
+        for v, code in variants.items():
+            require(sha(code) == rec[v]["sha256"] and rec[v]["artifactCreated"] == (v == "original")
+                    and rec[v]["exitCode"] == int(v != "original"), "class variant "+ident+"/"+v)
+        label = [d["message"] for d in rec["type"]["errors"] if d["code"] == "sema_not_member_of"
+                 and d["line"] == j+1 and d["column"] == len(line[:k].encode())+1]
+        require(len(label) == 1, "class probe")
+        found = re.fullmatch(r"'doctorCheckReceiverType' is not a member of (?:struct|class|enum|interface) '(\w+)(?:<.*>)?'", label[0])
+        require(found, "compiler receiver type")
+        owner = found.group(1)
+        gold = [d["id"] for d in m["methods"] if (d["owner"], d["member"]) == (owner, call)]
+        if not gold:
+            flow.setdefault("out-of-snapshot", []).append(ident)
+            continue
+        left = len(line[:site["column"]-1].encode())+1
+        right = len(line[:site["from"]-1].encode())+2
+        require(any(d["line"] == j+1 and left <= d["column"] <= right and d["code"].startswith("sema_")
+                    for d in rec["missing"]["errors"]), "missing arguments at site")
+        flow.setdefault("included", []).append(ident)
+        r = out["records"][len(observed)]
+        require((ident, j+1, owner, call, gold) == (r["id"], r["line"], r["owner"], r["member"], r["target"]),
+                "external target")
+        rank = {a: next((i for i, doc in enumerate(r[a], 1) if doc in gold), 0) for a in "BCG"}
+        require(rank == r["rank"], "external ranking")
+        observed.append(rank)
+        groups.setdefault(owner+"."+call, []).append(rank)
+    require(flow == out["flow"] and len(out["records"]) == len(observed), "exclusions")
+    stats = out["stats"]
+    def totals(rows):
+        return {a: dict(n=len(rows), first=sum(t[a] == 1 for t in rows),
+                        top3=sum(t[a] > 0 for t in rows)) for a in "BCG"}
+    summary, families = totals(observed), {k: totals(v) for k, v in groups.items()}
+    require(summary == stats["total"] and families == stats["byFamily"], "counts by API")
+    for name, a, b in (("primary", "C", "B"), ("extension", "G", "C")):
+        test = paired([bool(o[a]) for o in observed], [bool(o[b]) for o in observed])
+        require(all(value == test[key] if key != "exactP" else math.isclose(value, test[key], abs_tol=1e-14)
+                    for key, value in stats[name].items()), "transfer "+name)
+    net = [v["C"]["top3"]-v["B"]["top3"] for v in families.values()]
+    signs = itertools.product((-1, 1), repeat=len(net))
+    p = sum(abs(sum(a*b for a, b in zip(portion, net))) >= abs(sum(net)) for portion in signs)/2**len(net)
+    loo = [100*(sum(net)-d)/(len(observed)-len(g)) for g, d in zip(groups.values(), net)]
+    require(p == stats["familySignFlipP"] and len(groups) == stats["familyCount"], "transfer sign flip")
+    require([round(min(loo), 6), round(max(loo), 6)] == stats["leaveOneOutPP"], "transfer leave out")
+    return dict(compiles=out["compileCount"], programs=len(observed), families=len(groups),
+                top3={a: t["top3"] for a, t in summary.items()}, familySignFlipP=p)
+
+
 def surface_screen():
     """Post-score lexical check only. Not human review or a proof of semantic correctness."""
     codes = [r["code"] for folder in (MAIN, LINE) for r in read(folder, "candidates")["results"]]
@@ -371,7 +461,8 @@ def verify_all():
     main, supplement = verify_primary(seen), verify_supplement(seen)
     require(len(seen) == 288, "unique response IDs across studies")
     return {"tasks": 48, "uniqueResponses": len(seen), "primary": main, "supplement": supplement,
-            "sensitivity": verify_strength(), "postHocSurfaceScreen": surface_screen()}
+            "sensitivity": verify_strength(), "classTransfer": verify_transfer(),
+            "postHocSurfaceScreen": surface_screen()}
 
 
 if __name__ == "__main__":

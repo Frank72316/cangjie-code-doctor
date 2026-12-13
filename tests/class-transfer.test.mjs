@@ -59,3 +59,28 @@ test('the third-party transfer set excludes old challenge IDs and selects at mos
   assert.equal(new Set(m.selected).size,54);
   assert.ok(inputs.every(t=>!m.excluded.includes(t.id)));
 });
+
+import {transferView} from '../scripts/class-transfer-results.mjs';
+import {transferCSV,strengthCSV} from '../web/research.mjs';
+import {strengthView} from '../scripts/analyze-test-strength.mjs';
+import {readFile} from 'node:fs/promises';
+test('external result remains separate, complete and directly exportable without program text',async()=>{
+  const t=await transferView(),s=await strengthView();
+  assert.equal(t.rows.length,51);
+  assert.equal(t.evidence.compileCount,162);
+  assert.deepEqual(t.excluded,{noSite:20,noTarget:3});
+  assert.deepEqual(t.stats.primary,{n:51,both:13,wins:16,losses:0,neither:22,exposed:29,control:13,
+    deltaPP:31.372549,exactP:0.000030517578125});
+  assert.equal(t.stats.familySignFlipP,0.125);
+  assert.equal(t.stats.familyCount,10);
+  assert.equal(t.stats.total.G.top3,43);
+  assert.equal(t.stats.total.G.first,42);
+  assert.deepEqual(t.rows.find(r=>r.id==='4').rank,{B:0,C:0,G:1});
+  assert.doesNotMatch(JSON.stringify(t),/doctorCheckReceiverType|"source":|stdoutHmacSha256|class Bag/);
+  assert.equal(transferCSV(t),await readFile(new URL('../docs/experiments/2026-12-13-class-transfer/ranking.csv',import.meta.url),'utf8'));
+  assert.equal(strengthCSV(s),await readFile(new URL('../docs/experiments/2026-12-13-test-strength/counts.csv',import.meta.url),'utf8'));
+  const one={...t.rows[0],family:'@failed'};
+  assert.throws(()=>transferCSV({rows:[one]}));
+  one.family='  =unsafe';
+  assert.throws(()=>transferCSV({rows:[one]}));
+});
