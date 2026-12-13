@@ -42,3 +42,6 @@ body[data-page=diagnostics] .journey-nav,body[data-page=documents] .journey-nav{
   #workspace .diagnosis-toolbar {padding:10px;}
   #workspace .sample-picker select {width:100%;max-width:100%;}
 }
+
+.signature-spot .signature-cue,.signature-panel .signature-cue{font-size:14px;line-height:1.75;color:#324a29;overflow-wrap:anywhere;}
+.signature-panel .signature-cue{background:#e8f0d8;padding:10px 14px;margin-top:12px;border-left:3px solid #749659;}

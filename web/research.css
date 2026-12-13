@@ -7,7 +7,7 @@ body[data-page="research"] #research {display:block;}
 #research [hidden] {display:none!important;}
 #research .research-intro {display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:3px 0 20px;}
 #research h1 {margin:3px 0 9px;font-size:clamp(23px,2.35vw,34px);line-height:1.35;}
-#research h2 {margin:4px 0 13px;color:var(--study-ink);font-size:20px;line-height:1.4;}
+#research h2 {overflow-wrap:anywhere;margin:4px 0 13px;color:var(--study-ink);font-size:20px;line-height:1.4;}
 #research .lead {margin:0;color:var(--study-note);}
 #research p {line-height:1.7;overflow-wrap:anywhere;}
 #research .study-tabs {display:flex;gap:9px;border-bottom:2px solid #b5c1ad;margin-bottom:22px;align-items:flex-end;}
@@ -17,7 +17,7 @@ body[data-page="research"] #research {display:block;}
 #research .study-summary-grid,.study-doc-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;}
 #research .study-lower {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);}
 #research .study-card {min-width:0;background:var(--study-paper);padding:22px 24px;border:1px solid var(--study-line);box-shadow:var(--study-shadow);}
-#research .study-kicker {display:block;letter-spacing:.09em;color:#516c46;font-size:12px;font-weight:700;}
+#research .study-kicker {overflow-wrap:anywhere;display:block;letter-spacing:.09em;color:#516c46;font-size:12px;font-weight:700;}
 #research .study-note {font-size:13px;color:var(--study-note);margin:13px 0 0;}
 #research .study-bar {--bar:#677578;display:grid;grid-template-columns:6.8em minmax(30px,1fr) 4.4em;gap:12px;align-items:center;margin:10px 0;line-height:1.4;font-size:14px;}
 #research .study-bar.b {--bar:#547692;}
@@ -118,3 +118,9 @@ body[data-page="research"] #research {display:block;}
   #research .study-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
   #research .study-tabs button {width:100%;}
 }
+
+#research .strength-explore {display:grid;grid-template-columns:minmax(12em,1fr) minmax(0,3fr);gap:20px;align-items:start;background:#eff4e8;padding:18px 20px;margin:16px 0;}
+#research .strength-control{display:grid;gap:8px;font-size:14px;line-height:1.65;}
+#research .strength-control select{min-height:42px;padding:6px 12px;background:#fff;border:1px solid #9aa991;font:inherit;color:inherit;}
+#research .strength-live>strong{font-size:18px;line-height:1.45;}
+@media(max-width:760px){#research .strength-explore{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px;}}

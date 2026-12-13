@@ -755,3 +755,7 @@
 ## 第一百四十六轮　先锁定编译后行为检错实验（2026-12-13）
 
 上一轮复算与工作台提交 98a6daa736c69ae48ca0daac240d88db48b7905a 形成于北京时间 2026-12-13 14:26:51，GitCode 同步成功。GitHub 首次连接超时，正常重试后，两端 main 均核对一致。[自动检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/49077022465)创建于 14:30:51 并成功，包含新增的 Python 独立复算。本节所在提交冻结变异测试计划、可重建摘要和评分器。
+
+## 第一百四十七轮　保存检错实验、前后端提示与离线复核页（2026-12-13）
+
+上轮变异测试锁定提交 b7445a36a282132bfb1a1f7c3522a1e928da3351 形成于北京时间 2026-12-13 14:35:53，两端 main 均核对一致。[自动检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/49077478759)创建于 14:36:10，[检错实验](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/49077505297)创建于 14:36:29，均成功。检错实验回执 SHA-256 为 20f05d254bfb2fb957d8a078dc5a27c43b7d1b064c2d923ddaa8eb442b0db73d。本节所在提交发布回执、独立核查与前后端改进。

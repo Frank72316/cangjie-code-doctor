@@ -58,3 +58,22 @@ test('an abnormal result with correct bytes still fails, and compile failures ha
   tests[1].status='failed';tests[1].different=1;
   assert.throws(()=>outcome(v,ref,sizes),'matching digest cannot be labeled an output mismatch');
 });
+
+import {computeStrength,strengthView} from '../scripts/analyze-test-strength.mjs';
+import {readFile} from 'node:fs/promises';
+test('the signed batch verdicts reproduce all public results and nested test counts',async()=>{
+  const analysis=JSON.parse(await readFile(new URL('../docs/experiments/2026-12-13-test-strength/analysis.json',import.meta.url)));
+  assert.deepEqual(await computeStrength(),analysis);
+  const {stages,controls,total,metrics,evidence}=await strengthView();
+  assert.deepEqual(stages.map(t=>[t.pairs,t.total]),[[8,113],[38,127],[68,130],[100,130]]);
+  for(const [k,start,end] of [['swap',45,45],['cap',25,40],['literal',43,45]]){
+    assert.equal(stages[0].counts[k],start);
+    assert.equal(stages[3].counts[k],end);
+    assert.equal(metrics[k].compiled.additional,end-start);
+  }
+  assert.equal(total.additionalTasks,16);
+  assert.equal(total.compiled.n,3*controls);
+  assert.equal(total.missEightMean,0.167571);
+  assert.equal(total.compileFailed+total.runtimeAbnormal,0);
+  assert.equal(evidence.runId,'49077505297');
+});

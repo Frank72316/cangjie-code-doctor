@@ -63,6 +63,8 @@ export async function computeStrength(base=root) {
   assert.equal(sha(refs),'c5df4603c554e4c490cd86b35bf5e38bc6a8996ba74ad17d3b5d16b17690c249');
   const byId=new Map(JSON.parse(refs).rows.map(t=>[t.caseId,t.reference]));
   const scoreBytes=await readFile(join(base,folder,'score.json'));
+  assert.equal(planSha256,'ba9f5867316dfa72c1584112398cc1ba7a925557cac7c3d5578225b5feb6d501');
+  assert.equal(sha(scoreBytes),'20f05d254bfb2fb957d8a078dc5a27c43b7d1b064c2d923ddaa8eb442b0db73d');
   const s=JSON.parse(scoreBytes);
   assert.equal(s.planSha256,planSha256);
   assert.equal(s.sdk,'1.0.5');
@@ -90,6 +92,22 @@ export async function computeStrength(base=root) {
   const metrics=Object.fromEntries(operators.map(op=>[op,summarizeVariants(rows.filter(r=>r.operator===op))]));
   return {controls:m.included.length,excluded:m.excluded,metrics,total:summarizeVariants(rows),rows,
     evidence:{planSha256,commit:s.commit,scoreSha256:sha(scoreBytes),runId:s.runId,finishedAt:s.finishedAt}};
+}
+
+// Intentionally expose only counts and provenance to the web viewer.
+export async function strengthView(base=root){
+  const {controls,metrics,total,evidence}=await computeStrength(base);
+  const bytes=await readFile(join(base,folder,'score.json'));
+  assert.equal(sha(bytes),evidence.scoreSha256);
+  const {rows}=JSON.parse(bytes);
+  const stages=[8,38,68,100].map((pairs,i)=>{
+    const counts=Object.fromEntries(operators.map(op=>[op,rows.filter(row=>
+      row[op].compiled && row[op].tests.slice(0,i+1).some(t=>t.status!=='passed')).length]));
+    return {pairs,counts,total:Object.values(counts).reduce((a,b)=>a+b,0)};
+  });
+  assert.equal(stages[0].total,total.compiled.first);
+  assert.equal(stages.at(-1).total,total.compiled.full);
+  return {controls,metrics,total,evidence,stages};
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

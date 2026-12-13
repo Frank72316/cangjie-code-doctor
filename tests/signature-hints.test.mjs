@@ -1,4 +1,5 @@
 import {readFile} from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createSignatureHints} from '../scripts/signature-hints.mjs';
@@ -16,6 +17,7 @@ test('live signatures have the study snapshot identity and cite a declaration fr
   const [match]=result.matches;
   assert.equal(match.owner,'Array');
   assert.equal(match.member,'slice');
+  assert.match(match.cue,/起点 start 和长度 len/);
   assert.equal(match.line,3);
   const [doc]=match.candidates;
   assert.match(doc.declaration,/slice\(start: Int64, len: Int64\)/);
@@ -51,4 +53,26 @@ test('signature endpoint is local, token-protected, read-only and absent from st
     if(!studentTrial)assert.equal((await resp.json()).matches[0].line,3);
     assert.equal((await (await fetch(url+'/diagnostics')).text()).includes('value="api_slice"'),!studentTrial);
   }
+});
+
+test('live reading cues handle property calls, prefixes and overloads without rewriting historical rankings',async()=>{
+  const receipts=JSON.parse(gunzipSync(await readFile(new URL(
+    '../docs/experiments/2026-12-12-api-replication/materials.json.gz',import.meta.url))));
+  const load=id=>receipts.find(r=>r.caseId===id);
+  const hints=createSignatureHints();
+  const match=async id=>(await hints({record:load(id).record})).matches[0];
+  const original=JSON.stringify(load('clock-queue'));
+  assert.equal(load('clock-queue').localized.mode,'baseline');
+  const property=await match('clock-queue');
+  assert.match(property.cue,/属性.*\.first/);
+  assert.equal(property.owner,'TreeMap');
+  assert.equal(property.candidates[0].declaration,'public prop first: ?(K, V)');
+  assert.match((await match('carousel-stop')).cue,/\.last/);
+  assert.match((await match('rotor-bands')).cue,/不接受这里的 times:/);
+  assert.match((await match('archive-divider')).cue,/delimiter:/);
+  assert.match((await match('trail-search')).cue,/多个重载/);
+  assert.equal(JSON.stringify(load('clock-queue')),original);
+  const snapshot=await signatureSnapshot();
+  const empty=createSignatureHints(async()=>({entries:new Map(),corpus:{...snapshot.corpus,documents:[]}}));
+  assert.deepEqual((await empty({record:load('clock-queue').record})).matches,[]);
 });

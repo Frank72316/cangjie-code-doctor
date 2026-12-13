@@ -258,11 +258,120 @@ def verify_supplement(seen):
     return dict(totals={a: sum(v) for a, v in data.items()}, FE=study["contrast"], blockP=block_p)
 
 
+def mutate(program):
+    """Independently reproduce the three locked edits, without evaluating source."""
+    head = "func solve(a: Int64, b: Int64): Int64 {"
+    require(program.count(head) == 1, "function header")
+    prefix, body = program.split(head)
+    masked = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: " " * len(m.group()), body)
+    token = re.search(r"\b\d+\b", masked, re.ASCII)
+    require(token is not None, "literal edit")
+    changed = body[:token.start()] + str(int(token.group())+1) + body[token.end():]
+    return dict(control=program, swap=prefix+"func solve(b: Int64, a: Int64): Int64 {"+body,
+                cap=prefix+"func solve(doctorEdgeInput: Int64, b: Int64): Int64 {"+
+                "\n    let a: Int64 = if (doctorEdgeInput > 8) { 8 } else { doctorEdgeInput }"+body,
+                literal=prefix+head+changed)
+
+
+def variant_stats(items):
+    n = len(items)
+    first = sum(r["failedFirst"] for r in items)
+    full = sum(r["failedAny"] for r in items)
+    counts = dict(n=n, first=first, additional=full-first, full=full, survived=n-full)
+    affected = {r["id"] for r in items if r["missedByFirst"]}
+    misses = [math.comb(100-r["different"], 8) for r in items if r["different"] > 0]
+    require(len(misses) == full > 0, "discriminable variants")
+    return dict(planned=n, compileFailed=0, runtimeAbnormal=0, compiled=counts, normalOnly=counts,
+                additionalTasks=len(affected), differingVariants=len(misses),
+                missEightMean=round(sum(misses)/len(misses)/math.comb(100, 8), 6))
+
+
+def verify_strength():
+    """Check binding to original tasks, all 184 programs and 736 batch receipts.
+
+    Without the private key we can check equality and recorded difference
+    counts, but cannot derive the nonzero counts from output hashes alone.
+    """
+    folder = BASE / "2026-12-13-test-strength"
+    plan, score, report = (read(folder, s) for s in ("plan", "score", "analysis"))
+    plan_hash, score_hash = (sha((folder / f).read_bytes()) for f in ("plan.json", "score.json"))
+    require(plan_hash == score["planSha256"] ==
+            "ba9f5867316dfa72c1584112398cc1ba7a925557cac7c3d5578225b5feb6d501", "mutation plan")
+    require(score_hash == "20f05d254bfb2fb957d8a078dc5a27c43b7d1b064c2d923ddaa8eb442b0db73d", "score")
+    require(sha((folder/"protocol.md").read_bytes()) == plan["protocolSha256"], "mutation protocol")
+    for stem, name in (("freeze", "Freeze"), ("score", "Score"), ("candidates", "Pack")):
+        require(sha((MAIN/(stem+".json")).read_bytes()) == plan["parent"+name+"Sha256"], name)
+    require(plan["sdk"] == score["sdk"] == "1.0.5" and plan["priority"] == list("ABCD"), "parent order")
+    require(stamp(read(LINE, "score")["finishedAt"]) < stamp(score["startedAt"]) <
+            stamp(score["finishedAt"]), "mutation timing")
+    sizes = [8, 30, 30, 32]
+    require(sizes == plan["batchSizes"] and plan["operators"] == ["swap", "cap", "literal"], "design")
+    codes = {(r["caseId"], r["arm"]): r["code"] for r in read(MAIN, "candidates")["results"]}
+    refs = {r["caseId"]: r["reference"]["tests"] for r in read(MAIN, "references")["rows"]}
+    selected, excluded = [], []
+    for source in read(MAIN, "score")["rows"]:
+        arm = next((a for a in "ABCD" if source[a]["passed"]), None)
+        if arm:
+            selected.append((source["caseId"], arm))
+        else:
+            excluded.append(source["caseId"])
+    require(len(selected) == len(plan["included"]) == len(score["rows"]) == 46, "mutation controls")
+    require(excluded == plan["excluded"] == report["excluded"], "mutation exclusions")
+    rows, tickets, cumulative = [], set(), [0]*4
+    for (ident, arm), lock, outcome in zip(selected, plan["included"], score["rows"]):
+        versions = mutate(codes[ident, arm])
+        require(dict(id=ident, arm=arm, hashes={k: sha(v) for k, v in versions.items()}) == lock, ident)
+        require((ident, arm) == (outcome["id"], outcome["arm"]), "parent ID")
+        for op, digest in lock["hashes"].items():
+            record = outcome[op]
+            require(record["compiled"] is True and record["codeSha256"] == digest, op+" source")
+            for key in ("standaloneReportId", "reportId"):
+                uid = record[key]
+                require(re.fullmatch("[0-9a-f]{32}", uid) and uid not in tickets, "report ID")
+                tickets.add(uid)
+            diffs = []
+            require(len(record["tests"]) == 4, "four batches")
+            for test, ref, size in zip(record["tests"], refs[ident], sizes):
+                d = test["different"]
+                require(test["id"] == ref["id"] and type(d) is int and 0 <= d <= size, "batch")
+                require(re.fullmatch("[0-9a-f]{64}", test["stdoutHmacSha256"]), "digest")
+                require((test["stdoutHmacSha256"] == ref["stdoutHmacSha256"]) == (d == 0), "output equality")
+                require(test["status"] == ("passed" if d == 0 else "failed"), "normal exit")
+                diffs.append(d)
+            if op == "control":
+                require(not any(diffs), "control output")
+                continue
+            for i in range(4):
+                cumulative[i] += any(diffs[:i+1])
+            rows.append(dict(id=ident, arm=arm, operator=op, compiled=True, abnormal=False,
+                             missedByFirst=not diffs[0] and any(diffs), failedFirst=bool(diffs[0]),
+                             failedAny=any(diffs), different=sum(diffs)))
+    stats = {op: variant_stats([r for r in rows if r["operator"] == op]) for op in plan["operators"]}
+    evidence = dict(planSha256=plan_hash, commit=score["commit"], scoreSha256=score_hash,
+                    runId=score["runId"], finishedAt=score["finishedAt"])
+    require(report == dict(controls=len(selected), excluded=excluded, metrics=stats, total=variant_stats(rows),
+                           rows=rows, evidence=evidence), "all mutation totals")
+    return dict(controls=len(selected), variants=len(rows), batches=(len(rows)+len(selected))*4,
+                at8_38_68_100=cumulative, additionalTasks=report["total"]["additionalTasks"],
+                additionalByOperator={k: r["compiled"]["additional"] for k, r in stats.items()})
+
+
+def surface_screen():
+    """Post-score lexical check only. Not human review or a proof of semantic correctness."""
+    codes = [r["code"] for folder in (MAIN, LINE) for r in read(folder, "candidates")["results"]]
+    signatures = sum(code.count("func solve(a: Int64, b: Int64): Int64") == 1 for code in codes)
+    io = re.compile(r"\b(?:getStdIn|main|print\w*)\s*\(|\bstd\.(?:fs|io|net|env)\b")
+    return dict(inspected=len(codes), expectedSignature=signatures,
+                inputOutputPattern=sum(bool(io.search(code)) for code in codes),
+                largestDecimalTokenCount=max(len(re.findall(r"\b\d+\b", code)) for code in codes))
+
+
 def verify_all():
     seen = set()
     main, supplement = verify_primary(seen), verify_supplement(seen)
     require(len(seen) == 288, "unique response IDs across studies")
-    return {"tasks": 48, "uniqueResponses": len(seen), "primary": main, "supplement": supplement}
+    return {"tasks": 48, "uniqueResponses": len(seen), "primary": main, "supplement": supplement,
+            "sensitivity": verify_strength(), "postHocSurfaceScreen": surface_screen()}
 
 
 if __name__ == "__main__":

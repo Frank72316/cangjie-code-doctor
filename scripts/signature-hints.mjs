@@ -3,6 +3,7 @@
 import {readRecord,compileView} from '../web/report.mjs';
 import {signatureSnapshot,signatureDigest,briefEntry} from './signature-snapshot.mjs';
 import {rankApiSignatures} from './api-signature-ranking.mjs';
+import {scanCangjieSource} from '../web/scope-guidance.mjs';
 
 const invalid=(message,status=400)=>Object.assign(new Error(message),{status});
 function explainEntry(doc) {
@@ -14,6 +15,50 @@ function explainEntry(doc) {
   }
   const note=doc.text.split('\n').find(s=>/^>\s*[^>\s*]/.test(s));
   return {...briefEntry(doc),parameters:args,note:note?clean(note.slice(1)):''};
+}
+
+// A workbench-only check prompted by a documented failure. It cannot rewrite
+// historical ranks, records or user code. Require an exact zero-argument call
+// and a unique, matching property on a receiver known to the frozen ranker.
+function propertySite(source,d,corpus,entries) {
+  if(d.code!=='sema_no_match_operator_function_call')return null;
+  const tokens=scanCangjieSource(source);
+  if(!tokens)return null;
+  const i=tokens.findIndex(t=>t.line===d.line && Buffer.byteLength(source.slice(t.lineStart,t.start))+1===d.column);
+  if(i<0 || tokens[i+1]?.value!=='.' || tokens[i+3]?.value!=='(' ||
+      tokens[i+3].pair!==i+4 || tokens[i+4].line!==d.line)return null;
+  const open=tokens[i+3].start,end=tokens[i+4].start+1;
+  if(!/^\([ \t]*\)$/.test(source.slice(open,end)))return null;
+  const probe=source.slice(0,open)+' '.repeat(end-open)+source.slice(end);
+  const {evidence}=rankApiSignatures({corpus,source:probe,diagnostics:[d],baseline:[]});
+  const match=evidence[0];
+  if(!match || match.ids.length!==1 || match.member!==tokens[i+2].value)return null;
+  const doc=entries.get(match.ids[0]);
+  if(!doc || doc.title!==match.owner || !/^public (?:mut )?prop /.test(briefEntry(doc).declaration))return null;
+  return match;
+}
+
+function readingCue(d,candidates,site,property) {
+  if(property)return '官方声明中的 prop 表示属性。先核对 .'+site.member+' 后面是否多写了空括号，再检查返回值的类型。';
+  const counts=d.hint?.match(/^expected (\d+) arguments?, found (\d+)$/);
+  if(d.code==='sema_wrong_number_of_arguments' && counts){
+    let hint='编译器需要 '+counts[1]+' 个参数，当前给了 '+counts[2]+' 个。';
+    if(candidates.length===1 && candidates[0].parameters.length===Number(counts[1]) && counts[1]!=='0'){
+      const parts=candidates[0].parameters.map(p=>p.name);
+      if(site.member==='slice' && parts.join(',')==='start,len')
+        hint+='请分别给出起点 start 和长度 len。第二个数表示取多少个元素。';
+      else hint+='对照声明逐个核对 '+parts.join('、')+'。';
+    }
+    return hint;
+  }
+  const missing=d.message.match(/missing argument prefix '(\w+):'/)?.[1];
+  if(missing && candidates.some(c=>c.declaration.includes(missing+'!:')))
+    return '编译器要求写出参数名。核对声明中的 '+missing+'!，调用时在对应的值前加 '+missing+':。';
+  const unknown=d.message.match(/(?:invalid named arguments|unknown named argument) prefix '(\w+):'/)?.[1];
+  if(unknown)return '编译器不接受这里的 '+unknown+':。先看声明是否要求参数名，再对照参数顺序和类型。';
+  if(d.code==='sema_mismatched_types' && candidates.length>1)
+    return '这个调用有多个重载。展开下方声明，逐一核对参数类型和顺序，再决定使用哪一种。';
+  return '';
 }
 
 export function createSignatureHints(load=signatureSnapshot) {
@@ -35,10 +80,20 @@ export function createSignatureHints(load=signatureSnapshot) {
       const {corpus,entries}=await pending;
       // Use only matches supported by a known receiver. No free-text fallback
       // in this channel, so unrelated keyword hits cannot look like signatures.
-      const {evidence}=rankApiSignatures({source,diagnostics,corpus,baseline:[]});
-      for(const site of evidence.slice(0,3)){
-        const candidates=site.ids.map(id=>entries.get(id)).filter(d=>d?.title===site.owner).map(explainEntry);
-        if(candidates.length) result.matches.push({line:site.line,owner:site.owner,member:site.member,candidates});
+      const seen=new Set();
+      for(const d of diagnostics) {
+        const {evidence}=rankApiSignatures({source,diagnostics:[d],corpus,baseline:[]});
+        const site=evidence[0]??propertySite(source,d,corpus,entries);
+        if(!site)continue;
+        const key=[site.line,site.owner,site.member,site.ids.join(',')].join('/');
+        if(seen.has(key))continue;
+        seen.add(key);
+        const candidates=site.ids.map(id=>entries.get(id)).filter(doc=>doc?.title===site.owner).map(explainEntry);
+        if(candidates.length){
+          const cue=readingCue(d,candidates,site,!evidence.length);
+          result.matches.push({line:site.line,owner:site.owner,member:site.member,candidates,cue});
+        }
+        if(result.matches.length===3)break;
       }
       return result;
     } catch {

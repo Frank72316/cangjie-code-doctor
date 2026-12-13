@@ -19,7 +19,9 @@ export function initSignatureHints({context,locate}) {
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       requestAnimationFrame(()=>panel.scrollIntoView({block:'center'}));
     });
-    spot.replaceChildren(headline,el('code',first.declaration),link);
+    spot.replaceChildren(headline);
+    if(lead.cue)spot.append(el('span',lead.cue,'signature-cue'));
+    spot.append(el('code',first.declaration),link);
     spot.hidden=false;
     document.getElementById('general-next-action').hidden=true;
     panel.replaceChildren(el('span','本地规则匹配  /  仓颉 1.0.5','small-label'),
@@ -32,6 +34,7 @@ export function initSignatureHints({context,locate}) {
       const line=el('div','','signature-line');
       line.append(location,el('code',record.source.text.split('\n')[match.line-1].trim()));
       article.append(line);
+      if(match.cue)article.append(el('p',match.cue,'signature-cue'));
       for(const [i,d] of match.candidates.entries()) {
         const card=el(i?'details':'div','','signature-entry');
         if(i)card.append(el('summary','其他重载 · '+d.section));

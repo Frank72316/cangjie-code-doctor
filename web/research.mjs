@@ -89,7 +89,31 @@ function overview({summary:s,rows},choose) {
   const lower=node('div','','study-summary-grid study-lower');lower.append(blocks,controls);
   $('study-overview').replaceChildren(grid,result,caveat,lower);
 }
-function methods({summary:s}) {
+function testStrength(s) {
+  const keys=[['swap','参数互换','b'],['cap','边界截断','c'],['literal','常量偏差','d']];
+  const section=box(label('05 / 检错实验'),title('已通过编译，为什么还要测试？'),
+    node('p','对 '+s.controls+' 份已通过程序各注入三种独立变化。'+s.total.planned+' 个变体都能编译并正常退出。切换批次，查看当时已经查出的输出差异。'));
+  const field=node('label','累计测试的输入对数','strength-control'),pick=node('select');
+  pick.id='strength-stage';
+  for(const [i,v] of s.stages.entries())pick.add(new Option(v.pairs+' 对',String(i)));
+  field.append(pick);
+  const live=node('div','','strength-live');live.setAttribute('aria-live','polite');
+  const show=()=>{
+    const v=s.stages[pick.selectedIndex],last=s.stages.at(-1);
+    live.replaceChildren(node('strong','查出 '+v.total+' / '+s.total.compiled.n+' 个变体'),
+      ...keys.map(([key,name,k])=>bar(name,v.counts[key],s.metrics[key].compiled.n,k)),
+      note(v.total===last.total?'已查出本轮能够区分的全部变体。另有 '+s.total.compiled.survived+' 个变体在给定输入内没有表现出差异。':
+        '与全部 100 对的结果相比，还有 '+(last.total-v.total)+' 个变体没有被发现。'));
+  };
+  pick.onchange=show;show();
+  const body=node('div','','strength-explore');
+  body.append(field,live);
+  section.append(body,node('p','首批 8 对查出 '+s.total.compiled.first+' 个，100 对查出 '+s.total.compiled.full+' 个。新增的 '+s.total.compiled.additional+' 个里，有 '+s.metrics.cap.compiled.additional+' 个来自把输入上限误写为 8。'),
+    note('此处是人为注入的变化，只检验测试的区分能力。这些变体不计入模型修复成绩。'));
+  return section;
+}
+
+function methods({summary:s,strength}) {
   const p=s.receipts, families=s.family, c=s.conditions, g=s.ranking;
   const steps=box(label('01 / 研究问题'),title('同版本文档能否提高一次修复的通过率？'),
     node('p','固定 48 道自建 API 误用题，按类型分为 12 块。每题的两个输入都是 0 至 9 的整数，按 8、30、30、32 对分四批核对。统计单位是题，每题全部通过才计 1。'),
@@ -111,15 +135,17 @@ function methods({summary:s}) {
       .map(([k,v])=>[k,v.first,v.top3,v.mrr3.toFixed(3)])),
     note('关闭接收类型限制只重放排序，没有额外请求模型。标注的是参考解涉及的关键条目，其他写法也可能正确。'));
   const base='https://github.com/Frank72316/cangjie-code-doctor/';
-  const receipts=box(label('05 / 复核凭据'),title('从结论回到材料'),
+  const receipts=box(label('06 / 复核凭据'),title('从结论回到材料'),
     node('p','仓颉 '+p.sdk+' · '+p.corpusEntries+' 条官方 API 文档 · '+p.attempts+' 个独立请求'),
     link(base+'tree/'+p.freezeCommit+'/docs/experiments/2026-12-12-api-replication','冻结协议与逐题输入'),
     link(base+'actions/runs/'+p.referenceRun,'参考解验收'),
     link(base+'tree/'+p.scoreCommit+'/docs/experiments/2026-12-12-api-replication','候选锁'),
-    link(base+'actions/runs/'+p.scoreRun,'隔离评分'),
+    link(base+'actions/runs/'+p.scoreRun,'主实验评分'),
+    link(base+'tree/'+strength.evidence.commit+'/docs/experiments/2026-12-13-test-strength','变异测试计划'),
+    link(base+'actions/runs/'+strength.evidence.runId,'检错实验评分'),
     note('以上为外部 GitHub 链接。本页只读本地材料，不调用模型。'),
     node('code','score.json · SHA-256 · '+p.scoreSha256,'study-hash'));
-  $('study-method').replaceChildren(steps,outcomes,stats,ablation,receipts);
+  $('study-method').replaceChildren(steps,outcomes,stats,ablation,testStrength(strength),receipts);
 }
 
 function renderTask(t,i) {
