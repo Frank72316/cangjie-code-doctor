@@ -68,7 +68,9 @@ jobs:
       - name: Viewer contract checks
         run: node --test tests/*.test.mjs
       - name: Independently verify the four public research packets without API access
-        run: python3 scripts/independent-research-check.py
+        run: |
+          python3 scripts/independent-research-check.py
+          python3 scripts/export-research-audit.py "$RUNNER_TEMP/doctor-public-audit"
       - name: Public case preparation checks (no experiment execution)
         run: node scripts/check-cases.mjs
       - name: Experiment configuration checks (offline, not a freeze)

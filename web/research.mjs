@@ -148,11 +148,86 @@ function methods({summary:s,strength}) {
   $('study-method').replaceChildren(steps,outcomes,stats,ablation,receipts);
 }
 
-function renderTask(t,i) {
+function markedSource(code, errors) {
+  const lines = code.split('\n');
+  const marked = new Set(errors.map(e=>e.line));
+  const pre = node('pre','','study-source study-numbered');
+  pre.tabIndex = 0;
+  pre.setAttribute('aria-label','只读源码，带行号。编译错误行以底色标出。');
+  for (const [i,line] of lines.entries()) {
+    if (i) pre.append('\n');
+    if (!line && i === lines.length-1) break;
+    const item = node('span',line,marked.has(i+1)?'has-error':'');
+    item.dataset.line = String(i+1);
+    pre.append(item);
+  }
+  return pre;
+}
+
+function submissionCard(t,key) {
+  const a=t.arms[key];
+  const pane=node('section','','study-answer');
+  pane.dataset.arm=key;
+  const heading=node('h3');
+  heading.append(node('span',key+' · '+names[key]),node('b',verdict(a),a.passed?'study-pass':'study-fail'));
+  const steps=!a.compiled?'编译未通过，未运行测试。':
+    '编译通过　/　首批 8 对'+(a.firstBatch?'通过':'未通过')+'　/　全部 100 对'+(a.passed?'通过':'未通过');
+  const code=markedSource(a.code,a.errors);
+  pane.append(heading,node('p',steps,'study-stage'),code);
+  const error=e=>node('p','第 '+e.line+' 行 · '+e.message+(e.hint?' · '+e.hint:''),'study-error');
+  if(a.errors.length) pane.append(error(a.errors[0]));
+  if(a.errors.length>1) {
+    const more=node('details');
+    more.append(node('summary','其余 '+(a.errors.length-1)+' 条编译诊断'),...a.errors.slice(1).map(error));
+    pane.append(more);
+  }
+  pane.append(note('输入 '+a.promptTokens.toLocaleString('en-US')+' tokens，输出 '+a.completionTokens.toLocaleString('en-US')+' tokens。'));
+  return pane;
+}
+
+function pairedPanel(t,i,view) {
+  const header=node('div','','study-pair-header');
+  const heading=node('div');
+  heading.append(label('同题对照　/　第 '+String(i+1).padStart(2,'0')+' 题　/　'+t.id),
+    title(t.owner+' · '+t.target.section));
+  const choice=node('label','查看答案');
+  const mode=node('select');
+  mode.id='study-pair';
+  for(const [group,entries] of [
+    ['两组对照',[['AC','A 和 C · 主要比较'],['AB','A 和 B · 普通检索'],['BC','B 和 C · 检索方法'],['CD','C 和 D · 相同提示']]],
+    ['单独查看',arms.map(k=>[k,k+' · '+names[k]])]
+  ]) {
+    const items=node('optgroup');items.label=group;
+    for(const [value,name] of entries) items.append(new Option(name,value));
+    mode.append(items);
+  }
+  choice.append(mode);
+  mode.value=view;
+  header.append(heading,choice);
+  const overview=node('div','','study-arm-strip');
+  for(const key of arms){
+    const a=t.arms[key];
+    overview.append(node('span',key+'　'+verdict(a),a.passed?'study-pass':'study-fail'));
+  }
+  const cards=node('div','','study-comparison');
+  const show=()=>{
+    const keys=Array.from(mode.value);
+    cards.replaceChildren(...keys.map(key=>submissionCard(t,key)));
+    cards.classList.toggle('is-pair',keys.length===2);
+  };
+  mode.onchange=show;
+  show();
+  const section=box(header,overview,cards,note('以上是锁定的模型原答，红色标出编译器报错行。这里只展示历史记录，不运行代码。'));
+  section.classList.add('study-paired-panel');
+  return section;
+}
+
+function renderTask(t,i,view) {
   const d=t.diagnostics.find(v=>v.severity==='error');
-  const intro=box(label('题目 '+(i+1)+'  /  '+t.family+'  /  '+t.id),title(t.owner+' · '+t.target.section),
-    node('p',t.requirement),node('pre',t.source.trim(),'study-source'),
-    node('p','第 '+d.line+' 行 · '+d.message+(d.hint?' · '+d.hint:''),'study-error'));
+  const original=node('details');
+  original.append(node('summary','展开原程序，查看第 '+d.line+' 行'),markedSource(t.source,t.diagnostics.filter(e=>e.severity==='error')));
+  const intro=box(label('题目与原始报错'),node('p',t.requirement),
+    node('p','第 '+d.line+' 行 · '+d.message+(d.hint?' · '+d.hint:''),'study-error'),original);
   const goal=box(label('文档变化'),title(formats[t.change]),
     node('p','预先标注的目标条目为 '+t.target.declaration+'。普通检索排在'+rankWord(t.rank.B)+'，签名检索排在'+rankWord(t.rank.C)+'。'));
   const decks=node('div','','study-doc-grid');
@@ -169,27 +244,7 @@ function renderTask(t,i) {
     decks.append(column);
   }
   goal.append(decks,note('A 没有文档。D 与 C 使用相同的三条文档和相同顺序。高亮只表示命中标注目标。'));
-  const outcomes=box(label('四次独立请求'),title('哪一步没有通过？'));
-  const controls=node('div','','study-options'), source=node('div','','study-submission');
-  const buttons=[];
-  const show=key=>{
-    const a=t.arms[key];
-    for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.arm===key));
-    const verdicts=['编译 '+(a.compiled?'通过':'未通过'),'首批 8 对 '+(!a.compiled?'未执行':a.firstBatch?'通过':'未通过'),
-      '全部 100 对 '+(!a.compiled?'未执行':a.passed?'通过':'未通过')];
-    source.replaceChildren(node('b',verdicts.join('   /   ')));
-    for(const e of a.errors)source.append(node('p','第 '+e.line+' 行 · '+e.message+(e.hint?' · '+e.hint:''),'study-error'));
-    source.append(node('pre',a.code.trim(),'study-source'),note(key+' 组的模型原答 · 只读，不在本机运行。输入 '+a.promptTokens+' tokens，输出 '+a.completionTokens+' tokens。'));
-  };
-  for(const k of arms){
-    const a=t.arms[k],btn=act('',()=>show(k),'study-choice');
-    btn.dataset.arm=k;
-    btn.append(node('span',k+' · '+names[k]),node('b',verdict(a),a.passed?'study-pass':'study-fail'));
-    controls.append(btn);buttons.push(btn);
-  }
-  outcomes.append(controls,source);
-  show(t.arms.C.passed && !t.arms.A.passed?'A':'C');
-  $('study-detail').replaceChildren(intro,goal,outcomes);
+  $('study-detail').replaceChildren(intro,pairedPanel(t,i,view),goal);
 }
 function rankWord(rank){ return rank?'第 '+rank+' 位':'前三之外'; }
 const filters=[
@@ -406,10 +461,10 @@ function bind(data,download){
     const subset=rows.filter(keep);groups.set(k,subset);
     const option=new Option(name+' · '+subset.length,k);option.disabled=!subset.length;filter.add(option);
   }
-  function display() {
+  function display(resetPair=false) {
     const t=rows.find(r=>r.id===pick.value);
     if(!t)return;
-    renderTask(t,rows.indexOf(t));
+    renderTask(t,rows.indexOf(t),resetPair===true?'AC':$('study-pair')?.value??'AC');
     prev.disabled=pick.selectedIndex<=0;
     next.disabled=pick.selectedIndex>=pick.options.length-1;
   }
@@ -419,9 +474,9 @@ function bind(data,download){
     pick.replaceChildren();
     for(const t of sub)pick.add(new Option(String(rows.indexOf(t)+1).padStart(2,'0')+' · '+t.owner+' · '+t.target.section,t.id));
     if(id && sub.some(t=>t.id===id))pick.value=id;
-    display();
+    display(Boolean(id) || k==='primary');
   }
-  filter.onchange=()=>select(filter.value);pick.onchange=display;
+  filter.onchange=()=>select(filter.value);pick.onchange=()=>display();
   prev.onclick=()=>{if(pick.selectedIndex>0){pick.selectedIndex--;display();}};
   next.onclick=()=>{if(pick.selectedIndex<pick.options.length-1){pick.selectedIndex++;display();}};
   overview(data,(k,id)=>{

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {loadResearch} from '../scripts/signature-line-results.mjs';
+import {resultFigures} from '../scripts/export-research-figures.mjs';
 import {standaloneResearch} from '../scripts/export-research-view.mjs';
 
 test('portable viewer binds inert records to exact, offline-only style and module',async()=>{
@@ -25,6 +28,40 @@ test('portable viewer binds inert records to exact, offline-only style and modul
   assert.equal(strength.rows,undefined);
   assert.equal(transfer.stats.primary.n,51);
   assert.equal(transfer.stats.familySignFlipP,0.125);
+  assert.match(script,/study-pair/);
+  assert.match(script,/markedSource/);
   assert.match(script,/transfer-case/);
   assert.match(script,/strength-stage/);
+});
+
+test('seven figures and paper chart agree with the reviewed public experiments',async()=>{
+  const data=await loadResearch();
+  const charts=resultFigures(data);
+  assert.equal(Object.keys(charts).length,7);
+  for(const svg of Object.values(charts)){
+    assert.match(svg,/viewBox="0 0 1600 900"/);
+    assert.doesNotMatch(svg,/NaN|undefined|<script|href=|Infinity/);
+  }
+  const main=charts['02_修复结果'];
+  for(const cond of Object.values(data.summary.conditions)){
+    assert.ok(main.includes('>'+cond.passed+' / '+data.summary.primary.n+'<'));
+  }
+  assert.ok(main.includes(data.summary.primary.exactP.toFixed(5)));
+  assert.ok(charts['05_单行声明'].includes(data.supplement.contrast.exactP.toFixed(5)));
+  assert.ok(charts['06_检错能力'].includes('多查出 '+data.strength.total.compiled.additional+' 个'));
+  assert.ok(charts['07_外部程序'].includes('p = '+data.transfer.stats.familySignFlipP));
+  const paper=await readFile(new URL('../docs/research-figures/类型分块.svg',import.meta.url),'utf8');
+  assert.equal(paper.trim(),Object.values(resultFigures(data,true))[0].trim());
+  const report=await readFile(new URL('../docs/final-research.md',import.meta.url),'utf8');
+  const {summary, supplement, transfer} = data;
+  const compiled = Object.values(summary.conditions).reduce((total,v) => total+v.compiled,0);
+  const inputs = summary.receipts.batchSizes.reduce((s,v) => s+v,0);
+  for(const fragment of [
+    summary.primary.deltaPP.toFixed(2)+' 个百分点',summary.primary.exactP.toFixed(5),
+    supplement.contrast.exactP.toFixed(5),String(transfer.stats.familySignFlipP),
+    (compiled*inputs).toLocaleString('en-US')+' 对输入',
+    (summary.receipts.estimateCNY+supplement.receipts.estimateCNY).toFixed(6),
+  ]){
+    assert.ok(report.includes(fragment),fragment);
+  }
 });
