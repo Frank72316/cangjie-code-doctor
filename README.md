@@ -23,6 +23,10 @@
 
 [试用反馈图](docs/research-figures/试用反馈.svg) · [逐项频数](docs/student-trial/summary.json) · [核算脚本](scripts/check-practice-survey.py) · [报告附录 A、B](docs/final-research.pdf#page=13)。使用 Python 3.9+ 运行 `python scripts/check-practice-survey.py`，可从匿名汇总复算有效份数、中位数及高分票数。仓库不收录个人答卷、原话或个人操作日志。
 
+第二轮复测使用 2026-12-20 的 Windows x64 试用包。完整解压后，先在浏览器打开学生任务卡，再双击“开始学生试用.cmd”。每人重新启动一场。下列文件为未填写的材料，仓库不含便携包内的编译器等运行组件。
+
+[主持人提示词](docs/student-trial/round2/主持人用/01_主持人提示词.txt) · [转发文案](docs/student-trial/round2/主持人用/02_转发给同学.txt) · [学生任务卡与问卷](docs/student-trial/round2/01_学生任务卡与问卷.html) · [现场观察表](docs/student-trial/round2/主持人用/03_现场观察表.html)。自行试用仅回收问卷。复用同一道题可能产生熟悉效应，不能将两轮差异直接归因于改版。
+
 <details>
 <summary>试用材料与先导实验</summary>
 

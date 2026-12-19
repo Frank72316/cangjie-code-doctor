@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>仓颉 Doctor · 现场观察表</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4ed;color:#1b332f;font:16px/1.68 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:880px;padding:16px;margin:auto}
+section{background:white;padding:32px 42px;margin:16px 0;border:1px solid #d5dfd6;box-shadow:0 3px 0 #dbe3d9}
+header,footer{display:flex;justify-content:space-between;gap:.6em;align-items:center;font-size:14px;color:#366357}
+header{font-weight:bold;border-top:5px solid #195a49;padding-top:14px}footer{border-top:1px solid #ddd;padding-top:10px;margin-top:22px}
+h1{font-size:30px;letter-spacing:.02em;line-height:1.3;margin:20px 0 10px}h2{font-size:20px;margin:22px 0 6px}
+p{margin:6px 0 11px}small,.help{color:#49605a;font-size:14px}input,textarea,button{font:inherit;color:inherit}
+input[type=text],textarea{background:#fbfcfa;border:1px solid #819a91;border-radius:4px;padding:7px 10px}
+input[type=text]{width:125px;max-width:100%}
+textarea{display:block;resize:vertical;width:100%;min-height:62px;margin-top:5px}
+input[type=radio],input[type=checkbox]{width:17px;height:17px;margin:0 7px 0 0;vertical-align:-3px;accent-color:#195a49}
+label{cursor:pointer}input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #d69020;outline-offset:3px}
+fieldset{border:0;border-top:1px solid #d6ded9;margin:17px 0 0;padding:7px 0 0;min-width:0}
+legend{font-weight:bold;padding:0 12px 0 0;line-height:1.6}
+.opts,.row,.controls{display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center}
+.opts label{display:inline-block;padding:4px 6px;font-size:15px;border-radius:4px}
+.opts label:has(:checked){background:#d8eede;color:#104336}
+.task{border-left:5px solid #2b735c;background:#eff5e9;padding:16px 20px;margin:15px 0}
+.task h2,.task p:last-child{margin:0}
+ol{padding-left:1.4em;margin:5px 0}li{margin:6px 0}
+a{color:#115e50}button,.go{cursor:pointer;display:inline-block;padding:10px 18px;border:1px solid #195a49;font-weight:bold;border-radius:4px;text-decoration:none}
+button{background:#195a49;color:white}.secondary,.go{background:white;color:#195a49}
+.controls{padding-top:15px}.print{display:none}#status{font-weight:600;color:#8b3412;white-space:pre-wrap}
+#status.ok{color:#195a49}code{font-family:Consolas,monospace}
+@media(max-width:620px){main{padding:7px}section{padding:16px}h1{font-size:24px}header,footer{font-size:12px}.opts label{padding:4px 2px}.opts{gap:6px 9px}}
+@page{size:A4;margin:15mm 17mm}
+@media print{
+ body,main,section{background:white;margin:0;padding:0;box-shadow:none;border:0;max-width:none;line-height:1.5;font-size:10.7pt}
+ .print{display:block}.screen,.controls,#status{display:none!important}
+ section+section{break-before:page}
+ .task{padding:9px 12px;margin:10px 0}h1{font-size:19pt;margin:12px 0 8px}h2{font-size:13pt;margin:15px 0 5px}
+ fieldset{margin-top:11px;padding-top:4px;break-inside:avoid}.opts{gap:2px 10px}.opts label{font-size:10pt;padding:1px}
+ legend{font-size:11pt}.help,small,header,footer{font-size:9.6pt}
+ input[type=radio],input[type=checkbox]{width:13px;height:13px;vertical-align:-2px}
+ input[type=text]{padding:3px}textarea{min-height:46px;height:48px;background:white}
+ footer{margin-top:14px}p{margin:6px 0}*{print-color-adjust:exact}
+ #observe fieldset{margin-top:7px;padding-top:2px}
+ input::placeholder{color:transparent}textarea{resize:none}#survey textarea{height:74px}
+ #instructions{font-size:12pt;line-height:1.78}#instructions h2{margin-top:20px}
+}
+</style></head><body><main><form autocomplete="off" id="form" onsubmit="return false"><section id="observe"><header><span>仓颉 Doctor　/　第 14 组</span><span>第二轮试用　·　主持人用　现场观察</span></header><h1>现场观察记录</h1>
+<p>仅由亲眼观察本场的主持人填写。自行试用只收问卷。无法确认的事项填“未观察”，不要补推。</p><div class="row"><label><b>本轮编号</b>　<input type="text" id="code" maxlength="3" placeholder="S01–S08" aria-label="本轮编号"></label><small>请使用主持人分配的编号，不填姓名或学号。</small></div>
+<label><input id="agree" type="checkbox">本人已确认同学自愿参加，同意本次观察。</label>
+<div class="task">初始页面就绪、读完任务后开始。完成、主动停止或满 8 分钟即停。本人自行看教程仍属 H0。单独记录是否看过参考答案。</div><fieldset data-title="操作用时与停止原因（分、秒，故障或中断请注明）"><legend>操作用时与停止原因（分、秒，故障或中断请注明）</legend><textarea name="time" aria-label="操作用时与停止原因（分、秒，故障或中断请注明）" maxlength="500" rows="2"></textarea></fieldset>
+<fieldset data-title="1　找到报错行"><legend>1　找到报错行</legend><div class="opts"><label><input type="radio" name="obs0" value="是">是</label><label><input type="radio" name="obs0" value="否">否</label><label><input type="radio" name="obs0" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="2　查阅了相关文档"><legend>2　查阅了相关文档</legend><div class="opts"><label><input type="radio" name="obs1" value="是">是</label><label><input type="radio" name="obs1" value="否">否</label><label><input type="radio" name="obs1" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="3　保存了修改"><legend>3　保存了修改</legend><div class="opts"><label><input type="radio" name="obs2" value="是">是</label><label><input type="radio" name="obs2" value="否">否</label><label><input type="radio" name="obs2" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="4　运行了修改后的程序"><legend>4　运行了修改后的程序</legend><div class="opts"><label><input type="radio" name="obs3" value="是">是</label><label><input type="radio" name="obs3" value="否">否</label><label><input type="radio" name="obs3" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="5　正确判断本次输出是否符合题意"><legend>5　正确判断本次输出是否符合题意</legend><div class="opts"><label><input type="radio" name="obs4" value="是">是</label><label><input type="radio" name="obs4" value="否">否</label><label><input type="radio" name="obs4" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="6　教程与答案"><legend>6　教程与答案</legend><div class="opts"><label><input type="radio" name="guide" value="均未看">均未看</label><label><input type="radio" name="guide" value="只看教程">只看教程</label><label><input type="radio" name="guide" value="看了参考答案">看了参考答案</label><label><input type="radio" name="guide" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="7　主持人给出的最高级别提示"><legend>7　主持人给出的最高级别提示</legend><div class="opts"><label><input type="radio" name="prompt" value="H0 无实质提示">H0 无实质提示</label><label><input type="radio" name="prompt" value="H1 指区域">H1 指区域</label><label><input type="radio" name="prompt" value="H2 指按钮或改法">H2 指按钮或改法</label><label><input type="radio" name="prompt" value="未观察">未观察</label></div></fieldset>
+<fieldset data-title="8　整项任务"><legend>8　整项任务</legend><div class="opts"><label><input type="radio" name="result" value="独立完成">独立完成</label><label><input type="radio" name="result" value="提示后完成">提示后完成</label><label><input type="radio" name="result" value="未完成">未完成</label><label><input type="radio" name="result" value="环境阻断">环境阻断</label><label><input type="radio" name="result" value="无法判定">无法判定</label></div></fieldset>
+<fieldset data-title="9　观察到的事实（期望与实际输出、困难、提示内容，勿写个人信息）"><legend>9　观察到的事实（期望与实际输出、困难、提示内容，勿写个人信息）</legend><textarea name="notes" aria-label="9　观察到的事实（期望与实际输出、困难、提示内容，勿写个人信息）" maxlength="500" rows="2"></textarea></fieldset>
+<fieldset data-title="10　结束时与同学核对，是否同意保留？"><legend>10　结束时与同学核对，是否同意保留？</legend><div class="opts"><label><input type="radio" name="keep" value="同意保留，仅作课程汇总">同意保留，仅作课程汇总</label><label><input type="radio" name="keep" value="请丢弃本次材料">请丢弃本次材料</label></div></fieldset>
+<div class="controls"><button type="button" id="save">下载我的观察表</button><button class="secondary" id="clear-form" type="button">清空本页</button></div><p role="status" id="status" aria-live="polite"></p><p class="help">若同学拒绝保留或未确认，请丢弃本表和本次材料。换人前关闭网页和启动窗口，重新开始。</p><footer><span>仅限课程汇总　·　请勿填写个人信息</span><span>现场观察表　1 / 1</span></footer></section></form></main><script>
+'use strict';
+const form=document.getElementById('form');
+const el=id=>document.getElementById(id);
+const output=el('status');
+function status(msg,ok=false){output.textContent=msg;output.className=ok?'ok':'';}
+const get=name=>form.elements.namedItem(name).value.trim();
+const label='观察表';
+const wipe=()=>{form.reset();status('本页已清空。已下载的文件和工作台记录须另行清理。');};
+el('clear-form').onclick=()=>{if(confirm('确认清空本页填写的内容？'))wipe();};
+form.addEventListener('input',()=>status(''));
+form.addEventListener('change',event=>{
+  if(event.target.name==='keep'&&get('keep')==='请丢弃本次材料'){
+    wipe();
+    status('已丢弃本页回答，不会下载。请告知主持人，并清理本场记录及之前下载的文件。');
+  }
+});
+el('save').onclick=()=>{
+ const code=el('code').value.trim().toUpperCase();
+ if(!el('agree').checked){status('请先确认自愿参加。不同意时无需填写或下载。');el('agree').focus();return;}
+ if(!/^S0[1-8]$/.test(code)){status('请核对主持人给你的编号，如 S01。');el('code').focus();return;}
+ if(get('keep')!=='同意保留，仅作课程汇总'){status('尚未确认是否保留。不同意时无需下载。');return;}
+ const records=['仓颉 Doctor　第二轮试用　'+label,'编号　'+code,'已确认自愿参加','版本　216a162',''];
+ for(const field of form.querySelectorAll('fieldset')){
+   const name=field.querySelector('[name]').name;
+   records.push(field.dataset.title+'　'+(get(name)||'未填写'));
+ }
+ const name='Doctor_第二轮_'+code+'_'+label+'.txt';
+ const url=URL.createObjectURL(new Blob(['\ufeff'+records.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.download=name;a.href=url;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ status('已请求下载 '+name+'。请在浏览器下载列表中确认。此页不会自动发送文件。',true);
+};
+window.addEventListener('pageshow',()=>{form.reset();status('');});
+</script></body></html>

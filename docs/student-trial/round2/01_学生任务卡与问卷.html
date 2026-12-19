@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>仓颉 Doctor · 学生任务卡与问卷</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4ed;color:#1b332f;font:16px/1.68 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:880px;padding:16px;margin:auto}
+section{background:white;padding:32px 42px;margin:16px 0;border:1px solid #d5dfd6;box-shadow:0 3px 0 #dbe3d9}
+header,footer{display:flex;justify-content:space-between;gap:.6em;align-items:center;font-size:14px;color:#366357}
+header{font-weight:bold;border-top:5px solid #195a49;padding-top:14px}footer{border-top:1px solid #ddd;padding-top:10px;margin-top:22px}
+h1{font-size:30px;letter-spacing:.02em;line-height:1.3;margin:20px 0 10px}h2{font-size:20px;margin:22px 0 6px}
+p{margin:6px 0 11px}small,.help{color:#49605a;font-size:14px}input,textarea,button{font:inherit;color:inherit}
+input[type=text],textarea{background:#fbfcfa;border:1px solid #819a91;border-radius:4px;padding:7px 10px}
+input[type=text]{width:125px;max-width:100%}
+textarea{display:block;resize:vertical;width:100%;min-height:62px;margin-top:5px}
+input[type=radio],input[type=checkbox]{width:17px;height:17px;margin:0 7px 0 0;vertical-align:-3px;accent-color:#195a49}
+label{cursor:pointer}input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #d69020;outline-offset:3px}
+fieldset{border:0;border-top:1px solid #d6ded9;margin:17px 0 0;padding:7px 0 0;min-width:0}
+legend{font-weight:bold;padding:0 12px 0 0;line-height:1.6}
+.opts,.row,.controls{display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center}
+.opts label{display:inline-block;padding:4px 6px;font-size:15px;border-radius:4px}
+.opts label:has(:checked){background:#d8eede;color:#104336}
+.task{border-left:5px solid #2b735c;background:#eff5e9;padding:16px 20px;margin:15px 0}
+.task h2,.task p:last-child{margin:0}
+ol{padding-left:1.4em;margin:5px 0}li{margin:6px 0}
+a{color:#115e50}button,.go{cursor:pointer;display:inline-block;padding:10px 18px;border:1px solid #195a49;font-weight:bold;border-radius:4px;text-decoration:none}
+button{background:#195a49;color:white}.secondary,.go{background:white;color:#195a49}
+.controls{padding-top:15px}.print{display:none}#status{font-weight:600;color:#8b3412;white-space:pre-wrap}
+#status.ok{color:#195a49}code{font-family:Consolas,monospace}
+@media(max-width:620px){main{padding:7px}section{padding:16px}h1{font-size:24px}header,footer{font-size:12px}.opts label{padding:4px 2px}.opts{gap:6px 9px}}
+@page{size:A4;margin:15mm 17mm}
+@media print{
+ body,main,section{background:white;margin:0;padding:0;box-shadow:none;border:0;max-width:none;line-height:1.5;font-size:10.7pt}
+ .print{display:block}.screen,.controls,#status{display:none!important}
+ section+section{break-before:page}
+ .task{padding:9px 12px;margin:10px 0}h1{font-size:19pt;margin:12px 0 8px}h2{font-size:13pt;margin:15px 0 5px}
+ fieldset{margin-top:11px;padding-top:4px;break-inside:avoid}.opts{gap:2px 10px}.opts label{font-size:10pt;padding:1px}
+ legend{font-size:11pt}.help,small,header,footer{font-size:9.6pt}
+ input[type=radio],input[type=checkbox]{width:13px;height:13px;vertical-align:-2px}
+ input[type=text]{padding:3px}textarea{min-height:46px;height:48px;background:white}
+ footer{margin-top:14px}p{margin:6px 0}*{print-color-adjust:exact}
+ #observe fieldset{margin-top:7px;padding-top:2px}
+ input::placeholder{color:transparent}textarea{resize:none}#survey textarea{height:74px}
+ #instructions{font-size:12pt;line-height:1.78}#instructions h2{margin-top:20px}
+}
+</style></head><body><main><form autocomplete="off" id="form" onsubmit="return false"><section id="instructions"><header><span>仓颉 Doctor　/　第 14 组</span><span>第二轮试用　·　学生任务卡　1 / 2</span></header><h1>请把这个报错的小程序修好</h1>
+<p>谢谢你再次参加。我们想了解工作台哪里好懂、哪里让人犹豫。整个过程约 15 分钟，不计入课程成绩。你可以求助、跳题或随时退出。</p><div class="row"><label><b>本轮编号</b>　<input type="text" id="code" maxlength="3" placeholder="S01–S08" aria-label="本轮编号"></label><small>请使用主持人分配的编号，不填姓名或学号。</small></div>
+<h2>参加前，请先了解记录方式</h2>
+<p>现场试用时，主持人会按编号记录操作、用时和求助情况。自行试用只回收问卷。我们不录音、不录屏，不公开个人回答，只汇总用于课程项目。</p>
+<p>程序会在本机单独保存本场示例、修改和运行记录，不会自动上传。你可以要求丢弃本次材料。保留的原始表单和记录将在课程答辩后 30 天内清理，清理方法见「00_先读我.txt」。</p>
+<label><input id="agree" type="checkbox"><b>我自愿参加，并同意上述记录方式。</b></label>
+<p class="help">如果不同意，直接关闭页面或交还空表即可。同意后再启动工作台。</p>
+<div class="task"><h2>本次任务</h2><p>用整数变量存放数量，再打印这个变量。请修好工作台里的报错示例，让程序单独输出一行数字 <b>3</b>，并判断修改是否符合要求。</p></div>
+<h2>如何开始</h2>
+<ol><li>回到解压后的 DoctorTrial 文件夹，双击「开始学生试用.cmd」。请保留启动窗口。</li>
+<li>在自动打开的工作台中独立尝试，最多 8 分钟。只操作本次样例，可以看教程、查文档或求助，无需登录或填写密钥。</li>
+<li>你是怎样找到问题的？文档有帮助吗？你从哪里知道程序这次的实际输出？</li>
+<li>完成、超时或想停时就结束操作，填写下一页。没做完也可以反馈。</li></ol>
+<p class="screen help">请保留本页，不要刷新。填写后下载 TXT 并单独交给主持人。</p>
+<a href="#survey" class="screen go">操作结束，去填问卷 ↓</a><footer><span>仅限课程汇总　·　请勿填写个人信息</span><span>学生任务卡　1 / 2</span></footer></section><section id="survey"><header><span>仓颉 Doctor　/　第 14 组</span><span>第二轮试用　·　学生问卷　2 / 2</span></header><h1>这一次用起来怎么样？</h1>
+<p class="print">编号 __________　请与任务卡一致。每题圈选一项，可跳过不想回答的问题。</p>
+<p class="screen help">每题选一项，可以跳过。没有操作过的环节请选择“未体验”。文字题不写姓名、学号或联系方式。</p><fieldset data-title="1　操作时，下一步该做什么，容易找到吗？"><legend>1　操作时，下一步该做什么，容易找到吗？</legend><div class="opts"><label><input type="radio" name="q1" value="1 很难">1 很难</label><label><input type="radio" name="q1" value="2 较难">2 较难</label><label><input type="radio" name="q1" value="3 一般">3 一般</label><label><input type="radio" name="q1" value="4 较容易">4 较容易</label><label><input type="radio" name="q1" value="5 很容易">5 很容易</label><label><input type="radio" name="q1" value="未体验">未体验</label></div></fieldset>
+<fieldset data-title="2　查到的文档对你决定怎么改代码有多大帮助？"><legend>2　查到的文档对你决定怎么改代码有多大帮助？</legend><div class="opts"><label><input type="radio" name="q2" value="1 毫无帮助">1 毫无帮助</label><label><input type="radio" name="q2" value="2 帮助很小">2 帮助很小</label><label><input type="radio" name="q2" value="3 一般">3 一般</label><label><input type="radio" name="q2" value="4 较有帮助">4 较有帮助</label><label><input type="radio" name="q2" value="5 很有帮助">5 很有帮助</label><label><input type="radio" name="q2" value="未体验">未体验</label></div></fieldset>
+<fieldset data-title="3　运行后，判断实际输出是否符合题意，容易吗？"><legend>3　运行后，判断实际输出是否符合题意，容易吗？</legend><div class="opts"><label><input type="radio" name="q3" value="1 很难">1 很难</label><label><input type="radio" name="q3" value="2 较难">2 较难</label><label><input type="radio" name="q3" value="3 一般">3 一般</label><label><input type="radio" name="q3" value="4 较容易">4 较容易</label><label><input type="radio" name="q3" value="5 很容易">5 很容易</label><label><input type="radio" name="q3" value="未体验">未体验</label></div></fieldset>
+<fieldset data-title="4　与上次使用相比，你觉得本次操作体验如何？"><legend>4　与上次使用相比，你觉得本次操作体验如何？</legend><div class="opts"><label><input type="radio" name="q4" value="明显变差">明显变差</label><label><input type="radio" name="q4" value="略有变差">略有变差</label><label><input type="radio" name="q4" value="没有明显变化">没有明显变化</label><label><input type="radio" name="q4" value="略有改善">略有改善</label><label><input type="radio" name="q4" value="明显改善">明显改善</label><label><input type="radio" name="q4" value="记不清">记不清</label></div></fieldset>
+<fieldset data-title="5　这次是否成功运行了自己修改后的程序？"><legend>5　这次是否成功运行了自己修改后的程序？</legend><div class="opts"><label><input type="radio" name="q5" value="运行成功">运行成功</label><label><input type="radio" name="q5" value="运行失败">运行失败</label><label><input type="radio" name="q5" value="未尝试运行">未尝试运行</label><label><input type="radio" name="q5" value="不确定">不确定</label><label><input type="radio" name="q5" value="环境故障">环境故障</label></div></fieldset>
+<fieldset data-title="6　哪个操作环节仍让你感到困惑？"><legend>6　哪个操作环节仍让你感到困惑？</legend><textarea name="q6" aria-label="6　哪个操作环节仍让你感到困惑？" maxlength="500" rows="2"></textarea></fieldset>
+<fieldset data-title="7　与上次相比，你注意到哪些变化？没注意到可填“无”。"><legend>7　与上次相比，你注意到哪些变化？没注意到可填“无”。</legend><textarea name="q7" aria-label="7　与上次相比，你注意到哪些变化？没注意到可填“无”。" maxlength="500" rows="2"></textarea></fieldset>
+<fieldset data-title="8　如果只能继续改进一个地方，你希望改什么？"><legend>8　如果只能继续改进一个地方，你希望改什么？</legend><textarea name="q8" aria-label="8　如果只能继续改进一个地方，你希望改什么？" maxlength="500" rows="2"></textarea></fieldset>
+<fieldset data-title="9　是否同意保留本次问卷和相关记录，用于课程汇总？"><legend>9　是否同意保留本次问卷和相关记录，用于课程汇总？</legend><div class="opts"><label><input type="radio" name="keep" value="同意保留，仅作课程汇总">同意保留，仅作课程汇总</label><label><input type="radio" name="keep" value="请丢弃本次材料">请丢弃本次材料</label></div></fieldset>
+<div class="controls"><button type="button" id="save">下载我的问卷</button><button class="secondary" id="clear-form" type="button">清空本页</button></div><p role="status" id="status" aria-live="polite"></p><p class="screen help">请私发下载的 TXT，不要发送运行目录。若选丢弃，本页会立即清空，请同时通知主持人。结束后关闭工作台网页和启动窗口。</p><p class="print">请将本表交回主持人。若不愿保留，请要求丢弃本次问卷与相关记录。</p><footer><span>仅限课程汇总　·　请勿填写个人信息</span><span>学生问卷　2 / 2</span></footer></section></form></main><script>
+'use strict';
+const form=document.getElementById('form');
+const el=id=>document.getElementById(id);
+const output=el('status');
+function status(msg,ok=false){output.textContent=msg;output.className=ok?'ok':'';}
+const get=name=>form.elements.namedItem(name).value.trim();
+const label='问卷';
+const wipe=()=>{form.reset();status('本页已清空。已下载的文件和工作台记录须另行清理。');};
+el('clear-form').onclick=()=>{if(confirm('确认清空本页填写的内容？'))wipe();};
+form.addEventListener('input',()=>status(''));
+form.addEventListener('change',event=>{
+  if(event.target.name==='keep'&&get('keep')==='请丢弃本次材料'){
+    wipe();
+    status('已丢弃本页回答，不会下载。请告知主持人，并清理本场记录及之前下载的文件。');
+  }
+});
+el('save').onclick=()=>{
+ const code=el('code').value.trim().toUpperCase();
+ if(!el('agree').checked){status('请先确认自愿参加。不同意时无需填写或下载。');el('agree').focus();return;}
+ if(!/^S0[1-8]$/.test(code)){status('请核对主持人给你的编号，如 S01。');el('code').focus();return;}
+ if(get('keep')!=='同意保留，仅作课程汇总'){status('尚未确认是否保留。不同意时无需下载。');return;}
+ const records=['仓颉 Doctor　第二轮试用　'+label,'编号　'+code,'已确认自愿参加','版本　216a162',''];
+ for(const field of form.querySelectorAll('fieldset')){
+   const name=field.querySelector('[name]').name;
+   records.push(field.dataset.title+'　'+(get(name)||'未填写'));
+ }
+ const name='Doctor_第二轮_'+code+'_'+label+'.txt';
+ const url=URL.createObjectURL(new Blob(['\ufeff'+records.join('\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.download=name;a.href=url;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ status('已请求下载 '+name+'。请在浏览器下载列表中确认。此页不会自动发送文件。',true);
+};
+window.addEventListener('pageshow',()=>{form.reset();status('');});
+</script></body></html>
