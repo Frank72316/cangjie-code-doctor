@@ -1,4 +1,4 @@
-import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff} from './local-check.mjs';
+import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff, localPassHint} from './local-check.mjs';
 
 const $ = id => document.getElementById(id);
 const el = (tag,text,cls) => {
@@ -32,7 +32,7 @@ function showOutput(label, text, highlight) {
 }
 function describeResult(r, custom) {
   switch (r.status) {
-    case 'passed': return custom ? '本次输出符合自定义期望。' : '本次输入下，程序的实际输出符合期望。';
+    case 'passed': return localPassHint(r);
     case 'ran': return '未设置期望输出。这里只展示运行结果，无法判断是否符合题意。';
     case 'compile_failed': return '程序还没有运行。先看下方编译器报错，再回到代码框修改。';
     case 'runtime_failed': return '程序异常退出。请检查下方的标准错误和运行输入。';
@@ -81,6 +81,14 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       : '修改后可直接运行并查看输出。需要自动判断时，在下方填写期望输出。';
     $('local-check-run').disabled = busy || c.loading || !c.changed || !c.health.localCheck?.available || c.health.busy;
     $('local-check-run').textContent = busy ? '正在编译并运行…' : c.saved ? '验证这份修改' : '保存并验证这份修改';
+    const savedRun = $('run-saved');
+    savedRun.hidden = !c.saved || !c.changed;
+    savedRun.disabled = savedRun.hidden || $('local-check-run').disabled;
+    savedRun.textContent = busy ? '运行中…' : '立即运行';
+    $('saved-run-note').hidden = savedRun.hidden;
+    $('saved-run-note').textContent = !c.health.localCheck?.available ? '当前仅能保存。本机运行尚未就绪，请检查环境。'
+      : $('local-custom').checked ? '将按上方自定义设置在本机运行，只运行自己信任的代码。'
+      : '保存不会自动运行。仅在信任这份代码时点击“立即运行”。';
     $('local-check-cancel').hidden = !busy;
     $('local-availability').textContent = c.health.localCheck?.available ? '在本机运行你确认的源码。只运行自己信任的代码。'
       : c.health.token ? '本机运行尚未就绪，请展开“环境详情”检查。仍可单独保存修改。' : '未连接本机运行服务。';
@@ -97,7 +105,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     area.replaceChildren();
     area.dataset.status = r.status;
     const custom = request.test !== null;
-    const title = custom && r.status === 'output_mismatch' ? '输出与自定义期望不符' : LOCAL_LABELS[r.status];
+    const title = custom && r.status === 'passed' ? '本次输出符合自定义期望' : custom && r.status === 'output_mismatch' ? '输出与自定义期望不符' : LOCAL_LABELS[r.status];
     const hint = describeResult(r,custom);
     request.guide = [title,hint];
     const verdict = el('div','','verdict-summary');
@@ -157,6 +165,10 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
   }
   $('local-check-cancel').addEventListener('click', () => controller?.abort());
   $('local-refresh-history').addEventListener('click',history);
+  // Both controls enter the same explicit, revision-bound local check.
+  $('run-saved').addEventListener('click', () => {
+    if (context().saved && !$('run-saved').disabled) $('local-check-run').click();
+  });
   $('local-check-run').addEventListener('click',async () => {
     if (busy || $('local-check-run').disabled) return;
     clearTimeout(recoveryTimer);

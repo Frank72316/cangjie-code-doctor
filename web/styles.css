@@ -821,3 +821,13 @@ body[data-page="verify"] #verification-page{display:block}
 #ai-context-documents details { margin:12px 0; padding:12px; border:1px dashed var(--line); }
 #ai-context-documents .document-excerpt { max-height:320px; white-space:pre-wrap; }
 @media(max-width:600px) { .ai-history-heading,.ai-history-row { align-items:stretch; flex-direction:column; } }
+
+/* The practice answer stays folded until explicitly requested. */
+.practice-answer { margin-top:8px; max-width:100%; }
+.practice-answer > summary { color:var(--accent); font-weight:650; cursor:pointer; }
+.practice-answer pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+.beginner-guide #located-next { display:inline-block; margin-inline-start:12px; font-weight:700; }
+#located-next[hidden], #run-saved[hidden], #saved-run-note[hidden] { display:none; }
+.revision-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.revision-actions #save-revision:disabled { opacity:0.76; }
+.type-example code { font-size:1.05em; padding:2px 5px; background:#fff9; border:1px solid #0002; }

@@ -7,7 +7,7 @@ import { lineDiff, validateRevision } from './revision.mjs';
 import { initVerificationUI } from './verification-ui.mjs';
 import { validateDocumentEvidence, officialDocumentURL } from './document-evidence.mjs';
 import { isScopeRule } from './scope-guidance.mjs';
-import { documentGuide, appendDocumentText } from './document-guide.mjs';
+import { documentGuide, appendDocumentText, documentHeading } from './document-guide.mjs';
 import { revisionHTML } from './revision-report.mjs';
 import { initStorageUI } from './storage-ui.mjs';
 import { initEvidenceReviewUI } from './evidence-review-ui.mjs';
@@ -19,6 +19,7 @@ let currentName = '';
 let loading = 0;
 let health = {available:false};
 let selectedCase = null;
+let locatedLine = null;
 let loadingSample = false;
 let compiling = false;
 let compileController = null;
@@ -90,7 +91,7 @@ function refreshRevisionControls() {
     $('revision-reference-detail').append(element('p', `SDK ${reference.sdkVersion} · ${reference.snapshotId}`),
       element('p', `查询：${reference.query || '（空）'}`), element('p', `检索编号：${reference.retrievalId}`, 'mono'));
     for (const hit of reference.results) {
-      const item = element('details'); item.append(element('summary', hit.title), element('p', hit.text, 'reference-excerpt'));
+      const item = element('details'); item.append(element('summary', documentHeading(hit)), element('p', hit.text, 'reference-excerpt'));
       const link = element('a', '查看官方原文 ↗', 'context-link'); link.href = officialDocumentURL(hit.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
       item.append(link); $('revision-reference-detail').append(item);
     }
@@ -277,12 +278,12 @@ function renderDocumentEvidence(data) {
     const card = element('article', '', 'document-card');
     const reading = element('details', '', 'document-reading'); reading.open = guides.length === 0 && index === 0;
     const heading = element('summary', '', 'document-card-heading');
-    const title = element('h3', result.section === result.title ? result.title : `${result.section} · ${result.title}`);
+    const title = element('h3', documentHeading(result));
     const link = element('a', '查看官方完整原文 ↗', 'document-source-link');
     link.href = officialDocumentURL(result.url); link.target = '_blank'; link.rel = 'noopener noreferrer';
     heading.append(element('span', String(index + 1).padStart(2, '0'), 'document-number'), title, element('span', '原文摘录', 'document-toggle'));
     const details = element('details', '', 'document-score');
-    details.append(element('summary', '来源、许可与匹配信息'), element('p', `BM25 匹配分数：${result.score.toFixed(4)}。分数用于当前查询内的排序，不是正确率或置信度。`),
+    details.append(element('summary', '来源、许可与匹配信息'), element('p', '原文标题：' + result.title), element('p', `BM25 匹配分数：${result.score.toFixed(4)}。分数用于当前查询内的排序，不是正确率或置信度。`),
       element('p', `条目：${result.id}`));
     const attribution = element('div', '', 'document-attribution');
     const license = element('a', 'CC BY 4.0');
@@ -327,13 +328,16 @@ function refreshBeginnerGuide() {
   document.querySelector('.practice-inline').hidden=selectedCase!=='type_mismatch'||!original;
   updateJourney(Boolean(record && (!original || documentEvidence)));
   let title, detail;
+  $('located-next').hidden = true;
   const liveGuide = localCheckUI?.guidance();
   if (loadingSample || !record) {
     title = '先选择一个样例'; detail = '建议从“类型不匹配”开始。样例载入后，会同时显示代码和已有报错。';
   } else if (liveGuide) {
     [title, detail] = liveGuide;
   } else if (savedCurrent()) {
-    title = '这份修改已保存'; detail = '点击代码框下“验证这份修改”，在“当前验证结果”里查看实际输出。已有结果在“记录与报告 → 本机修改验证”。';
+    title = '当前副本已保存'; detail = health.localCheck?.available
+      ? '保存不会运行程序。点“立即运行”或代码框下的“验证这份修改”，查看实际输出。'
+      : '保存不会运行程序。本机运行尚未就绪，可在“环境详情”中检查。';
   } else if (!current()) {
     title = '下一步：验证当前修改'; detail = health.token
       ? '点击代码框下“保存并验证这份修改”。运行结束后，可对照期望与实际输出。'
@@ -344,6 +348,10 @@ function refreshBeginnerGuide() {
     title='取中间两个成绩'; detail='需要逐行输出 81 和 94。对照第 3 行的参数说明，想想第二个数代表位置还是长度。';
   } else if (documentEvidence) {
     title='对照依据改代码'; detail='编辑左边的源码副本，在代码框下保存并验证。';
+  } else if (locatedLine !== null) {
+    title = `已定位第 ${locatedLine} 行`;
+    $('located-next').hidden = false;
+    detail = health.available ? '按当前报错检索同版本文档，再回到代码框修改。' : '本机检索暂不可用。可以查看已保存的文档或对照教程。';
   } else if (compileView(record).diagnostics.some(d => d.canLocate)) {
     title = '先点报错行号'; detail = health.available
       ? '定位后查找文档依据，再编辑源码。样例已带编译记录，可直接开始。'
@@ -357,6 +365,7 @@ function refreshBeginnerGuide() {
   $('beginner-detail').textContent = detail;
 }
 function refreshSource() {
+  if (!current()) locatedLine = null;
   const text = $('source').value;
   const lines = text.split('\n').length;
   $('line-numbers').textContent = Array.from({length: lines}, (_, i) => i + 1).join('\n');
@@ -391,6 +400,8 @@ function refreshSource() {
   verificationUI?.refreshControls();
 }
 function showRecord(r) {
+  locatedLine = null;
+  for (const hint of document.querySelectorAll('.practice-answer')) hint.open = false;
   loadingSample = false;
   revisionSnapshot = null; savedRevision = null; $('revision-review').open = false; revisionStatus();
   $('revision-count').textContent = ''; $('revision-diff').replaceChildren();
@@ -418,11 +429,18 @@ function showRecord(r) {
         $('source').focus(); $('source').setSelectionRange(range.start, range.end);
         $('source').scrollTop = Math.max(0, (d.line - 3) * 25);
         $('line-numbers').scrollTop = $('source').scrollTop;
+        locatedLine = d.line;
+        refreshBeginnerGuide();
       });
       top.append(locate);
     } else { top.append(element('span', '位置不可用', 'small-label')); }
     card.append(top, element('h3', d.message));
     if (d.hint) card.append(element('p', d.hint));
+    if (d.code === 'sema_mismatched_types' && /^expected 'Int64', found '(Struct-)?String'$/.test(d.hint)) {
+      const example = element('p', '比较写法　', 'type-example');
+      example.append(element('code','8'), ' 是整数，', element('code','"8"'), ' 是字符串。');
+      card.append(example);
+    }
     card.append(element('small', d.code || '未提供诊断代码')); $('diagnostics').append(card);
   }
   if (!view.diagnostics.length) {

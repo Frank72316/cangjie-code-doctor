@@ -2,6 +2,17 @@
 // Quotes must occur verbatim in this retrieval's returned documents.
 import { isScopeRule, scopeGuidance } from './scope-guidance.mjs';
 
+// Local reading labels only. The signed source text, title and order stay intact.
+const readingTopics = new Map([
+  ['variables-initialization', '初始值的类型'],
+  ['immutable-variable', '给不可变变量再次赋值']
+]);
+export function documentHeading(hit) {
+  const topic = readingTopics.get(hit.id);
+  if (topic && hit.section === '变量') return hit.section + ' · ' + topic;
+  return hit.section === hit.title ? hit.title : hit.section + ' · ' + hit.title;
+}
+
 export function documentGuide(evidence, diagnostics, source) {
   if (evidence.queryOrigin !== 'diagnostics' && !isScopeRule(evidence.queryOrigin)) return [];
   const context = isScopeRule(evidence.queryOrigin) ? scopeGuidance(source,diagnostics,evidence.queryOrigin) : null;
