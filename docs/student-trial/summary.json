@@ -1,0 +1,10 @@
+{
+  "forms": 8,
+  "priorCangjie": {"没写过": 3, "跟着示例写过": 3, "独立写过小程序": 2},
+  "priorWorkbench": {"没用过": 4, "只看过演示": 3, "自己操作过": 1},
+  "items": {
+    "navigation": {"scores1To5": [0, 1, 1, 3, 3], "notExperienced": 0},
+    "documentation": {"scores1To5": [0, 1, 1, 4, 2], "notExperienced": 0},
+    "output": {"scores1To5": [0, 0, 2, 1, 4], "notExperienced": 1}
+  }
+}

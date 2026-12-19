@@ -1,5 +1,5 @@
 // Standalone, scalable figures. All plotted values come from checked receipts.
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {loadResearch} from './signature-line-results.mjs';
@@ -152,8 +152,40 @@ export function resultFigures({summary:s,rows,supplement:l,strength,transfer},pa
   return files;
 }
 
+// This separate figure uses form counts only; the seven research plots remain frozen.
+export function practiceFigure({forms,items}) {
+  const rows=[['navigation','找到下一步'],['documentation','文档帮助修改'],['output','判断输出是否符合题意']];
+  const colors=[green,blue,orange,'#d9dfe4'];
+  const labels=['4 或 5 分','3 分','1 或 2 分','未体验'];
+  let panel=labels.map((label,i)=>rect(74+256*i,247,25,25,colors[i])+t(111+256*i,269,label,25,slate)).join('');
+  panel+=t(1518,269,'4 或 5 分 / 有效作答',25,slate,500,'end');
+  if(!Number.isInteger(forms)||forms<=0) throw Error('Invalid number of forms');
+  for (const [i,[key,label]] of rows.entries()) {
+    const {scores1To5:n,notExperienced:na}=items[key];
+    if(n.length!==5||![...n,na].every(x=>Number.isInteger(x)&&x>=0)
+      ||n.reduce((sum,x)=>sum+x,na)!==forms||na===forms) throw Error('Invalid frequencies for '+key);
+    const y=314+i*102, counts=[n[3]+n[4],n[2],n[0]+n[1],na];
+    panel+=t(70,y+43,label,30,dark,600);
+    let x=425;
+    for(const [k,count] of counts.entries()) {
+      if(!count)continue;
+      const w=865*count/forms;
+      panel+=rect(x,y,w-3,62,colors[k])+t(x+w/2,y+43,count,32,k===3?dark:white,700,'middle');
+      x+=w;
+    }
+    panel+=t(1505,y+46,counts[0]+' / '+(forms-na),40,dark,700,'end');
+  }
+  panel+=rect(68,636,1464,123,cool)+t(100,684,'据此改了什么',28,green,700)+
+    t(100,731,'保存后可直接运行。结果页标出缺失的换行，同样打印出 3 时仍提醒核对变量类型。',31,dark);
+  return page('08',forms+' 份试用问卷反映了哪些使用困难',
+    '同一项类型修正练习，按五分量表作答。色块内是问卷份数，“未体验”单列。',panel,
+    '问卷记录使用感受。没有独立完成率、前后测或新版复测问卷。模型修复实验另按 48 道题统计。','课程试用反馈');
+}
+
 export async function exportFigures(directory){
   const files=resultFigures(await loadResearch());
+  const forms=JSON.parse(await readFile(new URL('../docs/student-trial/summary.json',import.meta.url),'utf8'));
+  files['08_试用反馈']=practiceFigure(forms);
   await mkdir(directory,{recursive:true});
   for(const [name,content] of Object.entries(files))await writeFile(join(directory,name+'.svg'),content);
   return Object.keys(files);

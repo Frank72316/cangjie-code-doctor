@@ -3,7 +3,7 @@ import test from 'node:test';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {loadResearch} from '../scripts/signature-line-results.mjs';
-import {resultFigures} from '../scripts/export-research-figures.mjs';
+import {practiceFigure, resultFigures} from '../scripts/export-research-figures.mjs';
 import {standaloneResearch} from '../scripts/export-research-view.mjs';
 
 test('portable viewer binds inert records to exact, offline-only style and module',async()=>{
@@ -64,4 +64,19 @@ test('seven figures and paper chart agree with the reviewed public experiments',
   ]){
     assert.ok(report.includes(fragment),fragment);
   }
+});
+
+test('survey figure excludes unexperienced answers and keeps the frozen experiment separate',async()=>{
+  const summary=JSON.parse(await readFile(new URL('../docs/student-trial/summary.json', import.meta.url),'utf8'));
+  const svg=practiceFigure(summary);
+  const stored=await readFile(new URL('../docs/research-figures/试用反馈.svg',import.meta.url),'utf8');
+  assert.equal(svg.trim(), stored.replaceAll('\r\n','\n').trim());
+  assert.equal(svg.match(/6 \/ 8/g)?.length,2);
+  assert.match(svg,/5 \/ 7/);
+  assert.match(svg,/未体验/);
+  summary.items.output.notExperienced=0;
+  assert.throws(()=>practiceFigure(summary),/Invalid frequencies for output/);
+  summary.items.output.notExperienced=8;
+  summary.items.output.scores1To5=[0,0,0,0,0];
+  assert.throws(()=>practiceFigure(summary),/Invalid frequencies for output/);
 });
