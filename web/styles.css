@@ -843,6 +843,11 @@ body[data-page="verify"] #verification-page{display:block}
 #local-result .run-comparison summary { color:#365a29; line-height:1.6; font-weight:700; }
 #local-result .run-comparison .output-box pre { white-space:pre-wrap; overflow-wrap:anywhere; }
 
+#trial-ai-note:not([hidden]) ~ * { display:none!important; }
+#trial-ai-note { padding:28px; max-width:740px; line-height:1.8; }
+#trial-ai-note h2 { margin:10px 0; }
+#trial-ai-note a { display:inline-block; margin-top:12px; }
+#ai-nav-state[data-trial] { font-weight:500; color:inherit; }
 /* Current revision and historical output comparison */
 .local-title-row, #local-history .history-toolbar {
   display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;

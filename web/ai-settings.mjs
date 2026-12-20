@@ -30,10 +30,21 @@ export function validateAIFields({baseURL,model,apiKey}) {
   return {valid:Object.keys(errors).length===0,errors};
 }
 
+export function aiStatusLabel(status) {
+  if (!status) return '未连接';
+  if (!status.configured) return '未配置';
+  if (status.busy) return '调用中';
+  if (status.used >= status.limit) return '已达上限';
+  return '已配置';
+}
+
 export function initAISettings({context,download},doc=document) {
   const $=id=>doc.getElementById(id);
+  const badge=$('ai-nav-state');
+  if (badge?.hasAttribute('data-trial')) return {refresh(){},async loadStatus(){}};
   let status=null,controller=null,snapshot=null,result=null,archive=null,selection=0,historyVersion=0;
   function refresh(){
+    if (badge) badge.textContent=controller ? '调用中' : aiStatusLabel(status);
     const c=context(),valid=c.record && c.current && !c.loading;
     $('ai-source-name').textContent=c.record ? `${c.record.source.name}${valid?'':' · 请恢复原诊断或重新载入记录'}` : '请先选择诊断样例';
     $('ai-use-docs').disabled=!c.evidence || !valid || !!controller;
@@ -104,7 +115,7 @@ export function initAISettings({context,download},doc=document) {
   }
   async function loadStatus(){
     try{
-      const token=context().health.token;if(!token){$('ai-local-status').textContent='等待本地服务就绪。';return;}
+      const token=context().health.token;if(!token){status=null;$('ai-local-status').textContent='等待本地服务就绪。';return;}
       const r=await fetch('/api/ai/status',{headers:{'X-Doctor-Token':token}});
       if(!r.ok)throw Error();status=await r.json();
       $('ai-local-status').textContent=status.configured?`已读取本地配置 · ${status.model} · 本次启动已调用 ${status.used}/${status.limit} 次` : status.detail;

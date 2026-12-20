@@ -106,6 +106,13 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           }
           return;
         }
+        // Keep trial sessions offline even if a caller mistakenly supplied a configured AI service.
+        if (studentTrial && req.url.startsWith('/api/ai/')) {
+          if (req.method === 'GET' && req.url === '/api/ai/status') {
+            send(200,{configured:false,detail:'学生试用使用离线文档，本场未启用模型。'});
+          } else send(404,{error:'离线试用未启用 AI。'});
+          return;
+        }
         const writes = ['/api/probe','/api/compile-example','/api/retrieve','/api/revisions','/api/verifications','/api/local-checks','/api/ai/explain'];
         if (req.method === 'POST' && writes.includes(req.url)) {
           if (storageExporting) { send(409,{error:'正在整理材料，请待导出结束后重试。'}); return; }
@@ -297,7 +304,10 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
       if (page) body = body.toString('utf8').replace(/(<body\b[^>]*\bdata-page=")[^"]*(")/, `$1${page.path.slice(1)}$2`);
       if (page && !showResearch) body=body.replace(/<!-- research-nav -->[\s\S]*?<!-- end-research-nav -->/,'')
         .replace(/<!-- research-page -->[\s\S]*?<!-- end-research-page -->/,'');
-      if (page && studentTrial) body=body.replace(/<option value="api_slice">[^<]*<\/option>/,'');
+      if (page && studentTrial) body=body.replace(/<option value="api_slice">[^<]*<\/option>/,'')
+        .replace('id="ai-nav-state" class="nav-state">未连接','id="ai-nav-state" class="nav-state" data-trial>离线')
+        .replace('id="trial-ai-note" class="panel" hidden','id="trial-ai-note" class="panel"')
+        .replace('aria-labelledby="ai-title"','aria-label="离线试用说明"');
       if (page && voxel) body = applyVoxelTheme(body, {preview:previewTheme === 'voxel', studentTrial});
       if (page) body = applyCompanion(body, root);
       res.writeHead(200, {...headers, 'Content-Type': route[1]});

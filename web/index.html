@@ -24,7 +24,7 @@
       <a class="nav-item" href="/history" data-route aria-label="任务历史"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-history"/></svg><span>任务历史</span><span class="nav-dot" aria-hidden="true"></span></a>
       <!-- research-nav --><a class="nav-item" href="/research" data-route aria-label="实验复核"><span class="research-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>实验复核</span><span class="nav-dot" aria-hidden="true"></span></a><!-- end-research-nav -->
       <span class="nav-divider">可选功能</span>
-      <a class="nav-item" href="/ai" data-route aria-label="AI 助手"><span class="ai-nav-mark" aria-hidden="true">AI</span><span>AI 助手</span><small class="nav-state">已接入</small><span class="nav-dot" aria-hidden="true"></span></a>
+      <a class="nav-item" href="/ai" data-route aria-label="AI 助手"><span class="ai-nav-mark" aria-hidden="true">AI</span><span>AI 助手</span><small id="ai-nav-state" class="nav-state">未连接</small><span class="nav-dot" aria-hidden="true"></span></a>
     </nav>
     <div class="sidebar-bottom">
       <div class="local-space"><span class="local-symbol"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-monitor"/></svg></span><div><strong>本地工作区</strong><span>开发预览 <b>v0.3</b></span></div></div>
@@ -193,6 +193,11 @@
         </details>
       </section>
       <section id="ai-assistant" class="app-page" data-page-view aria-labelledby="ai-title">
+        <section id="trial-ai-note" class="panel" hidden>
+          <p class="eyebrow">离线试用</p><h2>本次练习无需 AI 密钥</h2>
+          <p>试用包没有启用模型调用。点击报错行号，再查本机官方文档，就能看到解读。程序和运行记录留在这台电脑上。</p>
+          <a href="/diagnostics" data-route class="context-link">回到编译诊断 →</a>
+        </section>
         <div class="intro"><div><p class="eyebrow">AI ASSISTANT</p><h1 id="ai-title">一起看懂这条报错</h1><p class="lead">用当前诊断询问 DeepSeek，阅读建议后再决定怎么改。</p></div><span class="offline-label">DeepSeek · 按次手动调用</span></div>
         <div class="ai-layout">
           <section class="panel ai-connection" aria-labelledby="ai-connection-title">
