@@ -1,4 +1,4 @@
-import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns} from './local-check.mjs';
+import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
 
 import {compileView} from './report.mjs';
 import {localDiagnosticTips} from './document-guide.mjs';
@@ -54,9 +54,9 @@ function describeResult(r, custom) {
     case 'output_mismatch': return localOutputDiff(r.run.stdout,r.test.expectedStdout).message;
   }
 }
-export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate}) {
+export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords}) {
   let busy = false, controller = null, previousBase = null, recoveryTimer = null;
-  let lastOutput = null;
+  let lastOutput = null, historyTicket = 0;
   let attempt = null, expanded = false, guide = null;
   async function refreshAfterStop() {
     await refreshHealth(); render(); await history();
@@ -91,7 +91,12 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       $('local-result').replaceChildren();
       delete $('local-result').dataset.status;
     }
-    $('local-options').hidden = !$('local-custom').checked;
+    const custom = $('local-custom').checked;
+    $('local-options').hidden = !custom;
+    const preset = example?.test?.expectedStdout;
+    $('local-preset').hidden = typeof preset !== 'string';
+    $('local-preset').textContent = custom ? '正在使用自定义设置。取消勾选即可恢复题目默认值。'
+      : presetSummary(preset);
     $('local-expected').disabled = $('local-newline').disabled = !$('local-compare').checked;
     $('local-task').textContent = example ? '本样例要求：' + example.task.replace(' LF 换行','换行')
       : '修改后可直接运行并查看输出。需要自动判断时，在下方填写期望输出。';
@@ -111,6 +116,18 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       : c.health.token ? '本机运行尚未就绪，请展开“环境详情”检查。仍可单独保存修改。' : '未连接本机运行服务。';
     const active = Boolean(attempt && c.changed);
     const stale = active ? staleReason(c,attempt) : '';
+    const [tone, label] = runIndicator({
+      changed:c.changed, saved:c.saved, stale, pending:busy && attempt && !attempt.status,
+      status:attempt?.status, conflict:attempt?.conflict
+    });
+    for (const badge of [$('local-run-state'),$('saved-run-state')]) {
+      badge.dataset.tone = tone;
+      badge.textContent = label;
+    }
+    $('saved-run-state').hidden = savedRun.hidden;
+    if (active && !stale && canCompareRun(attempt.status)) {
+      $('saved-run-note').textContent = '本次已运行。两个入口执行相同操作，无需重复点击。';
+    }
     $('local-stale').hidden = !stale;
     $('local-stale').textContent = stale;
     $('local-result').hidden = Boolean(stale);
@@ -126,17 +143,21 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     area.replaceChildren();
     area.dataset.status = r.status;
     const custom = request.test !== null;
-    const title = custom && r.status === 'passed' ? '本次输出符合自定义期望' : custom && r.status === 'output_mismatch' ? '输出与自定义期望不符' : LOCAL_LABELS[r.status];
+    request.status = r.status;
+    request.conflict = countTypeConflict(r);
+    const title = request.conflict ? (custom ? '自定义输出匹配，但变量类型不符' : '输出匹配，但变量类型不符')
+      : custom && r.status === 'passed' ? '本次输出符合自定义期望' : custom && r.status === 'output_mismatch' ? '输出与自定义期望不符' : LOCAL_LABELS[r.status];
     request.diagnosis = localDiagnosticRecord(r);
     const errors = request.diagnosis ? compileView(request.diagnosis).diagnostics.filter(d => d.severity === 'error') : [];
     const guides = localDiagnosticTips(errors,r.revision.source.text);
     const hint = errors.length ? '这次修改有 ' + errors.length + ' 处编译错误。先看第一处，再查对应的文档。' : describeResult(r,custom);
     request.guide = [title,hint];
     const verdict = el('div','','verdict-summary');
+    if (request.conflict) verdict.classList.add('type-conflict');
     verdict.append(el('h3',title));
     if (r.status === 'passed') {
       const reminder = el('div','','pass-reminder');
-      reminder.append(el('strong','还需自己确认'),el('p',hint));
+      reminder.append(el('strong',request.conflict ? '请改用整数变量' : '还需自己确认'),el('p',hint));
       verdict.append(reminder);
     } else verdict.append(el('p',hint));
     area.append(verdict);
@@ -173,9 +194,21 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       if (r.test.expectedStdout !== null && (r.status === 'passed' || diff))
         area.append(el('p','只统一 Windows 与 Linux 换行，空格和末尾换行也要一致。','small-label'));
     }
-    if (['passed','ran','output_mismatch'].includes(r.status) && !staleReason(context(),request)) {
-      const next = {stdout:r.run.stdout,stdin:r.test.stdin};
-      if (lastOutput) area.append(showComparison(lastOutput,next));
+    if (canCompareRun(r.status) && !staleReason(context(),request)) {
+      const next = {stdout:r.run.stdout,stdin:r.test.stdin,checkId:r.checkId};
+      if (lastOutput) {
+        const comparison = showComparison(lastOutput,next);
+        const choose = el('a','从历史记录任选两次对比 →','context-link');
+        choose.href = '/records';
+        const previousId = lastOutput.checkId;
+        choose.addEventListener('click',event=>{
+          if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          openHistory(previousId,r.checkId);
+        });
+        comparison.append(choose);
+        area.append(comparison);
+      }
       lastOutput = next;
     }
     const details = el('details','');
@@ -197,17 +230,137 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     }
     area.append(files,el('p','仅覆盖这次输入，不计入正式实验成绩。','small-label'));
   }
-  async function history(){
-    const area=$('local-check-history');if(!context().health.token)return;
-    try{const response=await fetch('/api/local-checks',{headers:{'X-Doctor-Token':context().health.token}});if(!response.ok)return;
-      const data=await response.json();area.replaceChildren();
-      for(const item of data.checks){const row=el('div','', 'local-history-row');row.append(el('span',`${item.sourceName} · ${LOCAL_LABELS[item.status]} · ${new Date(item.finishedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}`));
-        const b=el('button','下载验证报告');b.addEventListener('click',async()=>{b.disabled=true;try{const res=await fetch('/api/local-checks/'+item.checkId,{headers:{'X-Doctor-Token':context().health.token}});const json=await res.json();if(!res.ok)throw Error(json.error);const r=await validateLocalCheck(json);download(`doctor-local-check-${r.checkId}.html`,localCheckHTML(r),'text/html;charset=utf-8');}catch(e){row.append(el('p',e.message));}finally{b.disabled=false;}});row.append(b);area.append(row);
-      }
-      if(!data.checks.length)area.append(el('p','尚无本机验证结果。在编译诊断页修改后，点“运行并验证”。'));
-      if(data.unreadable)area.append(el('p',`${data.unreadable} 份任务缺少完整或有效结果，不能当作通过。`));
-    }catch{area.textContent='验证记录暂时无法读取，请刷新重试。';}
+  const historyPanel = $('local-history');
+  const compareArea = $('history-compare');
+  let preferredPair = null, pairTicket = 0;
+  const dateText = item => new Date(item.finishedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
+  const outcomeLabel = item => item.typeConflict ? '输出匹配，但变量类型不符' : LOCAL_LABELS[item.status];
+
+  async function loadChecked(item) {
+    const res = await fetch('/api/local-checks/'+item.checkId,{headers:{'X-Doctor-Token':context().health.token}});
+    const data = await res.json();
+    if (!res.ok) throw Error('读取记录失败，请刷新后重试。');
+    const r = await validateLocalCheck(data);
+    if (r.checkId !== item.checkId || r.revision.revisionId !== item.revisionId ||
+        r.finishedAt !== item.finishedAt || r.status !== item.status ||
+        (item.baseSha256 && r.revision.baseRecord.source.sha256 !== item.baseSha256))
+      throw Error('当前报告与选择的记录不一致，请刷新后重试。');
+    return r;
   }
+  function openHistory(first,second) {
+    preferredPair = [first,second];
+    onRecords();
+    if (historyPanel.open) history();
+    else historyPanel.open = true;
+    historyPanel.scrollIntoView({block:'start'});
+  }
+  function renderPicker(items) {
+    compareArea.replaceChildren();
+    if (items.length < 2) {
+      compareArea.append(el('p','有两次正常结束的运行后，就能在这里对比实际输出。编译失败和异常退出不参与对比。'));
+      return;
+    }
+    const first = el('select',''), second = el('select','');
+    first.id='history-first'; second.id='history-second';
+    const controls = el('div','','history-pickers');
+    const output = el('div','','history-output');
+    output.setAttribute('role','status');
+    const byId = new Map(items.map(item=>[item.checkId,item]));
+    const chosen = preferredPair?.every(id=>byId.has(id)) ? preferredPair : [items[1].checkId,items[0].checkId];
+    for (const [i,menu] of [first,second].entries()) {
+      const label = el('label',i ? '右侧运行' : '左侧运行');
+      for (const [idx,item] of items.entries()) {
+        const name = '#' + (items.length-idx) + '  ' + item.sourceName + ' · ' + dateText(item) + ' · ' + outcomeLabel(item);
+        menu.append(new Option(name,item.checkId));
+      }
+      menu.value=chosen[i];
+      label.append(menu); controls.append(label);
+    }
+    compareArea.append(el('p','任选两次已正常结束的运行。只读取保存的结果，不会重新执行代码。','small-label'),controls,output);
+    async function compare() {
+      const ticket = ++pairTicket;
+      const left = byId.get(first.value), right = byId.get(second.value);
+      if (!left || !right || left===right) {
+        output.textContent = '请选择两次不同的运行。';
+        return;
+      }
+      preferredPair = [left.checkId,right.checkId];
+      output.textContent='正在核对两份验证记录…';
+      try {
+        const [a,b]=await Promise.all([loadChecked(left),loadChecked(right)]);
+        if (ticket!==pairTicket || !output.isConnected) return;
+        if (!canCompareRun(a.status) || !canCompareRun(b.status)) throw Error('所选记录缺少正常结束的运行结果。');
+        const diff=compareRuns(a.run.stdout,b.run.stdout);
+        if (!diff) throw Error('输出含无效的 UTF-8 字节，请核对原始记录。');
+        const notes=[];
+        if (a.revision.baseRecord.source.sha256!==b.revision.baseRecord.source.sha256 ||
+            a.revision.source.name!==b.revision.source.name) notes.push('两次运行的原始文件不同');
+        if (a.test.stdin!==b.test.stdin) notes.push('输入不同，输出可能随之变化');
+        if (a.test.expectedStdout!==b.test.expectedStdout) notes.push('期望输出设置不同');
+        const meta = el('p',notes.length ? notes.join('。')+'。' : '两次运行的原始文件、输入与期望设置相同。',notes.length?'comparison-warning':'small-label');
+        const pair = el('div','','output-pair');
+        for (const [label,r,value] of [['左侧实际输出',a,diff.before],['右侧实际输出',b,diff.after]]) {
+          const box=showOutput(label,value,diff.line);
+          const info=el('details','');
+          info.append(el('summary','核对代码与输入'),el('p','验证编号 '+r.checkId),
+            el('pre','输入 '+JSON.stringify(r.test.stdin)+'\n期望 '+(r.test.expectedStdout===null?'未设置':JSON.stringify(r.test.expectedStdout))),
+            el('pre',r.revision.source.text));
+          box.append(info);pair.append(box);
+        }
+        output.replaceChildren(el('strong',comparisonSummary(diff)),meta,pair,
+          el('p','· 空格　⇥ 制表符　↵ 换行　␍ 单独的回车','small-label'));
+        for (const mark of pair.querySelectorAll('mark')) {
+          const pre=mark.parentElement;
+          pre.scrollTop=mark.getBoundingClientRect().top-pre.getBoundingClientRect().top-pre.clientHeight/2;
+        }
+      } catch(e) { if (ticket===pairTicket) output.textContent=e.message; }
+    }
+    first.addEventListener('change',compare);
+    second.addEventListener('change',compare);
+    compare();
+  }
+  async function history(){
+    const area=$('local-check-history');
+    if (!context().health.token) {
+      compareArea.textContent='连接本机工作台后可对比运行记录。';
+      return;
+    }
+    const ticket=++historyTicket;
+    ++pairTicket;
+    compareArea.textContent='正在读取运行记录…';
+    try {
+      const res = await fetch('/api/local-checks',{headers:{'X-Doctor-Token':context().health.token}});
+      if (!res.ok) throw Error('读取失败');
+      const data=await res.json();
+      if (ticket!==historyTicket) return;
+      area.replaceChildren();
+      if (historyPanel.open) renderPicker(data.comparable ?? data.checks.filter(c=>canCompareRun(c.status)));
+      for (const item of data.checks) {
+        const row=el('div','','local-history-row');
+        const b=el('button','下载验证报告');
+        b.addEventListener('click',async()=>{
+          b.disabled=true;
+          try {
+            const r=await loadChecked(item);
+            download('doctor-local-check-'+r.checkId+'.html',localCheckHTML(r),'text/html;charset=utf-8');
+          } catch(e) { row.append(el('p',e.message)); }
+          finally { b.disabled=false; }
+        });
+        row.append(el('span',item.sourceName+' · '+outcomeLabel(item)+' · '+dateText(item)),b);
+        area.append(row);
+      }
+      if (!data.checks.length) area.append(el('p','尚无本机验证结果。在编译诊断页修改后，点“运行并验证”。'));
+      if (data.unreadable) area.append(el('p',data.unreadable+' 份任务缺少完整或有效结果，不能当作通过。'));
+    } catch {
+      if (ticket!==historyTicket) return;
+      compareArea.textContent='验证记录暂时无法读取，请刷新重试。';
+      area.replaceChildren();
+    }
+  }
+  historyPanel.addEventListener('toggle',()=>{
+    if (historyPanel.open) history();
+    else { ++pairTicket; compareArea.replaceChildren(); }
+  });
   $('toggle-prior').addEventListener('click', () => {
     expanded = !expanded; updatePrior(true);
     if (expanded) $('prior-diagnosis').scrollIntoView({block:'nearest'});
@@ -261,6 +414,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       area.dataset.status = 'incomplete';
       const message = e.name === 'AbortError'
         ? '已请求停止。请在“记录与报告 → 本机修改验证”核对最终记录。没有完整报告不表示通过。' : e.message;
+      request.status = 'incomplete';
       request.guide = ['本次验证未完成',message];
       area.replaceChildren(el('h3',request.guide[0]),el('p',message));
     } finally {

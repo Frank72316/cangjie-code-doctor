@@ -42,7 +42,7 @@ export function documentGuide(evidence, diagnostics, source) {
         check = '检查报错位置的值，以及接收它的变量、函数参数或返回值要求的类型。先确认程序需要什么值，再决定改值还是改类型声明。';
       }
       if (types[1] === 'Int64') {
-        meaning = 'Int64 表示 64 位有符号整数。64 指存储位数，变量可以存放 3、8 或负数等整数。';
+        meaning = 'Int64 表示 64 位有符号整数。64 指存储位数。有符号表示它能存放负数（如 -3）、零和正数。';
       }
       if (types[2] === 'Struct-String') {
         rules.push(['string-literals', '**单行字符串字面量**的内容定义在一对单引号或一对双引号之内', '引号里的内容是字符串']);
@@ -110,7 +110,7 @@ export function documentGuide(evidence, diagnostics, source) {
       const initializer = code.match(/^\s*(?:let|var)\s+[\p{L}_][\p{L}\p{N}_]*\s*:\s*Int64\s*=\s*([\p{L}_][\p{L}\p{N}_]*)\s*$/u);
       if (initializer && initializer[1] === name && !context?.closed && !context?.later) {
         meaning = '等号左边要求一个 Int64 整数。';
-        check = '去掉引号后，编译器会把「' + name + '」当作名字来查找。要直接写整数，请用数字，例如 8。要引用变量，请先确认它已声明并且在这里可见。';
+        check = '去掉引号后，编译器会把「' + name + '」当作名字来查找。要直接写整数，请用数字。8 只是示例值，实际数值请按题目要求填写。要引用变量，请先确认它已声明并且在这里可见。';
       }
     }
     const quotes = rules.flatMap(([id, quote, label]) => {

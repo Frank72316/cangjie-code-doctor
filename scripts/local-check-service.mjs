@@ -3,7 +3,7 @@ import {resolve,join} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {validRevisionId} from '../web/revision.mjs';
 import {sha256} from '../web/report.mjs';
-import {validateLocalCheck,localOutcome} from '../web/local-check.mjs';
+import {validateLocalCheck,localOutcome,canCompareRun,countTypeConflict} from '../web/local-check.mjs';
 import {runLocalProcess} from './local-process.mjs';
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const keys=(x,list)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===list.length&&list.every(k=>Object.hasOwn(x,k));
@@ -70,8 +70,22 @@ export class LocalCheckService{
     return report;
   }
   async list(){
-    const entries=await readdir(await this.parent(),{withFileTypes:true});const checks=[];let unreadable=0;
-    for(const e of entries){if(!validRevisionId(e.name))continue;try{const r=await this.get(e.name);checks.push({checkId:r.checkId,revisionId:r.revision.revisionId,sourceName:r.revision.source.name,status:r.status,finishedAt:r.finishedAt});}catch{unreadable++;}}
-    checks.sort((a,b)=>b.finishedAt.localeCompare(a.finishedAt));return {checks:checks.slice(0,20),unreadable};
+    const entries=await readdir(await this.parent(),{withFileTypes:true});
+    const checks=[];
+    let unreadable=0;
+    for (const e of entries) {
+      if (!validRevisionId(e.name)) continue;
+      try {
+        const r = await this.get(e.name);
+        checks.push({
+          checkId:r.checkId,revisionId:r.revision.revisionId,sourceName:r.revision.source.name,
+          baseSha256:r.revision.baseRecord.source.sha256,status:r.status,finishedAt:r.finishedAt,
+          typeConflict:countTypeConflict(r)
+        });
+      } catch { unreadable++; }
+    }
+    checks.sort((a,b)=>b.finishedAt.localeCompare(a.finishedAt) || a.checkId.localeCompare(b.checkId));
+    // Limit the downloads list only. The picker loads the two selected bodies on demand.
+    return {checks:checks.slice(0,20),comparable:checks.filter(c=>canCompareRun(c.status)),unreadable};
   }
 }

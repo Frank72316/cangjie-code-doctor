@@ -1,5 +1,6 @@
 import {validateRevision,validRevisionId} from './revision.mjs';
 import {sha256, compileView} from './report.mjs';
+import {scanCangjieSource} from './scope-guidance.mjs';
 
 export const LOCAL_LABELS={passed:'本次输出符合预期',output_mismatch:'输出与题目要求不符',ran:'已运行，尚未判断结果',compile_failed:'修改后仍有编译错误',runtime_failed:'程序运行失败',tool_error:'本次验证未完成'};
 export function outputText(base64){return new TextDecoder().decode(Uint8Array.from(atob(base64),c=>c.charCodeAt(0)));}
@@ -71,6 +72,7 @@ export function compareRuns(before, after) {
   const visible = value => value.replace(/ /g,'·').replace(/\t/g,'⇥').replace(/\r/g,'␍').replace(/\n/g,'↵\n');
   return {
     before:visible(a), after:visible(b), line:a === b ? null : line,
+    terminalChange:a === b + '\n' ? -1 : b === a + '\n' ? 1 : 0,
     message:a === b ? '两次输出相同' : '第 ' + line + ' 行第 ' + column + ' 个字符从' +
       describeChar(left[i]) + '变为' + describeChar(right[i])
   };
@@ -108,19 +110,72 @@ export async function validateLocalCheck(data){
   return data;
 }
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const countExercise = '59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff2a53534';
+
+export function comparisonSummary(diff) {
+  if (!diff) return '输出无法按 UTF-8 文本比较';
+  if (diff.terminalChange === -1) return '右侧少一个末尾换行';
+  if (diff.terminalChange === 1) return '右侧多一个末尾换行';
+  return diff.message;
+}
+export function presetSummary(expected) {
+  if (typeof expected !== 'string') return '';
+  const lines = expected.replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n');
+  const preview = lines.join('、');
+  const body = !expected ? '空输出' : !preview ? '一个换行' :
+    (lines.length > 1 ? '依次输出 ' : '输出 ') + preview + (expected.endsWith('\n') ? '（末尾换行）' : '');
+  return '本题已设好期望输出，无需另填。' + body + '。';
+}
+// Narrow exercise reminder, independent of the evidence and output comparison.
+// Match only the initial count declaration in the built-in main function.
+function countTypeIssue(r) {
+  if (r.status !== 'passed' || r.revision.baseRecord.source.sha256 !== countExercise) return null;
+  const source = r.revision.source?.text || '';
+  const tokens = scanCangjieSource(source);
+  if (!tokens || tokens.slice(0,4).map(t=>t.value).join(' ') !== 'main ( ) {' ||
+      !['let','var'].includes(tokens[4]?.value) || tokens[5]?.value !== 'count') return false;
+  if (tokens[6]?.value === ':') return tokens[7]?.value === 'String' && tokens[8]?.value === '=' ? 'declared' : null;
+  // With inferred types accept a bare string literal, never a call on a string.
+  return tokens[6]?.value === '=' && tokens[7]?.value === '<literal>' &&
+    ['print','println'].includes(tokens[8]?.value) && tokens[8].line > tokens[7].line ? 'literal' : null;
+}
+export function countTypeConflict(r) {
+  return Boolean(countTypeIssue(r));
+}
+export function localResultTitle(r) {
+  if (countTypeConflict(r)) return '输出匹配，但变量类型不符';
+  return LOCAL_LABELS[r.status];
+}
+export function canCompareRun(status) {
+  return ['passed','ran','output_mismatch'].includes(status);
+}
+export function runIndicator({changed,saved,pending,stale,status,conflict}) {
+  if (!changed) return ['idle','修改副本后可运行'];
+  if (stale) return ['idle','内容已变更 · 待重新运行'];
+  if (pending) return ['pending','正在验证当前副本'];
+  if (!status) return ['idle',saved ? '已保存 · 本页尚未运行' : '当前副本待运行'];
+  if (status === 'compile_failed') return ['warn','编译失败 · 未运行'];
+  if (status === 'runtime_failed') return ['warn','已运行 · 异常退出'];
+  if (!canCompareRun(status)) return ['warn','验证未完成 · 请核对记录'];
+  if (conflict) return ['warn','已运行 · 类型不符'];
+  if (status === 'output_mismatch') return ['warn','已运行 · 输出不符'];
+  return ['done',status === 'passed' ? '已运行 · 输出匹配' : '已运行 · 未比较输出'];
+}
 // The original sample is identified by its source hash, never by a filename alone.
 // A match here is a reason to show the task reminder, not a source-level pass.
 export function localPassHint(r) {
   if (r.status !== 'passed') return '';
-  if (r.revision.baseRecord.source.sha256 === '59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff2a53534') {
-    const source = r.revision.source?.text || '';
-    if (/^\s*main\s*\(\s*\)\s*\{\s*(let|var)\s+count\s*:\s*String\s*=/.test(source))
-      return '请核对 count 的类型。当前声明写的是 String，题目要求使用整数变量。即使字符串 "3" 也能打印出 3，仍需改回整数类型并使用整数值。';
+  if (r.revision.baseRecord.source.sha256 === countExercise) {
+    const issue = countTypeIssue(r);
+    if (issue) {
+      const detail = issue === 'declared' ? '当前声明写的是 String' : '当前初始值是字符串';
+      return '请核对 count 的类型。' + detail + '，题目要求使用整数变量。请让 count 保存整数值，再运行一次。';
+    }
     return '请核对 count 的类型。整数 3 和字符串 "3" 的输出相同，题目要求使用整数变量。请对照源码中的 Int64 和初始值。';
   }
   return '仅检查本次输入和输出，其他输入和代码写法仍需核对。';
 }
 export function localCheckHTML(r){
   const diff = r.status === 'output_mismatch' ? localOutputDiff(r.run.stdout,r.test.expectedStdout) : null;
-  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机修改验证</title><style>body{font:17px system-ui;max-width:980px;margin:40px auto;padding:20px;color:#20352b}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4ef;padding:20px}h1{color:#355d38}</style><h1>${escape(LOCAL_LABELS[r.status])}</h1>${r.status === "passed" ? "<p>" + escape(localPassHint(r)) + "</p>" : ""}${diff ? "<p><strong>首处差异</strong>　" + escape(diff.message) + "</p>" : ""}<p>本机实际编译与运行 · ${escape(r.finishedAt)} · 编号 ${escape(r.checkId)}</p><p>仅针对本次输入与期望，不是所有输入正确、容器隔离验收或正式 A/B。只运行自己信任的源码。</p><h2>修改后的源码</h2><pre>${escape(r.revision.source.text)}</pre><p>修改编号 ${escape(r.revision.revisionId)} / SHA-256 ${escape(r.revision.source.sha256)}</p><h2>编译输出</h2><pre>${escape(outputText(r.compile.stderr)+outputText(r.compile.stdout)||'无编译器输出')}</pre><h2>运行输入</h2><pre>${escape(JSON.stringify(r.test.stdin))}</pre><h2>比较规则</h2><p>本机文本比较仅将 CRLF 统一为 LF；空格及末尾换行仍参与比较。原始输出以 JSON 中的 Base64 字段保留。不是正式容器的逐字节比较。</p><h2>期望输出</h2><pre>${escape(r.test.expectedStdout??'未设置，仅展示运行输出')}</pre><h2>实际输出</h2><pre>${escape(r.run?outputText(r.run.stdout):'未运行')}</pre><h2>运行状态 / 标准错误</h2><pre>${escape(r.run?JSON.stringify({exitCode:r.run.exitCode,reason:r.run.reason,stderr:outputText(r.run.stderr)},null,2):'编译未完成，未运行')}</pre><p>报告摘要 ${escape(r.sha256)}（一致性校验，不是数字签名）</p></html>`;
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机修改验证</title><style>body{font:17px system-ui;max-width:980px;margin:40px auto;padding:20px;color:#20352b}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4ef;padding:20px}h1{color:#355d38}</style><h1>${escape(localResultTitle(r))}</h1>${countTypeConflict(r) ? '<p>本次输出符合预期，但入门题要求用整数变量。</p>' : ''}${r.status === "passed" ? "<p>" + escape(localPassHint(r)) + "</p>" : ""}${diff ? "<p><strong>首处差异</strong>　" + escape(diff.message) + "</p>" : ""}<p>本机实际编译与运行 · ${escape(r.finishedAt)} · 编号 ${escape(r.checkId)}</p><p>仅针对本次输入与期望，不是所有输入正确、容器隔离验收或正式 A/B。只运行自己信任的源码。</p><h2>修改后的源码</h2><pre>${escape(r.revision.source.text)}</pre><p>修改编号 ${escape(r.revision.revisionId)} / SHA-256 ${escape(r.revision.source.sha256)}</p><h2>编译输出</h2><pre>${escape(outputText(r.compile.stderr)+outputText(r.compile.stdout)||'无编译器输出')}</pre><h2>运行输入</h2><pre>${escape(JSON.stringify(r.test.stdin))}</pre><h2>比较规则</h2><p>本机文本比较仅将 CRLF 统一为 LF；空格及末尾换行仍参与比较。原始输出以 JSON 中的 Base64 字段保留。不是正式容器的逐字节比较。</p><h2>期望输出</h2><pre>${escape(r.test.expectedStdout??'未设置，仅展示运行输出')}</pre><h2>实际输出</h2><pre>${escape(r.run?outputText(r.run.stdout):'未运行')}</pre><h2>运行状态 / 标准错误</h2><pre>${escape(r.run?JSON.stringify({exitCode:r.run.exitCode,reason:r.run.reason,stderr:outputText(r.run.stderr)},null,2):'编译未完成，未运行')}</pre><p>报告摘要 ${escape(r.sha256)}（一致性校验，不是数字签名）</p></html>`;
 }

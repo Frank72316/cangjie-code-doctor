@@ -286,7 +286,7 @@ function renderDocumentEvidence(data, target = record) {
     } else if (!manual) panel.append(element('p', '本次结果没有提供能直接说明这条报错的关键规则。可用更具体的关键词重查；不要把关键词命中当成修复依据。', 'document-guide-unmatched'));
     const raw = element('details', '', 'document-score');
     raw.append(element('summary', '查看编译器原始报错'), element('pre', guide.diagnostic));
-    const back = element('a', '回到代码，修改并验证 →', 'document-guide-action');
+    const back = element('a', guide.line ? `回到第 ${guide.line} 行修改 →` : '回到代码修改 →', 'document-guide-action');
     back.href = '/diagnostics'; back.setAttribute('data-route','');
     back.setAttribute('data-edit-step','');
     if (guide.line) back.addEventListener('click', event => {
@@ -299,7 +299,15 @@ function renderDocumentEvidence(data, target = record) {
       '解读来自本地规则。官方引文取自本次检索。', 'document-guide-label'));
     results.append(panel);
   }
-  if (data.results.length) results.append(element('h3', !manual && guides.length ? '本次命中的文档 · 按需展开' : '关键词检索结果 · 按需展开', 'document-list-heading'));
+  if (manual || data.results.length) {
+    const title = manual ? `关键词检索结果 · ${data.results.length} 条` :
+      guides.length ? '本次命中的文档 · 按需展开' : '检索结果 · 按需展开';
+    const heading = element('h3',title,'document-list-heading');
+    heading.tabIndex = -1;
+    results.append(heading);
+    if (manual) results.append(element('p','本次查询 “' + data.query + '”' +
+      (data.results.length ? '' : '，没有匹配的文档。请试试其他关键词。'),'keyword-summary'));
+  }
   const usedQuery = element('details', '', 'document-used-query');
   usedQuery.append(element('summary', isScopeRule(data.queryOrigin) ? '查看报错与源码检索词' : data.queryOrigin === 'manual' ? '查看本次使用的关键词' : '查看本次使用的报错'),
     element('p', data.query || '（当前诊断没有可用于检索的文字）'));
@@ -472,8 +480,8 @@ function showRecord(r) {
     card.append(top, element('h3', d.message));
     if (d.hint) card.append(element('p', d.hint));
     if (d.code === 'sema_mismatched_types' && /^expected 'Int64', found '(Struct-)?String'$/.test(d.hint)) {
-      const example = element('p', 'Int64 是 64 位有符号整数。64 指位数。', 'type-example');
-      example.append(element('code','8'), ' 是整数，', element('code','"8"'), ' 是字符串。');
+      const example = element('p', 'Int64 是 64 位有符号整数。64 表示位数，有符号表示也能存负数，如 -3。', 'type-example');
+      example.append('下面是示例值。',element('code','8'), ' 是整数，', element('code','"8"'), ' 是字符串。');
       card.append(example);
     }
     card.append(element('small', d.code || '未提供诊断代码')); $('diagnostics').append(card);
@@ -644,7 +652,11 @@ $('document-form').addEventListener('submit', async event => {
     }
     renderDocumentEvidence(data,target);
     aiUI?.refresh();
-    if (!$('document-evidence').hidden) $('document-results').scrollIntoView({block:'start'});
+    if (!$('document-evidence').hidden) {
+      const destination = data.queryOrigin === 'manual' ? $('document-results').querySelector('.document-list-heading') : $('document-results');
+      if (data.queryOrigin === 'manual') destination.focus({preventScroll:true});
+      destination.scrollIntoView({block:'start'});
+    }
   } catch (error) {
     if (ticket === documentRequest && documentTarget() === target)
       documentStatus(error.name === 'AbortError' ? '本次检索已取消，可重新检索。' : error.message, 'error');
@@ -809,7 +821,7 @@ localCheckUI = initLocalCheckUI({
     health, record, source:{name:currentName,text:$('source').value}, changed:record && !current(),
     saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision
   }),
-  onLookup:lookupDiagnostic, onLocate:focusSourceLine,
+  onLookup:lookupDiagnostic, onLocate:focusSourceLine, onRecords:() => navigation.navigate('/records'),
   onStateChange:() => { refreshDocumentControls(); refreshBeginnerGuide(); },
   saveRevision:saveCurrentRevision, refreshHealth:() => refreshHealth(), download
 });
