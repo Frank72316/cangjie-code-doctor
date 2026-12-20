@@ -15,13 +15,21 @@
 - 启动正式工作台后打开[实验复核](http://127.0.0.1:8765/research)。按题可核对原诊断、文档、模型源码和判定。默认并排展示无文档 A 与签名检索 C，编译失败会标出具体行。也可比较 A 与 B、B 与 C、C 与 D，或单独查看某一组。主实验、单行对照、检错和外部检索四份 CSV 分开导出。此页只读，不能执行候选。
 - 在项目根目录运行 `python scripts/independent-research-check.py`（Python 3.9+，仅标准库），可核对 288 份响应、复算配对统计、核对 138 个变体和 51 份外部程序的结果。公开摘要不能反推出加密的测试顺序或原始期望值。
 - 运行 `python scripts/export-research-audit.py output/research/audit`，把公开记录、许可、离线脚本与校验清单导出到新目录。导出结束前会在副本上再复算一次。
-- 运行 `node scripts/export-research-view.mjs output/research/Doctor-48.html` 生成断网可用的逐题复核页。目标已存在时换一个新文件名。运行 `node scripts/export-research-figures.mjs output/research/figures` 生成 7 张实验图和 1 张试用反馈图（SVG）。这些复核与导出命令均无需 API Key，也不会执行候选代码。
+- 运行 `node scripts/export-research-view.mjs output/research/Doctor-48.html` 生成断网可用的逐题复核页。目标已存在时换一个新文件名。运行 `node scripts/export-research-figures.mjs output/research/figures` 生成 7 张实验图和 2 张试用反馈图（SVG）。这些复核与导出命令均无需 API Key，也不会执行候选代码。
 
 ### 学生试用与工作台改进
 
-8 份问卷中，找下一步和文档帮助修改两项各有 6 份给出 4 或 5 分。判断输出一项为 5/7，另有 1 份未体验。保存副本后现在可立即运行，结果页会标出漏掉的换行，并提醒核对变量类型。改动已由开发端检查，尚无新版学生复测或独立完成率。
+首轮反馈促成了保存后的运行入口、文档阅读标签和换行差异提示。第二轮有 6/8 份认为整体体验改善，7/8 份自报运行成功。两轮各 8 份问卷，沿用同一道练习。以下按题排除“未体验”，只比较整体分布。
 
-[试用反馈图](docs/research-figures/试用反馈.svg) · [逐项频数](docs/student-trial/summary.json) · [核算脚本](scripts/check-practice-survey.py) · [报告附录 A、B](docs/final-research.pdf#page=13)。使用 Python 3.9+ 运行 `python scripts/check-practice-survey.py`，可从匿名汇总复算有效份数、中位数及高分票数。仓库不收录个人答卷、原话或个人操作日志。
+| 4 或 5 分的份数 / 有效评分 | 首轮 | 第二轮 | 第二轮未体验 |
+|---|---:|---:|---:|
+| 找到下一步 | 6/8 | 6/8 | 0 |
+| 文档帮助修改 | 6/8 | 3/6 | 2 |
+| 判断实际输出 | 5/7 | 6/7 | 1 |
+
+文档帮助高分占比下降，下一步优先让检索对应到修改后的最新报错。两轮无可靠的逐人关联，熟悉原题也可能影响体验。缺少观察、计时和求助记录，无法计算独立完成率。问卷和 48 题模型修复实验分别统计。
+
+[两轮试用对照](docs/research-figures/两轮试用对照.svg) · [首轮频数](docs/student-trial/summary.json) · [第二轮频数](docs/student-trial/round2/summary.json) · [统计脚本](scripts/check-practice-survey.py) · [报告附录 A 至 D](docs/final-research.pdf#page=13)。使用 Python 3.9+ 运行 `python scripts/check-practice-survey.py --compare`，可用标准库从汇总表复算有效份数、中位数和各项分布。仓库不含个人答卷、原话或操作日志。
 
 第二轮复测使用 2026-12-20 的 Windows x64 试用包。完整解压后，先在浏览器打开学生任务卡，再双击“开始学生试用.cmd”。每人重新启动一场。下列文件为未填写的材料，仓库不含便携包内的编译器等运行组件。
 
@@ -30,7 +38,7 @@
 <details>
 <summary>试用材料与先导实验</summary>
 
-保留以下空白材料，便于后续使用新任务复测。每人约 15 分钟，观察定位报错、核对文档、修改副本和判断运行结果的过程。[主持指南](docs/student-trial/01_主持指南.docx) · [学生任务卡与体验问卷](docs/student-trial/02_学生任务卡与体验问卷.docx) · [现场观察记录](docs/student-trial/03_现场观察记录.docx)
+以下为首轮的空白材料。每人约 15 分钟，观察定位报错、核对文档、修改副本和判断运行结果的过程。[主持指南](docs/student-trial/01_主持指南.docx) · [学生任务卡与体验问卷](docs/student-trial/02_学生任务卡与体验问卷.docx) · [现场观察记录](docs/student-trial/03_现场观察记录.docx)
 
 在配好项目的 Windows 电脑上，双击材料目录中的 [开始学生试用.cmd](docs/student-trial/开始学生试用.cmd)，浏览器会打开“编译诊断”。页面右上角显示“学生试用 · 本场独立记录”，终端显示本场网址和本机记录文件夹。结束时关闭网页和启动窗口，下一位同学再双击一次。每场从原始样例开始，使用离线官方文档，运行记录保存在仓库外。
 

@@ -1,0 +1,32 @@
+{
+  "forms": 8,
+  "items": {
+    "navigation": {
+      "scores1To5": [0, 0, 2, 4, 2],
+      "notExperienced": 0
+    },
+    "documentation": {
+      "scores1To5": [0, 1, 2, 2, 1],
+      "notExperienced": 2
+    },
+    "output": {
+      "scores1To5": [0, 0, 1, 2, 4],
+      "notExperienced": 1
+    }
+  },
+  "experienceChange": {
+    "明显变差": 0,
+    "略有变差": 0,
+    "没有明显变化": 1,
+    "略有改善": 3,
+    "明显改善": 3,
+    "记不清": 1
+  },
+  "selfReportedRun": {
+    "运行成功": 7,
+    "运行失败": 1,
+    "未尝试运行": 0,
+    "不确定": 0,
+    "环境故障": 0
+  }
+}

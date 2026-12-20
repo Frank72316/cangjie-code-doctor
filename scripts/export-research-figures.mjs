@@ -152,7 +152,7 @@ export function resultFigures({summary:s,rows,supplement:l,strength,transfer},pa
   return files;
 }
 
-// This separate figure uses form counts only; the seven research plots remain frozen.
+// These separate figures use form counts only; the seven research plots remain frozen.
 export function practiceFigure({forms,items}) {
   const rows=[['navigation','找到下一步'],['documentation','文档帮助修改'],['output','判断输出是否符合题意']];
   const colors=[green,blue,orange,'#d9dfe4'];
@@ -177,15 +177,64 @@ export function practiceFigure({forms,items}) {
   }
   panel+=rect(68,636,1464,123,cool)+t(100,684,'据此改了什么',28,green,700)+
     t(100,731,'保存后可直接运行。结果页标出缺失的换行，同样打印出 3 时仍提醒核对变量类型。',31,dark);
-  return page('08',forms+' 份试用问卷反映了哪些使用困难',
+  return page('08','首轮 '+forms+' 份试用问卷反映了哪些使用困难',
     '同一项类型修正练习，按五分量表作答。色块内是问卷份数，“未体验”单列。',panel,
-    '问卷记录使用感受。没有独立完成率、前后测或新版复测问卷。模型修复实验另按 48 道题统计。','课程试用反馈');
+    '首轮问卷记录使用感受。两轮对照见图 09，模型修复实验另按 48 道题统计。','课程试用反馈');
+}
+
+function checkDistribution(row, labels, total) {
+  if(!row||Object.keys(row).length!==labels.length||
+    labels.some(key=>!Number.isInteger(row[key])||row[key]<0)||
+    labels.reduce((sum,key)=>sum+row[key],0)!==total) throw Error('Invalid distribution');
+}
+export function followupFigure(first,second) {
+  // Use the same valid-response rule as the first-round chart. No IDs or pairing.
+  for (const round of [first,second]) practiceFigure(round);
+  const {forms,experienceChange:change,selfReportedRun:run}=second;
+  checkDistribution(change,['明显变差','略有变差','没有明显变化','略有改善','明显改善','记不清'],forms);
+  checkDistribution(run,['运行成功','运行失败','未尝试运行','不确定','环境故障'],forms);
+  const better=change.略有改善+change.明显改善;
+  const rows=[['navigation','找到下一步'],['documentation','文档帮助修改'],['output','判断实际输出']];
+  const colors=[green,'#a4bed8','#eceff1'];
+  let panel=['4 或 5 分','1 至 3 分','未体验'].map((label,i)=>rect(72+225*i,232,24,24,colors[i])+t(108+225*i,254,label,25,slate)).join('');
+  panel+=t(1525,254,'条内为问卷份数，右侧为高分份数 / 有效评分',25,slate,500,'end');
+  for(const [j,round] of [first,second].entries()) {
+    const x=350+600*j;
+    panel+=t(x,318,(j?'第二轮':'第一轮')+'  ·  '+round.forms+' 份',31,dark,700);
+    for(const [i,[key,label]] of rows.entries()) {
+      const y=347+92*i;
+      if(!j) panel+=t(70,y+43,label,33,dark,600);
+      const {notExperienced:na,scores1To5:n}=round.items[key];
+      const valid=round.forms-na, good=n[3]+n[4];
+      let left=x;
+      for(const [k,count] of [good,valid-good,na].entries()){
+        if(!count) continue;
+        const len=390*count/round.forms;
+        panel+=rect(left,y,len-3,60,colors[k])+t(left+len/2-1,y+41,count,31,k?dark:white,700,'middle');
+        left+=len;
+      }
+      panel+=t(x+535,y+43,good+' / '+valid,37,dark,700,'end');
+    }
+  }
+  panel+=rect(68,627,1464,138,cool)+
+    t(94,681,'自评体验',29,green,700)+t(285,681,'略有改善 '+change.略有改善+' 份，明显改善 '+change.明显改善+' 份，无明显变化 '+change.没有明显变化+' 份，记不清 '+change.记不清+' 份。',31,dark)+
+    t(94,735,'自报运行',29,green,700)+t(285,735,'成功 '+run.运行成功+' 份，失败 '+run.运行失败+' 份。未提供现场观察表，无法推算独立完成率。',31,dark);
+  const docShare=round=>{
+    const {scores1To5:n,notExperienced}=round.items.documentation;
+    return (n[3]+n[4])/(round.forms-notExperienced);
+  };
+  const trend=docShare(second)-docShare(first);
+  return page('09','第二轮有 '+better+' 份反馈体验改善，文档帮助高分占比'+(trend<0?'下降':trend>0?'上升':'持平'),
+    '同一道类型修正练习，两轮均按五分量表作答。“未体验”单列，不计入评分分母。',panel,
+    '两轮问卷无法逐人配对。重复练习可能影响体验，不能将变化单独归因于改版。','两轮试用反馈');
 }
 
 export async function exportFigures(directory){
   const files=resultFigures(await loadResearch());
   const forms=JSON.parse(await readFile(new URL('../docs/student-trial/summary.json',import.meta.url),'utf8'));
   files['08_试用反馈']=practiceFigure(forms);
+  const second=JSON.parse(await readFile(new URL('../docs/student-trial/round2/summary.json',import.meta.url),'utf8'));
+  files['09_两轮试用对照']=followupFigure(forms,second);
   await mkdir(directory,{recursive:true});
   for(const [name,content] of Object.entries(files))await writeFile(join(directory,name+'.svg'),content);
   return Object.keys(files);

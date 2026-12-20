@@ -3,7 +3,7 @@ import test from 'node:test';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {loadResearch} from '../scripts/signature-line-results.mjs';
-import {practiceFigure, resultFigures} from '../scripts/export-research-figures.mjs';
+import {followupFigure, practiceFigure, resultFigures} from '../scripts/export-research-figures.mjs';
 import {standaloneResearch} from '../scripts/export-research-view.mjs';
 
 test('portable viewer binds inert records to exact, offline-only style and module',async()=>{
@@ -79,4 +79,19 @@ test('survey figure excludes unexperienced answers and keeps the frozen experime
   summary.items.output.notExperienced=8;
   summary.items.output.scores1To5=[0,0,0,0,0];
   assert.throws(()=>practiceFigure(summary),/Invalid frequencies for output/);
+});
+
+test('two-round chart separates help non-use, perceived change and self-reported runs',async()=>{
+  const load=async path=>JSON.parse(await readFile(new URL('../docs/student-trial/'+path,import.meta.url),'utf8'));
+  const first=await load('summary.json'),second=await load('round2/summary.json');
+  const svg=followupFigure(first,second);
+  const saved=await readFile(new URL('../docs/research-figures/两轮试用对照.svg',import.meta.url),'utf8');
+  assert.equal(svg.trim(),saved.trim());
+  assert.equal(svg.match(/6 \/ 8/g)?.length,3);
+  for(const value of ['3 / 6','5 / 7','6 / 7','记不清 1 份','成功 7 份，失败 1 份','无法逐人配对']) assert.ok(svg.includes(value),value);
+  second.experienceChange.记不清=0;
+  assert.throws(()=>followupFigure(first,second),/Invalid distribution/);
+  second.experienceChange.记不清=1;
+  second.items.documentation.notExperienced=1;
+  assert.throws(()=>followupFigure(first,second),/Invalid frequencies for documentation/);
 });
