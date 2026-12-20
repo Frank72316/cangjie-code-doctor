@@ -41,7 +41,7 @@ export class LocalCheckService{
       const request={checkId,startedAt,revision,test,mode:'trusted-local'};
       await writeFile(join(cwd,'request.json'),JSON.stringify(request),{flag:'wx'});
       await writeFile(join(cwd,'input.cj'),revision.source.text,{flag:'wx'});
-      const compile=await this.runner(this.bridge.compiler,['--diagnostic-format=noColor','--error-count-limit','8','input.cj','-o','program.exe'],{cwd,timeout:60000,maxOutput:1048576,signal});
+      const compile=await this.runner(this.bridge.compiler,['--diagnostic-format=json','--error-count-limit','8','input.cj','-o','program.exe'],{cwd,timeout:60000,maxOutput:1048576,signal});
       let run=null;
       if(compile.exitCode===0&&!compile.reason&&!compile.signal){
         const artifact=await lstat(join(cwd,'program.exe')).catch(()=>null);

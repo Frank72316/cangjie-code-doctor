@@ -7,7 +7,7 @@ import { lineDiff, validateRevision } from './revision.mjs';
 import { initVerificationUI } from './verification-ui.mjs';
 import { validateDocumentEvidence, officialDocumentURL } from './document-evidence.mjs';
 import { isScopeRule } from './scope-guidance.mjs';
-import { documentGuide, appendDocumentText, documentHeading } from './document-guide.mjs';
+import { documentGuide, localDiagnosticTips, appendDocumentText, documentHeading } from './document-guide.mjs';
 import { revisionHTML } from './revision-report.mjs';
 import { initStorageUI } from './storage-ui.mjs';
 import { initEvidenceReviewUI } from './evidence-review-ui.mjs';
@@ -29,6 +29,7 @@ let documentRequest = 0;
 let documentController = null;
 let retrievingDocuments = false;
 let documentRecovery = false;
+let activeDocumentTarget = null;
 let documentEvidence = null;
 let documentEvidenceJSON = '';
 // Retained only as an explicitly selectable reference for the original diagnosis.
@@ -208,22 +209,39 @@ function resetDocumentEvidence(clearQuery = false) {
   documentStatus('当前记录尚未检索。');
   aiUI?.refresh();
 }
+function documentTarget() {
+  return current() ? record : localCheckUI?.diagnosis() || null;
+}
 function refreshDocumentControls() {
   signatureUI.refresh();
-  const sameSource = current();
-  if (!sameSource && (retrievingDocuments || documentEvidence)) resetDocumentEvidence();
-  const ready = health.available && health.token && record && sameSource && !compiling && !health.busy && !loadingSample;
+  const sameSource = current(), target = documentTarget();
+  if (activeDocumentTarget !== target) {
+    activeDocumentTarget = target;
+    $('document-query').value = '';
+    resetDocumentEvidence();
+  }
+  const local = target && target !== record;
+  $('general-next-action').hidden = !sameSource || !$('signature-spot').hidden;
+  document.querySelector('#document-evidence [data-current-state]').textContent = local
+    ? '修改后的副本 · 编译未通过 · 验证 ' + target.checkId.slice(0,8)
+    : sameSource ? compileView(record).label + ' · 原诊断记录'
+    : record ? '当前副本没有可检索的编译报错。' : '请先选择样例。';
+  document.querySelector('.document-history').hidden = !sameSource;
+  $('document-export-note').textContent = local
+    ? '这份检索对应本次修改，可单独下载。原诊断及已保存的修改记录保持不变。'
+    : '编辑副本后，可在“查看修改并保存”中选择附带原诊断依据。检索在本机完成。';
+  const ready = health.available && health.token && target && !compiling && !health.busy && !loadingSample;
   $('compile-example').disabled = !health.available || !canRecompileSample() || !sameSource || compiling || health.busy || retrievingDocuments || loadingSample;
   $('refresh-health').disabled = compiling || health.busy || retrievingDocuments;
   $('retrieve-documents').disabled = !ready || retrievingDocuments;
   $('load-document-history').disabled = !health.token || !record || !sameSource || retrievingDocuments || loadingSample || compiling;
   for(const button of $('document-history-list').querySelectorAll('button'))button.disabled=$('load-document-history').disabled;
   $('retrieve-documents').textContent = retrievingDocuments && !documentRecovery ? '正在检索…' : '检索文档';
-  $('document-query').disabled = !record || !sameSource || retrievingDocuments;
-  $('export-document-evidence').disabled = !documentEvidence || !sameSource || retrievingDocuments;
+  $('document-query').disabled = !target || retrievingDocuments;
+  $('export-document-evidence').disabled = !documentEvidence || !target || retrievingDocuments;
   $('document-results').setAttribute('aria-busy', String(retrievingDocuments));
   if (!record) documentStatus('载入诊断记录后可检索。');
-  else if (!sameSource) documentStatus('副本已修改，当前文档结果已清除。先前检索可在“查看修改并保存”中作为原诊断参考附带保存，不作为新代码的诊断。', 'changed');
+  else if (!target) documentStatus('回到编译诊断页，点“运行并验证”。如果编译失败，可从验证结果查这次报错。', 'changed');
   else if (!retrievingDocuments && !documentEvidence && $('document-status').dataset.state !== 'error') {
     if (!health.available || !health.token) documentStatus('仓颉核心暂未就绪，不能重新检索。可展开上方入口找回以前检索过的文档，或到编译诊断页检查环境。');
     else if (compiling || health.busy) documentStatus('本机任务进行中，完成后可检索文档。');
@@ -235,10 +253,14 @@ function refreshQueryHint() {
   $('query-indicator').hidden = !custom;
   document.querySelector('.primary-search p').textContent = custom ? '将使用你填写的自定义关键词。清空后可按当前报错检索。' : '直接使用当前诊断，无需填写关键词。';
 }
-function renderDocumentEvidence(data) {
+function renderDocumentEvidence(data, target = record) {
   const results = $('document-results');
   results.replaceChildren();
-  const guides = documentGuide(data, compileView(record).diagnostics, record.source.text);
+  const manual = data.queryOrigin === 'manual';
+  const diagnostics = compileView(target).diagnostics;
+  const guides = manual ? localDiagnosticTips(diagnostics, target.source.text)
+    : documentGuide(data, diagnostics, target.source.text);
+  if (target !== record) results.append(element('p','修改后的副本 · 本次编译报错 · 验证 ' + target.checkId.slice(0,8),'small-label'));
   for (const guide of guides) {
     const panel = element('article', '', 'document-guide');
     panel.append(element('p', guide.line ? `看第 ${guide.line} 行 · 报错解读` : '报错解读', 'document-guide-label'),
@@ -261,22 +283,30 @@ function renderDocumentEvidence(data) {
         block.append(excerpt, link); rules.append(block);
       }
       panel.append(rules);
-    } else panel.append(element('p', '本次结果没有提供能直接说明这条报错的关键规则。可用更具体的关键词重查；不要把关键词命中当成修复依据。', 'document-guide-unmatched'));
+    } else if (!manual) panel.append(element('p', '本次结果没有提供能直接说明这条报错的关键规则。可用更具体的关键词重查；不要把关键词命中当成修复依据。', 'document-guide-unmatched'));
     const raw = element('details', '', 'document-score');
     raw.append(element('summary', '查看编译器原始报错'), element('pre', guide.diagnostic));
     const back = element('a', '回到代码，修改并验证 →', 'document-guide-action');
     back.href = '/diagnostics'; back.setAttribute('data-route','');
-    panel.append(raw, back, element('p', '以上解读来自本地规则，非 AI；引用节选自本次检索结果。', 'document-guide-label'));
+    back.setAttribute('data-edit-step','');
+    if (guide.line) back.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || target !== documentTarget()) return;
+      event.preventDefault();
+      navigation.navigate('/diagnostics');
+      focusSourceLine(guide.line);
+    });
+    panel.append(raw, back, element('p',manual ? '解读来自当前报错和本地规则。下方关键词结果单独列出。' :
+      '解读来自本地规则。官方引文取自本次检索。', 'document-guide-label'));
     results.append(panel);
   }
-  if (data.results.length) results.append(element('h3', guides.length ? '本次命中的文档 · 按需展开' : '关键词检索结果 · 按需展开', 'document-list-heading'));
+  if (data.results.length) results.append(element('h3', !manual && guides.length ? '本次命中的文档 · 按需展开' : '关键词检索结果 · 按需展开', 'document-list-heading'));
   const usedQuery = element('details', '', 'document-used-query');
   usedQuery.append(element('summary', isScopeRule(data.queryOrigin) ? '查看报错与源码检索词' : data.queryOrigin === 'manual' ? '查看本次使用的关键词' : '查看本次使用的报错'),
     element('p', data.query || '（当前诊断没有可用于检索的文字）'));
   results.append(usedQuery);
   for (const [index, result] of data.results.entries()) {
     const card = element('article', '', 'document-card');
-    const reading = element('details', '', 'document-reading'); reading.open = guides.length === 0 && index === 0;
+    const reading = element('details', '', 'document-reading'); reading.open = (manual || guides.length === 0) && index === 0;
     const heading = element('summary', '', 'document-card-heading');
     const title = element('h3', documentHeading(result));
     const link = element('a', '查看官方完整原文 ↗', 'document-source-link');
@@ -310,12 +340,12 @@ function renderDocumentEvidence(data) {
     ['分词器', typeof data.tokenizer === 'string' ? data.tokenizer : '未提供'],
     ['分词方式', data.tokenizer === 'ascii-lower-identifier+cjk-unigram-bigram-v1' ? 'ASCII 标识符转为小写；连续中文生成单字与相邻双字词元，标点和空白断开双字词元。' : '当前证据未提供已知分词规则。'],
     ['检索编号', data.retrievalId], ['源码 SHA-256', data.sourceSha256],
-    ['原诊断 SHA-256', data.recordSha256], ['语料 SHA-256', data.corpusSha256],
+    [target === record ? '原诊断 SHA-256' : '本次诊断 SHA-256', data.recordSha256], ['语料 SHA-256', data.corpusSha256],
   ];
   $('document-metadata-list').replaceChildren();
   for (const [name, value] of meta) $('document-metadata-list').append(element('dt', name), element('dd', value));
   $('document-evidence-footer').hidden = false; $('document-export-note').hidden = false;
-  documentStatus(data.results.length ? (guides.length ? '先看报错和关键规则，再返回代码修改。' : `找到 ${data.results.length} 条文档，请按关键词核对内容。`) :
+  documentStatus(data.results.length ? (!manual && guides.length ? '先看报错和关键规则，再返回代码修改。' : `找到 ${data.results.length} 条文档，请按关键词核对内容。`) :
     '本次查询在文档快照中没有命中。无匹配不表示源码正确，也不表示官方文档没有相关说明；可换用更具体的关键词。', 'ready');
 }
 function refreshBeginnerGuide() {
@@ -336,11 +366,11 @@ function refreshBeginnerGuide() {
     [title, detail] = liveGuide;
   } else if (savedCurrent()) {
     title = '当前副本已保存'; detail = health.localCheck?.available
-      ? '保存不会运行程序。点“立即运行”或代码框下的“验证这份修改”，查看实际输出。'
+      ? '保存不会运行程序。点击“运行并验证”查看实际输出。'
       : '保存不会运行程序。本机运行尚未就绪，可在“环境详情”中检查。';
   } else if (!current()) {
     title = '下一步：验证当前修改'; detail = health.token
-      ? '点击代码框下“保存并验证这份修改”。运行结束后，可对照期望与实际输出。'
+      ? '点击代码框下“运行并验证”。运行结束后，可对照期望与实际输出。'
       : '当前未连接保存服务。在“源码操作”中选择“下载当前副本”保留修改；右侧仍是原诊断。';
   } else if (compiling || health.busy || retrievingDocuments) {
     title = '正在处理，请稍等'; detail = '结果返回后再查看报错位置；这时不需要重复点击编译。';
@@ -358,7 +388,7 @@ function refreshBeginnerGuide() {
       : '编译暂不可用，但已有记录仍能定位和阅读。先点击诊断卡片中的行号；新手可对照教程编辑副本。';
   } else {
     title = '先读当前诊断结果'; detail = compileView(record).status === 'compile_passed'
-      ? '编译通过只说明没有编译错误。修改后在代码框下点“保存并验证”，查看实际运行结果。'
+      ? '编译通过只说明没有编译错误。修改后在代码框下点“运行并验证”，查看实际运行结果。'
       : '当前记录没有可定位的报错。请核对诊断状态，必要时展开“原始编译器输出”；工具异常不代表代码正确。';
   }
   $('beginner-title').textContent = title;
@@ -386,7 +416,7 @@ function refreshSource() {
   $('restore').hidden = !record || current();
   $('compile-guidance').textContent = loadingSample ? '正在载入样例…' :
     !record ? '尚未载入诊断，请从上方选择一个样例重试。' :
-    !current() ? '副本已修改。请点击代码框下“保存并验证这份修改”；上方按钮只重新编译原始样例。' :
+    !current() ? '副本已修改。请点击代码框下“运行并验证”；上方按钮只重新编译原始样例。' :
     !selectedCase ? '当前为导入或历史记录。要发起新编译，请从上方选择审核样例。' :
     selectedCase === 'scope_example' ? '已载入编译器记录。打开「文档依据」，点击「检索文档」，看看第 6 行可以用哪一个余票数。' :
     selectedCase === 'call_example' ? '打开「文档依据」，点击「检索文档」，对照第 5 行的调用和文件里的函数定义。' :
@@ -398,6 +428,15 @@ function refreshSource() {
   aiUI?.refresh();
   refreshRevisionControls();
   verificationUI?.refreshControls();
+}
+function focusSourceLine(line) {
+  const editor = $('source'), range = lineRange(editor.value, line);
+  if (!range) return;
+  editor.focus({preventScroll:true});
+  editor.scrollIntoView({block:'center'});
+  editor.setSelectionRange(range.start, range.end);
+  editor.scrollTop = Math.max(0, (line - 3) * 25);
+  $('line-numbers').scrollTop = editor.scrollTop;
 }
 function showRecord(r) {
   locatedLine = null;
@@ -424,11 +463,7 @@ function showRecord(r) {
       locate.dataset.location = d.line;
       locate.addEventListener('click', () => {
         if (!current()) return;
-        const range = lineRange($('source').value, d.line);
-        if (!range) return;
-        $('source').focus(); $('source').setSelectionRange(range.start, range.end);
-        $('source').scrollTop = Math.max(0, (d.line - 3) * 25);
-        $('line-numbers').scrollTop = $('source').scrollTop;
+        focusSourceLine(d.line);
         locatedLine = d.line;
         refreshBeginnerGuide();
       });
@@ -437,7 +472,7 @@ function showRecord(r) {
     card.append(top, element('h3', d.message));
     if (d.hint) card.append(element('p', d.hint));
     if (d.code === 'sema_mismatched_types' && /^expected 'Int64', found '(Struct-)?String'$/.test(d.hint)) {
-      const example = element('p', '比较写法　', 'type-example');
+      const example = element('p', 'Int64 是 64 位有符号整数。64 指位数。', 'type-example');
       example.append(element('code','8'), ' 是整数，', element('code','"8"'), ' 是字符串。');
       card.append(example);
     }
@@ -532,7 +567,7 @@ $('revision-review').addEventListener('toggle', () => {
   if ($('revision-review').open) renderRevisionReview();
   else { revisionSnapshot = null; $('revision-count').textContent = ''; $('revision-diff').replaceChildren(); refreshRevisionControls(); }
 });
-$('attach-document-evidence').addEventListener('change', refreshRevisionControls);
+$('attach-document-evidence').addEventListener('change', () => { refreshRevisionControls(); refreshDocumentControls(); });
 async function saveCurrentRevision() {
   if (savedCurrent() && savedRevision.revisionId) return savedRevision;
   if (!matchesEditor(revisionSnapshot)) renderRevisionReview();
@@ -567,39 +602,61 @@ $('refresh-revisions').addEventListener('click', refreshRevisions);
 window.addEventListener('beforeunload', event => {
   if (record && !current() && !savedCurrent()) { event.preventDefault(); event.returnValue = ''; }
 });
+function lookupDiagnostic() {
+  navigation.navigate('/documents');
+  if (!documentTarget() || retrievingDocuments) return;
+  $('document-query').value = '';
+  refreshQueryHint();
+  if (documentEvidence && documentEvidence.queryOrigin !== 'manual') {
+    $('document-results').scrollIntoView({block:'start'});
+  } else if (!$('retrieve-documents').disabled) $('document-form').requestSubmit();
+}
+for (const link of document.querySelectorAll('#located-next, #general-next-action a, [data-journey-path="/documents"]')) {
+  link.addEventListener('click', event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    lookupDiagnostic();
+  });
+}
 $('document-form').addEventListener('submit', async event => {
   event.preventDefault();
-  if (!health.available || !health.token || !record || !current() || compiling || health.busy || retrievingDocuments) return;
+  const target = documentTarget();
+  if (!health.available || !health.token || !target || loadingSample || compiling || health.busy || retrievingDocuments) return;
   const query = $('document-query').value.trim();
   if (query.length > 2000) { documentStatus('检索关键词不能超过 2000 个字符。', 'error'); return; }
   resetDocumentEvidence();
-  revisionReference = null; $('attach-document-evidence').checked = false;
-  const ticket = ++documentRequest, originalRecord = record;
+  if (target === record) { revisionReference = null; $('attach-document-evidence').checked = false; }
+  const ticket = ++documentRequest;
+  const input = target === record ? {record:target, query, sourceContext:true} : {checkId:target.checkId, query};
   const controller = new AbortController(); documentController = controller; retrievingDocuments = true;
   documentStatus('正在由仓颉核心检索本机文档快照…', 'loading'); refreshDocumentControls();
   try {
     const response = await fetch('/api/retrieve', {method:'POST', headers:{'Content-Type':'application/json','X-Doctor-Token':health.token},
-      body:JSON.stringify({record:originalRecord, query, sourceContext:true}), signal:controller.signal});
+      body:JSON.stringify(input), signal:controller.signal});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || '文档检索失败，请稍后重试。');
-    await validateDocumentEvidence(data, originalRecord);
-    if (ticket !== documentRequest || record !== originalRecord || !current()) return;
+    await validateDocumentEvidence(data, target);
+    if (ticket !== documentRequest || documentTarget() !== target) return;
     documentEvidence = data; documentEvidenceJSON = JSON.stringify(data, null, 2);
-    revisionReference = {baseRecord:originalRecord,evidence:structuredClone(data)};
-    $('attach-document-evidence').checked = true;
-    renderDocumentEvidence(data);
+    if (target === record) {
+      revisionReference = {baseRecord:record,evidence:structuredClone(data)};
+      $('attach-document-evidence').checked = true;
+    }
+    renderDocumentEvidence(data,target);
     aiUI?.refresh();
     if (!$('document-evidence').hidden) $('document-results').scrollIntoView({block:'start'});
   } catch (error) {
-    if (ticket === documentRequest && record === originalRecord && current())
+    if (ticket === documentRequest && documentTarget() === target)
       documentStatus(error.name === 'AbortError' ? '本次检索已取消，可重新检索。' : error.message, 'error');
   } finally {
     if (ticket === documentRequest) { retrievingDocuments = false; documentController = null; refreshDocumentControls(); }
   }
 });
 $('export-document-evidence').addEventListener('click', () => {
-  if (!documentEvidence || !current() || retrievingDocuments) return;
-  download(`${record.source.name}.document-evidence.json`, documentEvidenceJSON, 'application/json');
+  const target = documentTarget();
+  if (!documentEvidence || !target || retrievingDocuments) return;
+  const name = target.source.name + (target === record ? '' : '.' + target.checkId.slice(0,8));
+  download(`${name}.document-evidence.json`, documentEvidenceJSON, 'application/json');
 });
 async function recoverDocuments(retrievalId){
   if(!health.token || !record || !current() || retrievingDocuments || loadingSample || compiling)return;
@@ -747,14 +804,22 @@ $('compile-example').addEventListener('click', async () => {
   } catch (e) { feedback(e.name === 'AbortError' ? '已请求取消，正在确认最终状态；若任务先完成，会保留实际结果。请到任务历史页查看。' : e.message); }
   finally { compiling = false; compileController = null; refreshSource(); await refreshHistory(); }
 });
-localCheckUI = initLocalCheckUI({context:() => ({health,record,source:{name:currentName,text:$('source').value},changed:record && !current(),saved:savedCurrent(),savedId:savedCurrent() ? savedRevision.revisionId : null,loading:loadingSample || savingRevision}),onStateChange:refreshBeginnerGuide,saveRevision:saveCurrentRevision,refreshHealth:() => refreshHealth(),download});
+localCheckUI = initLocalCheckUI({
+  context:() => ({
+    health, record, source:{name:currentName,text:$('source').value}, changed:record && !current(),
+    saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision
+  }),
+  onLookup:lookupDiagnostic, onLocate:focusSourceLine,
+  onStateChange:() => { refreshDocumentControls(); refreshBeginnerGuide(); },
+  saveRevision:saveCurrentRevision, refreshHealth:() => refreshHealth(), download
+});
 const navigation = initNavigation();
 initResearch({download});
 const signatureUI=initSignatureHints({
   context:()=>({record,current:current() && !loadingSample,token:health.token,enabled:health.signatureHints}),
   locate:line=>{navigation.navigate('/diagnostics');$('diagnostics').querySelector('[data-location="'+line+'"]')?.click();}
 });
-aiUI = initAISettings({context:() => ({health,record,current:current(),loading:loadingSample,evidence:documentEvidence}),download});
+aiUI = initAISettings({context:() => ({health,record,current:current(),loading:loadingSample,evidence:current()?documentEvidence:null}),download});
 verificationUI = initVerificationUI({getHealth:() => health, refreshHealth:() => refreshHealth(), download,
   onActivityChange:active => { if (active) health.busy = true; refreshSource(); }});
 initStorageUI({getHealth:() => health, download});

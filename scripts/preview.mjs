@@ -11,6 +11,7 @@ import { PAGE_ROUTES } from '../web/navigation.mjs';
 import { RevisionStore } from './revision-store.mjs';
 import { MAX_REVISION_BYTES } from '../web/revision.mjs';
 import { VerificationService } from './verification-service.mjs';
+import { localDiagnosticRecord } from '../web/local-check.mjs';
 import { LocalCheckService } from './local-check-service.mjs';
 import { AIService, loadAIConfig } from './ai-service.mjs';
 import { recoverRetrieval } from './retrieval-evidence-store.mjs';
@@ -243,6 +244,20 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           if(req.url==='/api/retrieval-history'){
             if(!bridge.root){send(503,{error:'未配置本机记录目录。'});return;}
             send(200,await recoverRetrieval(bridge.root,input));return;
+          }
+          if (input && Object.hasOwn(input,'checkId')) {
+            if (!localCheckService) { send(503,{error:'本机修改验证未启用。'}); return; }
+            if (Object.keys(input).length !== 2 || typeof input.query !== 'string' ||
+                typeof input.checkId !== 'string' || !/^[a-f0-9]{32}$/.test(input.checkId)) {
+              send(400,{error:'请只提供验证编号和检索词。'}); return;
+            }
+            // Reload the exact checked revision. Never compile or run on lookup.
+            let check;
+            try { check = await localCheckService.get(input.checkId); }
+            catch { send(422,{error:'无法核对本次验证记录，请重新验证当前副本。'}); return; }
+            const record = localDiagnosticRecord(check);
+            if (!record) { send(422,{error:'本次验证没有可检索的完整编译报错。'}); return; }
+            input = {record,query:input.query,sourceContext:true};
           }
           const controller = new AbortController();
           const cancel = () => { if (!res.writableEnded) controller.abort(); };

@@ -831,3 +831,14 @@ body[data-page="verify"] #verification-page{display:block}
 .revision-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .revision-actions #save-revision:disabled { opacity:0.76; }
 .type-example code { font-size:1.05em; padding:2px 5px; background:#fff9; border:1px solid #0002; }
+
+/* Keep the latest compiler error and run-to-run comparison beside the verdict. */
+#local-result .pass-reminder { padding:10px 12px; margin-top:10px; color:#424525; background:#fffdf3; border-left:3px solid #b8a049; }
+#local-result .pass-reminder strong { font-size:14px; display:block; margin-bottom:4px; }
+#local-result .check-diagnosis { border:1px solid #b7c2ae; background:#f6f8ef; padding:16px; margin:0 0 14px; overflow-wrap:anywhere; }
+#local-result .check-diagnosis strong { color:#30452c; font-size:17px; }
+#local-result .check-diagnosis p { line-height:1.65; margin:10px 0; }
+#local-result .check-diagnosis .local-check-actions { flex-wrap:wrap; }
+#local-result .run-comparison { border:1px solid #b7c2ae; background:#f6f8ef; padding:12px; overflow-wrap:anywhere; }
+#local-result .run-comparison summary { color:#365a29; line-height:1.6; font-weight:700; }
+#local-result .run-comparison .output-box pre { white-space:pre-wrap; overflow-wrap:anywhere; }

@@ -86,7 +86,7 @@ export function initVerificationUI({getHealth, refreshHealth, download, onActivi
     $('verification-availability-title').textContent = environment?.available ? '测试环境已就绪' : '隔离测试尚未配置';
     $('verification-availability-detail').textContent = environment?.available
       ? '选好已保存副本，填写输入与期望输出后，再确认运行。'
-      : '日常运行请回编译诊断页，点“保存并验证这份修改”。此处的隔离测试另外需要 Linux 容器环境。';
+      : '日常运行请回编译诊断页，点“运行并验证”。此处的隔离测试另外需要 Linux 容器环境。';
     $('verification-target').textContent = loading ? '正在核对已保存副本…' : selected ? `${selected.source.name} · 保存于 ${time(selected.createdAt)}（北京时间）` : '先在编译诊断页编辑源码，查看差异并确认保存，再回到这里选择。';
     $('verification-source').hidden = !selected;
     $('verification-test-count').textContent = `${fields.length} / 8 条`;

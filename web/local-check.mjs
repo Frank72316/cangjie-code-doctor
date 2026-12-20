@@ -1,5 +1,5 @@
 import {validateRevision,validRevisionId} from './revision.mjs';
-import {sha256} from './report.mjs';
+import {sha256, compileView} from './report.mjs';
 
 export const LOCAL_LABELS={passed:'本次输出符合预期',output_mismatch:'输出与题目要求不符',ran:'已运行，尚未判断结果',compile_failed:'修改后仍有编译错误',runtime_failed:'程序运行失败',tool_error:'本次验证未完成'};
 export function outputText(base64){return new TextDecoder().decode(Uint8Array.from(atob(base64),c=>c.charCodeAt(0)));}
@@ -40,6 +40,41 @@ export function localOutputDiff(stdout, expectedStdout) {
   else message = '第 ' + line + ' 行第 ' + column + ' 个字符应为' + describeChar(want[i]) + '，实际是' + describeChar(got[i]) + '。';
   return {line, message};
 }
+// Only project validated, failed checks. The revision, original capture and
+// execution report remain separate. Both peers hash this same projection.
+export function localDiagnosticRecord(r) {
+  if (r.status !== 'compile_failed' || r.run || r.compile.exitCode !== 1 ||
+      r.compile.reason || r.compile.signal || !/^Cangjie Compiler: 1\.0\.5(?:\s|$)/.test(r.compilerVersion)) return null;
+  const record = {
+    schemaVersion:1, kind:'trusted-development-capture', producer:'trusted-local-check',
+    checkId:r.checkId, revisionId:r.revision.revisionId, capturedAt:r.finishedAt,
+    source:r.revision.source,
+    compiler:{inputName:'input.cj', version:r.compilerVersion, exitCode:1, timedOut:false,
+      artifactCreated:false, stdout:outputText(r.compile.stdout), stderr:outputText(r.compile.stderr)},
+    execution:{attempted:false, testStatus:'not_run'}
+  };
+  const view = compileView(record);
+  return view.status === 'compile_failed' && view.parseState === 'complete' &&
+    view.diagnostics.some(d => d.severity === 'error') ? record : null;
+}
+
+// For comparing successive runs neither side is an "expected" output.
+export function compareRuns(before, after) {
+  let a, b;
+  try { a = comparableOutput(before); b = comparableOutput(after); }
+  catch { return null; }
+  const left = [...a], right = [...b];
+  let i = 0, line = 1, column = 1;
+  while (i < left.length && left[i] === right[i]) {
+    if (left[i++] === '\n') { line++; column = 1; } else column++;
+  }
+  const visible = value => value.replace(/ /g,'·').replace(/\t/g,'⇥').replace(/\r/g,'␍').replace(/\n/g,'↵\n');
+  return {
+    before:visible(a), after:visible(b), line:a === b ? null : line,
+    message:a === b ? '两次输出相同' : '第 ' + line + ' 行第 ' + column + ' 个字符从' +
+      describeChar(left[i]) + '变为' + describeChar(right[i])
+  };
+}
 function processResult(p){
   if(!p||!(p.exitCode===null||Number.isSafeInteger(p.exitCode))||!(p.signal===null||typeof p.signal==='string')||typeof p.reason!=='string')throw Error('本机进程记录无效。');
   for(const name of ['stdout','stderr']){
@@ -77,8 +112,12 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 // A match here is a reason to show the task reminder, not a source-level pass.
 export function localPassHint(r) {
   if (r.status !== 'passed') return '';
-  if (r.revision.baseRecord.source.sha256 === '59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff2a53534')
-    return '请再核对 count 的类型。整数 3 和字符串 "3" 可以打印出相同的内容，这道题要求用整数变量。';
+  if (r.revision.baseRecord.source.sha256 === '59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff2a53534') {
+    const source = r.revision.source?.text || '';
+    if (/^\s*main\s*\(\s*\)\s*\{\s*(let|var)\s+count\s*:\s*String\s*=/.test(source))
+      return '请核对 count 的类型。当前声明写的是 String，题目要求使用整数变量。即使字符串 "3" 也能打印出 3，仍需改回整数类型并使用整数值。';
+    return '请核对 count 的类型。整数 3 和字符串 "3" 的输出相同，题目要求使用整数变量。请对照源码中的 Int64 和初始值。';
+  }
   return '仅检查本次输入和输出，其他输入和代码写法仍需核对。';
 }
 export function localCheckHTML(r){

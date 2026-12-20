@@ -1,6 +1,6 @@
 // Reading aids only: no candidate answers, corpus edits, reranking or AI calls.
 // Quotes must occur verbatim in this retrieval's returned documents.
-import { isScopeRule, scopeGuidance } from './scope-guidance.mjs';
+import { isScopeRule, scopeGuidance, scopeRule } from './scope-guidance.mjs';
 
 // Local reading labels only. The signed source text, title and order stay intact.
 const readingTopics = new Map([
@@ -13,6 +13,11 @@ export function documentHeading(hit) {
   return hit.section === hit.title ? hit.title : hit.section + ' · ' + hit.title;
 }
 
+// Keep diagnostic advice available even when the user is exploring unrelated
+// keywords. No manual search hit is treated as an official rule for this error.
+export function localDiagnosticTips(diagnostics, source) {
+  return documentGuide({queryOrigin:scopeRule,results:[]}, diagnostics, source);
+}
 export function documentGuide(evidence, diagnostics, source) {
   if (evidence.queryOrigin !== 'diagnostics' && !isScopeRule(evidence.queryOrigin)) return [];
   const context = isScopeRule(evidence.queryOrigin) ? scopeGuidance(source,diagnostics,evidence.queryOrigin) : null;
@@ -35,6 +40,9 @@ export function documentGuide(evidence, diagnostics, source) {
         rules.push(['variables-initialization', '如果标注了变量类型，需要保证初始值类型和变量类型一致。', '变量声明与初始值要一致']);
       } else {
         check = '检查报错位置的值，以及接收它的变量、函数参数或返回值要求的类型。先确认程序需要什么值，再决定改值还是改类型声明。';
+      }
+      if (types[1] === 'Int64') {
+        meaning = 'Int64 表示 64 位有符号整数。64 指存储位数，变量可以存放 3、8 或负数等整数。';
       }
       if (types[2] === 'Struct-String') {
         rules.push(['string-literals', '**单行字符串字面量**的内容定义在一对单引号或一对双引号之内', '引号里的内容是字符串']);
@@ -96,6 +104,13 @@ export function documentGuide(evidence, diagnostics, source) {
           check = `先核对「${name}」的拼写和大小写，再找它应该在哪里取得值。如果需要新建变量，请在使用前定义并赋值。`;
           rules.push(['variables-initialization','修饰符 变量名: 变量类型 = 初始值','新建变量时核对名字、类型和初始值']);
         }
+      }
+      // A bare name on the RHS of a simple integer declaration is easy to
+      // confuse with a literal. Retain any stronger scope or call evidence.
+      const initializer = code.match(/^\s*(?:let|var)\s+[\p{L}_][\p{L}\p{N}_]*\s*:\s*Int64\s*=\s*([\p{L}_][\p{L}\p{N}_]*)\s*$/u);
+      if (initializer && initializer[1] === name && !context?.closed && !context?.later) {
+        meaning = '等号左边要求一个 Int64 整数。';
+        check = '去掉引号后，编译器会把「' + name + '」当作名字来查找。要直接写整数，请用数字，例如 8。要引用变量，请先确认它已声明并且在这里可见。';
       }
     }
     const quotes = rules.flatMap(([id, quote, label]) => {

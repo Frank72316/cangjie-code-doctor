@@ -37,7 +37,7 @@
       <nav class="journey-nav" aria-label="操作路线（当前页面，不代表完成状态）">
         <a href="/diagnostics" data-route data-journey-path="/diagnostics"><b>1</b><span>看报错<small>定位代码 · 修改副本</small></span></a>
         <a href="/documents" data-route data-journey-path="/documents"><b>2</b><span>查依据<small>阅读同版本官方文档</small></span></a>
-        <a href="/diagnostics" data-route data-journey-path="/diagnostics" data-edit-step><b>3</b><span>测修改<small>保存并验证 · 看实际输出</small></span></a>
+        <a href="/diagnostics" data-route data-journey-path="/diagnostics" data-edit-step><b>3</b><span>测修改<small>运行并验证 · 看实际输出</small></span></a>
         <a href="/records" data-route data-journey-path="/records"><b>4</b><span>看报告<small>已保存修改 · 测试结果</small></span></a>
       </nav>
       <section id="usage-guide" class="app-page tutorial" data-page-view aria-labelledby="tutorial-title">
@@ -46,12 +46,12 @@
         <section class="first-practice" aria-labelledby="practice-title"><div class="practice-heading"><div><span class="tutorial-kicker">第一次只做这一件事</span><h2 id="practice-title">改一行代码，运行并查看结果</h2><p>目标是用整数变量存放数量，并单独输出一行数字 3。</p></div><a class="tutorial-start" href="/diagnostics" data-route>去做第 1 步：打开样例 →</a></div>
         <ol class="practice-cards">
           <li><span class="practice-number">1</span><div><h3>打开样例，找到第 2 行</h3><p>点击上面的绿色按钮。在新页面上方的<strong>“选择样例”</strong>中选择<strong>“类型不匹配”</strong>。</p><p class="practice-expect">你会看到：左边是代码，右边是已有的“编译未通过”记录。点右边带“第 2 行”的按钮，左边会选中出错位置。</p></div></li>
-          <li><span class="practice-number">2</span><div><h3>检查等号两边的类型</h3><p>第 2 行的 <code>count</code> 需要保存整数。右边的值带不带引号？试着改一次，让程序输出一行数字 3。</p><details class="practice-answer"><summary>看参考答案</summary><p>去掉引号，保留 <code>Int64</code>，用整数作为初始值。</p><pre>let count: Int64 = 3</pre></details></div></li>
-          <li><span class="practice-number">3</span><div><h3>点“保存并验证这份修改”</h3><p>按钮就在代码框下方。点击后会保存当前副本、编译它，成功后自动运行。这个样例不需要填写输入或期望输出，也不用切换页面。</p><p class="practice-expect">只运行自己信任的源码。若按钮不可用，展开“环境详情”查看原因；仍可单独保存副本。</p></div></li>
-          <li><span class="practice-number">4</span><div><h3>对照输出，再核对源码</h3><p>“本次输出符合预期”表示输出是 <code>3</code> 且末尾换行。再检查第 2 行，确认变量保存的是整数。</p><p class="practice-expect">如果输出不符，先看第一处差异。需要留档时，下载验证报告或到“记录与报告”中找回。</p></div></li>
+          <li><span class="practice-number">2</span><div><h3>检查等号两边的类型</h3><p>点“查找文档依据”，读完解读后点“回到代码，修改并验证”。<code>Int64</code> 表示 64 位有符号整数。看看等号右边的值带不带引号。试着改一次，让程序输出一行数字 3。</p><details class="practice-answer"><summary>看参考答案</summary><p>去掉引号，保留 <code>Int64</code>，用整数作为初始值。</p><pre>let count: Int64 = 3</pre></details></div></li>
+          <li><span class="practice-number">3</span><div><h3>点“运行并验证”</h3><p>按钮就在代码框下方。点击后会保存当前副本、编译它，成功后自动运行。这个样例不需要填写输入或期望输出，也不用切换页面。</p><p class="practice-expect">只运行自己信任的源码。若按钮不可用，展开“环境详情”查看原因；仍可单独保存副本。</p></div></li>
+          <li><span class="practice-number">4</span><div><h3>对照输出，再核对源码</h3><p>“本次输出符合预期”表示输出是 <code>3</code> 且末尾换行。再检查第 2 行，确认变量保存的是整数。</p><p class="practice-expect">如果输出不符，先看第一处差异。改完再运行，展开“对比上次运行”，看看数字、空格或换行发生了什么变化。</p></div></li>
         </ol><p class="practice-note">练习时随时点左侧“使用教程”回来；通过侧栏切页会保留编辑内容。不要刷新或关闭页面，未保存的修改可能丢失。</p></section>
         <details class="guide-disclosure"><summary><strong>练习结束后，再了解其他功能</strong><span>查文档、运行测试、打开已有报告</span></summary><div class="practice-extra">
-          <h3>想知道为什么报错？</h3><p>在修改代码之前，进入“文档依据”，点击“检索文档”。读完再回到代码修改。按钮灰色说明本机核心未就绪；可以先按上面的讲解练习，不需要在这里排查系统。</p>
+          <h3>想知道为什么报错？</h3><p>点击“查找文档依据”会自动检索。修改后如果编译失败，点结果里的“查这次报错的文档”，就能看到新报错的解读。</p>
           <h3>想测试自己的输入？</h3><p>代码框下勾选“自定义输入或期望输出”，再运行。取消“对比期望输出”时，只展示实际结果。多个公开测试的容器验证保留在“进阶容器测试”页，属于进阶功能，不是入门必经步骤。</p>
           <h3>别人给了你报告文件？</h3><p>去“记录与报告”，在“已有报告回看”里选择修改或验证 JSON、材料包。它只是回看历史结果，不运行程序。没有这类文件也不影响上面的入门练习。</p>
         </div></details>
@@ -59,8 +59,8 @@
         <div class="tutorial-flow" aria-label="记住这三个区别"><div><span aria-hidden="true"><img src="/assets/doodles/pencil.svg" alt="" width="46" height="46"></span><div><strong>编辑</strong><p>改的是副本，不覆盖原文件</p></div></div><div><span aria-hidden="true"><img src="/assets/doodles/lightbulb.svg" alt="" width="46" height="46"></span><div><strong>保存</strong><p>记下修改，不会自动运行</p></div></div><div><span aria-hidden="true"><img src="/assets/doodles/book.svg" alt="" width="46" height="46"></span><div><strong>测试</strong><p>需要可用环境，单独看结果</p></div></div></div>
         <section class="panel tutorial-faq" aria-labelledby="tutorial-faq-title"><div class="tutorial-heading"><div><span class="tutorial-kicker">遇到问题时</span><h2 id="tutorial-faq-title">常见问题</h2></div></div>
           <details><summary>“重新编译原始样例”是灰色的，怎么办？</summary><p>在编译诊断页展开环境详情，查看提示并点击“检查环境”。本机需要仓颉 SDK 1.0.5 和 Doctor 核心就绪；编译进行中也不能重复提交。若刚导入了文件或修改了副本，请重新选择一个内置样例；编辑内置样例后，也可以点击“恢复记录副本”。</p></details>
-          <details><summary>修改后，怎么验证自己的程序？</summary><p>就在编译诊断页，改好代码后点击代码框下的“保存并验证这份修改”。在“当前验证结果”里查看编译状态、实际输出和第一处差异。内置入门样例自动带入题目要求；自己的程序可自定义输入与期望输出。本机比较仅统一 CRLF / LF 换行，空格与末尾换行仍参与比较。需要对照时，点“查看修改前的诊断”。</p></details>
-          <details><summary>修改源码后，为什么原诊断与检索不能继续定位？</summary><p>修改后，旧诊断仍对应原文，因此定位与文档检索暂停，文档页清除当前结果。先前完成的检索可以在“查看修改并保存”中作为原诊断参考附带，也可以取消勾选；它不代表对新代码的诊断。“恢复记录副本”只恢复编辑框中的原文，已保存修改与报告仍保留。切换原诊断或导入源码会清除当前参考选择。</p></details>
+          <details><summary>修改后，怎么验证自己的程序？</summary><p>就在编译诊断页，改好代码后点击代码框下的“运行并验证”。在“当前验证结果”里查看编译状态、实际输出和第一处差异。内置入门样例自动带入题目要求；自己的程序可自定义输入与期望输出。本机比较仅统一 CRLF / LF 换行，空格与末尾换行仍参与比较。需要对照时，点“查看修改前的诊断”。</p></details>
+          <details><summary>修改后又报错了，在哪里查新错误？</summary><p>点“运行并验证”。如果编译失败，当前结果会显示出错的代码，点“查这次报错的文档”就能查看新报错的解读。继续修改后，旧解读会收起。先前完成的检索可以在“查看修改并保存”中作为原诊断参考附带，也可以取消勾选；它不代表对新代码的诊断。“恢复记录副本”只恢复编辑框中的原文，已保存修改与报告仍保留。切换原诊断或导入源码会清除当前参考选择。</p></details>
           <details><summary>几个下载按钮有什么区别？JSON 都能重新打开吗？</summary><p>“下载当前副本”保存正在编辑的 .cj 源码；“导出当前诊断记录”保存采集时的源码与编译日志，可通过“打开诊断记录”再次载入。检索证据、任务记录和修改记录 JSON 用于分别留档，不能作为诊断记录导入。可读修改报告 HTML 包含人工确认的差异、原诊断与所附文档；独立验证报告再记录公开测试及实际结果，两者都可离线用浏览器阅读。已保存修改、验证报告和材料包 JSON 可在“记录与报告 → 已有报告回看”打开；单独诊断 JSON 用“记录与报告 → 当前诊断原始记录”中的导入入口。</p></details>
           <details><summary>检索不到文档，是不是说明代码没有问题？</summary><p>常规检索在 15 段仓颉 1.0.5 语言文档中查找关键词，没命中时可以换用“类型”或“函数”。正式版还会单独从 339 条 API 文档中匹配可定位的调用。两项都可能漏掉相关资料，要判断修改是否满足要求，请运行后核对输出。</p></details>
           <details><summary>显示“编译通过”，就说明程序做对了吗？</summary><p>编译通过只说明这次编译没有报错。编译诊断页的审核样例只编译、不执行，仍标记“行为未验证”。“进阶容器测试”页会运行你提供的公开测试；即使显示“公开测试通过”，结论也只适用于这份已保存源码和这些输入，不能据此宣称修复完全正确或 A/B 实验有效。</p></details>
@@ -70,7 +70,7 @@
       <section id="workspace" class="app-page workbench" data-page-view aria-labelledby="page-title">
         <div class="intro"><div><p class="eyebrow">DIAGNOSE</p><h1 id="page-title">编译诊断</h1><p class="lead">先读代码，再看诊断。点击报错行号，就能找到出错的位置。</p></div><a class="context-link" href="/tutorial" data-route>查看使用教程 ↗</a></div>
         <aside class="beginner-guide" aria-label="当前操作提示"><strong id="beginner-title">先查看示例报错</strong><a id="located-next" href="/documents" data-route hidden>查找文档依据 →</a><p id="beginner-detail">正在载入记录…</p></aside>
-        <details class="practice-inline"><summary>第一次用？展开“类型不匹配”练习步骤</summary><ol><li>点击报错卡片的“第 2 行”定位。再点上方“查找文档依据”。</li><li>看看等号左右两边的类型。想一想，带引号的值能直接存进整数变量吗？<details class="practice-answer"><summary>看参考答案</summary><p>去掉引号，保留 <code>Int64</code>，用整数作为初始值。</p><pre>let count: Int64 = 3</pre></details></li><li>修改后在代码框下点“保存并验证这份修改”。单独保存副本不会运行。</li><li>核对实际输出是否只有一行数字 3，再确认变量存的是整数。</li></ol></details>
+        <details class="practice-inline"><summary>第一次用？展开“类型不匹配”练习步骤</summary><ol><li>点击报错卡片的“第 2 行”定位。再点上方“查找文档依据”。</li><li>看看等号左右两边的类型。想一想，带引号的值能直接存进整数变量吗？<details class="practice-answer"><summary>看参考答案</summary><p>去掉引号，保留 <code>Int64</code>，用整数作为初始值。</p><pre>let count: Int64 = 3</pre></details></li><li>修改后在代码框下点“运行并验证”。单独保存副本不会运行。</li><li>核对实际输出是否只有一行数字 3，再确认变量存的是整数。</li></ol></details>
         <section class="diagnosis-toolbar" aria-label="选择并编译样例"><div class="sample-picker"><label for="sample-select">选择样例</label><select id="sample-select"><option value="" disabled>当前载入的记录</option><option value="type_mismatch" selected>类型不匹配</option><option value="undefined_name">未定义名称</option><option value="scope_example">余票变量在哪里定义？（诊断记录）</option><option value="call_example">食堂小票：函数名拼错了（诊断记录）</option><option value="api_slice">数组切片 · 取中间两个成绩</option><option value="argument_count">参数数量</option><option value="hello">正常程序</option></select></div><div class="actions"><button id="compile-example" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-code"/></svg>重新编译原始样例</button><button id="cancel-compile" hidden>取消编译</button></div></section>
         <details id="environment" class="environment"><summary><span class="status-dot" aria-hidden="true"></span><strong id="runtime-title">正在检查本机环境…</strong><span id="runtime-summary">环境详情</span></summary><div class="environment-body"><p id="compile-guidance" class="compile-guidance" role="status">先浏览已采集记录；点击编译后获取本次结果。</p><p id="runtime-detail">历史诊断记录可正常浏览。</p><button id="refresh-health">检查环境</button></div></details>
         <div class="workspace">
@@ -81,13 +81,13 @@
             <div class="editor-footer"><div><span class="editor-dot" aria-hidden="true"></span><span id="line-count">0 行 / 200 行</span><span class="encoding">UTF-8</span></div><span>仅编辑副本</span></div>
             <section class="local-check" aria-labelledby="local-title">
               <h3 id="local-title">本机运行与验证</h3><p id="local-task"></p>
-              <div class="local-check-actions"><button id="local-check-run" class="primary" disabled>保存并验证这份修改</button><button id="local-check-cancel" hidden>停止验证</button></div>
+              <div class="local-check-actions"><button id="local-check-run" aria-describedby="local-availability" class="primary" disabled>运行并验证</button><button id="local-check-cancel" hidden>停止验证</button></div>
               <p id="local-availability" class="small-label"></p>
               <label class="local-option"><input id="local-custom" type="checkbox">自定义输入或期望输出（可选）</label>
-              <div id="local-options" hidden><label for="local-stdin">运行时输入</label><textarea id="local-stdin" rows="2" placeholder="不需要输入时留空"></textarea><label class="local-option"><input id="local-compare" type="checkbox" checked>对比期望输出</label><label for="local-expected">期望输出</label><textarea id="local-expected" rows="2" placeholder="例如：3"></textarea><label class="local-option"><input id="local-newline" type="checkbox" checked>期望输出末尾加换行（println 会换行）</label><p class="small-label">只看运行结果时，取消“对比期望输出”。保留对比时，空文本和一个换行会分别判断。</p></div>
+              <div id="local-options" hidden><p class="small-label">例如，程序读入一个数并输出它的两倍，输入填 4，期望输出填 8。入门练习不用输入，期望输出填 3。</p><label for="local-stdin">运行时输入（交给程序的数据）</label><textarea id="local-stdin" rows="2" placeholder="不需要输入时留空"></textarea><label class="local-option"><input id="local-compare" type="checkbox" checked>对比期望输出</label><label for="local-expected">期望输出（程序应该打印的内容）</label><textarea id="local-expected" rows="2" placeholder="例如：3"></textarea><label class="local-option"><input id="local-newline" type="checkbox" checked>期望输出末尾加换行（println 会换行）</label><p class="small-label">只看运行结果时，取消“对比期望输出”。保留对比时，空文本和一个换行会分别判断。</p></div>
             </section>
             <div class="source-note"><span id="revision-hint">也可展开差异，仅保存修改。</span><button id="restore" hidden>恢复记录副本</button></div>
-            <details id="revision-review" class="revision-review" hidden><summary>查看修改并保存 <span id="revision-count"></span></summary><div class="revision-body"><p id="revision-summary"></p><p class="revision-legend"><span>− 原记录</span><span>+ 当前修改</span></p><div id="revision-diff" class="revision-diff" tabindex="0" role="region" aria-label="修改差异，可滚动查看"></div><div class="revision-reference"><div id="revision-reference-option" hidden><label><input id="attach-document-evidence" type="checkbox"><span id="revision-reference-summary"></span></label><details><summary>核对附带的文档</summary><div id="revision-reference-detail"></div></details><p>这些资料对应原诊断，不是修改后代码的诊断，也不证明修改正确。可取消勾选。</p></div><p id="revision-reference-empty">本次未附带文档依据。先查阅原诊断的文档，再编辑副本，即可选择一起保存。</p></div><p class="revision-boundary">确认仅保存这份人工修改及所选参考记录，尚未编译或测试。原诊断与源文件保持原样。</p><div class="revision-actions"><button id="save-revision" class="primary">确认保存这份修改</button><button id="run-saved" class="primary" type="button" hidden disabled>立即运行</button></div><p id="saved-run-note" class="small-label" hidden></p></div></details>
+            <details id="revision-review" class="revision-review" hidden><summary>查看修改并保存 <span id="revision-count"></span></summary><div class="revision-body"><p id="revision-summary"></p><p class="revision-legend"><span>− 原记录</span><span>+ 当前修改</span></p><div id="revision-diff" class="revision-diff" tabindex="0" role="region" aria-label="修改差异，可滚动查看"></div><div class="revision-reference"><div id="revision-reference-option" hidden><label><input id="attach-document-evidence" type="checkbox"><span id="revision-reference-summary"></span></label><details><summary>核对附带的文档</summary><div id="revision-reference-detail"></div></details><p>这些资料对应原诊断，不是修改后代码的诊断，也不证明修改正确。可取消勾选。</p></div><p id="revision-reference-empty">本次未附带文档依据。先查阅原诊断的文档，再编辑副本，即可选择一起保存。</p></div><p class="revision-boundary">确认仅保存这份人工修改及所选参考记录，尚未编译或测试。原诊断与源文件保持原样。</p><div class="revision-actions"><button id="save-revision" class="primary">确认保存这份修改</button><button id="run-saved" class="primary" type="button" hidden disabled>运行并验证</button></div><p id="saved-run-note" class="small-label" hidden></p></div></details>
             <p id="revision-status" class="revision-status" role="status" aria-live="polite" hidden></p>
             <a id="saved-next" class="saved-next" href="/verify" data-route hidden>配置多组容器测试（进阶） →</a>
           </section>
@@ -109,7 +109,7 @@
           </section>
           </div>
         </div>
-        <div class="scope-note"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-info"/></svg><p>上方按钮重新编译原始样例；代码框下的“保存并验证”编译并运行当前修改。Windows 本机运行不提供容器安全隔离，请只使用自己信任的源码。结果仅覆盖本次输入，不计入正式 A/B 成绩。</p></div>
+        <div class="scope-note"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-info"/></svg><p>上方按钮重新编译原始样例。代码框下的“运行并验证”会保存、编译并运行当前副本。Windows 本机运行不提供容器安全隔离，请只使用自己信任的源码。结果仅覆盖本次输入，不计入正式 A/B 成绩。</p></div>
       </section>
       <section id="document-evidence" class="app-page" data-page-view aria-labelledby="document-title">
         <div class="intro"><div><p class="eyebrow">REFERENCE</p><h1 id="document-title">文档依据</h1><p class="lead">看懂哪里不对，找到该检查的规则，再回去改代码。</p></div><span class="offline-label">仓颉 1.0.5 · 离线快照</span></div>
@@ -125,13 +125,13 @@
         <p id="document-restored" class="ai-preview-note" hidden></p>
         <div id="document-results" class="document-results"></div>
         <div id="document-evidence-footer" class="document-evidence-footer" hidden><details id="document-metadata" class="document-metadata"><summary>版本与检索依据</summary><dl id="document-metadata-list"></dl></details><button id="export-document-evidence" disabled><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-download"/></svg>下载检索证据 JSON</button></div>
-        <a class="page-next-link" href="/diagnostics" data-route>读完依据，返回代码修改并验证 →</a>
+        <a class="page-next-link" href="/diagnostics" data-route data-edit-step>读完依据，返回代码修改并验证 →</a>
         <p id="document-export-note" class="document-export-note" hidden>检索证据可单独留档。回到编译诊断编辑副本后，也可在“查看修改并保存”中选择附带原诊断依据。文档检索不调用 AI，不自动修改代码。</p>
         </div>
       </section>
       <section id="verification-page" class="app-page" data-page-view aria-labelledby="verify-page-title">
         <div class="intro"><div><p class="eyebrow">VERIFY</p><h1 id="verify-page-title">进阶容器测试</h1><p class="lead">进阶功能：在 Linux 容器中运行多组公开测试，与日常本机运行分开。</p></div><a href="/records" data-route class="context-link">查看已有报告 →</a></div>
-        <aside class="beginner-guide"><strong>普通运行不用来这里</strong><p>回到<a href="/diagnostics" data-route>编译诊断</a>，修改后直接点“保存并验证这份修改”。此页用于进阶的 Linux 容器隔离测试。只想打开已有报告，请去<a href="/records" data-route>记录与报告</a>。</p></aside>
+        <aside class="beginner-guide"><strong>普通运行不用来这里</strong><p>回到<a href="/diagnostics" data-route>编译诊断</a>，修改后直接点“运行并验证”。此页用于进阶的 Linux 容器隔离测试。只想打开已有报告，请去<a href="/records" data-route>记录与报告</a>。</p></aside>
         <div id="verification-availability" class="onboarding-availability" role="status"><strong id="verification-availability-title">正在检查测试条件</strong><p id="verification-availability-detail">已有报告无需运行环境，也能打开查看。</p><a href="/records" data-route class="context-link">打开报告与材料包 →</a></div>
         <section class="panel revision-verification" aria-labelledby="verification-title">
           <div class="verification-heading"><div><span class="tutorial-kicker">进阶 · 容器隔离</span><h2 id="verification-title">验证已保存修改</h2><p>用具体的输入与期望输出，检查这份修改是否符合预期。</p></div><span class="offline-label">公开测试 · 无 AI 调用</span></div>

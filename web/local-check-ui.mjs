@@ -1,4 +1,7 @@
-import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff, localPassHint} from './local-check.mjs';
+import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns} from './local-check.mjs';
+
+import {compileView} from './report.mjs';
+import {localDiagnosticTips} from './document-guide.mjs';
 
 const $ = id => document.getElementById(id);
 const el = (tag,text,cls) => {
@@ -30,6 +33,17 @@ function showOutput(label, text, highlight) {
   if (text) box.append(el('small',text.endsWith('\n') ? '末尾有换行' : '末尾无换行'));
   return box;
 }
+function showComparison(previous, next) {
+  const box = el('details','','run-comparison');
+  const diff = compareRuns(previous.stdout,next.stdout);
+  box.append(el('summary','对比上次运行 · ' + (diff?.message || '无法按 UTF-8 文本比较')));
+  if (!diff) return box;
+  const pair = el('div','','output-pair');
+  pair.append(showOutput('上次实际输出',diff.before,diff.line), showOutput('本次实际输出',diff.after,diff.line));
+  box.append(el('p',previous.stdin === next.stdin ? '两次运行输入相同。' : '两次运行输入不同，输出也可能随输入变化。'),
+    pair,el('p','· 空格　⇥ 制表符　↵ 换行　␍ 单独的回车','small-label'));
+  return box;
+}
 function describeResult(r, custom) {
   switch (r.status) {
     case 'passed': return localPassHint(r);
@@ -40,8 +54,9 @@ function describeResult(r, custom) {
     case 'output_mismatch': return localOutputDiff(r.run.stdout,r.test.expectedStdout).message;
   }
 }
-export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange}) {
+export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate}) {
   let busy = false, controller = null, previousBase = null, recoveryTimer = null;
+  let lastOutput = null;
   let attempt = null, expanded = false, guide = null;
   async function refreshAfterStop() {
     await refreshHealth(); render(); await history();
@@ -68,6 +83,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       c.health.localCheck?.examples?.find(x => x.sourceSha256 === c.record?.source.sha256);
     if (previousBase !== c.record) {
       previousBase = c.record;
+      lastOutput = null;
       $('local-custom').checked = false;
       $('local-stdin').value = $('local-expected').value = '';
       $('local-newline').checked = $('local-compare').checked = true;
@@ -80,17 +96,18 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     $('local-task').textContent = example ? '本样例要求：' + example.task.replace(' LF 换行','换行')
       : '修改后可直接运行并查看输出。需要自动判断时，在下方填写期望输出。';
     $('local-check-run').disabled = busy || c.loading || !c.changed || !c.health.localCheck?.available || c.health.busy;
-    $('local-check-run').textContent = busy ? '正在编译并运行…' : c.saved ? '验证这份修改' : '保存并验证这份修改';
+    $('local-check-run').textContent = busy ? '正在编译并运行…' : '运行并验证';
     const savedRun = $('run-saved');
     savedRun.hidden = !c.saved || !c.changed;
     savedRun.disabled = savedRun.hidden || $('local-check-run').disabled;
-    savedRun.textContent = busy ? '运行中…' : '立即运行';
+    savedRun.textContent = $('local-check-run').textContent;
     $('saved-run-note').hidden = savedRun.hidden;
     $('saved-run-note').textContent = !c.health.localCheck?.available ? '当前仅能保存。本机运行尚未就绪，请检查环境。'
       : $('local-custom').checked ? '将按上方自定义设置在本机运行，只运行自己信任的代码。'
-      : '保存不会自动运行。仅在信任这份代码时点击“立即运行”。';
+      : '已保存。信任这份代码时，点击“运行并验证”查看输出。';
     $('local-check-cancel').hidden = !busy;
-    $('local-availability').textContent = c.health.localCheck?.available ? '在本机运行你确认的源码。只运行自己信任的代码。'
+    $('local-availability').textContent = c.health.localCheck?.available
+      ? (c.saved ? '将运行已保存的副本。' : '点击后先保存副本，编译通过再运行。') + '只运行自己信任的代码。'
       : c.health.token ? '本机运行尚未就绪，请展开“环境详情”检查。仍可单独保存修改。' : '未连接本机运行服务。';
     const active = Boolean(attempt && c.changed);
     const stale = active ? staleReason(c,attempt) : '';
@@ -100,20 +117,52 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     updatePrior(active);
     guide = !active ? null : stale ? ['当前版本尚未验证',stale] : attempt.guide;
   }
+  function diagnosis() {
+    const c = context();
+    return attempt?.diagnosis && c.changed && !staleReason(c,attempt) ? attempt.diagnosis : null;
+  }
   function show(r, request) {
     const area = $('local-result');
     area.replaceChildren();
     area.dataset.status = r.status;
     const custom = request.test !== null;
     const title = custom && r.status === 'passed' ? '本次输出符合自定义期望' : custom && r.status === 'output_mismatch' ? '输出与自定义期望不符' : LOCAL_LABELS[r.status];
-    const hint = describeResult(r,custom);
+    request.diagnosis = localDiagnosticRecord(r);
+    const errors = request.diagnosis ? compileView(request.diagnosis).diagnostics.filter(d => d.severity === 'error') : [];
+    const guides = localDiagnosticTips(errors,r.revision.source.text);
+    const hint = errors.length ? '这次修改有 ' + errors.length + ' 处编译错误。先看第一处，再查对应的文档。' : describeResult(r,custom);
     request.guide = [title,hint];
     const verdict = el('div','','verdict-summary');
-    verdict.append(el('h3',title),el('p',hint));
+    verdict.append(el('h3',title));
+    if (r.status === 'passed') {
+      const reminder = el('div','','pass-reminder');
+      reminder.append(el('strong','还需自己确认'),el('p',hint));
+      verdict.append(reminder);
+    } else verdict.append(el('p',hint));
     area.append(verdict);
     const compiled = r.compile.exitCode === 0 && !r.compile.reason && !r.compile.signal;
     const runState = !r.run ? '未运行' : r.run.reason || r.run.signal ? '未完成' : r.run.exitCode === 0 ? '正常结束' : '异常退出';
     area.append(el('p','编译：' + (compiled ? '通过' : r.status === 'compile_failed' ? '未通过' : '未完成') + '　运行：' + runState, 'run-summary'));
+    if (errors.length) {
+      const panel = el('div','','check-diagnosis');
+      const first = errors[0];
+      const heading = el('strong',guides[0]?.title || first.message);
+      panel.append(heading);
+      if (guides[0]?.code) panel.append(el('pre',guides[0].code.trim()));
+      if (guides[0]?.check) panel.append(el('p',guides[0].check));
+      const actions = el('div','','local-check-actions');
+      if (first.canLocate) {
+        const locate = el('button','定位第 ' + first.line + ' 行');
+        locate.addEventListener('click', () => { if (diagnosis() === request.diagnosis) onLocate(first.line); });
+        actions.append(locate);
+      }
+      const lookup = el('button','查这次报错的文档 →','primary');
+      lookup.id = 'check-lookup';
+      lookup.addEventListener('click', () => { if (diagnosis() === request.diagnosis) onLookup(); });
+      actions.append(lookup);
+      panel.append(actions);
+      area.append(panel);
+    }
     if (r.run) {
       const boxes = el('div','','output-pair');
       const diff = r.status === 'output_mismatch' && localOutputDiff(r.run.stdout,r.test.expectedStdout);
@@ -124,8 +173,13 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       if (r.test.expectedStdout !== null && (r.status === 'passed' || diff))
         area.append(el('p','只统一 Windows 与 Linux 换行，空格和末尾换行也要一致。','small-label'));
     }
+    if (['passed','ran','output_mismatch'].includes(r.status) && !staleReason(context(),request)) {
+      const next = {stdout:r.run.stdout,stdin:r.test.stdin};
+      if (lastOutput) area.append(showComparison(lastOutput,next));
+      lastOutput = next;
+    }
     const details = el('details','');
-    details.open = ['compile_failed','runtime_failed','tool_error'].includes(r.status);
+    details.open = !errors.length && ['compile_failed','runtime_failed','tool_error'].includes(r.status);
     details.append(el('summary','编译器输出、运行输入与记录编号'),
       el('pre',outputText(r.compile.stderr) + outputText(r.compile.stdout) || '编译器没有输出'),
       el('pre',r.run ? outputText(r.run.stderr) || '运行没有标准错误' : '程序未运行'),
@@ -150,7 +204,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       for(const item of data.checks){const row=el('div','', 'local-history-row');row.append(el('span',`${item.sourceName} · ${LOCAL_LABELS[item.status]} · ${new Date(item.finishedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}`));
         const b=el('button','下载验证报告');b.addEventListener('click',async()=>{b.disabled=true;try{const res=await fetch('/api/local-checks/'+item.checkId,{headers:{'X-Doctor-Token':context().health.token}});const json=await res.json();if(!res.ok)throw Error(json.error);const r=await validateLocalCheck(json);download(`doctor-local-check-${r.checkId}.html`,localCheckHTML(r),'text/html;charset=utf-8');}catch(e){row.append(el('p',e.message));}finally{b.disabled=false;}});row.append(b);area.append(row);
       }
-      if(!data.checks.length)area.append(el('p','尚无本机验证结果。在编译诊断页修改后，点“保存并验证这份修改”。'));
+      if(!data.checks.length)area.append(el('p','尚无本机验证结果。在编译诊断页修改后，点“运行并验证”。'));
       if(data.unreadable)area.append(el('p',`${data.unreadable} 份任务缺少完整或有效结果，不能当作通过。`));
     }catch{area.textContent='验证记录暂时无法读取，请刷新重试。';}
   }
@@ -181,7 +235,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     busy = true; controller = new AbortController();
     const area = $('local-result');
     area.dataset.status = 'pending';
-    area.replaceChildren(el('p','正在保存副本并编译。编译成功后会自动运行。'));
+    area.replaceChildren(el('p',c.saved ? '正在编译已保存的副本，成功后会自动运行。' : '正在保存副本并编译。编译成功后会自动运行。'));
     render(); onStateChange?.();
     try {
       const revision = await saveRevision();
@@ -222,5 +276,5 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       await refreshAfterStop();
     }
   });
-  return {refresh:render, history, guidance:() => guide};
+  return {refresh:render, history, diagnosis, guidance:() => guide};
 }
