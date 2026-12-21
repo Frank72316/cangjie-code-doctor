@@ -93,7 +93,7 @@ export class LocalCheckService{
     if (!record) throw fail(422,'前次记录没有完整的编译报错，无法引用文档。');
     return readCompletedRetrieval(this.root,retrievalId,record);
   }
-  async trail(id) {
+  async trail(id,referenceFor=null) {
     if (!validRevisionId(id)) throw fail(400,'无效的验证编号。');
     const steps=[], seen=new Set();
     let link={checkId:id,retrievalId:null}, size=0;
@@ -113,6 +113,10 @@ export class LocalCheckService{
       link=check.previous;
     }
     const payload={kind:'doctor-check-trail',schemaVersion:1,exportedAt:new Date().toISOString(),steps:steps.reverse()};
+    if(referenceFor){
+      const apiReference=await referenceFor(payload.steps[0].check.revision);
+      if(apiReference){payload.schemaVersion=2;payload.apiReference=apiReference;}
+    }
     try { return await validateCheckTrail({...payload,sha256:await sha256(JSON.stringify(payload))}); }
     catch(e) { throw fail(422,e.message); }
   }

@@ -1,13 +1,14 @@
 // Read-only, optional guidance. A match is not a fix or part of the stored
 // BM25 evidence. Never pass user code to the compiler or to a model here.
-import {readRecord,compileView} from '../web/report.mjs';
-import {signatureSnapshot,signatureDigest,briefEntry} from './signature-snapshot.mjs';
+import {readRecord,compileView,sha256} from '../web/report.mjs';
+import {workbenchSignatures} from './workbench-signatures.mjs';
+import {signatureDigest,briefEntry} from './signature-snapshot.mjs';
 import {rankApiSignatures} from './api-signature-ranking.mjs';
 import {fieldSignature} from './class-signature-hints.mjs';
 import {scanCangjieSource} from '../web/scope-guidance.mjs';
 
 const invalid=(message,status=400)=>Object.assign(new Error(message),{status});
-function explainEntry(doc) {
+export function explainEntry(doc) {
   const clean=s=>s.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replaceAll('\\','').replace(/[*\x60]/g,'').trim();
   const args=[];
   for(const [,name,body] of doc.text.matchAll(/^- ([A-Za-z_]\w*!?): [^\n]+? - (.+)$/gm)) {
@@ -67,7 +68,7 @@ function readingCue(d,candidates,site,property) {
   return '';
 }
 
-export function createSignatureHints(load=signatureSnapshot) {
+export function createSignatureHints(load=workbenchSignatures) {
   let pending;
   return async function hints(input) {
     if (!input || Object.keys(input).length!==1 || !Object.hasOwn(input,'record')) throw invalid('这里只接收一份诊断记录。');
@@ -106,5 +107,27 @@ export function createSignatureHints(load=signatureSnapshot) {
       pending=undefined;
       throw invalid('暂时无法核验 API 签名库，仍可使用常规文档检索。',503);
     }
+  };
+}
+
+// Export-time reading aid. This is separate from what the user retrieved
+// during the repair, and never sends a query to a model or compiler.
+export function createReportSignatures(load=workbenchSignatures) {
+  let cached, hashes;
+  const snapshot=()=>cached??=load().catch(e=>{cached=null;throw e;});
+  const hints=createSignatureHints(snapshot);
+  return async revision=>{
+    if(!/^Cangjie Compiler: 1\.0\.5(?:\s|$)/.test(revision.baseRecord.compiler.version))return null;
+    let result;
+    try { result=await hints({record:revision.baseRecord}); }
+    catch(e) {
+      if(e.status===503)return null; // Optional hints cannot hide verified history.
+      throw e;
+    }
+    if(!result.matches.length)return null;
+    const {entries}=await snapshot();
+    hashes??=Promise.all([...entries.values()].map(d=>sha256(JSON.stringify(explainEntry(d))))).then(items=>items.sort());
+    return {sdkVersion:result.sdkVersion,recordSha256:revision.recordSha256,corpusSha256:result.corpusSha256,
+      entryHashes:await hashes,matches:result.matches.map(({line,candidates})=>({line,candidates}))};
   };
 }

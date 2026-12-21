@@ -56,7 +56,7 @@ export function initSignatureHints({context,locate}) {
       }
       panel.append(article);
     }
-    panel.append(el('p','按报错位置、类型和参数推断，可能有其他重载。下方关键词检索独立保存，签名提示不随记录导出。','signature-disclosure'));
+    panel.append(el('p','按报错位置、类型和参数推断，可能有其他重载。下方关键词检索独立保存。导出修复过程时会重新匹配原报错的声明。','signature-disclosure'));
     panel.hidden=false;
   }
   return {refresh(){

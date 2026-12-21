@@ -3,7 +3,7 @@
 import {localDiagnosticTips} from './document-guide.mjs';
 import {compileView} from './report.mjs';
 import {officialDocumentURL} from './document-evidence.mjs';
-import {describeSteps} from './check-trail.mjs';
+import {describeSteps,verifiedSlice} from './check-trail.mjs';
 import {outputText} from './local-check.mjs';
 
 const part = (name,...children) => {
@@ -39,6 +39,35 @@ function rule(diagnostics,source) {
   const tip=localDiagnosticTips(errors,source)[0];
   if(!tip||!tip.check)return null;
   return part('div.track-tip',part('strong',tip.title),p(tip.check),meta('回看时由本地规则解读'));
+}
+function apiBlock(reference) {
+  if (!reference) return null;
+  return part('section.track-api',part('h4','原报错对应的 API 声明'),
+    reference.matches.map(match=>part('div',meta('第 '+match.line+' 行 · 仓颉 '+reference.sdkVersion),
+      match.candidates.map((doc,n)=>{
+        const content=[pre(doc.declaration),p(doc.description),
+          ...doc.parameters.map(param=>part('p',part('strong',param.name+'　'),param.meaning)),
+          doc.note && meta(doc.note),{tag:'a',href:doc.url,children:['核对官方原文 ↗']}];
+        return n ? details('其他重载 · '+doc.section,...content) : part('div',...content);
+      }))),
+    meta('导出时按原报错匹配。回看时核对固定版本的声明内容和报错行，匹配适用性仍需人工判断。此处没有记录当时是否查阅。'),
+    details('版本与许可',meta('API 快照 SHA-256　'+reference.corpusSha256),
+      meta('仓颉运行时文档贡献者 · Copyright (c) Huawei Technologies Co., Ltd. 2025. All rights reserved.'),
+      part('p',{tag:'a',href:'https://creativecommons.org/licenses/by/4.0/',children:['CC BY 4.0']},
+        '　从固定版本提取声明、功能、参数及注意事项，移除部分 Markdown 标记和文内链接。')));
+}
+function sliceBlock(r) {
+  const result=verifiedSlice(r);
+  if (!result)return null;
+  const {start,length,boxes,summary}=result;
+  return part('section.slice-figure',part('strong','从下标 '+start+' 开始，取 '+length+' 项'),
+    part('div.slice-cells',boxes.map(({index,value,state,label})=>part('div.slice-'+state,
+      part('small','下标 '+index),part('strong',String(value)),part('span',label)))),
+    p(summary));
+}
+export function sliceElement(r) {
+  const block=sliceBlock(r);
+  return block ? dom(block) : null;
 }
 function consoleText(text) {
   if(text===null)return '';
@@ -80,6 +109,7 @@ function reportTree(entry) {
       changes.lines.length>0 && part('div.track-diff',
         meta(index?'与前次验证相比':'与原始代码相比'),pre(changes.lines.join('\n'))),
       part('p.track-note',outcome.detail),
+      sliceBlock(r),
       rule(outcome.errors,r.revision.source.text),
       outcome.errors.slice(1).map(d=>p('第 '+(d.line??'未知')+' 行　'+d.message)),
       r.run && part('div.track-outputs',
@@ -97,7 +127,7 @@ function reportTree(entry) {
     !entry.trail && final.check.previous && part('p.track-alert','这是单次记录。前次验证 '+short(final.check.previous.checkId)+' 的内容没有包含在此文件中。'),
     part('section.track-base',part('h3','修改前的诊断'),meta(base.source.name+' · '+original.label),
       original.diagnostics.slice(0,3).map(d=>p('第 '+(d.line??'未知')+' 行　'+d.message+(d.hint?'　'+d.hint:''))),
-      rule(original.diagnostics,base.source.text),
+      entry.trail?.apiReference ? apiBlock(entry.trail.apiReference) : rule(original.diagnostics,base.source.text),
       details('查看原始代码和诊断信息',pre(base.source.text),pre(base.compiler.stderr||base.compiler.stdout||'无编译器输出'),
         meta('原诊断 SHA-256　'+steps[0].check.revision.recordSha256))),
     part('p.track-key','− 删除行　+ 新增行　· 空格　⇥ 制表符　↵ 换行　␍ 独立回车'),
@@ -135,6 +165,9 @@ export function checkReportHTML(entry) {
     '.track-heading,.track-outputs{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.track-outputs>div{min-width:0;flex:1 1 220px}.track-alert{color:#734217;background:#fff5d9;padding:8px 12px}'+
     '.track-tip{padding:10px 14px;background:#eff6e8;margin:10px 0}.track-tip p{margin:4px 0}.track-caution{color:#ffe1a3}'+
     '.track-note{font-weight:600}.track-step{border-top:3px solid #5c8156}details{margin-top:12px}a,summary{color:#355f36}summary{cursor:pointer;font-weight:600}footer{padding:10px}'+
+    '.track-api,.slice-figure{padding:14px;background:#f3f7ef;margin:12px 0}.slice-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}'+
+    '.slice-cells>div{display:grid;justify-items:center;background:#e8ede6;border:1px solid #bbcab8;padding:5px 0;font-size:13px}.slice-cells strong{font:700 20px Consolas,monospace}'+
+    '.slice-cells .slice-right{background:#dfefd0;border-color:#70924d;color:#315b23}.slice-cells .slice-extra,.slice-cells .slice-missed{background:#ffecd4;border:2px solid #bd6729;color:#8f4212}'+
     '@media(max-width:560px){article{margin:0;padding:8px}header,.track-step,.track-base{padding:14px}}@media print{body{background:white;font-size:11pt}header{color:#203b33;padding:4px}header .track-meta,header p,header strong{color:inherit}.track-step,.track-base{break-inside:avoid}details:not([open]){display:none}}'+
     '</style></head><body>'+markup(reportTree(entry))+'</body></html>';
 }

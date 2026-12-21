@@ -1,5 +1,6 @@
 import {validateLocalCheck, localCheckHTML, localResultTitle, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
 
+import {sliceElement} from './check-report.mjs';
 import {compileView} from './report.mjs';
 import {localDiagnosticTips} from './document-guide.mjs';
 
@@ -256,6 +257,8 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       if (r.test.expectedStdout !== null)
         boxes.append(showOutput(custom ? '自定义期望' : '期望输出',r.test.expectedStdout,diff?.line));
       boxes.append(showOutput('实际输出',outputText(r.run.stdout),diff?.line));
+      const figure=sliceElement(r);
+      if (figure) area.append(figure);
       area.append(boxes);
       if (r.test.expectedStdout !== null && (r.status === 'passed' || diff))
         area.append(el('p','只统一 Windows 与 Linux 换行，空格和末尾换行也要一致。','small-label'));

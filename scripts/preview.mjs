@@ -36,6 +36,7 @@ const routes = new Map([
   ['/app.mjs', ['web/app.mjs', 'text/javascript; charset=utf-8']],
   ['/research.mjs', ['web/research.mjs','text/javascript; charset=utf-8']],
   ['/research.css', ['web/research.css','text/css; charset=utf-8']],
+  ['/signature-reference.mjs', ['web/signature-reference.mjs', 'text/javascript; charset=utf-8']],
   ['/signature-hints.mjs', ['web/signature-hints.mjs', 'text/javascript; charset=utf-8']],
   ['/signature-hints.css', ['web/signature-hints.css', 'text/css; charset=utf-8']],
   ['/navigation.mjs', ['web/navigation.mjs', 'text/javascript; charset=utf-8']],
@@ -62,7 +63,7 @@ const routes = new Map([
   ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice', 'scope_example', 'call_example'].map(name =>
     [`/fixtures/${name}.json`, [`tests/fixtures/${name}.json`, 'application/json; charset=utf-8']])
 ]);
-export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null, studentTrial = false,
+export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null, studentTrial = false, offlineDemo = false,
   storageService = bridge?.root ? new StorageService({root:bridge.root,revisionStore,verificationService}) : null} = {}) {
   if (previewTheme !== null && previewTheme !== 'voxel') throw new Error('Unknown preview theme');
   if (workbenchTheme !== null && workbenchTheme !== 'voxel') throw new Error('Unknown workbench theme');
@@ -70,7 +71,9 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
   if (previewTheme && (bridge || revisionStore || verificationService || localCheckService || storageService || aiService)) throw new Error('Design previews cannot connect to workbench services');
   const voxel = previewTheme === 'voxel' || workbenchTheme === 'voxel';
   const activeRoutes = voxel ? new Map([...routes, ...voxelRoutes]) : routes;
-  let signatureService;
+  if (offlineDemo && !studentTrial) throw Error('Offline demos require an isolated offline session');
+  const signatures=Boolean(bridge && (!studentTrial || offlineDemo));
+  let signatureService, reportSignatures;
   const showResearch=Boolean(bridge && !studentTrial && !previewTheme);
   let researchRead;
   let storageExporting = false, storageScanning = false, activeWrites = 0;
@@ -86,7 +89,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
       let writeHeld = false, exportHeld = false, scanHeld = false;
       try {
         if (req.method === 'GET' && req.url === '/api/health') {
-          send(200, {...(bridge?.health ?? {available:false, code:'preview_only', detail:previewTheme ? '这是独立界面试稿，未连接编译与保存服务。请通过页面顶部“原工作台”继续实际操作；此处未检测本机 SDK。' : '静态记录预览，未配置仓颉核心。'}), token:bridge?.token, signatureHints:Boolean(bridge && !studentTrial), busy:bridge?.busy ?? false,
+          send(200, {...(bridge?.health ?? {available:false, code:'preview_only', detail:previewTheme ? '这是独立界面试稿，未连接编译与保存服务。请通过页面顶部“原工作台”继续实际操作；此处未检测本机 SDK。' : '静态记录预览，未配置仓颉核心。'}), token:bridge?.token, signatureHints:signatures, busy:bridge?.busy ?? false,
             localCheck:localCheckService?.health ?? {available:false},
             verification:verificationService?.health ?? {available:false,code:'not_configured',detail:'当前服务尚未配置 Linux 容器验证；已保存修改仍可浏览。'}}); return;
         }
@@ -173,7 +176,8 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
         if (req.url === '/api/local-checks' || req.url.startsWith('/api/local-checks/')) {
           if (!localCheckService) { send(503,{error:'本机修改验证未启用。'}); return; }
           if(req.method==='GET' && /^\/api\/local-checks\/[a-f0-9]{32}\/trail$/.test(req.url)){
-            send(200,await localCheckService.trail(req.url.split('/')[3]));return;
+            if (signatures) reportSignatures??=(await import('./signature-hints.mjs')).createReportSignatures();
+            send(200,await localCheckService.trail(req.url.split('/')[3],reportSignatures));return;
           }
           if(req.method==='GET' && req.url==='/api/local-checks'){send(200,await localCheckService.list());return;}
           if(req.method==='GET' && /^\/api\/local-checks\/[a-f0-9]{32}$/.test(req.url)){send(200,await localCheckService.get(req.url.slice('/api/local-checks/'.length)));return;}
@@ -249,7 +253,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
           catch { send(400,{error:'Invalid JSON'}); return; }
           if(req.url==='/api/signatures'){
-            if(studentTrial){ send(404,{error:'当前模式不提供签名匹配。'}); return; }
+            if(!signatures){ send(404,{error:'当前模式不提供签名匹配。'}); return; }
             signatureService??=(await import('./signature-hints.mjs')).createSignatureHints();
             send(200,await signatureService(input));return;
           }
@@ -315,11 +319,15 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
       if (page) body = body.toString('utf8').replace(/(<body\b[^>]*\bdata-page=")[^"]*(")/, `$1${page.path.slice(1)}$2`);
       if (page && !showResearch) body=body.replace(/<!-- research-nav -->[\s\S]*?<!-- end-research-nav -->/,'')
         .replace(/<!-- research-page -->[\s\S]*?<!-- end-research-page -->/,'');
-      if (page && studentTrial) body=body.replace(/<option value="api_slice">[^<]*<\/option>/,'')
+      if (page && studentTrial && !offlineDemo) body=body.replace(/<option value="api_slice">[^<]*<\/option>/,'');
+      if (page && studentTrial) body=body
         .replace('id="ai-nav-state" class="nav-state">未连接','id="ai-nav-state" class="nav-state" data-trial>离线')
         .replace('id="trial-ai-note" class="panel" hidden','id="trial-ai-note" class="panel"')
         .replace('aria-labelledby="ai-title"','aria-label="离线试用说明"');
       if (page && voxel) body = applyVoxelTheme(body, {preview:previewTheme === 'voxel', studentTrial});
+      if (page && offlineDemo) body=body.replace('<body ','<body data-offline-demo ')
+        .replace('学生试用 · 本场独立记录','离线演示 · 本场独立记录')
+        .replace('>离线试用<','>离线演示<').replace('试用包没有启用模型调用','演示包没有启用模型调用');
       if (page) body = applyCompanion(body, root);
       res.writeHead(200, {...headers, 'Content-Type': route[1]});
       res.end(req.method === 'HEAD' ? undefined : body);
@@ -327,7 +335,8 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
   });
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const studentTrial = process.argv.includes('--student-trial');
+  const offlineDemo = process.argv.includes('--offline-demo');
+  const studentTrial = offlineDemo || process.argv.includes('--student-trial');
   if (studentTrial && (process.platform !== 'win32' || !process.env.LOCALAPPDATA)) {
     throw new Error('学生试用需要 Windows 本机运行环境。');
   }
@@ -354,12 +363,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const workbenchTheme = studentTrial ? 'voxel' : process.env.DOCTOR_WORKBENCH_THEME || 'voxel';
   const config = studentTrial ? {ready:false, detail:'学生试用使用离线文档，本场未启用模型。'} : await loadAIConfig(root);
   const aiService = new AIService({root:workspace,config});
-  const server = makeServer({bridge,revisionStore,verificationService,localCheckService,workbenchTheme,aiService,studentTrial});
+  const server = makeServer({bridge,revisionStore,verificationService,localCheckService,workbenchTheme,aiService,studentTrial,offlineDemo});
   server.on('error', e => { console.error(e.message); process.exitCode = 1; });
   server.listen(port, '127.0.0.1', () => {
     if (studentTrial) {
       const url = `http://127.0.0.1:${server.address().port}/diagnostics`;
-      console.log(`学生试用入口  ${url}\n本场文件夹    ${workspace}\n结束后关闭本场标签，按 Ctrl+C 停止服务。下一位同学请重新启动。`);
+      console.log(`${offlineDemo?'离线演示入口':'学生试用入口'}  ${url}\n本场文件夹    ${workspace}\n结束后关闭本场标签，按 Ctrl+C 停止服务。下一位同学请重新启动。`);
       if (!process.argv.includes('--no-browser')) {
         const browser = spawn(join(process.env.SystemRoot, 'explorer.exe'), [url], {stdio:'ignore', windowsHide:true});
         browser.once('error', () => console.error('请复制上方试用网址，在本机浏览器打开。'));

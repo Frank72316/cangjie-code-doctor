@@ -1,5 +1,6 @@
 // Explicit Windows regression. Run only with a trusted local SDK and build.
-// This starts its own offline workbench and uses the fixed count exercise only.
+// Starts its own offline workbench and uses only the fixed count or array exercise.
+import {testArrayDemo} from './test-array-demo.mjs';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
@@ -14,7 +15,8 @@ if (process.platform !== 'win32') throw Error('This manual regression needs a Wi
 const {chromium} = createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT || 'playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sessionRoot = await mkdtemp(join(tmpdir(),'doctor-replay-'));
-const preview = spawn(process.execPath,[join(root,'scripts/preview.mjs'),'--student-trial','--no-browser'],{
+const demo=process.argv.includes('--offline-demo');
+const preview = spawn(process.execPath,[join(root,'scripts/preview.mjs'),demo?'--offline-demo':'--student-trial','--no-browser'],{
   cwd:root,env:{...localEnvironment(),LOCALAPPDATA:sessionRoot},windowsHide:true,stdio:['ignore','pipe','pipe']
 });
 let browser;
@@ -34,6 +36,17 @@ try {
   const health=await (await fetch(new URL('/api/health',url))).json();
   assert.ok(health.localCheck?.available,health.localCheck?.detail);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
+  if(demo) await testArrayDemo(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  else await testRecovery(browser,url);
+} finally {
+  await browser?.close();
+  if(preview.exitCode===null && preview.signalCode===null) {
+    const exited=once(preview,'exit');
+    preview.kill(); await exited;
+  }
+}
+
+async function testRecovery(browser,url) {
   const context=await browser.newContext({viewport:{width:1440,height:960}});
   const page=await context.newPage();
   const errors=[],writes=[];
@@ -229,10 +242,4 @@ try {
   console.log('PASS: recovery after refresh, same-source isolation, exact custom settings, unsaved work, pending-read cancellation');
   console.log('Check outcomes:',[a,b,c,d,separate].map(x=>x.status).join(', '));
   console.log('Developer test session:',sessionRoot);
-} finally {
-  await browser?.close();
-  if(preview.exitCode===null && preview.signalCode===null) {
-    const exited=once(preview,'exit');
-    preview.kill(); await exited;
-  }
 }

@@ -887,5 +887,5 @@ verificationUI = initVerificationUI({getHealth:() => health, refreshHealth:() =>
   onActivityChange:active => { if (active) health.busy = true; refreshSource(); }});
 initStorageUI({getHealth:() => health, download});
 const reviewUI=initEvidenceReviewUI({download});
-loadCase('type_mismatch');
+loadCase(document.body.hasAttribute('data-offline-demo')?'api_slice':'type_mismatch');
 refreshHealth().then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));
