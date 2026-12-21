@@ -838,7 +838,8 @@ body[data-page="verify"] #verification-page{display:block}
 #local-result .check-diagnosis { border:1px solid #b7c2ae; background:#f6f8ef; padding:16px; margin:0 0 14px; overflow-wrap:anywhere; }
 #local-result .check-diagnosis strong { color:#30452c; font-size:17px; }
 #local-result .check-diagnosis p { line-height:1.65; margin:10px 0; }
-#local-result .check-diagnosis .local-check-actions { flex-wrap:wrap; }
+#local-result .check-diagnosis .local-check-actions { flex-wrap:wrap; gap:8px; margin-bottom:2px; }
+#local-result .check-diagnosis .local-check-actions button { padding:9px 12px; font-size:14px; }
 #local-result .run-comparison { border:1px solid #b7c2ae; background:#f6f8ef; padding:12px; overflow-wrap:anywhere; }
 #local-result .run-comparison summary { color:#365a29; line-height:1.6; font-weight:700; }
 #local-result .run-comparison .output-box pre { white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -894,4 +895,24 @@ body[data-page="verify"] #verification-page{display:block}
   #local-history { padding:0 12px; }
   #history-compare .output-box { padding:10px; }
   #local-preset { margin-left:0; }
+}
+
+/* Reading history must not look like a fresh run. */
+#local-result .replay-notice {
+  padding:12px 16px; margin-bottom:14px; border-left:4px solid #617690;
+  background:#edf2f8; color:#2e465d; font-size:14px; line-height:1.55;
+}
+#local-result .replay-notice p { margin:3px 0 0; color:inherit; }
+#local-check-history .local-check-actions { margin:0; }
+#local-check-history .history-resume { background:#e4efd5; color:#335222; border-color:#758d61; }
+#local-check-history .history-resume:hover { background:#d4e7b9; }
+#local-check-history .history-info span { display:block; }
+#local-check-history .history-warning { flex-basis:100%; margin:0; }
+#recent-checks, .document-history { scroll-margin-top:92px; }
+#local-history .recent-entry { text-align:left; font-size:14px; padding:6px 12px; }
+#local-history .history-toolbar .local-check-actions { margin:0; }
+#local-history .history-toolbar { flex-wrap:wrap; }
+@media(max-width:600px) {
+  #local-check-history .local-check-actions { width:100%; gap:8px; }
+  #local-check-history .local-check-actions button { min-width:0; padding:7px; font-size:13px; }
 }

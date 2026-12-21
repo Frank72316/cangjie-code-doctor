@@ -54,7 +54,7 @@ function describeResult(r, custom) {
     case 'output_mismatch': return localOutputDiff(r.run.stdout,r.test.expectedStdout).message;
   }
 }
-export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords}) {
+export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords, onResume, onPastDocuments}) {
   let busy = false, controller = null, previousBase = null, recoveryTimer = null;
   let lastOutput = null, historyTicket = 0;
   let attempt = null, expanded = false, guide = null;
@@ -116,16 +116,21 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       : c.health.token ? '本机运行尚未就绪，请展开“环境详情”检查。仍可单独保存修改。' : '未连接本机运行服务。';
     const active = Boolean(attempt && c.changed);
     const stale = active ? staleReason(c,attempt) : '';
+    const historical = active && !stale && attempt.restored;
+    $('verdict-title').textContent = historical ? '历史验证结果' : '当前验证结果';
+    $('verdict-mode').textContent = historical ? '本机记录' : '本机运行';
     const [tone, label] = runIndicator({
       changed:c.changed, saved:c.saved, stale, pending:busy && attempt && !attempt.status,
       status:attempt?.status, conflict:attempt?.conflict
     });
     for (const badge of [$('local-run-state'),$('saved-run-state')]) {
       badge.dataset.tone = tone;
-      badge.textContent = label;
+      badge.textContent = active && !stale && attempt.restored ? '历史记录 · ' + label : label;
     }
     $('saved-run-state').hidden = savedRun.hidden;
-    if (active && !stale && canCompareRun(attempt.status)) {
+    if (active && !stale && attempt.restored) {
+      $('saved-run-note').textContent = '已载入当时的结果，未重新运行。';
+    } else if (active && !stale && canCompareRun(attempt.status)) {
       $('saved-run-note').textContent = '本次已运行。两个入口执行相同操作，无需重复点击。';
     }
     $('local-stale').hidden = !stale;
@@ -138,11 +143,31 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     const c = context();
     return attempt?.diagnosis && c.changed && !staleReason(c,attempt) ? attempt.diagnosis : null;
   }
+  function restore(r,settings) {
+    const c = context();
+    $('local-custom').checked = settings.custom;
+    $('local-stdin').value = settings.stdin;
+    $('local-compare').checked = settings.compare;
+    $('local-expected').value = settings.expected;
+    $('local-newline').checked = settings.newline;
+    lastOutput = null;
+    attempt = {base:c.record,source:{...c.source},test:customTest(),
+      revisionId:r.revision.revisionId,restored:settings.note};
+    show(r,attempt);
+    render();
+    onStateChange?.();
+  }
   function show(r, request) {
     const area = $('local-result');
     area.replaceChildren();
     area.dataset.status = r.status;
-    const custom = request.test !== null;
+    if (request.restored) {
+      const notice = el('div','','replay-notice');
+      notice.append(el('strong','历史结果 · 未重新运行'),el('p',dateText(r)+'（北京时间） · 验证 '+r.checkId.slice(0,8)),
+        el('p',request.restored));
+      area.append(notice);
+    }
+    const custom = request.test !== null && (!request.restored || r.testMode === 'custom');
     request.status = r.status;
     request.conflict = countTypeConflict(r);
     const title = request.conflict ? (custom ? '自定义输出匹配，但变量类型不符' : '输出匹配，但变量类型不符')
@@ -180,7 +205,15 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       const lookup = el('button','查这次报错的文档 →','primary');
       lookup.id = 'check-lookup';
       lookup.addEventListener('click', () => { if (diagnosis() === request.diagnosis) onLookup(); });
-      actions.append(lookup);
+      const past = el('button','查看历史文档','past-lookup');
+      past.id = 'check-past-documents';
+      past.addEventListener('click', () => { if (diagnosis() === request.diagnosis) onPastDocuments(); });
+      if (request.restored) {
+        lookup.classList.remove('primary');
+        lookup.textContent = '重新检索 →';
+        past.classList.add('primary');
+        actions.append(past,lookup);
+      } else actions.append(lookup,past);
       panel.append(actions);
       area.append(panel);
     }
@@ -242,6 +275,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     if (!res.ok) throw Error('读取记录失败，请刷新后重试。');
     const r = await validateLocalCheck(data);
     if (r.checkId !== item.checkId || r.revision.revisionId !== item.revisionId ||
+        (item.reportSha256 && r.sha256 !== item.reportSha256) || r.revision.source.name !== item.sourceName ||
         r.finishedAt !== item.finishedAt || r.status !== item.status ||
         (item.baseSha256 && r.revision.baseRecord.source.sha256 !== item.baseSha256))
       throw Error('当前报告与选择的记录不一致，请刷新后重试。');
@@ -337,6 +371,20 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       if (historyPanel.open) renderPicker(data.comparable ?? data.checks.filter(c=>canCompareRun(c.status)));
       for (const item of data.checks) {
         const row=el('div','','local-history-row');
+        const actions=el('div','','local-check-actions');
+        const resume=el('button','继续修改','history-resume');
+        const notice=el('p','','history-warning');
+        notice.hidden=true;
+        notice.setAttribute('role','status');
+        resume.addEventListener('click',async()=>{
+          notice.hidden=true;
+          resume.disabled=true;
+          try {
+            if (busy) throw Error('请等当前验证完成再载入。');
+            await onResume(()=>loadChecked(item),()=>ticket===historyTicket && row.isConnected && historyPanel.open && !busy);
+          } catch(e) { notice.hidden=false; notice.textContent=e.message; }
+          finally { resume.disabled=false; }
+        });
         const b=el('button','下载验证报告');
         b.addEventListener('click',async()=>{
           b.disabled=true;
@@ -346,7 +394,11 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
           } catch(e) { row.append(el('p',e.message)); }
           finally { b.disabled=false; }
         });
-        row.append(el('span',item.sourceName+' · '+outcomeLabel(item)+' · '+dateText(item)),b);
+        const info=el('div','','history-info');
+        info.append(el('strong',item.sourceName+' · '+outcomeLabel(item)),
+          el('span',dateText(item)+'（北京时间） · 验证 '+item.checkId.slice(0,8),'small-label'));
+        actions.append(resume,b);
+        row.append(info,actions,notice);
         area.append(row);
       }
       if (!data.checks.length) area.append(el('p','尚无本机验证结果。在编译诊断页修改后，点“运行并验证”。'));
@@ -372,6 +424,10 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
   }
   $('local-check-cancel').addEventListener('click', () => controller?.abort());
   $('local-refresh-history').addEventListener('click',history);
+  $('show-recent-checks').addEventListener('click',()=>{
+    $('recent-checks').focus({preventScroll:true});
+    $('recent-checks').scrollIntoView({block:'start'});
+  });
   // Both controls enter the same explicit, revision-bound local check.
   $('run-saved').addEventListener('click', () => {
     if (context().saved && !$('run-saved').disabled) $('local-check-run').click();
@@ -430,5 +486,5 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       await refreshAfterStop();
     }
   });
-  return {refresh:render, history, diagnosis, guidance:() => guide};
+  return {refresh:render, history, diagnosis, restore, guidance:() => guide};
 }

@@ -99,6 +99,7 @@ export function localOutcome(compile,run,expectedStdout){
 }
 export async function validateLocalCheck(data){
   if(data?.kind!=='doctor-local-check'||data.schemaVersion!==1||!validRevisionId(data.checkId)||data.mode!=='trusted-local'||!LOCAL_LABELS[data.status]||!Number.isFinite(Date.parse(data.startedAt))||!Number.isFinite(Date.parse(data.finishedAt)))throw Error('不支持的本机验证报告。');
+  if(Object.hasOwn(data,'testMode') && !['default','custom'].includes(data.testMode)) throw Error('验证设置来源无效。');
   if(data.comparison!=='text-crlf-to-lf')throw Error('本机比较规则无效。');
   await validateRevision(data.revision);
   if(typeof data.test?.stdin!=='string'||new TextEncoder().encode(data.test.stdin).length>4096||!(data.test.expectedStdout===null||typeof data.test.expectedStdout==='string')||new TextEncoder().encode(data.test.expectedStdout||'').length>16384)throw Error('测试内容无效。');
@@ -111,6 +112,29 @@ export async function validateLocalCheck(data){
 }
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const countExercise = '59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff2a53534';
+
+// The effective stdin and expected output are authoritative. Older reports did
+// not say whether the user chose a preset. Do not guess or silently change it.
+export function replaySettings(report, examples = []) {
+  const {source,baseRecord} = report.revision;
+  const example = source.name === baseRecord.source.name &&
+    examples.find(x=>x.sourceSha256===baseRecord.source.sha256);
+  const {stdin,expectedStdout} = report.test;
+  const currentDefault = (example?.test?.stdin ?? '') === stdin &&
+    (example?.test?.expectedStdout ?? null) === expectedStdout;
+  const custom = report.testMode !== 'default' || !currentDefault;
+  // Textareas canonicalize CR to LF. Never silently run a different input.
+  if (source.text.includes('\r') || (custom && (stdin.includes('\r') || expectedStdout?.includes('\r'))))
+    throw Error('历史内容包含编辑框无法原样保留的回车。已保留当前编辑，请下载原报告查看。');
+  if (source.name === baseRecord.source.name && source.text === baseRecord.source.text.replace(/\r\n?/g,'\n'))
+    throw Error('副本只有换行格式变化，无法在编辑框区分。请下载报告核对。');
+  const newline = Boolean(expectedStdout?.endsWith('\n'));
+  const note = !report.testMode ? '旧记录没有标明设置来源，已按原值填入自定义设置。'
+    : custom && report.testMode === 'default' ? '当前默认值已变化，已把历史原值填入自定义设置。'
+    : custom ? '已恢复当时的自定义设置。' : '已恢复当时的默认设置。';
+  return {custom,stdin,compare:expectedStdout !== null,newline,
+    expected:newline ? expectedStdout.slice(0,-1) : expectedStdout ?? '',note};
+}
 
 export function comparisonSummary(diff) {
   if (!diff) return '输出无法按 UTF-8 文本比较';

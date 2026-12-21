@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, mkdir, rm, unlink, symlink, link } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { LocalCheckService } from '../scripts/local-check-service.mjs';
+import { localDiagnosticRecord } from '../web/local-check.mjs';
 import { RevisionStore } from '../scripts/revision-store.mjs';
 import { retrieveEvidence } from '../scripts/retrieval.mjs';
 import { recoverRetrieval } from '../scripts/retrieval-evidence-store.mjs';
@@ -35,7 +37,7 @@ async function fixture(t,{noHits=false}={}) {
       results:noHits ? [] : corpus.documents.slice(0,2).map((doc,index) => ({...doc,score:2-index}))})};
   }};
   const evidence=await retrieveEvidence(bridge,{record:original,query:'类型'});
-  return {root,evidence,store:new RevisionStore(root),directory:join(root,'runs/retrieval',evidence.retrievalId)};
+  return {root,evidence,bridge,store:new RevisionStore(root),directory:join(root,'runs/retrieval',evidence.retrievalId)};
 }
 async function mutateJSON(file,mutate) {
   const value=JSON.parse(await readFile(file,'utf8')); mutate(value); await writeFile(file,JSON.stringify(value));
@@ -214,4 +216,45 @@ test('HTML reference snapshots escape text and preserve identity, source, licens
     evidence.sourceRevision,evidence.corpusSha256,'CC BY 4.0','原诊断文档依据','不证明修改正确','noopener noreferrer'])
     assert.ok(html.includes(expected),expected);
   hostile.results[0].url='javascript:alert(1)'; assert.throws(() => documentEvidenceHTML(hostile));
+});
+
+test('recovery binds the exact failed check, even for a repeat with identical code and diagnostics',async t=>{
+  const {root,bridge,store,evidence} = await fixture(t);
+  const sample = JSON.parse(await readFile(new URL('fixtures/undefined_name.json',import.meta.url),'utf8'));
+  const revision = await store.save({...input(),source:{name:original.source.name,text:sample.source.text}});
+  Object.assign(bridge,{token:'test-document-recovery',compiler:'mock-cjc',
+    health:{available:true,compilerVersion:sample.compiler.version}});
+  let calls = 0;
+  const service = new LocalCheckService({root,bridge,revisionStore:store,platform:'win32',runner:async()=>{
+    calls++;
+    return {exitCode:1,stdout:'',stderr:Buffer.from(sample.compiler.stderr).toString('base64'),reason:'',signal:null};
+  }});
+  const run = ()=>service.check({revisionId:revision.revisionId,confirmed:true,test:null});
+  const a=await run(), b=await run();
+  const capture=localDiagnosticRecord(a);
+  const hit=await retrieveEvidence(bridge,{record:capture,query:'未声明'});
+  bridge.health.available=false;
+  bridge.executor=()=>assert.fail('history called the core');
+  const server=makeServer({bridge,localCheckService:service,revisionStore:store});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const read=async(body,status=200,token=bridge.token)=>{
+    const response=await fetch('http://127.0.0.1:'+server.address().port+'/api/retrieval-history',{
+      method:'POST',headers:{'Content-Type':'application/json','X-Doctor-Token':token},body:JSON.stringify(body)});
+    const value=await response.json();
+    assert.equal(response.status,status,value.error);
+    return value;
+  };
+  const checkId=a.checkId,retrievalId=hit.retrievalId;
+  assert.deepEqual((await read({checkId})).items.map(item=>item.retrievalId),[retrievalId]);
+  assert.deepEqual(await read({checkId,retrievalId}),hit);
+  assert.deepEqual((await read({checkId:b.checkId})).items,[]);
+  assert.deepEqual((await read({record:original})).items.map(item=>item.retrievalId),[evidence.retrievalId]);
+  await read({checkId},403,'');
+  for(const payload of [{checkId,retrievalId:evidence.retrievalId},{checkId:b.checkId,retrievalId},
+    {checkId,record:capture},{checkId,query:''},{checkId:'../x'},{record:capture},{checkId,retrievalId:null}])
+    await read(payload,400);
+  await writeFile(join(root,'runs/local-checks',checkId,'request.json'),'{}');
+  await read({checkId},422);
+  assert.equal(calls,2);
 });

@@ -1,0 +1,168 @@
+// Explicit Windows regression. Run only with a trusted local SDK and build.
+// This starts its own offline workbench and uses the fixed count exercise only.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {mkdtemp} from 'node:fs/promises';
+import {join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {tmpdir} from 'node:os';
+import {once} from 'node:events';
+import {localEnvironment} from './local-process.mjs';
+
+if (process.platform !== 'win32') throw Error('This manual regression needs a Windows SDK.');
+const {chromium} = createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT || 'playwright');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const sessionRoot = await mkdtemp(join(tmpdir(),'doctor-replay-'));
+const preview = spawn(process.execPath,[join(root,'scripts/preview.mjs'),'--student-trial','--no-browser'],{
+  cwd:root,env:{...localEnvironment(),LOCALAPPDATA:sessionRoot},windowsHide:true,stdio:['ignore','pipe','pipe']
+});
+let browser;
+try {
+  const url=await new Promise((ok,fail)=>{
+    const timer=setTimeout(()=>fail(Error('No offline workbench after 40 seconds')),40000);
+    let output='';
+    preview.stdout.on('data',b=>{
+      output+=b.toString();
+      const ready=output.match(/http:\/\/127\.0\.0\.1:\d+\/diagnostics/);
+      if(ready){clearTimeout(timer);ok(ready[0]);}
+    });
+    preview.stderr.on('data',b=>process.stderr.write(b));
+    preview.once('error',e=>{clearTimeout(timer);fail(e);});
+    preview.once('exit',code=>{clearTimeout(timer);fail(Error('Offline workbench exited '+code));});
+  });
+  const health=await (await fetch(new URL('/api/health',url))).json();
+  assert.ok(health.localCheck?.available,health.localCheck?.detail);
+  browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
+  const page=await browser.newPage({viewport:{width:1440,height:960}});
+  const errors=[],writes=[];
+  const q=s=>page.locator(s),click=s=>q(s).click(),value=()=>q('#source').inputValue();
+  const nav=path=>click('.sidebar .nav-item[href="/'+path+'"]');
+  const shot=async(name,selector)=>{
+    if (process.env.DOCTOR_SCREENSHOTS)
+      await q(selector).screenshot({path:resolve(process.env.DOCTOR_SCREENSHOTS,name+'.png'),animations:'disabled'});
+  };
+  const waitFor=path=>page.waitForResponse(r=>r.url().endsWith('/api/'+path)&&r.request().method()==='POST');
+  const writesOnly=()=>writes.filter(path=>!path.endsWith('/retrieval-history'));
+  page.on('request',r=>{if(r.method()==='POST')writes.push(new URL(r.url()).pathname);});
+  page.on('pageerror',e=>errors.push(e.message));
+  page.setDefaultTimeout(18000);
+  const original='main() {\n    let count: Int64 = "three"\n    println(count)\n}\n';
+  const broken=original.replace('"three"','three'),fixed=original.replace('"three"','3');
+  const run=async(text,status)=>{
+    assert.ok([broken,fixed].includes(text));
+    await q('#source').fill(text);
+    const request=waitFor('local-checks');
+    await click('#local-check-run');
+    const r=await (await request).json();
+    assert.equal(r.status,status);
+    await q('#local-result[data-status="'+status+'"] .verdict-summary').waitFor();
+    await q('#local-check-run:enabled').waitFor();
+    return r;
+  };
+  const find=check=>q('.local-history-row').filter({hasText:check.checkId.slice(0,8)}).locator('.history-resume');
+  const openHistory=async()=>{
+    await nav('records');
+    if(!await q('#local-history').evaluate(e=>e.open)) await click('#local-history > summary');
+    await q('.history-resume').first().waitFor();
+  };
+  const resume=async check=>{
+    await find(check).click();
+    await q('.replay-notice').waitFor();
+    assert.match(await q('.replay-notice').innerText(),new RegExp(check.checkId.slice(0,8)));
+    assert.equal(await value(),check.revision.source.text);
+    assert.match(await q('#local-run-state').innerText(),/历史记录/);
+  };
+
+  await page.goto(url);
+  await page.waitForFunction(()=>document.querySelector('#source').value);
+  assert.equal(await value(),original);
+  const a=await run(broken,'compile_failed');
+  const lookup=waitFor('retrieve');
+  await click('#check-lookup');
+  const evidence=await (await lookup).json();
+  assert.ok(evidence.results.length);
+  await q('.document-guide-action').first().click();
+  const b=await run(broken,'compile_failed');
+  assert.notEqual(a.checkId,b.checkId);
+  assert.equal(a.revision.revisionId,b.revision.revisionId);
+  const before=writesOnly();
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelector('#source').value);
+  await openHistory();
+  await resume(b);
+  await click('#check-past-documents');
+  await q('#document-history-status').filter({hasText:'未找到'}).waitFor();
+  assert.equal(await q('#document-history-list button').count(),0);
+  await openHistory();
+  await shot('history-rows','#local-check-history');
+  await resume(a);
+  await shot('resume','#local-result .check-diagnosis');
+  await shot('notice','#local-result .replay-notice');
+  await click('#check-past-documents');
+  await q('#document-history-list button:enabled').waitFor();
+  const recovery=waitFor('retrieval-history');
+  await click('#document-history-list button');
+  assert.deepEqual(await (await recovery).json(),evidence);
+  await q('#document-restored').waitFor();
+  assert.match(await q('#document-restored').innerText(),new RegExp(a.checkId.slice(0,8)));
+  assert.match(await q('.document-guide').first().innerText(),/three/);
+  assert.match(await q('.document-guide').first().innerText(),/已恢复的历史检索/);
+  await shot('restored','#document-results .document-guide:first-of-type');
+  assert.deepEqual(writesOnly(),before);
+  await q('.document-guide-action').first().click();
+  await q('#source').fill(fixed);
+  assert.equal(await q('#local-result').isVisible(),false);
+  assert.equal(await q('#document-results .document-guide').count(),0);
+  const c=await run(fixed,'passed');
+  assert.ok(!c.revision.documentEvidence,'a later error must never become the original citation');
+  await click('#local-custom');
+  await q('#local-stdin').fill('一\n二\n');
+  await q('#local-expected').fill('3\n');
+  const d=await run(fixed,'output_mismatch');
+  const finished=writesOnly();
+  await page.reload();
+  await openHistory();
+  await resume(d);
+  assert.equal(await q('#local-custom').isChecked(),true);
+  assert.equal(await q('#local-stdin').inputValue(),'一\n二\n');
+  assert.equal(await q('#local-expected').inputValue(),'3\n');
+  assert.equal(await q('#local-newline').isChecked(),true);
+  await q('#local-expected').fill('3');
+  assert.equal(await q('#local-result').isVisible(),false);
+  await q('#source').fill(broken);
+  await openHistory();
+  page.once('dialog',dialog=>dialog.dismiss());
+  await find(a).click();
+  assert.equal(await value(),broken);
+  assert.equal(new URL(page.url()).pathname,'/records');
+  // Delay one read, then edit away and back. A source equality check alone is insufficient.
+  let release,seen;
+  const gate=new Promise(done=>{release=done;});
+  const clicked=new Promise(done=>{seen=done;});
+  await page.route('**/api/local-checks/'+c.checkId,async route=>{
+    seen();await gate;await route.continue();
+  },{times:1});
+  page.once('dialog',dialog=>dialog.accept());
+  await find(c).click();
+  await Promise.race([clicked,new Promise((_,reject)=>setTimeout(()=>reject(Error('read not issued')),8000).unref())]);
+  await nav('diagnostics');
+  await q('#source').fill(fixed);
+  await q('#source').fill(broken);
+  await nav('records');
+  release();
+  await q('.local-history-row .history-warning:visible').waitFor();
+  assert.equal(await value(),broken);
+  assert.deepEqual(writesOnly(),finished);
+  assert.ok(!writes.some(w=>w.includes('/ai/')));
+  assert.deepEqual(errors,[]);
+  console.log('PASS: recovery after refresh, same-source isolation, exact custom settings, unsaved work, pending-read cancellation');
+  console.log('Check outcomes:',[a,b,c,d].map(x=>x.status).join(', '));
+  console.log('Developer test session:',sessionRoot);
+} finally {
+  await browser?.close();
+  if(preview.exitCode===null && preview.signalCode===null) {
+    const exited=once(preview,'exit');
+    preview.kill(); await exited;
+  }
+}

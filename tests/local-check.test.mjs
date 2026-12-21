@@ -6,7 +6,8 @@ import {tmpdir} from 'node:os';
 import {RevisionStore} from '../scripts/revision-store.mjs';
 import {LocalCheckService} from '../scripts/local-check-service.mjs';
 import {runLocalProcess,localEnvironment} from '../scripts/local-process.mjs';
-import {validateLocalCheck,outputText,localOutcome,localOutputDiff,localCheckHTML} from '../web/local-check.mjs';
+import {sha256} from '../web/report.mjs';
+import {validateLocalCheck,replaySettings,outputText,localOutcome,localOutputDiff,localCheckHTML} from '../web/local-check.mjs';
 import {makeServer} from '../scripts/preview.mjs';
 const original=JSON.parse(await readFile(new URL('./fixtures/type_mismatch.json',import.meta.url),'utf8'));
 const catalog=JSON.parse(await readFile(new URL('../data/cases/catalog.json',import.meta.url),'utf8'));
@@ -104,4 +105,42 @@ test('HTML includes escaped first difference only for actual mismatches, never i
   assert.doesNotMatch(html,/<script>/i);
   const ran=await s.service.check({...s.input,test:{stdin:'',expectedStdout:null}});
   assert.doesNotMatch(localCheckHTML(ran),/首处差异|本次检查通过/);
+});
+
+test('history retains custom settings, including an unchecked comparison, empty output and final newlines',async t=>{
+  const {service,input} = await setup(t,async()=>result(1));
+  const preset=await service.check(input);
+  assert.equal(preset.testMode,'default');
+  assert.equal(replaySettings(preset,service.examples).custom,false);
+  const changed=replaySettings(preset,[]);
+  assert.equal(changed.custom,true);
+  assert.match(changed.note,/默认值已变化/);
+  for (const expectedStdout of [null,'','\n','3\n','4','\n\n','一 \n\t\n']) {
+    const stdin=expectedStdout==='3\n'?'':'一\n二\n';
+    const r=await service.check({...input,test:{stdin,expectedStdout}});
+    const settings=replaySettings(await service.get(r.checkId),service.examples);
+    assert.equal(settings.custom,true);
+    assert.equal(settings.stdin,stdin);
+    assert.equal(settings.compare?settings.expected+(settings.newline?'\n':''):null,expectedStdout);
+  }
+  assert.throws(()=>replaySettings({...preset,test:{stdin:'\r',expectedStdout:null}},[]),/回车/);
+  await assert.rejects(validateLocalCheck({...preset,testMode:'other'}),/来源无效/);
+});
+
+test('old history remains readable by value and a changed settings origin invalidates the request pair',async t=>{
+  const {service,root,input} = await setup(t,async()=>result(1));
+  const r=await service.check(input);
+  const folder=join(root,'runs/local-checks',r.checkId);
+  const req=JSON.parse(await readFile(join(folder,'request.json'),'utf8'));
+  const {testMode,sha256:hash,...payload}=r;
+  assert.ok(hash && testMode);
+  const legacy={...payload,sha256:await sha256(JSON.stringify(payload))};
+  await writeFile(join(folder,'report.json'),JSON.stringify(legacy));
+  await assert.rejects(service.get(r.checkId),/不匹配/);
+  delete req.testMode;
+  await writeFile(join(folder,'request.json'),JSON.stringify(req));
+  const old=await service.get(r.checkId);
+  assert.deepEqual(old,legacy);
+  assert.equal(replaySettings(old,service.examples).custom,true);
+  assert.match(replaySettings(old,service.examples).note,/旧记录/);
 });

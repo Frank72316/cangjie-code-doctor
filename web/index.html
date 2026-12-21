@@ -94,7 +94,7 @@
           </section>
           <div class="diagnosis-side">
             <section class="panel live-verdict" id="live-verdict" aria-labelledby="verdict-title" hidden>
-              <div class="panel-head"><div class="panel-title"><span class="step-number">02</span><h2 id="verdict-title">当前验证结果</h2></div><span class="small-label">本机运行</span></div>
+              <div class="panel-head"><div class="panel-title"><span class="step-number">02</span><h2 id="verdict-title">当前验证结果</h2></div><span class="small-label" id="verdict-mode">本机运行</span></div>
               <p id="local-stale" class="stale" role="status" hidden></p>
               <div id="local-result" aria-live="polite"></div>
               <button id="toggle-prior" type="button" aria-expanded="false" aria-controls="prior-diagnosis">查看修改前的诊断</button>
@@ -121,7 +121,7 @@
           <div class="primary-search"><div><h2>根据报错查找依据</h2><p>直接使用当前诊断，无需填写关键词。</p></div><button id="retrieve-documents" type="submit" class="primary" disabled>检索文档</button></div>
           <details class="keyword-options"><summary>自定义关键词（可选）<span id="query-indicator" hidden> · 已填写</span></summary><label for="document-query">检索关键词</label><input id="document-query" type="text" maxlength="2000" autocomplete="off" placeholder="例如：类型、函数；留空使用当前报错" aria-describedby="document-help"><p id="document-help" class="document-help">填写后使用这些关键词检索；清空后恢复使用当前诊断。</p></details>
         </form>
-        <details class="panel document-history"><summary>找回当前报错以前检索过的文档</summary><p>无需仓颉核心或 AI。只显示与当前原诊断、官方快照一致的历史记录，不会重新检索。</p><button id="load-document-history" type="button">查找本机历史文档</button><p id="document-history-status" role="status"></p><div id="document-history-list" class="ai-history-list"></div></details>
+        <details class="panel document-history"><summary>找回当前报错以前检索过的文档</summary><p id="document-history-scope">仅显示与当前诊断及官方快照对应的历史记录。无需重新检索或调用 AI。</p><button id="load-document-history" type="button">查找本机历史文档</button><p id="document-history-status" role="status"></p><div id="document-history-list" class="ai-history-list"></div></details>
         <p id="document-status" class="document-status" role="status" aria-live="polite">载入诊断记录后可检索。</p>
         <p id="document-restored" class="ai-preview-note" hidden></p>
         <div id="document-results" class="document-results"></div>
@@ -156,7 +156,14 @@
         </section>
       </section>
       <section id="evidence" class="app-page" data-page-view aria-labelledby="record-title">
-        <div class="intro"><div><p class="eyebrow">RECORD</p><h1 id="record-title">记录与报告</h1><p class="lead">打开已有材料，回看报错、修改和测试结果。这里不运行程序。</p></div><a href="/verify" data-route class="context-link">要运行新的测试？去进阶容器测试 →</a></div>
+        <div class="intro"><div><p class="eyebrow">RECORD</p><h1 id="record-title">记录与报告</h1><p class="lead">在“本机修改验证”找回上次的代码和结果，也可打开已下载的报告。</p></div><a href="/verify" data-route class="context-link">要运行新的测试？去进阶容器测试 →</a></div>
+        <details id="local-history" class="panel storage-panel"><summary><strong>本机修改验证</strong><span>继续修改 · 对比任意两次运行 · 下载报告</span></summary>
+          <div class="storage-body">
+            <div class="history-toolbar"><h3>对比历史输出</h3><div class="local-check-actions"><button class="recent-entry" id="show-recent-checks">找到上次修改 ↓</button><button id="local-refresh-history">刷新记录</button></div></div>
+            <div id="history-compare"></div>
+            <h3 id="recent-checks" tabindex="-1">最近 20 次验证</h3><p class="small-label">“继续修改”会恢复当时的代码、输入、期望和验证结果。只有你再次点击“运行并验证”才会执行代码。</p><div id="local-check-history"></div>
+          </div>
+        </details>
         <details id="evidence-review-panel" class="panel storage-panel evidence-review-panel" open>
           <summary><strong>已有报告回看</strong><span>打开 JSON，串起报错、依据、修改与测试</span></summary>
           <div class="storage-body">
@@ -172,13 +179,6 @@
 
           <details class="verification-history-disclosure"><summary><strong>验证记录与报告</strong><span id="verification-history-count">正在读取…</span></summary><div class="verification-history-content"><div class="verification-history-top"><p>最近 20 次。展开记录可查看结果，下载 JSON 或可读报告。</p><button id="verification-refresh" type="button">刷新验证状态</button></div><div id="verification-history" aria-live="polite"></div></div></details>
         <details class="panel storage-panel saved-revisions"><summary><strong>已保存修改</strong><span>继续编辑或下载修改报告</span></summary><div class="storage-body"><div class="evidence-heading"><div><h2 id="saved-revisions-title">已保存修改</h2><p>最近 20 份人工确认的副本，可重新载入继续编辑。</p></div><button id="refresh-revisions">刷新修改记录</button></div><p class="revision-boundary">保存修改本身不执行编译或测试；载入后可在编译诊断页验证；结果在本页“本机修改验证”或“验证记录与报告”中。</p><div id="revision-list" aria-live="polite">正在读取…</div></div></details>
-        <details id="local-history" class="panel storage-panel"><summary><strong>本机修改验证</strong><span>对比任意两次运行 · 下载报告</span></summary>
-          <div class="storage-body">
-            <div class="history-toolbar"><h3>对比历史输出</h3><button id="local-refresh-history">刷新记录</button></div>
-            <div id="history-compare"></div>
-            <h3>最近 20 次验证</h3><div id="local-check-history"></div>
-          </div>
-        </details>
         <details class="panel storage-panel"><summary><strong>当前诊断原始记录</strong><span>导入、导出与采集信息</span></summary><div class="storage-body">        <div class="record-context"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-record"/></svg></span><div><span class="small-label">当前诊断</span><strong data-current-source>正在载入…</strong><p data-current-state></p></div><a href="/diagnostics" data-route class="context-link">查看源码与诊断 →</a></div>
 <div class="page-actions"><button id="import-record"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-upload"/></svg>打开诊断记录</button><button id="export-record"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-download"/></svg>导出当前诊断记录</button></div>        <div class="evidence panel"><div class="evidence-heading"><div class="panel-title"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-shield"/></svg></span><div><h2>采集信息</h2><p>保留原始信息，让诊断可以追溯。</p></div></div><span class="section-label">EVIDENCE</span></div><div class="evidence-grid"><div><span class="small-label">编译器版本</span><strong id="sdk">—</strong></div><div><span class="small-label">采集时间 · 北京时间</span><strong id="captured">—</strong></div><div class="hash-block"><span class="small-label">源码 SHA-256</span><code id="source-hash">—</code></div></div><p class="evidence-note">导出记录包含采集时的源码与编译器日志；编辑后的副本可在编译诊断页审阅保存，也可单独下载。</p></div>
 </div></details>

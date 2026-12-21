@@ -248,15 +248,14 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
             signatureService??=(await import('./signature-hints.mjs')).createSignatureHints();
             send(200,await signatureService(input));return;
           }
-          if(req.url==='/api/retrieval-history'){
-            if(!bridge.root){send(503,{error:'未配置本机记录目录。'});return;}
-            send(200,await recoverRetrieval(bridge.root,input));return;
-          }
+          const recovery = req.url === '/api/retrieval-history';
           if (input && Object.hasOwn(input,'checkId')) {
             if (!localCheckService) { send(503,{error:'本机修改验证未启用。'}); return; }
-            if (Object.keys(input).length !== 2 || typeof input.query !== 'string' ||
-                typeof input.checkId !== 'string' || !/^[a-f0-9]{32}$/.test(input.checkId)) {
-              send(400,{error:'请只提供验证编号和检索词。'}); return;
+            const validFields = recovery
+              ? Object.keys(input).every(key => key === 'checkId' || key === 'retrievalId')
+              : Object.keys(input).length === 2 && typeof input.query === 'string';
+            if (!validFields || typeof input.checkId !== 'string' || !/^[a-f0-9]{32}$/.test(input.checkId)) {
+              send(400,{error: recovery ? '请只提供验证编号和可选的检索编号。' : '请只提供验证编号和检索词。'}); return;
             }
             // Reload the exact checked revision. Never compile or run on lookup.
             let check;
@@ -264,7 +263,14 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
             catch { send(422,{error:'无法核对本次验证记录，请重新验证当前副本。'}); return; }
             const record = localDiagnosticRecord(check);
             if (!record) { send(422,{error:'本次验证没有可检索的完整编译报错。'}); return; }
-            input = {record,query:input.query,sourceContext:true};
+            input = recovery ? {record,...(Object.hasOwn(input,'retrievalId') ? {retrievalId:input.retrievalId} : {})}
+              : {record,query:input.query,sourceContext:true};
+          } else if (input?.record?.producer === 'trusted-local-check') {
+            send(400,{error:'请使用本机验证编号核对修改后的报错。'});return;
+          }
+          if (recovery) {
+            if(!bridge.root){send(503,{error:'未配置本机记录目录。'});return;}
+            send(200,await recoverRetrieval(bridge.root,input));return;
           }
           const controller = new AbortController();
           const cancel = () => { if (!res.writableEnded) controller.abort(); };

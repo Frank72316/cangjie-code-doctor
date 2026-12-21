@@ -38,7 +38,7 @@ export class LocalCheckService{
       const test=input.test||{stdin:example?.test?.stdin||'',expectedStdout:example?.test?.expectedStdout??null};
       const checkId=randomBytes(16).toString('hex'),startedAt=new Date().toISOString();
       const parent=await this.parent(),cwd=join(parent,checkId);await mkdir(cwd);
-      const request={checkId,startedAt,revision,test,mode:'trusted-local'};
+      const request={checkId,startedAt,revision,test,mode:'trusted-local',testMode:input.test === null ? 'default' : 'custom'};
       await writeFile(join(cwd,'request.json'),JSON.stringify(request),{flag:'wx'});
       await writeFile(join(cwd,'input.cj'),revision.source.text,{flag:'wx'});
       const compile=await this.runner(this.bridge.compiler,['--diagnostic-format=json','--error-count-limit','8','input.cj','-o','program.exe'],{cwd,timeout:60000,maxOutput:1048576,signal});
@@ -66,7 +66,10 @@ export class LocalCheckService{
     const requestFile=join(cwd,'request.json'),requestStat=await lstat(requestFile);
     if(!requestStat.isFile()||requestStat.isSymbolicLink()||requestStat.size>4*1024*1024)throw fail(400,'请求记录无效。');
     const request=JSON.parse(await readFile(requestFile,'utf8'));
-    if(JSON.stringify(request)!==JSON.stringify({checkId:report.checkId,startedAt:report.startedAt,revision:report.revision,test:report.test,mode:report.mode}))throw fail(400,'请求与结果不匹配。');
+    const expected={checkId:report.checkId,startedAt:report.startedAt,revision:report.revision,test:report.test,mode:report.mode};
+    // Reports from before testMode was recorded must stay readable as written.
+    if (Object.hasOwn(report,'testMode')) expected.testMode=report.testMode;
+    if(JSON.stringify(request)!==JSON.stringify(expected))throw fail(400,'请求与结果不匹配。');
     return report;
   }
   async list(){
@@ -80,7 +83,7 @@ export class LocalCheckService{
         checks.push({
           checkId:r.checkId,revisionId:r.revision.revisionId,sourceName:r.revision.source.name,
           baseSha256:r.revision.baseRecord.source.sha256,status:r.status,finishedAt:r.finishedAt,
-          typeConflict:countTypeConflict(r)
+          typeConflict:countTypeConflict(r),reportSha256:r.sha256
         });
       } catch { unreadable++; }
     }

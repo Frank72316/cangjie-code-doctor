@@ -12,6 +12,7 @@ import { revisionHTML } from './revision-report.mjs';
 import { initStorageUI } from './storage-ui.mjs';
 import { initEvidenceReviewUI } from './evidence-review-ui.mjs';
 import { initAISettings } from './ai-settings.mjs';
+import { replaySettings } from './local-check.mjs';
 import { initLocalCheckUI } from './local-check-ui.mjs';
 const $ = id => document.getElementById(id);
 let record = null;
@@ -129,6 +130,35 @@ async function readSavedRevision(id) {
   if (revision.revisionId !== id) throw new Error('修改记录编号不匹配，未载入。');
   return revision;
 }
+function installRevision(revision) {
+  selectedCase = null; showRecord(revision.baseRecord); selectSample(null);
+  currentName = revision.source.name; $('source').value = revision.source.text;
+  revisionReference = revision.documentEvidence ? {baseRecord:record,evidence:structuredClone(revision.documentEvidence)} : null;
+  $('attach-document-evidence').checked = Boolean(revisionReference);
+  savedRevision = {baseRecord:record,source:revision.source,revisionId:revision.revisionId,retrievalId:revision.documentEvidence?.retrievalId};
+  refreshSource(); navigation.navigate('/diagnostics');
+}
+async function resumeCheck(read, stillSelected) {
+  if (compiling || loadingSample || savingRevision) throw Error('请等当前任务结束后再恢复记录。');
+  if (!allowSourceReplacement()) return;
+  const ticket = ++loading, before = {baseRecord:record,source:{name:currentName,text:$('source').value}};
+  loadingSample = true; refreshSource();
+  try {
+    const report = await read();
+    const revision = await readSavedRevision(report.revision.revisionId);
+    if (JSON.stringify(revision) !== JSON.stringify(report.revision))
+      throw Error('保存的副本与验证记录不一致，已保留当前编辑。');
+    const settings = replaySettings(report,health.localCheck?.examples);
+    if (ticket !== loading || !matchesEditor(before) || !stillSelected() || location.pathname !== '/records')
+      throw Error('读取期间编辑或选择已变化，保留当前副本。');
+    installRevision(revision);
+    localCheckUI.restore(report,settings);
+    refreshSource();
+    $('live-verdict').scrollIntoView({block:'start'});
+  } finally {
+    if (ticket === loading) { loadingSample = false; refreshSource(); }
+  }
+}
 async function refreshRevisions() {
   const request = ++revisionListRequest;
   $('refresh-revisions').disabled = true;
@@ -155,12 +185,7 @@ async function refreshRevisions() {
           if (ticket !== loading || record !== beforeRecord || currentName !== beforeName || $('source').value !== beforeText) {
             feedback('读取期间编辑内容已变化，保留当前副本；可再次点击载入。'); return;
           }
-          selectedCase = null; showRecord(revision.baseRecord); selectSample(null);
-          currentName = revision.source.name; $('source').value = revision.source.text;
-          revisionReference = revision.documentEvidence ? {baseRecord:record,evidence:structuredClone(revision.documentEvidence)} : null;
-          $('attach-document-evidence').checked = Boolean(revisionReference);
-          savedRevision = {baseRecord:record,source:revision.source,revisionId:revision.revisionId,retrievalId:revision.documentEvidence?.retrievalId};
-          refreshSource(); navigation.navigate('/diagnostics');
+          installRevision(revision);
           $('revision-review').open = true; renderRevisionReview();
           feedback('已载入人工修改，右侧仍是原诊断。这份修改的独立验证结果请到“记录与报告”查看；也可恢复记录原文。');
         } catch (error) { if (ticket === loading) feedback(error.message); }
@@ -226,7 +251,10 @@ function refreshDocumentControls() {
     ? '修改后的副本 · 编译未通过 · 验证 ' + target.checkId.slice(0,8)
     : sameSource ? compileView(record).label + ' · 原诊断记录'
     : record ? '当前副本没有可检索的编译报错。' : '请先选择样例。';
-  document.querySelector('.document-history').hidden = !sameSource;
+  document.querySelector('.document-history').hidden = !target;
+  $('document-history-scope').textContent = local
+    ? '只显示这次修改报错的文档，验证编号 ' + target.checkId.slice(0,8) + '。不会重新检索或调用 AI。'
+    : '仅显示与当前原诊断及官方快照对应的历史记录。无需重新检索或调用 AI。';
   $('document-export-note').textContent = local
     ? '这份检索对应本次修改，可单独下载。原诊断及已保存的修改记录保持不变。'
     : '编辑副本后，可在“查看修改并保存”中选择附带原诊断依据。检索在本机完成。';
@@ -234,7 +262,7 @@ function refreshDocumentControls() {
   $('compile-example').disabled = !health.available || !canRecompileSample() || !sameSource || compiling || health.busy || retrievingDocuments || loadingSample;
   $('refresh-health').disabled = compiling || health.busy || retrievingDocuments;
   $('retrieve-documents').disabled = !ready || retrievingDocuments;
-  $('load-document-history').disabled = !health.token || !record || !sameSource || retrievingDocuments || loadingSample || compiling;
+  $('load-document-history').disabled = !health.token || !target || retrievingDocuments || loadingSample || compiling;
   for(const button of $('document-history-list').querySelectorAll('button'))button.disabled=$('load-document-history').disabled;
   $('retrieve-documents').textContent = retrievingDocuments && !documentRecovery ? '正在检索…' : '检索文档';
   $('document-query').disabled = !target || retrievingDocuments;
@@ -296,7 +324,7 @@ function renderDocumentEvidence(data, target = record) {
       focusSourceLine(guide.line);
     });
     panel.append(raw, back, element('p',manual ? '解读来自当前报错和本地规则。下方关键词结果单独列出。' :
-      '解读来自本地规则。官方引文取自本次检索。', 'document-guide-label'));
+      documentRecovery ? '解读来自本地规则。官方引文取自已恢复的历史检索。' : '解读来自本地规则。官方引文取自本次检索。', 'document-guide-label'));
     results.append(panel);
   }
   if (manual || data.results.length) {
@@ -671,32 +699,41 @@ $('export-document-evidence').addEventListener('click', () => {
   download(`${name}.document-evidence.json`, documentEvidenceJSON, 'application/json');
 });
 async function recoverDocuments(retrievalId){
-  if(!health.token || !record || !current() || retrievingDocuments || loadingSample || compiling)return;
-  const originalRecord=record,ticket=++documentRequest,controller=new AbortController();
+  const target = documentTarget();
+  if(!health.token || !target || retrievingDocuments || loadingSample || compiling)return;
+  const local = target !== record, input = local ? {checkId:target.checkId} : {record:target};
+  const scope = local ? '这次修改报错' : '当前原诊断';
+  const ticket=++documentRequest,controller=new AbortController();
   documentController=controller;retrievingDocuments=true;documentRecovery=true;refreshDocumentControls();
-  $('document-history-status').textContent=retrievalId?'正在核对原诊断与文档快照…':'正在查找与当前原诊断一致的记录…';
+  $('document-history-status').textContent = retrievalId ? '正在核对诊断与文档快照…' : '正在查找与' + scope + '一致的记录…';
   try{
     const response=await fetch('/api/retrieval-history',{method:'POST',headers:{'Content-Type':'application/json','X-Doctor-Token':health.token},
-      body:JSON.stringify({record:originalRecord,...(retrievalId?{retrievalId}:{})}),signal:controller.signal});
+      body:JSON.stringify({...input,...(retrievalId?{retrievalId}:{})}),signal:controller.signal});
     const data=await response.json();if(!response.ok)throw Error(data.error||'历史文档读取失败。');
-    if(ticket!==documentRequest || record!==originalRecord || !current())return;
+    if(ticket!==documentRequest || documentTarget()!==target)return;
     if(retrievalId){
-      await validateDocumentEvidence(data,originalRecord);
-      if(ticket!==documentRequest || record!==originalRecord || !current())return;
+      await validateDocumentEvidence(data,target);
+      if (data.retrievalId !== retrievalId) throw Error('检索编号不匹配，已取消恢复。');
+      if(ticket!==documentRequest || documentTarget()!==target)return;
       documentEvidence=data;documentEvidenceJSON=JSON.stringify(data,null,2);
-      revisionReference={baseRecord:originalRecord,evidence:structuredClone(data)};$('attach-document-evidence').checked=true;
-      $('document-query').value=data.queryOrigin==='manual'?data.query:'';refreshQueryHint();renderDocumentEvidence(data);
-      $('document-restored').textContent=`已恢复历史检索 · ${displayTime(data.createdAt)}（北京时间）。这不是本次新检索；仅供当前原诊断参考。可前往 AI 助手，勾选附带这些文档。`;
+      if (!local) {
+        revisionReference={baseRecord:target,evidence:structuredClone(data)};
+        $('attach-document-evidence').checked=true;
+      }
+      $('document-query').value=data.queryOrigin==='manual'?data.query:'';refreshQueryHint();renderDocumentEvidence(data,target);
+      $('document-restored').textContent = local
+        ? '已恢复这次报错的历史文档 · ' + displayTime(data.createdAt) + '（北京时间）。仅对应验证 ' + target.checkId.slice(0,8) + '，不会替换原诊断的文档。'
+        : `已恢复历史检索 · ${displayTime(data.createdAt)}（北京时间）。这不是本次新检索；仅供当前原诊断参考。可前往 AI 助手，勾选附带这些文档。`;
       $('document-restored').hidden=false;$('document-history-status').textContent='已恢复，未运行仓颉核心，也未调用 AI。';aiUI?.refresh();
       if(!$('document-evidence').hidden)$('document-restored').scrollIntoView({block:'start'});
     }else{
       const list=$('document-history-list');list.replaceChildren();
-      $('document-history-status').textContent=(data.items.length?`找到 ${data.items.length} 条可用记录。`:'未找到与当前原诊断一致的完整历史记录。核心恢复后可重新检索。')+
+      $('document-history-status').textContent=(data.items.length?`找到 ${data.items.length} 条可用记录。`:'未找到与'+scope+'一致的完整历史记录。可在仓颉核心可用时重新检索。')+
         (data.unavailable?` 另有 ${data.unavailable} 个归档未完成、损坏或无法核对，未作为依据展示。`:'');
       for(const item of data.items){
         const row=element('div','','ai-history-row'),info=element('div',''),button=element('button','恢复这次文档');button.type='button';
-        info.append(element('strong',`${displayTime(item.createdAt)} · ${item.count} 条文档`),element('p',item.queryOrigin==='manual'?`自定义关键词：${item.query}`:isScopeRule(item.queryOrigin)?'按原诊断和源码位置检索':'按这份原诊断检索'));
-        button.addEventListener('click',()=>recoverDocuments(item.retrievalId));row.append(info,button);list.append(row);
+        info.append(element('strong',`${displayTime(item.createdAt)} · ${item.count} 条文档`),element('p',item.queryOrigin==='manual'?`自定义关键词：${item.query}`:isScopeRule(item.queryOrigin)?'按'+scope+'和源码位置检索':'按'+scope+'检索'));
+        button.addEventListener('click',()=>{ if(documentTarget()===target) recoverDocuments(item.retrievalId); });row.append(info,button);list.append(row);
       }
     }
   }catch(e){if(ticket===documentRequest)$('document-history-status').textContent=e.name==='AbortError'?'读取已取消。':e.message;}
@@ -821,6 +858,13 @@ localCheckUI = initLocalCheckUI({
     health, record, source:{name:currentName,text:$('source').value}, changed:record && !current(),
     saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision
   }),
+  onResume:resumeCheck, onPastDocuments:() => {
+    navigation.navigate('/documents');
+    const panel = document.querySelector('.document-history');
+    panel.open = true;
+    panel.scrollIntoView({block:'start'});
+    recoverDocuments();
+  },
   onLookup:lookupDiagnostic, onLocate:focusSourceLine, onRecords:() => navigation.navigate('/records'),
   onStateChange:() => { refreshDocumentControls(); refreshBeginnerGuide(); },
   saveRevision:saveCurrentRevision, refreshHealth:() => refreshHealth(), download
