@@ -1,0 +1,212 @@
+"""Build a portable Windows x64 demo from an existing trusted SDK and build.
+
+No developer credentials or session files are used. Inputs are explicitly
+listed, apart from tracked web assets and the static JS import graph.
+"""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+NODE_LICENSE = 'e991d81497a85bb24fc6bffae0a3637a6accd6c6bc5ce1f2c5698bd555cf9d49'
+API_DIGEST = '2ccdad13f6cfb36310ad71fe96d44d06362cfc6ba9e3767f9962731470bf098f'
+DEMO = '启动工作台.cmd'
+TRIAL = '启动学生试用.cmd'
+TEXT = {'.html', '.txt', '.mjs', '.json', '.ps1', '.cmd', '.css', '.cj', '.md'}
+EXCLUDED = {'.git', 'runs', 'holdout', 'tmp', 'experiments', 'local-companion'}
+PRIVATE = re.compile(r'(?:sk-[a-zA-Z0-9]{24,}|[A-Za-z]:[\\/]+Users[\\/]+[^%\s]+|(?:ghp|github_pat)_[A-Za-z0-9_]{28,})')
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        h = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1048576), b''):
+            h.update(chunk)
+        return h.hexdigest()
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def launcher(mode, name):
+    return r'''@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+title Cangjie Doctor - Offline
+pushd "%~dp0app" || goto missing
+if not exist "runtime\node.exe" goto missing
+if not exist "sdk\bin\cjc.exe" goto missing
+if not exist "target\debug\doctor.exe" goto missing
+if not exist "scripts\preview.mjs" goto missing
+set "CANGJIE_HOME=%CD%\sdk"
+set "DOCTOR_BINARY=%CD%\target\debug\doctor.exe"
+set "DOCTOR_COMPILER=cjc.exe"
+set "DOCTOR_LOCAL_CHECK=1"
+set "CANGJIE_PATH="
+set "CANGJIE_STDX_PATH="
+set "NODE_OPTIONS="
+set "NODE_PATH="
+set "PATH=%CANGJIE_HOME%\runtime\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\bin;%CANGJIE_HOME%\third_party\llvm\bin;%SystemRoot%\System32;%SystemRoot%"
+set "launchOption="
+if /i "%~1"=="-NoBrowser" set "launchOption=--no-browser"
+echo 仓颉 Doctor · @@NAME@@，请保留此窗口。
+"runtime\node.exe" "scripts\preview.mjs" @@MODE@@ %launchOption%
+if errorlevel 1 goto failed
+popd
+exit /b 0
+:missing
+echo 请先完整解压 ZIP，从 DoctorTrial 文件夹启动。请勿单独移动启动文件。
+pause
+exit /b 1
+:failed
+echo 未能启动。请完整解压到较短的本机路径，如 D:\DoctorTrial，再从那里双击启动。
+echo 若仍有报错，请保留本窗口的错误信息供排查。
+pause
+exit /b 1
+'''.replace('@@MODE@@', mode).replace('@@NAME@@', name)
+
+
+GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
+
+完整解压后，在 DoctorTrial 目录中选择一个入口。无需另装仓颉、Node.js 或填写密钥。
+
+“启动工作台.cmd”打开答辩演示
+1. 查看数组切片样例，点“重新编译原始样例”。点“查看参数说明”，看 start 和 len。
+2. 返回第 3 行，把 scores.slice(1..3) 改成 scores.slice(1, 3)，点击“运行并验证”。
+3. 对照格子和输出。多出来的 66 是怎么取到的？
+4. 保持期望不变，改成 scores.slice(1, 2) 再验证。点“查看修复过程”。
+5. 下载 HTML 可直接回看。过程 JSON 可在“记录与报告 → 已有报告回看”中打开。
+
+“启动学生试用.cmd”进入基础练习
+从“类型不匹配”开始。试用入口关闭 API 声明提示与答辩案例。
+若只去掉 three 的引号，请查看新报错、查文档，再按题意修改。
+刷新页面后，在“记录与报告 → 本机修改验证”中点“继续修改”，可接着上次的代码操作。
+切换样例或在运行区勾选“下一次单独记录”可重新开始。旧记录保持不变。
+
+使用提示
+保留命令窗口。浏览器未自动打开时，复制窗口里的本机网址。关闭窗口即停止服务。
+两种入口都使用本机运行权限，仅运行自己信任的代码。不执行 AI 候选，不调用模型。
+每次启动创建独立记录目录。换人请关闭窗口后重新启动。需要的报告请在关闭前导出。
+目录位于 %LOCALAPPDATA%\CangjieDoctor\student-trials。不会自动上交代码或记录。
+源码、输入、输出和引用可能进入报告，转发前请自行检查。单次输出只覆盖本次条件。
+随包附有仓颉 SDK、Node.js、官方文档和界面素材的许可。声明与参数摘自仓颉运行时
+1.0.5 固定版官方文档，去除部分排版标记，来源与许可见 app\data\docs。
+"""
+
+
+def stage(folder, node, sdk, license_file):
+    def copy(source, dest):
+        target = folder / dest
+        require(source.is_file() and not source.is_symlink(), f'Invalid input: {source.name}')
+        target.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(source, target)
+
+    def write(dest, text, encoding='utf-8'):
+        target = folder / dest
+        target.parent.mkdir(exist_ok=True, parents=True)
+        target.write_text(text, encoding=encoding, newline='\r\n')
+
+    tracked = subprocess.check_output(['git', 'ls-files', '-z', '--', 'web'], cwd=ROOT).decode()
+    for name in filter(bool, tracked.split('\0')):
+        require(name.startswith('web/') and (ROOT / name).resolve().is_relative_to(ROOT / 'web'), name)
+        copy(ROOT / name, 'app/' + name)
+    included = set()
+
+    def module(source):
+        if source in included:
+            return
+        included.add(source)
+        rel = source.relative_to(ROOT).as_posix()
+        require(rel.startswith(('scripts/', 'web/')) and source.suffix == '.mjs', rel)
+        copy(source, 'app/' + rel)
+        for spec in re.findall(r"""from\s*['"](\.[^'"]+\.mjs)['"]""", source.read_text(encoding='utf-8')):
+            module((source.parent / spec).resolve())
+
+    # Signature matching is a dynamic import. The separate research viewer
+    # and its datasets are deliberately not traversed.
+    for script in ('preview.mjs', 'signature-hints.mjs'):
+        module(ROOT / 'scripts' / script)
+    for name in ('type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice', 'call_example', 'scope_example'):
+        fixture = f'tests/fixtures/{name}.json'
+        copy(ROOT / fixture, 'app/' + fixture)
+        if name not in ('scope_example', 'call_example'):
+            copy(ROOT / f'examples/{name}.cj', f'app/examples/{name}.cj')
+    for rel in ['target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
+                'data/docs/cangjie-1.0.5.json', 'data/docs/COPYRIGHT.txt', 'data/docs/LICENSE-CC-BY-4.0.txt']:
+        copy(ROOT / rel, 'app/' + rel)
+    for name in ['UPSTREAM-COPYRIGHT.txt', 'UPSTREAM-LICENSE.txt']:
+        copy(ROOT / 'docs/experiments/2026-11-26-api-evidence' / name, 'app/data/docs/API-' + name)
+    merged = subprocess.check_output([node, '--input-type=module', '-e',
+        "import {signatureSnapshot} from './scripts/signature-snapshot.mjs';process.stdout.write((await signatureSnapshot()).text);"], cwd=ROOT)
+    require(hashlib.sha256(merged).hexdigest() == API_DIGEST, 'Wrong SDK documentation')
+    (folder / 'app/data/docs/api-signatures-1.0.5.json').write_bytes(merged)
+    require(subprocess.check_output([node, '--version']).strip() == b'v22.20.0', 'Expected Node.js 22.20.0')
+    require(digest(license_file) == NODE_LICENSE, 'Node.js license does not match v22.20.0')
+    copy(node, 'app/runtime/node.exe')
+    copy(license_file, 'app/runtime/Node-LICENSE.txt')
+    for rel in ('LICENSE', 'Open_Source_Software_Notice.docx', 'bin/cjc.exe'):
+        copy(sdk / rel, 'app/sdk/' + rel)
+    for tree, extensions in [('lib', {'.o', '.a'}), ('modules', {'.cjo'}), ('runtime', {'.dll', '.a', '.o'}),
+                             ('third_party/mingw', {'.a', '.o'})]:
+        for file in (sdk / tree).rglob('*'):
+            if file.is_file() and file.suffix in extensions:
+                copy(file, 'app/sdk/' + file.relative_to(sdk).as_posix())
+    for file in (sdk / 'third_party/llvm/bin').iterdir():
+        if (file.suffix in {'.exe', '.dll'} and file.name not in ('libclang.dll', 'libclang-cpp.dll', 'liblldb.dll')
+                and not file.name.startswith('lldb')):
+            copy(file, 'app/sdk/third_party/llvm/bin/' + file.name)
+    write(DEMO, launcher('--offline-demo', '离线演示'))
+    write(TRIAL, launcher('--student-trial', '学生试用'))
+    write('00_先读我.txt', GUIDE, 'utf-8-sig')
+
+
+def archive(folder, output):
+    files = sorted(f for f in folder.rglob('*') if f.is_file())
+    manifest = []
+    for file in files:
+        rel = file.relative_to(folder)
+        require(not any(part.lower() in EXCLUDED or part.lower().startswith('.env') for part in rel.parts), rel)
+        require(not file.is_symlink() and file.suffix.lower() not in ('.key', '.pem', '.log'), rel)
+        if file.suffix.lower() in TEXT:
+            text = file.read_text(encoding='utf-8-sig')
+            require(not PRIVATE.search(text) and str(ROOT) not in text, f'Check private details in {rel}')
+        manifest.append(f'{digest(file)}  {rel.as_posix()}')
+    index = folder / 'SHA256SUMS.txt'
+    index.write_text('\n'.join(manifest)+'\n', encoding='utf-8', newline='\n')
+    temp = folder.parent / 'offline.zip'
+    with ZipFile(temp, 'x', ZIP_DEFLATED, compresslevel=6) as bundle:
+        for file in files+[index]:
+            bundle.write(file, file.relative_to(folder.parent).as_posix())
+    with ZipFile(temp) as bundle:
+        require(bundle.testzip() is None and len(bundle.namelist()) == len(files)+1, 'ZIP check failed')
+    require(not output.exists(), 'Output already exists')
+    temp.rename(output)
+    print(f'Verified {len(files)+1} files, ZIP {output.stat().st_size} bytes, SHA-256 {digest(output)}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sdk', type=Path, default=os.environ.get('CANGJIE_HOME'), required=not os.environ.get('CANGJIE_HOME'))
+    parser.add_argument('--node', type=Path, default=shutil.which('node'), required=not shutil.which('node'))
+    parser.add_argument('--node-license', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    require(os.name == 'nt' and output.suffix.lower()=='.zip' and not output.exists(), 'Choose a new Windows ZIP path')
+    output.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(prefix='doctor-portable-', dir=output.parent) as base:
+        folder = Path(base) / 'DoctorTrial'
+        stage(folder, args.node.resolve(), args.sdk.resolve(), args.node_license.resolve())
+        archive(folder, output)
+
+
+if __name__ == '__main__':
+    main()

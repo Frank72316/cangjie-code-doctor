@@ -2,9 +2,10 @@
 // Starts its own offline workbench and uses only the fixed count or array exercise.
 import {testArrayDemo} from './test-array-demo.mjs';
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {spawn,execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {mkdtemp,readFile,copyFile} from 'node:fs/promises';
+import {mkdtemp,readFile,copyFile,readdir,realpath} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
@@ -16,7 +17,33 @@ const {chromium} = createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sessionRoot = await mkdtemp(join(tmpdir(),'doctor-replay-'));
 const demo=process.argv.includes('--offline-demo');
-const preview = spawn(process.execPath,[join(root,'scripts/preview.mjs'),demo?'--offline-demo':'--student-trial','--no-browser'],{
+const packageIndex=process.argv.indexOf('--package');
+const packed=packageIndex>=0?await realpath(process.argv[packageIndex+1]):null;
+async function verifyPackage(folder) {
+  const lines=(await readFile(join(folder,'SHA256SUMS.txt'),'utf8')).trimEnd().split('\n');
+  const actual=new Set();
+  for(const file of await readdir(folder,{recursive:true,withFileTypes:true})) {
+    assert.ok(!file.isSymbolicLink(),'No links allowed in the offline package');
+    if(file.isFile())actual.add(join(file.parentPath,file.name));
+  }
+  actual.delete(join(folder,'SHA256SUMS.txt'));
+  for (const line of lines){
+    const m=line.match(/^([a-f0-9]{64})  ([^\\:]+)$/);
+    assert.ok(m && m[2].split('/').every(part=>part && !['.','..'].includes(part)));
+    const path=join(folder,m[2]);
+    assert.ok(actual.delete(path),'Missing or duplicate package entry '+m[2]);
+    assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'),m[1],m[2]);
+  }
+  assert.equal(actual.size,0,'Unexpected files in offline release');
+  console.log('Package checksums verified for '+lines.length+' entries.');
+}
+if(packed) await verifyPackage(packed);
+const {SystemRoot,TEMP,TMP,USERPROFILE,ComSpec}=process.env;
+const packageEnv={SystemRoot,TEMP,TMP,USERPROFILE,ComSpec,LOCALAPPDATA:sessionRoot,
+  Path:join(SystemRoot,'System32'),PATHEXT:'.COM;.EXE;.BAT;.CMD',WINDIR:SystemRoot};
+const preview = packed ? spawn(ComSpec,['/d','/c',demo?'启动工作台.cmd':'启动学生试用.cmd','-NoBrowser'],{
+  cwd:packed,env:packageEnv,windowsHide:true,stdio:['ignore','pipe','pipe']
+}) : spawn(process.execPath,[join(root,'scripts/preview.mjs'),demo?'--offline-demo':'--student-trial','--no-browser'],{
   cwd:root,env:{...localEnvironment(),LOCALAPPDATA:sessionRoot},windowsHide:true,stdio:['ignore','pipe','pipe']
 });
 let browser;
@@ -35,6 +62,13 @@ try {
   });
   const health=await (await fetch(new URL('/api/health',url))).json();
   assert.ok(health.localCheck?.available,health.localCheck?.detail);
+  assert.equal(health.signatureHints,demo);
+  const headers={'X-Doctor-Token':health.token};
+  const get=async path=>(await fetch(new URL(path,url),{headers})).json();
+  assert.equal((await get('/api/ai/status')).configured,false);
+  assert.deepEqual((await get('/api/local-checks')).checks,[]);
+  assert.deepEqual((await get('/api/revisions')).revisions,[]);
+  assert.equal((await fetch(new URL('/research',url))).status,404);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
   if(demo) await testArrayDemo(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   else await testRecovery(browser,url);
@@ -42,7 +76,9 @@ try {
   await browser?.close();
   if(preview.exitCode===null && preview.signalCode===null) {
     const exited=once(preview,'exit');
-    preview.kill(); await exited;
+    if(packed) execFileSync(join(SystemRoot,'System32','taskkill.exe'),['/T','/F','/PID',String(preview.pid)],{stdio:'ignore',windowsHide:true});
+    else preview.kill();
+    await exited;
   }
 }
 

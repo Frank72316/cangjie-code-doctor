@@ -145,7 +145,7 @@ Windows 本机支持“运行并验证”：在代码框下直接编译、运行
 
 要体验研究中的 API 定位思路，选择“数组切片”。对照第 3 行官方声明，分别试试 `scores.slice(1, 3)` 和 `scores.slice(1, 2)`。第二个参数表示长度，前者多输出一个 `66`。这是独立练习，不计入 48 题。[查看数组切片的实测图和答辩操作](docs/check-replay/array-demo.md)。
 
-如需直接进入这个例子，在 Windows 本地运行 `./scripts/preview.ps1 -OfflineDemo`。每次启动都创建单独的记录目录。演示模式不启用模型或正式实验入口，常规工作台仍用 `./scripts/preview.ps1`。
+如需直接进入这个例子，在 Windows 本地运行 `./scripts/preview.ps1 -OfflineDemo`。每次启动都创建单独的记录目录。演示模式不启用模型或正式实验入口，常规工作台仍用 `./scripts/preview.ps1`。[Windows 离线包制作与实测](docs/check-replay/windows-release.md)
 
 想看源码怎样影响检索，可以在“编译诊断”选择“余票变量在哪里定义？（诊断记录）”，然后到“文档依据”点击“检索文档”。第 6 行读取 `tickets` 时，第 3 行的同名变量只在前面的代码块里可见，第 7 行的变量还没声明。页面列出两处声明的行号和值，供你判断程序真正需要哪个余票数。这个例子已由仓颉 1.0.5 编译采集，可以直接载入。
 
