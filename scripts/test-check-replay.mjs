@@ -3,9 +3,9 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
-import {mkdtemp} from 'node:fs/promises';
+import {mkdtemp,readFile,copyFile} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
 import {once} from 'node:events';
 import {localEnvironment} from './local-process.mjs';
@@ -34,7 +34,8 @@ try {
   const health=await (await fetch(new URL('/api/health',url))).json();
   assert.ok(health.localCheck?.available,health.localCheck?.detail);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
-  const page=await browser.newPage({viewport:{width:1440,height:960}});
+  const context=await browser.newContext({viewport:{width:1440,height:960}});
+  const page=await context.newPage();
   const errors=[],writes=[];
   const q=s=>page.locator(s),click=s=>q(s).click(),value=()=>q('#source').inputValue();
   const nav=path=>click('.sidebar .nav-item[href="/'+path+'"]');
@@ -86,6 +87,8 @@ try {
   const b=await run(broken,'compile_failed');
   assert.notEqual(a.checkId,b.checkId);
   assert.equal(a.revision.revisionId,b.revision.revisionId);
+  assert.equal(b.previous.checkId,a.checkId);
+  assert.equal(b.previous.retrievalId,evidence.retrievalId);
   const before=writesOnly();
   await page.reload();
   await page.waitForFunction(()=>document.querySelector('#source').value);
@@ -115,12 +118,71 @@ try {
   assert.equal(await q('#local-result').isVisible(),false);
   assert.equal(await q('#document-results .document-guide').count(),0);
   const c=await run(fixed,'passed');
+  assert.equal(c.previous.checkId,a.checkId,'resuming A must fork, not attach B');
+  assert.equal(c.previous.retrievalId,evidence.retrievalId);
   assert.ok(!c.revision.documentEvidence,'a later error must never become the original citation');
   await click('#local-custom');
   await q('#local-stdin').fill('一\n二\n');
   await q('#local-expected').fill('3\n');
   const d=await run(fixed,'output_mismatch');
   const finished=writesOnly();
+  assert.equal(d.previous.checkId,c.checkId);
+  const download=async selector=>{
+    const waiting=page.waitForEvent('download');
+    await click(selector);
+    const item=await waiting;
+    const path=join(sessionRoot,item.suggestedFilename());
+    await item.saveAs(path);
+    return path;
+  };
+  const single=await download('#local-result .verdict-downloads button:last-child');
+  await click('#local-result .review-check');
+  await q('#evidence-review-result .track-step').first().waitFor();
+  assert.equal(await q('.track-step').count(),3);
+  assert.match(await q('.track-cover').innerText(),/输出与自定义期望不符/);
+  assert.match(await q('.track-step .track-tip').first().innerText(),/当作名字/);
+  assert.match(await q('.track-step').nth(1).innerText(),/符合预期/);
+  assert.match(await q('.track-step').nth(2).innerText(),/源码未改动.*输入已改变.*期望输出已改变/);
+  const bundle=await download('#evidence-review-trail-download');
+  const trail=JSON.parse(await readFile(bundle,'utf8'));
+  assert.deepEqual(trail.steps.map(x=>x.check.checkId),[a.checkId,c.checkId,d.checkId]);
+  assert.deepEqual(trail.steps[0].documentEvidence,evidence);
+  const html=await download('#evidence-review-download');
+  const imported=q('#evidence-review-file');
+  await page.context().setOffline(true);
+  try {
+    await imported.setInputFiles(single);
+    await q('#evidence-review-status').filter({hasText:'已核对 1 次'}).waitFor();
+    assert.equal(await q('.track-step').count(),1);
+    assert.match(await q('.check-track').innerText(),/这是单次记录/);
+    await imported.setInputFiles(bundle);
+    await q('#evidence-review-status').filter({hasText:'已核对 3 次'}).waitFor();
+    assert.equal(await q('.track-step').count(),3);
+    await shot('trail-first','.track-step:nth-child(4)');
+    await shot('trail-end','.track-step:nth-child(6)');
+    for(const width of [390,320,1440]){
+      await page.setViewportSize({width,height:960});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    assert.equal(await value(),fixed);
+    const offline=await page.context().newPage();
+    await offline.goto(pathToFileURL(html).href);
+    assert.equal(await offline.locator('.track-step').count(),3);
+    assert.match(await offline.locator('article').textContent(),/本次编译报错后查阅的文档/);
+    for(const width of [1200,390,320]){
+      await offline.setViewportSize({width,height:920});
+      assert.ok(await offline.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    if(process.env.DOCTOR_SCREENSHOTS){
+      await offline.setViewportSize({width:1120,height:980});
+      await offline.screenshot({path:resolve(process.env.DOCTOR_SCREENSHOTS,'report.png')});
+    }
+    await offline.close();
+    if (process.env.DOCTOR_SCREENSHOTS) {
+      for (const [from,name] of [[html,'replay.html'],[bundle,'replay.json']])
+        await copyFile(from,resolve(process.env.DOCTOR_SCREENSHOTS,name));
+    }
+  } finally { await page.context().setOffline(false); }
   await page.reload();
   await openHistory();
   await resume(d);
@@ -154,10 +216,18 @@ try {
   await q('.local-history-row .history-warning:visible').waitFor();
   assert.equal(await value(),broken);
   assert.deepEqual(writesOnly(),finished);
+  await nav('diagnostics');
+  await click('#check-continuation > summary');
+  await click('#check-new-trail');
+  assert.match(await q('#check-continuation-tip').innerText(),/单独/);
+  await click('#local-custom');
+  const separate=await run(fixed,'passed');
+  assert.ok(!separate.previous);
+  assert.ok(!await q('#check-new-trail').isChecked());
   assert.ok(!writes.some(w=>w.includes('/ai/')));
   assert.deepEqual(errors,[]);
   console.log('PASS: recovery after refresh, same-source isolation, exact custom settings, unsaved work, pending-read cancellation');
-  console.log('Check outcomes:',[a,b,c,d].map(x=>x.status).join(', '));
+  console.log('Check outcomes:',[a,b,c,d,separate].map(x=>x.status).join(', '));
   console.log('Developer test session:',sessionRoot);
 } finally {
   await browser?.close();

@@ -48,6 +48,8 @@ const routes = new Map([
   ['/revision-report.mjs', ['web/revision-report.mjs', 'text/javascript; charset=utf-8']],
   ['/verification.mjs', ['web/verification.mjs', 'text/javascript; charset=utf-8']],
   ['/verification-ui.mjs', ['web/verification-ui.mjs', 'text/javascript; charset=utf-8']],
+  ['/check-report.mjs', ['web/check-report.mjs', 'text/javascript; charset=utf-8']],
+  ['/check-trail.mjs', ['web/check-trail.mjs', 'text/javascript; charset=utf-8']],
   ['/local-check.mjs', ['web/local-check.mjs', 'text/javascript; charset=utf-8']],
   ['/local-check-ui.mjs', ['web/local-check-ui.mjs', 'text/javascript; charset=utf-8']],
   ['/storage-ui.mjs', ['web/storage-ui.mjs', 'text/javascript; charset=utf-8']],
@@ -170,6 +172,9 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
         if (req.method === 'GET' && req.url === '/api/history') { send(200, {...await bridge.history(),busy:bridge.busy}); return; }
         if (req.url === '/api/local-checks' || req.url.startsWith('/api/local-checks/')) {
           if (!localCheckService) { send(503,{error:'本机修改验证未启用。'}); return; }
+          if(req.method==='GET' && /^\/api\/local-checks\/[a-f0-9]{32}\/trail$/.test(req.url)){
+            send(200,await localCheckService.trail(req.url.split('/')[3]));return;
+          }
           if(req.method==='GET' && req.url==='/api/local-checks'){send(200,await localCheckService.list());return;}
           if(req.method==='GET' && /^\/api\/local-checks\/[a-f0-9]{32}$/.test(req.url)){send(200,await localCheckService.get(req.url.slice('/api/local-checks/'.length)));return;}
           if(req.method==='POST' && req.url==='/api/local-checks'){

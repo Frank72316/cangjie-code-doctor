@@ -77,12 +77,18 @@ export function compareRuns(before, after) {
       describeChar(left[i]) + '变为' + describeChar(right[i])
   };
 }
-function processResult(p){
-  if(!p||!(p.exitCode===null||Number.isSafeInteger(p.exitCode))||!(p.signal===null||typeof p.signal==='string')||typeof p.reason!=='string')throw Error('本机进程记录无效。');
+function processResult(p,limit){
+  if(!p||Object.keys(p).length!==5||!(p.exitCode===null||Number.isSafeInteger(p.exitCode))||!(p.signal===null||typeof p.signal==='string')||typeof p.reason!=='string')throw Error('本机进程记录无效。');
+  let size=0;
   for(const name of ['stdout','stderr']){
     if(typeof p[name]!=='string'||p[name].length>1500000||p[name].length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(p[name]))throw Error('输出字节无效。');
-    try{atob(p[name]);}catch{throw Error('输出字节无效。');}
+    try {
+      const raw=atob(p[name]);
+      if (btoa(raw)!==p[name]) throw Error();
+      size+=raw.length;
+    } catch {throw Error('输出字节无效。');}
   }
+  if(size>limit)throw Error('本机处理的输出超过上限。');
 }
 export function localOutcome(compile,run,expectedStdout){
   if(!compile||compile.reason||compile.signal)return 'tool_error';
@@ -99,11 +105,27 @@ export function localOutcome(compile,run,expectedStdout){
 }
 export async function validateLocalCheck(data){
   if(data?.kind!=='doctor-local-check'||data.schemaVersion!==1||!validRevisionId(data.checkId)||data.mode!=='trusted-local'||!LOCAL_LABELS[data.status]||!Number.isFinite(Date.parse(data.startedAt))||!Number.isFinite(Date.parse(data.finishedAt)))throw Error('不支持的本机验证报告。');
+  const expected=['schemaVersion','kind','checkId','startedAt','revision','test','mode','finishedAt','compilerVersion','comparison','compile','run','status','sha256'];
+  for(const key of ['previous','testMode'])if(Object.hasOwn(data,key))expected.push(key);
+  if(Object.keys(data).length!==expected.length || !expected.every(key=>Object.hasOwn(data,key)) ||
+      !data.test || Object.keys(data.test).length!==2 || (data.run!==null && typeof data.run!=='object'))
+    throw Error('本机验证报告含未知或缺失字段。');
+  if(Object.hasOwn(data,'previous')) {
+    const ref=data.previous;
+    const digest=value=>typeof value==='string' && /^[0-9a-f]{64}$/.test(value);
+    if(!ref || Object.keys(ref).length!==4 || !validRevisionId(ref.checkId) || ref.checkId===data.checkId ||
+       !digest(ref.sha256) || !(ref.retrievalId===null && ref.documentSha256===null ||
+       validRevisionId(ref.retrievalId) && digest(ref.documentSha256))) throw Error('前次验证或文档引用无效。');
+  }
   if(Object.hasOwn(data,'testMode') && !['default','custom'].includes(data.testMode)) throw Error('验证设置来源无效。');
   if(data.comparison!=='text-crlf-to-lf')throw Error('本机比较规则无效。');
   await validateRevision(data.revision);
   if(typeof data.test?.stdin!=='string'||new TextEncoder().encode(data.test.stdin).length>4096||!(data.test.expectedStdout===null||typeof data.test.expectedStdout==='string')||new TextEncoder().encode(data.test.expectedStdout||'').length>16384)throw Error('测试内容无效。');
-  processResult(data.compile);if(data.run)processResult(data.run);
+  if(typeof data.compilerVersion!=='string'||!data.compilerVersion.trim()||data.compilerVersion.length>4096||
+      typeof data.startedAt!=='string'||typeof data.finishedAt!=='string'||
+      new Date(data.startedAt).toISOString()!==data.startedAt || new Date(data.finishedAt).toISOString()!==data.finishedAt)
+    throw Error('编译器版本或验证时间无效。');
+  processResult(data.compile,1048576);if(data.run)processResult(data.run,65536);
   if(data.run&&(data.compile.exitCode!==0||data.compile.reason||data.compile.signal))throw Error('编译未完成却记录了运行结果。');
   if(data.status!==localOutcome(data.compile,data.run,data.test.expectedStdout))throw Error('本机验证结论与输出不一致。');
   const {sha256:hash,...payload}=data;
@@ -166,8 +188,14 @@ function countTypeIssue(r) {
 export function countTypeConflict(r) {
   return Boolean(countTypeIssue(r));
 }
-export function localResultTitle(r) {
-  if (countTypeConflict(r)) return '输出匹配，但变量类型不符';
+export function localResultTitle(r,conflict=countTypeConflict(r)) {
+  if (r.testMode==='custom') {
+    if (conflict) return '自定义输出匹配，但变量类型不符';
+    if (r.status==='passed') return '本次输出符合自定义期望';
+    if (r.status==='output_mismatch') return '输出与自定义期望不符';
+  }
+  if (conflict) return '输出匹配，但变量类型不符';
+  if (r.status==='output_mismatch' && !r.testMode) return '输出与记录的期望不符';
   return LOCAL_LABELS[r.status];
 }
 export function canCompareRun(status) {

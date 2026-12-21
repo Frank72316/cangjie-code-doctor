@@ -1,4 +1,4 @@
-import {validateLocalCheck, localCheckHTML, LOCAL_LABELS, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
+import {validateLocalCheck, localCheckHTML, localResultTitle, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
 
 import {compileView} from './report.mjs';
 import {localDiagnosticTips} from './document-guide.mjs';
@@ -54,9 +54,36 @@ function describeResult(r, custom) {
     case 'output_mismatch': return localOutputDiff(r.run.stdout,r.test.expectedStdout).message;
   }
 }
-export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords, onResume, onPastDocuments}) {
+export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords, onResume, onPastDocuments, onReview}) {
   let busy = false, controller = null, previousBase = null, recoveryTimer = null;
-  let lastOutput = null, historyTicket = 0;
+  let lastOutput = null, historyTicket = 0, previous = null;
+  // Keep a pointer only for this editing path. Switching the original record
+  // resets it. Restoring an older check intentionally creates a new branch.
+  function updateContinuation() {
+    $('check-continuation').hidden=!previous;
+    $('check-new-trail').disabled=busy;
+    if (!previous) return;
+    $('check-continuation-tip').textContent=$('check-new-trail').checked
+      ? '下一次将单独记录'
+      : '下一次接着验证 '+previous.checkId.slice(0,8)+(previous.retrievalId?'，保留查阅的文档':'');
+  }
+  $('check-new-trail').addEventListener('change',updateContinuation);
+  function rememberEvidence(target,evidence) {
+    if (previous && diagnosis() === target && previous.checkId === target.checkId) {
+      previous.retrievalId=evidence.retrievalId;
+      updateContinuation();
+    }
+  }
+  function reviewAction(item) {
+    const action=el('button',item.continued?'查看修复过程':'回看报告','review-check');
+    action.type='button';
+    action.addEventListener('click',async()=>{
+      action.disabled=true;
+      try { await onReview(item); }
+      finally { action.disabled=false; }
+    });
+    return action;
+  }
   let attempt = null, expanded = false, guide = null;
   async function refreshAfterStop() {
     await refreshHealth(); render(); await history();
@@ -83,6 +110,9 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       c.health.localCheck?.examples?.find(x => x.sourceSha256 === c.record?.source.sha256);
     if (previousBase !== c.record) {
       previousBase = c.record;
+      previous = null;
+      $('check-new-trail').checked=false;
+      $('check-continuation').open=false;
       lastOutput = null;
       $('local-custom').checked = false;
       $('local-stdin').value = $('local-expected').value = '';
@@ -91,6 +121,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       $('local-result').replaceChildren();
       delete $('local-result').dataset.status;
     }
+    updateContinuation();
     const custom = $('local-custom').checked;
     $('local-options').hidden = !custom;
     const preset = example?.test?.expectedStdout;
@@ -169,9 +200,11 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     }
     const custom = request.test !== null && (!request.restored || r.testMode === 'custom');
     request.status = r.status;
+    previous = {checkId:r.checkId,sha256:r.sha256,retrievalId:null};
+    $('check-new-trail').checked=false;
+    $('check-continuation').open=false;
     request.conflict = countTypeConflict(r);
-    const title = request.conflict ? (custom ? '自定义输出匹配，但变量类型不符' : '输出匹配，但变量类型不符')
-      : custom && r.status === 'passed' ? '本次输出符合自定义期望' : custom && r.status === 'output_mismatch' ? '输出与自定义期望不符' : LOCAL_LABELS[r.status];
+    const title = localResultTitle(r);
     request.diagnosis = localDiagnosticRecord(r);
     const errors = request.diagnosis ? compileView(request.diagnosis).diagnostics.filter(d => d.severity === 'error') : [];
     const guides = localDiagnosticTips(errors,r.revision.source.text);
@@ -253,6 +286,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       el('p','修改 ' + r.revision.revisionId + ' · 验证 ' + r.checkId));
     area.append(details);
     const files = el('div','','verdict-downloads');
+    if (r.previous) files.append(reviewAction({checkId:r.checkId,reportSha256:r.sha256,continued:true}));
     for (const [label,extension,body,type] of [
       ['下载验证报告 HTML','html',localCheckHTML(r),'text/html;charset=utf-8'],
       ['下载验证记录 JSON','json',JSON.stringify(r,null,2),'application/json']
@@ -267,7 +301,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
   const compareArea = $('history-compare');
   let preferredPair = null, pairTicket = 0;
   const dateText = item => new Date(item.finishedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'});
-  const outcomeLabel = item => item.typeConflict ? '输出匹配，但变量类型不符' : LOCAL_LABELS[item.status];
+  const outcomeLabel = item => localResultTitle(item,Boolean(item.typeConflict));
 
   async function loadChecked(item) {
     const res = await fetch('/api/local-checks/'+item.checkId,{headers:{'X-Doctor-Token':context().health.token}});
@@ -397,7 +431,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
         const info=el('div','','history-info');
         info.append(el('strong',item.sourceName+' · '+outcomeLabel(item)),
           el('span',dateText(item)+'（北京时间） · 验证 '+item.checkId.slice(0,8),'small-label'));
-        actions.append(resume,b);
+        actions.append(resume,reviewAction(item),b);
         row.append(info,actions,notice);
         area.append(row);
       }
@@ -438,6 +472,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     const c = context();
     const sample = c.record?.source.name === c.source.name && c.health.localCheck?.examples?.find(x => x.sourceSha256 === c.record.source.sha256);
     const request = {base:c.record, source:{...c.source}, test:customTest(),
+      previous:previous && !$('check-new-trail').checked ? {...previous} : null,
       guide:['正在验证当前修改','编译通过后会自动运行，请稍候。']};
     const expectedTest = request.test || sample?.test || {stdin:'',expectedStdout:null};
     attempt = request; expanded = false;
@@ -455,12 +490,15 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       if (staleReason(now,request)) throw Error('保存期间代码或测试条件发生变化，本次没有运行。请重新核对。');
       const res = await fetch('/api/local-checks',{
         method:'POST',headers:{'Content-Type':'application/json','X-Doctor-Token':now.health.token},
-        body:JSON.stringify({revisionId:revision.revisionId,confirmed:true,test:request.test}),signal:controller.signal
+        body:JSON.stringify({revisionId:revision.revisionId,confirmed:true,test:request.test,
+          ...(request.previous ? {previous:request.previous} : {})}),signal:controller.signal
       });
       const data = await res.json();
       if (!res.ok) throw Error(data.error || '本机验证失败。');
       const checked = await validateLocalCheck(data);
-      if (checked.revision.revisionId !== revision.revisionId ||
+      if ((request.previous ? checked.previous?.checkId!==request.previous.checkId ||
+          checked.previous?.sha256!==request.previous.sha256 || checked.previous?.retrievalId!==request.previous.retrievalId : checked.previous) ||
+          checked.revision.revisionId !== revision.revisionId ||
           checked.revision.source.text !== request.source.text || checked.revision.source.name !== request.source.name ||
           expectedTest.stdin !== checked.test.stdin || expectedTest.expectedStdout !== checked.test.expectedStdout)
         throw Error('返回结果与本次修改或测试条件不一致。');
@@ -469,7 +507,8 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       if (attempt !== request) return;
       area.dataset.status = 'incomplete';
       const message = e.name === 'AbortError'
-        ? '已请求停止。请在“记录与报告 → 本机修改验证”核对最终记录。没有完整报告不表示通过。' : e.message;
+        ? '已请求停止。请在“记录与报告 → 本机修改验证”核对最终记录。没有完整报告不表示通过。'
+        : e.message + (request.previous ? ' 如果前次依据无法读取，可在运行按钮下展开设置，选择“下一次单独记录”。' : '');
       request.status = 'incomplete';
       request.guide = ['本次验证未完成',message];
       area.replaceChildren(el('h3',request.guide[0]),el('p',message));
@@ -486,5 +525,5 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       await refreshAfterStop();
     }
   });
-  return {refresh:render, history, diagnosis, restore, guidance:() => guide};
+  return {refresh:render, history, diagnosis, restore, rememberEvidence, guidance:() => guide};
 }

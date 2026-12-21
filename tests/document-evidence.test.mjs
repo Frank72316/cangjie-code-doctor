@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdtemp, mkdir, rm, unlink, symlink, link } from '
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LocalCheckService } from '../scripts/local-check-service.mjs';
+import { validateCheckTrail } from '../web/check-trail.mjs';
 import { localDiagnosticRecord } from '../web/local-check.mjs';
 import { RevisionStore } from '../scripts/revision-store.mjs';
 import { retrieveEvidence } from '../scripts/retrieval.mjs';
@@ -233,6 +234,18 @@ test('recovery binds the exact failed check, even for a repeat with identical co
   const a=await run(), b=await run();
   const capture=localDiagnosticRecord(a);
   const hit=await retrieveEvidence(bridge,{record:capture,query:'未声明'});
+  const otherHit=await retrieveEvidence(bridge,{record:capture,query:'变量'});
+  const follow=(check,doc)=>service.check({revisionId:revision.revisionId,confirmed:true,test:null,
+    previous:{checkId:check.checkId,sha256:check.sha256,retrievalId:doc.retrievalId}});
+  await assert.rejects(follow(b,hit));
+  await assert.rejects(follow(a,evidence));
+  const next=await follow(a,hit);
+  const chain=await service.trail(next.checkId);
+  assert.deepEqual(chain.steps[0].documentEvidence,hit);
+  assert.equal(next.previous.documentSha256,await sha256(JSON.stringify(hit)));
+  const {sha256:old,...tampered}=structuredClone(chain);
+  tampered.steps[0].documentEvidence=otherHit;
+  await assert.rejects(validateCheckTrail({...tampered,sha256:await sha256(JSON.stringify(tampered))}),/文档与后续修改/);
   bridge.health.available=false;
   bridge.executor=()=>assert.fail('history called the core');
   const server=makeServer({bridge,localCheckService:service,revisionStore:store});
@@ -246,7 +259,7 @@ test('recovery binds the exact failed check, even for a repeat with identical co
     return value;
   };
   const checkId=a.checkId,retrievalId=hit.retrievalId;
-  assert.deepEqual((await read({checkId})).items.map(item=>item.retrievalId),[retrievalId]);
+  assert.deepEqual((await read({checkId})).items.map(item=>item.retrievalId).sort(),[retrievalId,otherHit.retrievalId].sort());
   assert.deepEqual(await read({checkId,retrievalId}),hit);
   assert.deepEqual((await read({checkId:b.checkId})).items,[]);
   assert.deepEqual((await read({record:original})).items.map(item=>item.retrievalId),[evidence.retrievalId]);
@@ -256,5 +269,5 @@ test('recovery binds the exact failed check, even for a repeat with identical co
     await read(payload,400);
   await writeFile(join(root,'runs/local-checks',checkId,'request.json'),'{}');
   await read({checkId},422);
-  assert.equal(calls,2);
+  assert.equal(calls,3);
 });

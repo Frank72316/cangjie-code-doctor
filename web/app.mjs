@@ -677,7 +677,7 @@ $('document-form').addEventListener('submit', async event => {
     if (target === record) {
       revisionReference = {baseRecord:record,evidence:structuredClone(data)};
       $('attach-document-evidence').checked = true;
-    }
+    } else localCheckUI.rememberEvidence(target,data);
     renderDocumentEvidence(data,target);
     aiUI?.refresh();
     if (!$('document-evidence').hidden) {
@@ -719,7 +719,7 @@ async function recoverDocuments(retrievalId){
       if (!local) {
         revisionReference={baseRecord:target,evidence:structuredClone(data)};
         $('attach-document-evidence').checked=true;
-      }
+      } else localCheckUI.rememberEvidence(target,data);
       $('document-query').value=data.queryOrigin==='manual'?data.query:'';refreshQueryHint();renderDocumentEvidence(data,target);
       $('document-restored').textContent = local
         ? '已恢复这次报错的历史文档 · ' + displayTime(data.createdAt) + '（北京时间）。仅对应验证 ' + target.checkId.slice(0,8) + '，不会替换原诊断的文档。'
@@ -858,6 +858,13 @@ localCheckUI = initLocalCheckUI({
     health, record, source:{name:currentName,text:$('source').value}, changed:record && !current(),
     saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision
   }),
+  onReview:item=>{
+    navigation.navigate('/records');
+    const panel=$('evidence-review-panel');
+    panel.open=true;
+    panel.scrollIntoView({block:'start'});
+    return reviewUI.openTrail(item,health.token);
+  },
   onResume:resumeCheck, onPastDocuments:() => {
     navigation.navigate('/documents');
     const panel = document.querySelector('.document-history');
@@ -879,6 +886,6 @@ aiUI = initAISettings({context:() => ({health,record,current:current(),loading:l
 verificationUI = initVerificationUI({getHealth:() => health, refreshHealth:() => refreshHealth(), download,
   onActivityChange:active => { if (active) health.busy = true; refreshSource(); }});
 initStorageUI({getHealth:() => health, download});
-initEvidenceReviewUI({download});
+const reviewUI=initEvidenceReviewUI({download});
 loadCase('type_mismatch');
 refreshHealth().then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));

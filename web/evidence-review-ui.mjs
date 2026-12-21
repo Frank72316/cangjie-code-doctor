@@ -1,4 +1,5 @@
 import { readEvidenceReview, reviewOutcome, reviewHTML, MAX_REVIEW_BYTES } from './evidence-review.mjs';
+import { checkReportElement } from './check-report.mjs';
 import { compileView } from './report.mjs';
 import { lineDiff } from './revision.mjs';
 import { officialDocumentURL } from './document-evidence.mjs';
@@ -23,6 +24,9 @@ export function initEvidenceReviewUI({download}) {
     $('evidence-review-result').hidden=true; $('evidence-review-result').replaceChildren();
     $('evidence-review-select').replaceChildren(); $('evidence-review-picker').hidden=true;
     $('evidence-review-download').disabled=true;
+    $('evidence-review-trail-note').hidden=true;
+    $('evidence-review-trail-download').hidden=true;
+    $('evidence-review-trail-download').disabled=true;
   };
   const render = () => {
     const entry=archive?.entries[Number($('evidence-review-select').value)];
@@ -30,6 +34,14 @@ export function initEvidenceReviewUI({download}) {
     selected=entry;
     const {revision:r,verification:v}=entry, outcome=reviewOutcome(entry), base=compileView(r.baseRecord);
     const root=$('evidence-review-result'); root.replaceChildren(); root.hidden=false;
+    if (entry.check) {
+      root.append(checkReportElement(entry));
+      $('evidence-review-download').disabled=false;
+      $('evidence-review-trail-note').hidden=false;
+      $('evidence-review-trail-download').hidden=!entry.trail;
+      $('evidence-review-trail-download').disabled=!entry.trail;
+      return;
+    }
     const heading=node('div','','review-heading');
     heading.append(node('h3',r.source.name),node('strong',outcome.label,`review-verdict ${outcome.tone}`));
     root.append(heading,node('p','已有报告回看 · 本次没有编译或运行程序','review-boundary'),
@@ -74,9 +86,24 @@ export function initEvidenceReviewUI({download}) {
       node('p','文件只在当前页面读取，不上传或写入本机历史，也不替换编辑器内容。哈希用于一致性核对，不证明来源真实；没有 AI 修复、保留测试或正式 A/B 结论。'));
     root.append(identity); $('evidence-review-download').disabled=false;
   };
-  const openFile = async file => {
+  const openTrail = async (item,token) => {
+    const request=++generation;
+    discard(); $('evidence-review-clear').disabled=false;
+    status('正在按验证编号核对本机修复过程…');
+    try {
+      if (!token || !/^[a-f0-9]{32}$/.test(item.checkId)) throw Error('未连接本机工作台或验证编号无效。');
+      const response=await fetch('/api/local-checks/'+item.checkId+'/trail',{headers:{'X-Doctor-Token':token}});
+      if(!response.ok)throw Error((await response.json()).error||'无法读取这次修复过程。');
+      const file=await response.blob();
+      if (request!==generation) return;
+      await openFile(file,item,request);
+    } catch(error) {
+      if(request===generation){discard();status('读取失败　'+error.message,true);}
+    }
+  };
+  const openFile = async (file,expected=null,request=++generation) => {
     if(!file) return;
-    const request=++generation; discard(); $('evidence-review-clear').disabled=false;
+    discard(); $('evidence-review-clear').disabled=false;
     status('正在核对文件、源码和记录哈希…');
     try {
       if(!Number.isSafeInteger(file.size) || file.size<1 || file.size>MAX_REVIEW_BYTES) throw new Error('请选择不超过 32 MiB 的 JSON 文件。');
@@ -87,13 +114,23 @@ export function initEvidenceReviewUI({download}) {
       catch { throw new Error('文件不是有效的 UTF-8 JSON，无法核对原始字节。'); }
       const data=await readEvidenceReview(text);
       if(request!==generation) return;
+      if (expected) {
+        const latest=data.entries[0];
+        if (!latest?.trail || latest.check.checkId!==expected.checkId ||
+            latest.check.sha256!==expected.reportSha256) throw Error('返回的修复过程与所选记录不一致。');
+      }
       archive=data;
       if(!data.entries.length){status('材料包有效，但没有修改或验证记录。');return;}
       for(const [i,entry] of data.entries.entries()){
-        const option=node('option',`${entry.revision.source.name} · ${reviewOutcome(entry).label} · ${time(entry.verification?.createdAt || entry.revision.createdAt)} · ${(entry.verification?.verificationId || entry.revision.revisionId).slice(0,8)}`);
+        const option=node('option',`${entry.revision.source.name} · ${reviewOutcome(entry).label} · ${time(entry.check?.finishedAt || entry.verification?.createdAt || entry.revision.createdAt)} · ${(entry.check?.checkId || entry.verification?.verificationId || entry.revision.revisionId).slice(0,8)}`);
         option.value=String(i);$('evidence-review-select').append(option);
       }
       $('evidence-review-select').value='0';$('evidence-review-picker').hidden=data.entries.length<2;
+      if (data.entries[0].check) {
+        const entry=data.entries[0];
+        status((expected?'已从本机读取':`已打开 ${file.name || '报告 JSON'}`)+' · 已核对 '+entry.steps.length+' 次验证记录，未执行代码。');
+        render(); return;
+      }
       status(`已打开 ${file.name || '报告 JSON'} · 结构与已有摘要检查完成 · ${data.entries.length} 份可回看记录。输出核验范围见下方；本次没有执行程序。`);render();
     }catch(error){if(request===generation){discard();status(`打开失败：${error.message} 请检查所选文件。`,true);}}
   };
@@ -101,7 +138,10 @@ export function initEvidenceReviewUI({download}) {
   $('evidence-review-select').addEventListener('change',render);
   $('evidence-review-clear').addEventListener('click',()=>{generation++;discard();$('evidence-review-file').value='';$('evidence-review-clear').disabled=true;status('回看内容已清空，原文件和本机记录保持不变。');});
   $('evidence-review-download').addEventListener('click',()=>{
-    if(selected) download(`doctor-review-${selected.verification?.verificationId || selected.revision.revisionId}.html`,reviewHTML(selected),'text/html;charset=utf-8');
+    if(selected) download(`doctor-review-${selected.check?.checkId || selected.verification?.verificationId || selected.revision.revisionId}.html`,reviewHTML(selected),'text/html;charset=utf-8');
   });
-  return {openFile};
+  $('evidence-review-trail-download').addEventListener('click',()=>{
+    if (selected?.trail) download('doctor-process-'+selected.check.checkId+'.json',JSON.stringify(selected.trail),'application/json');
+  });
+  return {openFile, openTrail};
 }

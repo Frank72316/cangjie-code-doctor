@@ -83,6 +83,7 @@
               <div class="local-title-row"><h3 id="local-title">本机运行与验证</h3><span id="local-run-state" class="run-state" role="status"></span></div><p id="local-task"></p>
               <div class="local-check-actions"><button id="local-check-run" aria-describedby="local-availability" class="primary" disabled>运行并验证</button><button id="local-check-cancel" hidden>停止验证</button></div>
               <p id="local-availability" class="small-label"></p>
+              <details id="check-continuation" hidden><summary id="check-continuation-tip">下一次验证将接着上次记录</summary><label class="local-option"><input id="check-new-trail" type="checkbox">下一次单独记录，保留之前的过程</label></details>
               <label class="local-option"><input id="local-custom" type="checkbox" aria-describedby="local-preset">自定义输入或期望输出（可选）</label>
               <p id="local-preset" class="small-label" hidden></p>
               <div id="local-options" hidden><p class="small-label">例如，程序读入一个数并输出它的两倍，输入填 4，期望输出填 8。入门练习不用输入，期望输出填 3。</p><label for="local-stdin">运行时输入（交给程序的数据）</label><textarea id="local-stdin" rows="2" placeholder="不需要输入时留空"></textarea><label class="local-option"><input id="local-compare" type="checkbox" checked>对比期望输出</label><label for="local-expected">期望输出（程序应该打印的内容）</label><textarea id="local-expected" rows="2" placeholder="例如：3"></textarea><label class="local-option"><input id="local-newline" type="checkbox" checked>期望输出末尾加换行（println 会换行）</label><p class="small-label">只看运行结果时，取消“对比期望输出”。保留对比时，空文本和一个换行会分别判断。</p></div>
@@ -165,15 +166,16 @@
           </div>
         </details>
         <details id="evidence-review-panel" class="panel storage-panel evidence-review-panel" open>
-          <summary><strong>已有报告回看</strong><span>打开 JSON，串起报错、依据、修改与测试</span></summary>
+          <summary><strong>已有报告回看</strong><span>打开本机验证、修复过程或容器测试 JSON</span></summary>
           <div class="storage-body">
-            <p>已有修改报告、验证报告或材料包？在这里打开，无需编译环境，适合核对过程与答辩截图。</p>
+            <p>本机验证记录可直接回看。修复过程文件还可以逐次对照代码、文档和输出，无需安装编译器。</p>
             <label class="review-file-label" for="evidence-review-file">选择报告 JSON（最多 32 MiB）</label>
             <input id="evidence-review-file" type="file" accept=".json,application/json" aria-describedby="evidence-review-status">
             <p id="evidence-review-status" class="storage-status" role="status" aria-live="polite">只在当前页面读取文件，不上传，不改写历史或编辑中的源码。</p>
             <div id="evidence-review-picker" hidden><label for="evidence-review-select">选择要回看的记录</label><select id="evidence-review-select"></select></div>
             <div id="evidence-review-result" class="evidence-review-result" hidden></div>
-            <div class="storage-actions"><button id="evidence-review-download" type="button" disabled>下载这份回看报告 HTML</button><button id="evidence-review-clear" type="button" disabled>清空回看</button></div>
+            <p id="evidence-review-trail-note" class="review-meta" hidden>下载的过程包含源码、输入、输出和已关联的文档。分享前请检查其中的个人信息。</p>
+            <div class="storage-actions"><button id="evidence-review-download" type="button" disabled>下载这份回看报告 HTML</button><button id="evidence-review-trail-download" type="button" hidden disabled>下载修复过程 JSON</button><button id="evidence-review-clear" type="button" disabled>清空回看</button></div>
           </div>
         </details>
 

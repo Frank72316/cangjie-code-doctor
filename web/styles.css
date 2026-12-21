@@ -916,3 +916,34 @@ body[data-page="verify"] #verification-page{display:block}
   #local-check-history .local-check-actions { width:100%; gap:8px; }
   #local-check-history .local-check-actions button { min-width:0; padding:7px; font-size:13px; }
 }
+
+/* The same repair steps are used for live review and imported JSON. */
+.check-track { max-width:100%; overflow-wrap:anywhere; color:#263a2d; }
+.check-track .track-cover, .check-track .track-step, .check-track .track-base {
+  margin:14px 0; padding:16px 20px; border:1px solid #bccbb2; background:#fafcf7;
+}
+.check-track .track-cover { background:#273e34; }
+.check-track .track-cover h2, .check-track .track-cover p { color:#eff5e8; }
+.check-track .track-cover strong { color:#cceca7; font-size:18px; }
+.check-track :is(h2,h3,h4,p,pre) { margin:5px 0 10px; }
+.check-track .track-step { border-top:3px solid #739467; }
+.check-track .track-heading, .check-track .track-outputs { display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; }
+.check-track .track-outputs>div { flex:1 1 200px; min-width:0; }
+.check-track .track-outputs pre, .check-track .track-diff pre { font-size:15px; border-left:3px solid #94ac8c; }
+.check-track .track-meta, .check-track .track-key, .check-track footer { font-size:13px; color:#506452; }
+.check-track .track-note { font-weight:600; }
+.check-track .track-alert { padding:8px 12px; color:#78400a; background:#fff3dc; }
+#evidence-review-panel { scroll-margin-top:90px; }
+#local-check-history .review-check { color:#29472b; }
+@media(max-width:600px) {
+  .check-track .track-cover, .check-track .track-step, .check-track .track-base { padding:12px; }
+  .check-track .track-heading { gap:0; }
+}
+
+.check-track .track-tip { padding:10px 14px; background:#eff6e8; margin:10px 0; }
+.check-track .track-tip p { margin:4px 0; }
+.check-track .track-cover .track-caution { color:#ffe1a3; }
+
+#check-continuation { margin:8px 0; font-size:13px; color:#47633e; }
+#check-continuation summary { cursor:pointer; padding:5px 0; }
+#check-continuation .local-option { margin:6px 0; }
