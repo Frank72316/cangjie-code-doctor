@@ -7,15 +7,16 @@ import {pathToFileURL} from 'node:url';
 import {validateCheckTrail} from '../web/check-trail.mjs';
 import {outputText} from '../web/local-check.mjs';
 
-export async function testArrayDemo(browser,url,output) {
+export async function testArrayDemo(browser,url,output,forDefense=false) {
+  const shots=new Map();
   const context=await browser.newContext({viewport:{width:1480,height:1060},deviceScaleFactor:1.5});
   const page=await context.newPage(),writes=[],errors=[];
   const q=selector=>page.locator(selector),click=selector=>q(selector).click();
   const shot=async(name,selector)=>{
-    if (!process.env.DOCTOR_SCREENSHOTS)return;
-    const path=join(output,name+'.png');
-    if(selector)await q(selector).screenshot({path,animations:'disabled'});
-    else await page.screenshot({path,animations:'disabled'});
+    if (!process.env.DOCTOR_SCREENSHOTS && !forDefense)return;
+    const path=process.env.DOCTOR_SCREENSHOTS?join(output,name+'.png'):undefined;
+    const png=await (selector?q(selector):page).screenshot({path,type:'png',animations:'disabled'});
+    if(forDefense)shots.set(name,png);
   };
   page.setDefaultTimeout(20000);
   page.on('pageerror',e=>errors.push(e.message));
@@ -101,4 +102,5 @@ export async function testArrayDemo(browser,url,output) {
   assert.ok(!writes.some(p=>p.includes('/ai/')));
   console.log('PASS array.slice: original fails, first outputs 81/94/66, second 81/94. Matched official signature and verified both offline exports.');
   await context.close();
+  if(forDefense)return {shots,json:await readFile(file,'utf8'),report:await readFile(report,'utf8')};
 }

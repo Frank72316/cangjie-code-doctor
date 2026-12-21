@@ -1,5 +1,6 @@
 // Synthetic read-only checks for the portable demo. No compiler or model.
 import test from 'node:test';
+import {demoRecords,defensePage,collectPictures} from '../scripts/defense/build.mjs';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -14,16 +15,17 @@ import {validateCheckTrail,verifiedSlice} from '../web/check-trail.mjs';
 import {readEvidenceReview,reviewHTML} from '../web/evidence-review.mjs';
 
 const record=JSON.parse(await readFile(new URL('fixtures/api_slice.json',import.meta.url),'utf8'));
-const version=record.compiler.version,recordSha256=await sha256(JSON.stringify(record));
+const version=record.compiler.version;
 const seal=async payload=>({...payload,sha256:await sha256(JSON.stringify(payload))});
 const output=text=>Buffer.from(text).toString('base64');
 const processResult={stdout:'',stderr:'',exitCode:0,signal:null,reason:''};
 const stamp='2026-01-01T00:00:00.000Z';
-async function check(args,actual,status='output_mismatch'){
+async function check(args,actual,status='output_mismatch',name=record.source.name){
+  const baseRecord={...record,source:{...record.source,name}};
   const text=record.source.text.replace('1..3',args);
   const revision={schemaVersion:1,kind:'doctor-manual-revision',revisionId:'a'.repeat(32),
-    createdAt:stamp,baseRecord:record,recordSha256,
-    source:{name:record.source.name,text,sha256:await sha256(text)},
+    createdAt:stamp,baseRecord,recordSha256:await sha256(JSON.stringify(baseRecord)),
+    source:{name,text,sha256:await sha256(text)},
     origin:'manual',compileStatus:'not_run',testStatus:'not_run',execution:{attempted:false}};
   return seal({schemaVersion:1,kind:'doctor-local-check',checkId:'b'.repeat(32),startedAt:stamp,revision,
     test:{stdin:'',expectedStdout:'81\n94\n'},mode:'trusted-local',testMode:'default',finishedAt:stamp,
@@ -106,4 +108,61 @@ test('the score diagram requires the trusted task, exact program shape and match
   }
   for(const args of ['1..3','1, 2+1','1, 03','1, 4','-1,3'])
     assert.equal(verifiedSlice(await check(args,'81\n94\n66\n')),null);
+});
+
+async function examplePair(wrongCall='1, 3',actual='81\n94\n66\n'){
+  const first=await check(wrongCall,actual,'output_mismatch','api_slice.cj');
+  const {sha256:_,...second}=await check('1, 2','81\n94\n','passed','api_slice.cj');
+  second.checkId='c'.repeat(32);
+  second.revision.revisionId='d'.repeat(32);
+  second.previous={checkId:first.checkId,sha256:first.sha256,retrievalId:null,documentSha256:null};
+  const steps=[first,await seal(second)].map(check=>({check,documentEvidence:null}));
+  const apiReference=await createReportSignatures()(first.revision);
+  const json=JSON.stringify(await seal({schemaVersion:2,kind:'doctor-check-trail',exportedAt:stamp,steps,apiReference}));
+  const report=reviewHTML((await readEvidenceReview(json)).entries[0]);
+  return {json,report};
+}
+
+test('defense narration refuses swapped reports, missing retries and other valid slice results',async()=>{
+  const {json,report}=await examplePair();
+  const other=await examplePair('2, 1','94\n');
+  const files=await demoRecords(json,report);
+  assert.equal(Buffer.from(files.json,'base64').toString(),json);
+  assert.equal(Buffer.from(files.report,'base64').toString(),report);
+  assert.equal(files.date,'2026年1月1日');
+  await assert.rejects(demoRecords(json,other.report),/does not match/);
+  await assert.rejects(demoRecords(other.json,other.report),/Unexpected slice/);
+  const truncated=JSON.parse(json);
+  truncated.steps.shift();
+  await assert.rejects(demoRecords(JSON.stringify(truncated),report),/缺少更早/);
+  await assert.rejects(demoRecords(json,report+'<script>unexpected()</script>'),/does not match/);
+});
+
+test('portable handout carries only the eight fixed screenshots and two inert local views',async()=>{
+  const fixture=await examplePair();
+  // This synthetic test runs only in memory. The actual export uses eight current Playwright captures.
+  const shots=new Map(), icon=await readFile(new URL('../docs/check-replay/03-extra.png',import.meta.url));
+  for(const key of ['01-diagnostic','02-parameters','03-extra','04-correct','03-workspace',
+                    '04-workspace','05-first','06-second','unrelated'])shots.set(key,icon);
+  const html=await defensePage({...fixture,shots});
+  const body=html.match(/<template id="assets">([^<]+)<\/template>/)[1];
+  assert.doesNotMatch(body,/[<>&]/);
+  const data=JSON.parse(body);
+  assert.equal(Object.keys(data).filter(k=>/^\d\d-/.test(k)).length,8);
+  assert.equal(data.unrelated,undefined);
+  assert.deepEqual(data.canFocus,{error:false,params:false});
+  assert.equal(Buffer.from(data.json,'base64').toString(),fixture.json);
+  assert.equal(Buffer.from(data.report,'base64').toString(),fixture.report);
+  assert.equal((html.match(/<iframe/g)||[]).length,2);
+  assert.doesNotMatch(html,/allow-same-origin|<script[^>]+src=|fetch\(|XMLHttpRequest|innerHTML|@@[A-Z]+@@/);
+  const child=Buffer.from(data.study,'base64').toString();
+  const rows=JSON.parse(child.match(/id="records">([\s\S]*?)<\/script>/)[1]).rows;
+  assert.equal(rows.length,48);
+  for(const s of [html,child]){
+    const js=s.match(/<script(?: type="module")?>([\s\S]*?)<\/script>/)[1];
+    const sha=Buffer.from(await sha256(js),'hex').toString('base64');
+    assert.ok(html.includes("'sha256-"+sha+"'"));
+  }
+  shots.delete('06-second');
+  assert.throws(()=>collectPictures(shots),/Missing PNG 06-second/);
 });

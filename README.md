@@ -12,6 +12,7 @@
 
 - [终期研究报告 PDF](docs/final-research.pdf) · [可编辑 Word](docs/final-research.docx) · [网页版](docs/final-research.md) · [5 至 6 分钟讲稿与追问](docs/final-defense.md) · [检错能力实验](docs/experiments/2026-12-13-test-strength/report.md) · [外部类程序检查](docs/experiments/2026-12-13-class-transfer/report.md)
 - [主实验与失败案例](docs/experiments/2026-12-12-api-replication/report.md) · [48 题明细](docs/experiments/2026-12-12-api-replication/paired.csv) · [单行声明补充对照](docs/experiments/2026-12-13-signature-line/report.md)。补充对照为 42 对 36，双侧 p = 0.07031，未达 0.05。
+- **离线答辩**　[生成单文件演示页](docs/check-replay/array-demo.md#生成单文件答辩演示)。可用方向键分步展示数组切片的报错、同版本声明和两次运行，再切换到独立的 48 题实验复核。放映时无需启动工作台。
 - 启动正式工作台后打开[实验复核](http://127.0.0.1:8765/research)。按题可核对原诊断、文档、模型源码和判定。默认并排展示无文档 A 与签名检索 C，编译失败会标出具体行。也可比较 A 与 B、B 与 C、C 与 D，或单独查看某一组。主实验、单行对照、检错和外部检索四份 CSV 分开导出。此页只读，不能执行候选。
 - 在项目根目录运行 `python scripts/independent-research-check.py`（Python 3.9+，仅标准库），可核对 288 份响应、复算配对统计、核对 138 个变体和 51 份外部程序的结果。公开摘要不能反推出加密的测试顺序或原始期望值。
 - 运行 `python scripts/export-research-audit.py output/research/audit`，把公开记录、许可、离线脚本与校验清单导出到新目录。导出结束前会在副本上再复算一次。

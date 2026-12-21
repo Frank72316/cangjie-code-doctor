@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {existsSync} from 'node:fs';
 import {mkdtemp,readFile,copyFile,readdir,realpath} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -17,6 +18,14 @@ const {chromium} = createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sessionRoot = await mkdtemp(join(tmpdir(),'doctor-replay-'));
 const demo=process.argv.includes('--offline-demo');
+const defenseIndex=process.argv.indexOf('--defense-html');
+const handout=defenseIndex<0?null:resolve(process.argv[defenseIndex+1]||'');
+if(handout) {
+  assert.ok(demo && /\.html$/i.test(handout),'Use --offline-demo --defense-html path/to/new-file.html');
+  assert.ok(!existsSync(handout),'Choose a new file for --defense-html');
+  const report=resolve(process.env.DOCTOR_SCREENSHOTS||sessionRoot,'array-demo.html');
+  assert.notEqual(handout.toLowerCase(),report.toLowerCase(),'Use a separate name for the presentation');
+}
 const packageIndex=process.argv.indexOf('--package');
 const packed=packageIndex>=0?await realpath(process.argv[packageIndex+1]):null;
 async function verifyPackage(folder) {
@@ -70,8 +79,13 @@ try {
   assert.deepEqual((await get('/api/revisions')).revisions,[]);
   assert.equal((await fetch(new URL('/research',url))).status,404);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
-  if(demo) await testArrayDemo(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
-  else await testRecovery(browser,url);
+  if(demo) {
+    const capture=await testArrayDemo(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot,!!handout);
+    if(handout){
+      const {exportVerifiedPage}=await import('./defense/verify.mjs');
+      await exportVerifiedPage(browser,sessionRoot,handout,capture);
+    }
+  } else await testRecovery(browser,url);
 } finally {
   await browser?.close();
   if(preview.exitCode===null && preview.signalCode===null) {

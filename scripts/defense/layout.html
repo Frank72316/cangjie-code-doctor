@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src @@HASHES@@; img-src data:; frame-src 'self' data: blob:"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>仓颉 Doctor · 第 14 组终期演示与实验复核</title>
+    <style>
+      /*__CSS__*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#9bc964" d="M0 4h4V0h24v4h4v24h-4v4H4v-4H0z" />
+            <path fill="#40704a" d="M4 4h24v24H4z" />
+            <path fill="#e5ffad" d="M8 7h11v3h4v4h2v5h-2v4h-4v3H8z" />
+            <path fill="#40704a" d="M12 11h6v2h3v7h-3v2h-6z" />
+            <path fill="#fff" d="M24 0h4v4h4v4h-4v4h-4V8h-4V4h4z" /></svg
+          >仓颉 Doctor
+        </div>
+        <nav aria-label="内容">
+          <button data-tab="story" aria-pressed="true">修复演示</button
+          ><button data-tab="report" aria-pressed="false">两次验证记录</button
+          ><button data-tab="study" aria-pressed="false">48 题实验复核</button>
+        </nav>
+        <div class="tag">第 14 组　·　仓颉 1.0.5</div>
+      </div>
+    </header>
+    <main>
+      <section id="story" aria-label="数组切片修复演示">
+        <div class="intro">
+          <div>
+            <h1>怎样从四个成绩中取出中间两个？</h1>
+            <p>原数组为 52、81、94、66。题目要求逐行输出 81 和 94。</p>
+          </div>
+          <div class="pill">本机实测　·　api_slice.cj</div>
+        </div>
+        <div id="steps" role="group" aria-label="选择演示步骤">
+          <button><span>01</span>定位报错</button><button><span>02</span>核对参数</button
+          ><button><span>03</span>发现多取</button><button><span>04</span>再次验证</button>
+        </div>
+        <div class="scene">
+          <div class="copy" aria-live="polite" aria-atomic="true">
+            <div class="kicker" id="label"></div>
+            <h2 id="headline"></h2>
+            <p id="explain"></p>
+            <div class="code">
+              <div id="code-title"></div>
+              <code id="code"></code>
+            </div>
+            <div id="note"></div>
+          </div>
+          <div class="viewer">
+            <div class="bar">
+              <span id="view-title"></span>
+              <div id="views" role="group" aria-label="切换截图"></div>
+              <button id="zoom" type="button">放大查看 ＋</button>
+            </div>
+            <button id="picture" aria-label="放大当前截图">
+              <span id="show-area"
+                ><span id="clip"><img id="shot" alt="" /></span
+              ></span>
+            </button>
+          </div>
+        </div>
+        <div class="foot">
+          <span>开发者练习 · 两次期望相同，未计入 48 题实验。</span>
+          <div>
+            <button id="prev" title="键盘 ←" class="outline">← 上一步</button><span id="progress"></span
+            ><button id="next" title="键盘 →" class="cta">下一步 →</button>
+          </div>
+        </div>
+      </section>
+      <section id="report" hidden aria-label="两次验证记录">
+        <div class="toolbar">
+          <span>本机运行记录 · @@DATE@@ · 仅回看，不执行程序</span>
+          <div class="tools">
+            <a id="html" class="outline" download="Doctor-切片两次验证.html">保存报告</a
+            ><a id="json" class="outline" download="Doctor-切片两次验证.json">保存 JSON</a
+            ><button class="cta" id="go-study">看 48 题实验 →</button>
+          </div>
+        </div>
+        <iframe
+          id="runs"
+          sandbox="allow-popups allow-popups-to-escape-sandbox"
+          title="api_slice.cj 两次修改的原始报告"
+        ></iframe>
+      </section>
+      <section id="study" hidden aria-label="48 题实验复核">
+        <iframe
+          id="research"
+          sandbox="allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox"
+          title="仓颉 Doctor 模型修复实验"
+        ></iframe>
+      </section>
+    </main>
+    <dialog aria-label="放大演示截图">
+      <div class="bar">
+        <span id="large-title"></span>
+        <div class="tools"><button id="size">原始尺寸</button><button id="close">关闭 ×</button></div>
+      </div>
+      <div id="big-picture"><img id="large" alt="" /></div>
+    </dialog>
+    <template id="assets">@@FILES@@</template>
+    <script>
+      /*__JS__*/
+    </script>
+  </body>
+</html>
