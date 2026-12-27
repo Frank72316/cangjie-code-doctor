@@ -6,7 +6,9 @@
 
 ## 试用开源库
 
-[独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 采用 MIT 许可。接入仓颉项目时，可用 [checkSource](https://gitcode.com/A72316/cjdiag/blob/v0.9.0/docs/compiler.md) 直接检查一段可信源码，也可以只读分析已有的编译器 JSON。Doctor 是一个实际调用它的应用，提供编译、修改副本、运行验证和报告。两者都能离线使用。只想查自己一份 `.cj` 源码的错误时，可使用[仓颉命令行工具](https://gitcode.com/A72316/cjdiag/blob/v0.9.0/examples/cli/README.md)。`--verify` 试改第一条，`--verify-all` 将多处互不冲突的建议合成一份临时副本复编。只编译，不运行，无需提供模型密钥。
+[独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 采用 MIT 许可。接入仓颉项目时，可用 [checkSource](https://gitcode.com/A72316/cjdiag/blob/v0.10.0/docs/compiler.md) 直接检查一段可信源码，也可以只读分析已有的编译器 JSON。Doctor 是一个实际调用它的应用，提供编译、修改副本、运行验证和报告。两者都能离线使用。只想查自己一份 `.cj` 源码的错误时，可使用[仓颉命令行工具](https://gitcode.com/A72316/cjdiag/blob/v0.10.0/examples/cli/README.md)。`--verify` 试改第一条，`--verify-all` 将多处互不冲突的建议合成一份临时副本复编。加 `--diff` 可显示改动行。只编译，不运行，无需提供模型密钥。
+
+**已有 Windows 独立试用包**　解压后双击「离线查错.cmd」看示例，也可将自己的一个 `.cj` 文件拖到它上面。里面有 6 个例子和可离线导入的 starter 工程。无需安装 Doctor。打包与验证见[独立版](docs/cjdiag.md#独立版)。
 
 有仓颉 SDK 1.0.5 和 Node.js 22 时，若仅下载了 Doctor，在仓库根目录执行一次 `node scripts/build-cjdiag.mjs --from-gitcode`。若两个项目为同级目录，可执行 `node scripts/build-cjdiag.mjs` 直接使用本地版本。然后启动工作台，在「编译诊断」选「数组切片」，点报错上的行号。选区应为 `(1..3)`，下方列出起点和长度两个形参。也可选择「类型不匹配」，比较引号里的 `"three"`、被当作名字的 `three` 和数字 `3`。核对修改前后，点「应用到副本」后再决定是否运行。详见[接入与独立复核](docs/cjdiag.md)。
 

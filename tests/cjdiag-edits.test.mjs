@@ -144,3 +144,37 @@ test('new local rules only replace the token identified by the compiler',()=>{
     if(kind==='similar_member')assert.equal(editPreview('  '+before,issue),null);
   }
 });
+
+test('separator insertion stays at the compiler point after the exact left token',()=>{
+  for(const [kind,code,before,suffix,after] of [
+    ['parameter_colon','parse_expected_right_delimiter','用户',' String',':'],
+    ['local_colon','parse_expected_one_of_type_or_initializer','n',' Int64 = 3',':'],
+    ['return_colon','parse_missing_body',')',' Int64 {3}',':'],
+    ['argument_comma','parse_expected_right_delimiter','"🐇"',' "文"',','],
+    ['array_comma','parse_expected_right_delimiter','45',' 78',',']
+  ]){
+    const source=before+suffix,at=before.length;
+    const fact={line:1,name:before,kind:'separator_after',range:range(0,at,0)};
+    const issue={line:1,code,range:range(at,at+1,0),clues:[fact],
+      suggestion:{kind,before:'',after,range:range(at,at,0)}};
+    assert.equal(editPreview(source,issue).changed,before+after+suffix,kind);
+    for(const override of [{code:'unrelated'},{clues:[]},{clues:[{...fact,name:'not-it'}]},
+      {range:range(at-1,at,0)},{suggestion:{...issue.suggestion,after:after+' '}}])
+      assert.equal(editPreview(source,{...issue,...override}),null,kind);
+    assert.equal(editPreview(before+suffix.trimStart(),issue),null);
+  }
+});
+
+test('a closing quote requires the same opening mark on the original line',()=>{
+  const text='  println("你好🐇)';
+  const start=text.indexOf('"'),end=text.indexOf(')');
+  const clue={kind:'opening_quote',name:'"',range:range(start,start+1,0),line:1};
+  const issue={code:'lex_unterminated_single_line_string',line:1,range:range(start,start,0),clues:[clue],
+    suggestion:{kind:'close_quote',before:'',after:'"',range:range(end,end,0)}};
+  assert.equal(editPreview(text,issue).changed,text.replace(')','")'));
+  for(const c of [[],[clue,clue],[{...clue,name:"'"}],[{...clue,kind:'other'}]])
+    assert.equal(editPreview(text,{...issue,clues:c}),null);
+  assert.equal(editPreview(text,{...issue,suggestion:{...issue.suggestion,after:"'"}}),null);
+  for(const unsafe of [text.replace('你好','//'),text.replace('你好','{}'),text+' trailing'])
+    assert.equal(editPreview(unsafe,issue),null);
+});

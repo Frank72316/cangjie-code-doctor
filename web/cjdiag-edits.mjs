@@ -25,6 +25,9 @@ export function sourceSpan(text,range,line){
 // Plain replacements stay on one line. Insertions require additional source
 // evidence. A single standard import is the only permitted extra line.
 const kinds=Object.freeze({
+  parameter_colon:'parse_expected_right_delimiter',local_colon:'parse_expected_one_of_type_or_initializer',
+  return_colon:'parse_missing_body',argument_comma:'parse_expected_right_delimiter',
+  array_comma:'parse_expected_right_delimiter',close_quote:'lex_unterminated_single_line_string',
   builtin_type:'sema_undeclared_type_name',output_name:'sema_undeclared_identifier',
   number_word:'sema_undeclared_identifier',integer_text:'sema_mismatched_types',boolean_text:'sema_mismatched_types',
   similar_function:'sema_undeclared_identifier',similar_local:'sema_undeclared_identifier',
@@ -72,6 +75,24 @@ function insertionAt(text,issue) {
   const where=sourceSpan(text,edit.range,line),reported=sourceSpan(text,issue.range,issue.line);
   if(!issue.code || edit.before!=='' || typeof edit.after!=='string' || !where || !reported ||
      where.start!==where.end || !Number.isSafeInteger(line))return null;
+  if(['parameter_colon','local_colon','return_colon','argument_comma','array_comma','close_quote'].includes(edit.kind)){
+    const fact=clues?.[0],point=sourceSpan(text,fact?.range,fact?.line);
+    if(line!==issue.line || fact?.line!==line || !Array.isArray(clues) || clues.length!==1 || !point ||
+        !fact.name || text.slice(point.start,point.end)!==fact.name || issue.code!==kinds[edit.kind])return null;
+    if(edit.kind==='close_quote'){
+      if(!["'",'"'].includes(edit.after) || fact.kind!=='opening_quote' || fact.name!==edit.after ||
+          point.start!==reported.start || point.end>=where.start)return null;
+      const value=text.slice(point.end,where.start);
+      if(value.length>192 || value.includes(edit.after) || /[\\$\t(){}[\];]|\/\/|\/\*|\*\//u.test(value) ||
+          !/^\)?[ \t]*(?:;[ \t]*)?\}?[ \t]*$/u.test(text.slice(where.start,where.last)))return null;
+    }else{
+      const colon=edit.kind.endsWith('_colon');
+      if(fact.kind!=='separator_after' || where.start!==reported.start || point.end!==where.start ||
+          edit.after!==(colon?':':',') || !/^[ \t]{1,12}\S/u.test(text.slice(where.start,where.last)))return null;
+      if(colon && !(edit.kind==='return_colon'?fact.name===')':word.test(fact.name)))return null;
+    }
+    return {line,after:edit.after};
+  }
   if(edit.kind==='close_delimiter'){
     const clue=clues?.[0],pairs=new Map([['(',')'],['[',']'],['{',' }']]);
     if(!Array.isArray(clues) || clues.length!==1 || clue?.kind!=='opening_delimiter' ||
@@ -100,7 +121,8 @@ export function editPreview(text,issue) {
   let line=issue.line;
   const part=s=>typeof s==='string' && s.length>0 && s.length<=192 && s.isWellFormed() &&
     !/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]/u.test(s);
-  if(edit.kind==='close_delimiter' || edit.kind==='collection_import'){
+  if(['close_delimiter','collection_import','close_quote','parameter_colon','local_colon','return_colon',
+      'argument_comma','array_comma'].includes(edit.kind)){
     const checked=insertionAt(text,issue);
     if(!checked)return null;
     ({line,after}=checked);

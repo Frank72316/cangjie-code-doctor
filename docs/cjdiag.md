@@ -12,7 +12,7 @@
 | 库在其他目录 | `node scripts/build-cjdiag.mjs /path/to/cjdiag` |
 | 只有 Doctor，允许从 GitCode 获取一次 | `node scripts/build-cjdiag.mjs --from-gitcode` |
 
-[版本清单](../scripts/cjdiag-release.mjs)固定 v0.9.0 的提交、源码和许可证摘要。联网方式同时验证标签指向的提交。临时目录只复制生产源码和清单，执行 `cjpm build --skip-script`，直接检查产物退出状态。工作台启动时检查安装回执和可执行文件，缺失或不符时仍可阅读原始诊断。校验用于发现版本错配，使用者仍需选择可信的 SDK、源码和本机文件。构建的桥接程序和回执不进入 Git。
+[版本清单](../scripts/cjdiag-release.mjs)固定 v0.10.0 的提交、源码和许可证摘要。联网方式同时验证标签指向的提交。临时目录只复制生产源码和清单，执行 `cjpm build --skip-script`，直接检查产物退出状态。工作台启动时检查安装回执和可执行文件，缺失或不符时仍可阅读原始诊断。校验用于发现版本错配，使用者仍需选择可信的 SDK、源码和本机文件。构建的桥接程序和回执不进入 Git。
 
 Windows 执行 `./scripts/preview.ps1`，进入「编译诊断」。启动脚本只会尝试本地相邻的固定版，不会自行下载。若使用已打包的 Windows 离线版，解压后选「启动工作台.cmd」。另一个「启动学生试用.cmd」入口保持旧试用条件。
 
@@ -51,13 +51,13 @@ func square(n: Int64): Int64 { n * n }
 main() { println(square(three)) }
 ```
 
-Doctor 的解释桥只构建 cjdiag 顶层纯解析包，使用 Doctor 负责的采集记录。独立 CLI 从同一版本的 Git 对象构建，另包含 [cjdiag.compiler](https://gitcode.com/A72316/cjdiag/blob/v0.9.0/docs/compiler.md)。它接受可信的单文件正文并可复编一份建议副本。需要嵌入其他项目时，两个入口可分开使用。
+Doctor 的解释桥只构建 cjdiag 顶层纯解析包，使用 Doctor 负责的采集记录。独立 CLI 从同一版本的 Git 对象构建，另包含 [cjdiag.compiler](https://gitcode.com/A72316/cjdiag/blob/v0.10.0/docs/compiler.md)。它接受可信的单文件正文并可复编一份建议副本。需要嵌入其他项目时，两个入口可分开使用。
 
 新增两类插入。缺少括号时先核对对应的左括号，竖线标示建议补入的位置。集合类型未导入时先核对错误指向的名称，在 main 之前预览完整导入行，保留原有代码。另支持成员拼写、条件括号、命名参数和关键字转义。每条建议均可单独撤销。
 
-Windows 离线包可把一个可信的单文件拖到「离线查错.cmd」。工具使用 [修改计划](https://gitcode.com/A72316/cjdiag/blob/v0.9.0/docs/plan.md)尝试合并最多 8 处建议。两个不同的插入落在同一点时停止。编译通过也需要另行检查程序输出。
+Windows 离线包可把一个可信的单文件拖到「离线查错.cmd」。工具使用 [修改计划](https://gitcode.com/A72316/cjdiag/blob/v0.10.0/docs/plan.md)尝试合并最多 8 处建议。两个不同的插入落在同一点时停止。编译通过也需要另行检查程序输出。
 
-类型、拼写、赋值、数组、条件等规则与 140 个开发回归程序见[库的说明](https://gitcode.com/A72316/cjdiag/blob/v0.9.0/docs/clues.md)。只想使用 SDK 检查一份可信的 `.cj` 文件时，可以单独使用库的[命令行示例](https://gitcode.com/A72316/cjdiag/blob/v0.9.0/examples/cli/README.md)。它只编译临时副本，不运行程序。
+类型、拼写、赋值、数组、条件等规则与 188 个开发回归程序见[库的说明](https://gitcode.com/A72316/cjdiag/blob/v0.10.0/docs/clues.md)。只想使用 SDK 检查一份可信的 `.cj` 文件时，可以单独使用库的[命令行示例](https://gitcode.com/A72316/cjdiag/blob/v0.10.0/examples/cli/README.md)。它只编译临时副本，不运行程序。
 
 ### 哪些内容来自库
 
@@ -106,6 +106,24 @@ node scripts/check-cjdiag.mjs --explain
 
 ## 给没有 SDK 的同学试用
 
+### 独立版
+
+拿到含 `CjdiagKit` 的 Windows x64 压缩包后，完整解压，直接双击「离线查错.cmd」。先对照带 `-` 的原行和带 `+` 的建议行。工具只编译临时副本，使用者自己决定是否保存。把「示例」中的 01 至 06 分别拖到该入口，可检查多处修改、形参冒号、字符串、参数类型、需要先判断原意和原文已通过这六种情况。也可以拖入自己信任的一份 UTF-8 源码，最多 64 KiB。不要提交陌生程序。命令行不需要配置仓颉环境，包里没有 Doctor、Node.js、模型服务或浏览器启动脚本。
+
+希望接入自己的项目时，另需完整的仓颉 SDK 1.0.5。复制整个 `starter` 到英文路径，在 `starter/demo` 下运行 `cjpm build --skip-script` 和 `.\target\release\bin\main.exe`。项目通过 `../cjdiag` 使用随包的库，第一次构建也可离线。查阅 `starter/接入说明.txt` 了解 GitCode 依赖。随包仓颉编译组件的许可与第三方说明放在 `app/sdk`，库的 MIT 许可放在 `starter/cjdiag`。
+
+维护者在 Doctor 根目录执行下面的命令。需要 Python 3.10、Git 和已配置的仓颉 SDK 1.0.5，旁边的 cjdiag 仓库须包含版本清单指定的标签。请选用未占用的输出文件和新解压目录。
+
+```powershell
+py -3.10 scripts/package-offline-windows.py --cli-only --library ../cjdiag --output ../cjdiag-kit.zip
+py -3.10 -m zipfile -e ../cjdiag-kit.zip ../check-kit
+node scripts/test-check-replay.mjs --cli-only --package ../check-kit/CjdiagKit
+```
+
+最后一条是可选的开发验收，另需 Node.js 22，无需 Playwright。它核对文件清单，以仅含系统目录的 PATH 启动命令，逐个验证示例和原文未改，再用开发环境构建并运行刚打包的接入示例。只对自己构建且可信的包执行该命令。
+
+### 工作台版
+
 Windows x64 离线包可同时提供独立命令和工作台。将整个 ZIP 解压后双击「离线查错.cmd」可看内置示例。把自己写的一份可信 `.cj` 文件拖到这个入口，即可查看原件反馈与建议副本的二次编译结果，原文件不变，程序不会执行。要查看源码差异、撤销与运行输出，用「启动工作台.cmd」。之前的「启动学生试用.cmd」仍用于原试用条件，两种入口的记录不混合。
 
 维护者可在已按本页构建工作台和库的前提下，给 `scripts/package-offline-windows.py` 增加 `--library ../cjdiag`。该选项从本地 Git 对象中读取与桥接程序相同版本的 CLI 源码，使用本机 SDK 编译。只打包受检查的产物、Windows 清单和版本回执，不复制开发者的环境变量文件。未指定该选项时保留原有两个页面入口。打包后用 `node scripts/test-check-replay.mjs --offline-demo --package <解压后的DoctorTrial>` 和不带 `--offline-demo` 的同一指令检查两种条件。测试新版时设置 `DOCTOR_TEST_CJDIAG=1`。这些检查需要可信的 Windows 本机与 Playwright，均使用测试自己的临时工作区。
@@ -117,8 +135,17 @@ Windows x64 离线包可同时提供独立命令和工作台。将整个 ZIP 解
 | 固定起点 | 原始编译报错 | 首条有中文规则 | 给出可预览改法 | 副本复编通过 |
 | --- | ---: | ---: | ---: | ---: |
 | [cjdiag 0.9.0](cjdiag/course-0.9.0.json) | 19 | 17 | 6 | 6 |
+| [cjdiag 0.10.0](cjdiag/course-0.10.0.json) | 19 | 19 | 10 | 10 |
+
+原有 6 份副本的摘要不变。新增 4 份分别补齐输出字符串的引号、形参声明的冒号、调用实参的逗号和显式数组中的数字文本。另 9 道仍需人来判断，例如 `add(2)` 缺少的第二个参数是什么，或 `if (n)` 想区分正数还是非零。库会给出具体检查位置或不同写法的含义。
 
 另 11 个程序原本就能通过编译。其中有 5 个在既有公开测试上输出不符，这来自原目录的分类，本次没有执行。它们不计入 19 个错误，也不当作修复。首条规则命中仅表示有对应的说明。样例此前已经公开，开发期间见过。此处为工程回归，不能据此估计对陌生题目的效果，也不并入 48 题模型实验。
+
+### 把库的全部回归输入交给工作台
+
+仅测试已固定的代码库版本。先从可信的 cjdiag 源码目录运行 `python3 scripts/check-repairs.py --interop ../interop.json`，Windows 可换用 `py -3.10`。脚本不覆盖已有文件。然后在已构建解释桥的 Doctor 目录运行 `node scripts/check-cjdiag-previews.mjs ../interop.json`。两仓库应为相邻目录。
+
+第一步用真实 cjc 生成输入，核对声明过的改动并重新编译预期副本。第二步不读取库给出的改法，用原始错误流与源码调用实际安装的桥，按网页使用的 UTF-16 坐标恢复修改。它检查 28 类共 92 个预期预览、96 个不应改写的反例，并拒绝被改到不存在的行号的建议。浏览器中另有点击、定位、撤销和运行固定练习的检查。这 188 个程序按功能选择，不能与 30 道课程题合并计算修复率。
 
 ## 复核检索与修复的区别
 

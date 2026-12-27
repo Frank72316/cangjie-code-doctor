@@ -164,7 +164,7 @@ if defined src (
   type "cli\demo.txt"
   echo let count: Int64 = three
   echo.
-  "cli\cjdiag.exe" --verify --demo
+  "cli\cjdiag.exe" --diff --verify --demo
 )
 set "rc=%errorlevel%"
 popd
@@ -176,10 +176,115 @@ exit /b %rc%
 """
 
 
-def attach_cli(folder, library, sdk):
+def stage_sdk(copy, sdk):
+    for rel in ('LICENSE', 'Open_Source_Software_Notice.docx', 'bin/cjc.exe'):
+        copy(sdk / rel, 'app/sdk/' + rel)
+    for tree, extensions in [('lib', {'.o', '.a'}), ('modules', {'.cjo'}), ('runtime', {'.dll', '.a', '.o'}),
+                             ('third_party/mingw', {'.a', '.o'})]:
+        for file in (sdk / tree).rglob('*'):
+            if file.is_file() and file.suffix in extensions:
+                copy(file, 'app/sdk/' + file.relative_to(sdk).as_posix())
+    for file in (sdk / 'third_party/llvm/bin').iterdir():
+        if (file.suffix in {'.exe', '.dll'} and file.name not in ('libclang.dll', 'libclang-cpp.dll', 'liblldb.dll')
+                and not file.name.startswith('lldb')):
+            copy(file, 'app/sdk/third_party/llvm/bin/' + file.name)
+
+
+KIT_EXAMPLES = {
+    '01_整数和布尔值.cj': 'main() {\n    let count: Int64 = three\n    let ok: Bool = True\n    println(count)\n    println(ok)\n}\n',
+    '02_形参名后漏了冒号.cj': 'func twice(n Int64): Int64 { n * 2 }\nmain() {\n    println(twice(6))\n}\n',
+    '03_少了引号.cj': 'main() {\n    println("你好，仓颉！)\n}\n',
+    '04_实参的类型.cj': 'func square(n: Int64): Int64 { n * n }\nmain() {\n    println(square(three))\n}\n',
+    '05_请判断原意.cj': 'main() {\n    println(three)\n}\n',
+    '06_已经能编译.cj': 'main() {\n    let count: Int64 = 3\n    println(count)\n}\n',
+}
+
+KIT_README = """cjdiag  {version}    仓颉单文件离线查错工具    Windows x64
+
+第一次使用
+1. 完整解压到本机。先双击「离线查错.cmd」，这是内置示例，不用配置环境。
+2. 看 count 需要的整数类型。原行前面是减号，建议行前面是加号。three 变成了 3。
+3. 看到“建议副本已重新编译通过”说明建议副本能编译。原文件还没有改动。
+
+检查自己的程序
+把你自己写的一个 .cj 文件拖到「离线查错.cmd」图标上。等窗口显示原始诊断和修改建议。
+确认意图后，在自己的编辑器里修改，再拖入检查。对照题目检查程序实际输出。
+窗口会显示涉及修改的源码行，请保护自己的隐私。工具不联网、不打开浏览器，不需要 API Key。
+
+也可以先从「示例」文件夹拖入任一文件
+01    两处建议一起复编
+02    编译器先说括号问题，库结合另一条错误定位到冒号
+03    中文输出语句漏写结束引号
+04    第 3 行传参时出现报错，回到第 1 行核对形参类型
+05    输出数字还是文字，先看题意。库不会替你决定
+06    已经能编译。工具没有执行代码，也没有判定计算结果
+
+仅检查可信的单文件、UTF-8 编码、不超过 64 KiB。不运行生成的程序，不处理陌生源码或多文件工程。
+工具最多试改 8 处，遇到矛盾会停止。退出码 0 表示原文能编译，1 表示原文报错，2 表示检查工具或输入问题。
+
+如果你是开发者
+这里有一个已配好本地依赖的示范项目，请看 starter 目录。使用命令行查错不需要打开它。
+仓颉库与命令行按 MIT 授权，见 starter/cjdiag/LICENSE。随附 SDK 1.0.5 的编译所需组件，
+其许可与第三方说明在 app/sdk 下。SDK 组件保留原始文件。本包不含完整开发工具。
+GitCode 主仓 https://gitcode.com/A72316/cjdiag
+GitHub 镜像 https://github.com/Frank72316/cjdiag
+构建版本 {commit}
+"""
+
+STARTER_README = r"""把 cjdiag 导入自己的仓颉工程
+
+这里已有两个完整目录。demo 是调用者，cjdiag 是库源码。依赖使用相对路径，开发时也能离线构建。
+请安装配置完整的仓颉 SDK 1.0.5。把 starter 整个目录复制到英文路径，例如 D:\cj\starter。
+在 demo 下执行 cjpm build --skip-script，Windows 运行 .\target\release\bin\main.exe。
+例子会显示 three → 3 和 compile_passed。目的是演示复编，不会运行被检查的代码。
+
+自己的项目放在 demo 旁边即可。找到项目 cjpm.toml 里已有的 [dependencies]，添加一行
+cjdiag = {{ path = "../cjdiag" }}
+
+如果不想复制库，首次联网时可改用 GitCode 的标签。上面和下面两行只选一行。
+cjdiag = {{ git = "https://gitcode.com/A72316/cjdiag.git", tag = "v{version}" }}
+
+在项目源码的 package 行下引入 import cjdiag.compiler.*，参考 demo/src/main.cj。
+checkSource(code) 检查原文，checkSource(code, verify: true) 额外复编一份可确认的修改副本。
+已经有编译器 JSON 时，import cjdiag.* 后用 diagnose 只读解析。
+
+单文件检查 https://gitcode.com/A72316/cjdiag/blob/v{version}/docs/compiler.md
+编辑器接入 https://gitcode.com/A72316/cjdiag/blob/v{version}/docs/editor.md
+提交 {commit}
+"""
+
+
+def stage_kit(folder, library, sdk):
+    """Package a verified library and compiler subset without the workbench or its server."""
+    release = (ROOT / 'scripts/cjdiag-release.mjs').read_text(encoding='utf-8')
+    version = re.search(r"version:'([0-9]+\.[0-9]+\.[0-9]+)'", release).group(1)
+    commit = re.search(r"commit:'([a-f0-9]{40})'", release).group(1)
+    checked = subprocess.check_output(['git', 'rev-parse', 'v' + version + '^{commit}'], cwd=library).decode().strip()
+    require(checked == commit, 'Library tag differs from the pinned commit')
+    receipt = {'version': version, 'commit': commit}
+
+    def copy(source, dest):
+        require(source.is_file() and not source.is_symlink(), 'Invalid SDK input')
+        target = folder / dest
+        target.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(source, target)
+
+    stage_sdk(copy, sdk)
+    attach_cli(folder, library, sdk, receipt)
+    demo = folder / '示例'
+    demo.mkdir()
+    for name, text in KIT_EXAMPLES.items():
+        (demo / name).write_text(text, encoding='utf-8', newline='\n')
+    (folder / '00_先读我.txt').write_text(KIT_README.format(**receipt), encoding='utf-8-sig', newline='\r\n')
+    (folder / 'starter/接入说明.txt').write_text(STARTER_README.format(**receipt), encoding='utf-8-sig', newline='\r\n')
+
+
+def attach_cli(folder, library, sdk, receipt=None):
     """Only build tracked sources from the same verified commit as the installed bridge."""
     import json
-    receipt = json.loads((folder / 'app/target/debug/cjdiag-bridge.json').read_bytes())
+    only = receipt is not None
+    if not only:
+        receipt = json.loads((folder / 'app/target/debug/cjdiag-bridge.json').read_bytes())
     ref = receipt['commit']
     require(re.fullmatch('[0-9a-f]{40}', ref), 'Invalid release commit')
     target = folder / 'app/cli'
@@ -201,6 +306,17 @@ def attach_cli(folder, library, sdk):
             dest = stage / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(blob(name))
+        if only:
+            project = folder / 'starter'
+            for name in selected + ['cjpm.toml', 'LICENSE', 'examples/cli/cjpm.toml', 'examples/cli/cjdiag.exe.manifest']:
+                file = project / 'cjdiag' / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(blob(name))
+            (project / 'demo/src').mkdir(parents=True)
+            (project / 'demo/src/main.cj').write_bytes(blob('examples/singlefile/src/main.cj'))
+            sample = blob('examples/singlefile/cjpm.toml').decode().replace('path = "../.."','path = "../cjdiag"')
+            require('path = "../cjdiag"' in sample, 'Example layout changed')
+            (project / 'demo/cjpm.toml').write_text(sample, encoding='utf-8', newline='\n')
         cwd = stage / 'examples/cli'
         env = {k: v for k, v in os.environ.items() if k.upper() in {
             'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'PATH', 'PATHEXT', 'COMSPEC', 'USERPROFILE', 'CANGJIE_PATH'}}
@@ -215,7 +331,8 @@ def attach_cli(folder, library, sdk):
         (target / 'build.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
     for key, message in CLI_TEXT.items():
         (target / (key + '.txt')).write_text(message + '\n', encoding='utf-8', newline='\r\n')
-    (folder / CLI_NAME).write_text(CLI_LAUNCHER, encoding='ascii', newline='\r\n')
+    launch = CLI_LAUNCHER.replace('--verify-all "%src%"', '--diff --verify-all "%src%"') if only else CLI_LAUNCHER
+    (folder / CLI_NAME).write_text(launch, encoding='ascii', newline='\r\n')
 
 
 def stage(folder, node, sdk, license_file, library=None):
@@ -273,17 +390,7 @@ def stage(folder, node, sdk, license_file, library=None):
     require(digest(license_file) == NODE_LICENSE, 'Node.js license does not match v22.20.0')
     copy(node, 'app/runtime/node.exe')
     copy(license_file, 'app/runtime/Node-LICENSE.txt')
-    for rel in ('LICENSE', 'Open_Source_Software_Notice.docx', 'bin/cjc.exe'):
-        copy(sdk / rel, 'app/sdk/' + rel)
-    for tree, extensions in [('lib', {'.o', '.a'}), ('modules', {'.cjo'}), ('runtime', {'.dll', '.a', '.o'}),
-                             ('third_party/mingw', {'.a', '.o'})]:
-        for file in (sdk / tree).rglob('*'):
-            if file.is_file() and file.suffix in extensions:
-                copy(file, 'app/sdk/' + file.relative_to(sdk).as_posix())
-    for file in (sdk / 'third_party/llvm/bin').iterdir():
-        if (file.suffix in {'.exe', '.dll'} and file.name not in ('libclang.dll', 'libclang-cpp.dll', 'liblldb.dll')
-                and not file.name.startswith('lldb')):
-            copy(file, 'app/sdk/third_party/llvm/bin/' + file.name)
+    stage_sdk(copy, sdk)
     write(DEMO, launcher('--offline-demo', '离线演示'))
     write(TRIAL, launcher('--student-trial', '学生试用'))
     if library:
@@ -319,8 +426,9 @@ def archive(folder, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, default=os.environ.get('CANGJIE_HOME'), required=not os.environ.get('CANGJIE_HOME'))
-    parser.add_argument('--node', type=Path, default=shutil.which('node'), required=not shutil.which('node'))
-    parser.add_argument('--node-license', type=Path, required=True)
+    parser.add_argument('--node', type=Path, default=shutil.which('node'))
+    parser.add_argument('--node-license', type=Path)
+    parser.add_argument('--cli-only', action='store_true', help='Standalone cjdiag toolkit with a local CJPM example')
     parser.add_argument('--library', type=Path, help='Local cjdiag Git repository, for the optional standalone CLI')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -328,8 +436,13 @@ def main():
     require(os.name == 'nt' and output.suffix.lower()=='.zip' and not output.exists(), 'Choose a new Windows ZIP path')
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(prefix='doctor-portable-', dir=output.parent) as base:
-        folder = Path(base) / 'DoctorTrial'
-        stage(folder, args.node.resolve(), args.sdk.resolve(), args.node_license.resolve(), args.library)
+        folder = Path(base) / ('CjdiagKit' if args.cli_only else 'DoctorTrial')
+        if args.cli_only:
+            require(args.library is not None, 'A pinned cjdiag repository is required')
+            stage_kit(folder, args.library.resolve(), args.sdk.resolve())
+        else:
+            require(args.node and args.node_license, 'Doctor needs Node.js and its license')
+            stage(folder, args.node.resolve(), args.sdk.resolve(), args.node_license.resolve(), args.library)
         archive(folder, output)
 
 

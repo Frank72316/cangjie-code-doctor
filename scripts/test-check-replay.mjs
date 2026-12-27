@@ -6,7 +6,7 @@ import {spawn,spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {existsSync} from 'node:fs';
-import {mkdtemp,readFile,writeFile,copyFile,readdir,realpath} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,writeFile,copyFile,readdir,realpath} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
@@ -14,14 +14,15 @@ import {once} from 'node:events';
 import {localEnvironment} from './local-process.mjs';
 
 if (process.platform !== 'win32') throw Error('This manual regression needs a Windows SDK.');
-const {chromium} = createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT || 'playwright');
+const kit=process.argv.includes('--cli-only');
+const chromium=kit?null:createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT || 'playwright').chromium;
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sessionRoot = await mkdtemp(join(tmpdir(),'doctor-replay-'));
-const demo=process.argv.includes('--offline-demo');
+const demo=kit || process.argv.includes('--offline-demo');
 const defenseIndex=process.argv.indexOf('--defense-html');
 const handout=defenseIndex<0?null:resolve(process.argv[defenseIndex+1]||'');
 if(handout) {
-  assert.ok(demo && /\.html$/i.test(handout),'Use --offline-demo --defense-html path/to/new-file.html');
+  assert.ok(demo && !kit && /\.html$/i.test(handout),'Use --offline-demo --defense-html path/to/new-file.html');
   assert.ok(!existsSync(handout),'Choose a new file for --defense-html');
   const report=resolve(process.env.DOCTOR_SCREENSHOTS||sessionRoot,'array-demo.html');
   assert.notEqual(handout.toLowerCase(),report.toLowerCase(),'Use a separate name for the presentation');
@@ -46,6 +47,10 @@ async function verifyPackage(folder) {
   assert.equal(actual.size,0,'Unexpected files in offline release');
   console.log('Package checksums verified for '+lines.length+' entries.');
 }
+if(kit) {
+  assert.ok(packed && existsSync(join(packed,'离线查错.cmd')),'Use --cli-only --package path/to/CjdiagKit');
+  assert.ok(!existsSync(join(packed,'启动工作台.cmd')) && !existsSync(join(packed,'app/node.exe')));
+}
 if(packed) await verifyPackage(packed);
 const {SystemRoot,TEMP,TMP,USERPROFILE,ComSpec}=process.env;
 const packageEnv={SystemRoot,TEMP,TMP,USERPROFILE,ComSpec,LOCALAPPDATA:sessionRoot,DOCTOR_SESSION_PIPE:'1',
@@ -55,9 +60,9 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
   const file=join(sessionRoot,'计数 & 练习 1.cj');
   const source='main() {\r\n    let count: Int64 = three\r\n    println(count)\r\n}\r\n';
   await writeFile(file,source,{flag:'wx'});
-  const check=(args,expected)=>{
+  const check=(args,expected,input=file)=>{
     const p=spawnSync(ComSpec,['/d','/c','离线查错.cmd'+args],{
-      cwd:packed,env:{...packageEnv,DOCTOR_CLI_INPUT:file},windowsHide:true,windowsVerbatimArguments:true,
+      cwd:packed,env:{...packageEnv,DOCTOR_CLI_INPUT:input},windowsHide:true,windowsVerbatimArguments:true,
       encoding:'utf8',timeout:110000,stdio:['ignore','pipe','pipe']
     });
     assert.equal(p.status,expected,[p.error,p.stderr,p.stdout].join('\n'));
@@ -79,7 +84,42 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
   assert.match(check(' "%DOCTOR_CLI_INPUT%"',0),/编译通过。运行结果仍需单独验证/);
   assert.match(check(' sample.txt',2),/每次请拖入一个/);
   console.log('PASS CLI demo, Chinese drag-and-drop path, combined edits, conflict rejection, unchanged input, successful original, invalid extension.');
+  if(kit) {
+    const examples=join(packed,'示例');
+    const fixtures=[
+      [/共试改 2 处/,/\+\s+let count: Int64 = 3/,/\+\s+let ok: Bool = true/],
+      [/形参名和类型之间缺少冒号/,/\+\s+func twice\(n: Int64\)/],
+      [/字符串缺少结束引号/,/\+\s+println\("你好，仓颉！"\)/],
+      [/three → 3/,/\+\s+println\(square\(3\)\)/],
+      [/three/,/未取得可直接复查/],
+      [/编译通过。运行结果仍需单独验证/]
+    ];
+    const names=(await readdir(examples)).sort();
+    assert.equal(names.length,fixtures.length);
+    for(const [index,name] of names.entries()){
+      const input=join(examples,name);
+      const original=await readFile(input,'utf8');
+      const output=check(' "%DOCTOR_CLI_INPUT%"',index===5?0:1,input);
+      for(const part of fixtures[index]) assert.match(output,part,output);
+      assert.equal(output.includes('建议副本已重新编译通过'),index<4,output);
+      assert.equal(await readFile(input,'utf8'),original,name);
+    }
+    // Build only the kit's reviewed starter project using a full developer SDK.
+    const starter=join(sessionRoot,'starter');
+    await cp(join(packed,'starter'),starter,{recursive:true});
+    const cwd=join(starter,'demo');
+    assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
+    const opts={env:localEnvironment(),cwd,windowsHide:true,timeout:150000,encoding:'utf8'};
+    const build=spawnSync('cjpm',['build','--skip-script'],opts);
+    assert.equal(build.status,0,[build.error,build.stdout,build.stderr].join('\n'));
+    const trial=spawnSync(join(cwd,'target/release/bin/main.exe'),[],opts);
+    assert.equal(trial.status,0,[trial.error,trial.stdout,trial.stderr].join('\n'));
+    assert.match(trial.stdout,/three → 3[\s\S]*compile_passed/);
+    await verifyPackage(packed);
+    console.log('PASS standalone kit, all 6 examples, line previews, unchanged files and local CJPM dependency.');
+  }
 }
+if(kit) process.exit(0);
 const preview = packed ? spawn(ComSpec,['/d','/c',demo?'启动工作台.cmd':'启动学生试用.cmd','-NoBrowser'],{
   cwd:packed,env:packageEnv,windowsHide:true,stdio:['pipe','pipe','pipe']
 }) : spawn(process.execPath,[join(root,'scripts/preview.mjs'),demo?'--offline-demo':'--student-trial','--no-browser'],{

@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: e51877a0e2d807300a8779bd063aa0806be3583b
+          ref: 71503759454eed68f0e2190726aa12a86b251621
           path: ci-cjdiag
           persist-credentials: false
       - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"
@@ -35,3 +35,9 @@ jobs:
           node scripts/build-cjdiag.mjs ./ci-cjdiag
           DOCTOR_TEST_CJDIAG=1 node --test tests/cjdiag*.test.mjs
           node scripts/audit-cjdiag-course.mjs --check
+      - name: Rebuild and compare every editor preview with real compiler inputs
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          python3 ci-cjdiag/scripts/check-repairs.py --interop "$RUNNER_TEMP/interop.json"
+          node scripts/check-cjdiag-previews.mjs "$RUNNER_TEMP/interop.json"

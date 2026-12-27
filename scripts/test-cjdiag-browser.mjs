@@ -141,6 +141,13 @@ export async function testCjdiagBrowser(browser,url,output) {
       ['26-variable','boolean_case','main(){\n    var on:Bool = false\n    on = True\n    println(on)\n}\n','True','true','assignment_type','Bool'],
       ['27-built-in','builtin_type','main(){let n:int64=30;println(n)}\n','int64','Int64'],
       ['28-print','output_name','main(){Println(4)}\n','Println','println'],
+      ['29-quote','close_quote','main(){\n    println("吴同学🐰)\n}\n','🐰)','🐰")'],
+      ['30-param-colon','parameter_colon','func twice(n Int64):Int64 {n*2}\nmain(){println(twice(3))}\n','n Int64','n: Int64'],
+      ['31-arg-comma','argument_comma','func add(x:Int64,y:Int64):Int64{x+y}\nmain(){println(add(12 3))}\n','12 3','12, 3'],
+      ['32-type-colon','local_colon','main(){\n  let 总数 Int64 = 4\n  println(总数)\n}\n','总数 Int64','总数: Int64'],
+      ['33-result-colon','return_colon','func label() String {"ok"}\nmain(){println(label())}\n','() String','(): String'],
+      ['34-list-comma','array_comma','main(){let a = [1, 2 3];println(a)}\n','2 3','2, 3'],
+      ['35-element','integer_text','main(){let ns:Array<Int64> = [1, "2", 3];println(ns)}\n','"2"','2','array_element_type','Int64'],
       ['19-keyword','escaped_keyword','main(){ let prop = 1; println("done") }\n','prop','\x60prop\x60']
     ];
     for(const [name,kind,src,from,to,clue,type] of cases) {
@@ -164,7 +171,7 @@ export async function testCjdiagBrowser(browser,url,output) {
         assert.equal(await edit.inputValue(),src);
         assert.equal(await q('#local-result .cjdiag-raw .cjdiag-clue').count(),0);
       }
-      await shot(name,'#local-result .check-diagnosis');
+      await shot(name,'#local-result .check-diagnosis:has(.cjdiag-proposal)');
       const before=posts.length;
       await card.locator('button').click();
       assert.equal(await edit.inputValue(),src.replace(from,to),kind);

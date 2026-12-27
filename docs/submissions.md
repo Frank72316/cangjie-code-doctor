@@ -897,3 +897,17 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 本轮库 `e51877a0e2d807300a8779bd063aa0806be3583b` 23:21:12 提交。在 GitCode、GitHub 两边核对 main，[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52129389633)于 23:21:30 创建并通过后，两平台都核对了带注释的 v0.9.0 标签所指向的提交。校验源码 ZIP 后从带中文和空格的目录构建并验证独立 CLI，源码 ZIP 的 SHA-256 为 `0d9f7488ed63ae55543818005effae6592f9127cd7771be9ed6ec322afe3755a`。
 
 本节所属的工作台提交接入 v0.9.0，显示类型所在行，加入与旧题目录绑定的只编译复核及版本化工程基线。固定问题的回归结果见[进度](progress.md)。
+
+## 第一百七十二轮　cjdiag v0.10.0 与独立试用（2026-12-27）
+
+以下均为北京时间，平台精确上传完成时间未留存。上一轮工作台 `9656f9aab688ed38131048331b6d44f9e2c88af6` 于 23:26:11 提交，[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52130012104)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52130011998)于 23:26:28 创建并通过。23:26:40 已核对 GitCode 与 GitHub 上两项目的 main、库 v0.9.0 与共同日志。上一版工作台本地 ZIP 摘要为 `87a623e551be7f4dba3e908e1aa94072d3bee792aa8a5efe7f5f9ab33a9a046d`。
+
+库 `59e32062a1e3d9ee1a03cd1d568dd1704e5ff47d` 于 23:39:04 提交，23:39:20 创建的[第一次 Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52131610133)发现测试变量误用关键字。修正并补充相关指南后，`71503759454eed68f0e2190726aa12a86b251621` 于 23:43:05 提交，23:43:23 创建的[第二次检查](https://github.com/Frank72316/cjdiag/actions/runs/52132116894)通过。已核对 GitCode 与 GitHub 主分支，验证成功后按主仓、镜像顺序推送带注释的 `v0.10.0`，两边指向同一修正提交。空项目分别按 README 与单文件指南从 GitCode 实际导入成功。
+
+本节所在工作台提交固定上述版本，保留历史记录，增加跨库真实诊断重放、可重建的独立试用包及验证。以下 SHA-256 对应本地验收的具体 ZIP。未将二进制产物或个人试用文件加入 Git。
+
+| 本地交付 | SHA-256 |
+| --- | --- |
+| 库源码 | `0696e3785ef39dd812775970715ac7f810aca0148b84ab2e500ecac34d0b3096` |
+| Windows 独立版 | `8aabee8e2775dff79ef0f7b96e694845114082769bc9aa489a117c02ce249785` |
+| Windows 工作台版 | `3b96704ac9a8e9db0d64d3eac326b996ad7c8961b58df42cf44cdcfecbfbee86` |
