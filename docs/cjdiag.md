@@ -147,6 +147,28 @@ Windows x64 离线包可同时提供独立命令和工作台。将整个 ZIP 解
 
 第一步用真实 cjc 生成输入，核对声明过的改动并重新编译预期副本。第二步不读取库给出的改法，用原始错误流与源码调用实际安装的桥，按网页使用的 UTF-16 坐标恢复修改。它检查 28 类共 92 个预期预览、96 个不应改写的反例，并拒绝被改到不存在的行号的建议。浏览器中另有点击、定位、撤销和运行固定练习的检查。这 188 个程序按功能选择，不能与 30 道课程题合并计算修复率。
 
+## 离线演示页
+
+这份演示页固定复核 v0.9.0 与 v0.10.0。直接打开生成的 HTML，先看带整数声明的 `three`，再选「原意不明」对照 `println(three)`。在「30 例复核」里，选 11 号查看编译器的两条原始诊断与实际补上的冒号。点截图可放大或下载，切换步骤可用左右键。「接入与复现」可以导出记录。页面离线读取实测材料，不编译程序。只有主动点击外部复核链接才需要联网。
+
+### 重建这份记录
+
+在可信 Windows 开发环境用 PowerShell 7 操作。需要固定的两个仓库版本、完整仓颉 SDK 1.0.5、Git、Node.js 22、Python 3.10、Playwright 和 Chromium。使用同一批维护的开发例子。以下在 Doctor 根目录执行，要求已能正常演示数组练习与自带文件。可将 `DOCTOR_PLAYWRIGHT` 与 `DOCTOR_CHROME` 指向本机依赖。请选新的输出目录。遇到错误先停止，不用其他版本的结果补齐。
+
+```powershell
+node scripts/build-cjdiag.mjs
+$dest = (New-Item -ItemType Directory -Path ../review-010).FullName
+$env:DOCTOR_TEST_CJDIAG = '1'
+$env:DOCTOR_SCREENSHOTS = $dest
+node scripts/test-check-replay.mjs --offline-demo
+node scripts/audit-cjdiag-course.mjs --details | Set-Content -Encoding utf8 "$dest/course.json"
+py -3.10 ../cjdiag/scripts/check-repairs.py --report "$dest/regression.json"
+node scripts/build-cjdiag-review.mjs --captures $dest --details "$dest/course.json" --report "$dest/regression.json" --output "$dest/review.html"
+node scripts/test-cjdiag-review.mjs "$dest/review.html"
+```
+
+若测试已打包的工作台，第一条命令仍用于本地课程复核，录图的 `--offline-demo` 后另加 `--package <解压后的DoctorTrial>`。截图目录包含本次浏览器测试的输出。构建只嵌入固定的 12 张图，逐张核查摘要，检查两次切片的运行记录，逐题对照已存版本和本次记录，核对开发例子的顺序与内容。不扫描历史目录。清单用于发现材料混用，不能证明任意外部文件来源可信。测试 HTML 时只打开自己从可信材料生成的文件。
+
 ## 复核检索与修复的区别
 
 正式工作台的「实验复核」在首页显示同批 48 题的三种文档排序。普通检索、仅签名、签名加对象类型分别命中 21、41、47 个目标条目。中间一行只重放排序，不能推断单独加类型约束后模型多修好几道。右侧四列是已有的模型结果。工作台使用 cjdiag 后没有改变已冻结的题目、提示或模型输出。

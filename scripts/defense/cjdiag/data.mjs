@@ -1,0 +1,113 @@
+// Only approved development fixtures. These checks catch stale/mixed evidence.
+// The hashes are reproducibility checks, not an authenticity guarantee.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile, writeFile, stat} from 'node:fs/promises';
+import {join} from 'node:path';
+import {validateCheckTrail} from '../../../web/check-trail.mjs';
+import {release} from '../../cjdiag-release.mjs';
+
+export const hash=value=>createHash('sha256').update(value).digest('hex');
+const keys=['07-types','09-new-error','12-verified','24-parameter','36-ambiguous','30-param-colon',
+  '22-own-diagnostic','23-own-output','01-diagnostic','02-parameters','03-extra','04-correct'];
+const load=async(path,bytes=2_000_000)=>{
+  const info=await stat(path);
+  assert.ok(info.isFile() && info.size>0 && info.size<=bytes);
+  return readFile(path);
+};
+async function readCaptures(folder) {
+  const shots={},checksums={};
+  for(const key of keys){
+    const file=key+'.png',png=await load(join(folder,file));
+    assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',file);
+    const width=png.readUInt32BE(16),height=png.readUInt32BE(20);
+    assert.ok(width>=720 && width<4000 && height>=280 && height<6000,'Need high-resolution captures for '+file);
+    checksums[file]=hash(png);
+    shots[key]='data:image/png;base64,'+png.toString('base64');
+  }
+  const trail=await load(join(folder,'array-demo.json'));
+  checksums['array-demo.json']=hash(trail);
+  const evidence=await validateCheckTrail(JSON.parse(trail));
+  assert.equal(evidence.steps.length,2);
+  assert.equal(evidence.apiReference.matches[0].line,3);
+  const signature=evidence.apiReference.matches[0].candidates[0].declaration;
+  assert.equal(signature,'public func slice(start: Int64, len: Int64): Array<T>');
+  const initial='main() {\n    let scores = [52, 81, 94, 66]\n    let middle = scores.slice(1..3)\n    for (score in middle) { println(score) }\n}\n';
+  const outputs=evidence.steps.map(({check},i)=>{
+    assert.equal(check.revision.baseRecord.source.text,initial);
+    assert.equal(check.revision.source.text,initial.replace('1..3',i?'1, 2':'1, 3'));
+    assert.equal(check.status,i?'passed':'output_mismatch');
+    const stdout=Buffer.from(check.run.stdout,'base64').toString('utf8').replaceAll('\r\n','\n');
+    assert.equal(stdout,i?'81\n94\n':'81\n94\n66\n');
+    return stdout;
+  });
+  const ids=evidence.steps.map(({check})=>check.checkId);
+  return {checksums,shots,array:{signature,outputs,ids,sha256:evidence.sha256}};
+}
+export async function recordReview(folder,version){
+  assert.equal(version,release.version);
+  const {checksums}=await readCaptures(folder);
+  await writeFile(join(folder,'cjdiag-captures.json'),JSON.stringify({
+    version,commit:release.commit,checksums
+  },null,2)+'\n','utf8');
+}
+
+export function checkCourse(current,before,run){
+  assert.deepEqual(run.result,current);
+  assert.equal(current.commit,release.commit);
+  assert.equal(current.library,release.version);
+  assert.equal(current.library,'0.10.0','This comparison was designed for 0.10.0');
+  assert.equal(before.library,'0.9.0');
+  assert.equal(before.catalogSha256,current.catalogSha256);
+  assert.deepEqual([current.executed,before.executed],[false,false]);
+  assert.deepEqual([run.details.length,current.rows.length,before.rows.length],[30,30,30]);
+  assert.equal(new Set(current.rows.map(r=>r.id)).size,30);
+  assert.equal(hash(JSON.stringify(run.details)),'53996add4da04c8710b45e8ed970e1d319145040bf9b27c9fb3687c69bba9dc6',
+    'The reviewed compiler messages and source notes changed. Inspect the differences before publishing.');
+  return current.rows.map((row,i)=>{
+    const previous=before.rows[i],d=run.details[i];
+    assert.equal(row.id,previous.id);
+    assert.equal(row.id,d.id);
+    assert.equal(row.sourceSha256,previous.sourceSha256);
+    assert.equal(hash(d.source),row.sourceSha256);
+    assert.equal(previous.initial,row.initial);
+    assert.equal(Boolean(d.error),row.initial==='compile-error');
+    assert.deepEqual(d.error?.raw.map(entry=>entry.code)??[],row.diagnostics);
+    if(previous.edit)assert.deepEqual(previous.edit,row.edit);
+    if(row.edit){
+      assert.equal(row.edit.changedSha256,hash(d.changed));
+      assert.equal(row.recompiled,'compile_passed');
+    }else{
+      assert.equal(d.changed,null);
+      assert.equal(row.recompiled,null);
+    }
+    return {...d,initial:row.initial,line:row.edit?.line??null,wasEdited:!!previous.edit};
+  });
+}
+export function checkMatrix(matrix){
+  assert.match(matrix.compiler[0],/^Cangjie Compiler: 1\.0\.5 \(/);
+  assert.equal(matrix.scope,'developer regression; no example executed');
+  assert.equal(matrix.rows.length,188);
+  assert.equal(new Set(matrix.rows.map(r=>r.case)).size,188);
+  const edits=matrix.rows.filter(r=>r.proposal);
+  assert.equal(edits.length,92);
+  assert.equal(new Set(edits.map(r=>r.proposal)).size,28);
+  for(const r of matrix.rows){
+    assert.equal(r.originalExit,1);
+    assert.equal(r.recompiledExit,r.proposal?0:null);
+  }
+  // Pinned to the reviewed, ordered development cases. Do not accept a report
+  // with the same totals but a different set of transformations.
+  assert.equal(hash(JSON.stringify(matrix.rows)),'215ea9687cc1d9f1ea208a76db8fca75172d6102c46a1e0092d2fb743c3e9cdc');
+}
+export async function reviewData(folder,report,run){
+  const {shots,array,checksums}=await readCaptures(folder);
+  const receipt=JSON.parse(await load(join(folder,'cjdiag-captures.json')));
+  assert.deepEqual(receipt,{version:release.version,commit:release.commit,checksums});
+  const course=async v=>JSON.parse(await readFile(new URL('../../../docs/cjdiag/course-'+v+'.json',import.meta.url)));
+  const current=await course('0.10.0'),before=await course('0.9.0');
+  const samples=checkCourse(current,before,run);
+  const matrix=JSON.parse(await load(report));
+  checkMatrix(matrix);
+  return {shots,array,samples,current,before,matrix,receipt};
+}

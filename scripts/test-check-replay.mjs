@@ -164,6 +164,10 @@ try {
       await testCjdiagBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      if(process.env.DOCTOR_SCREENSHOTS){
+        const {recordReview}=await import('./defense/cjdiag/data.mjs');
+        await recordReview(process.env.DOCTOR_SCREENSHOTS,health.cjdiag.version);
+      }
     }
   } else await testRecovery(browser,url);
 } finally {

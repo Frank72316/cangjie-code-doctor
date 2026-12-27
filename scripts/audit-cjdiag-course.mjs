@@ -13,6 +13,9 @@ import {sourceSnapshot} from '../web/source-capture.mjs';
 import {editPreview} from '../web/cjdiag-edits.mjs';
 import {compileView} from '../web/report.mjs';
 
+assert.ok(process.argv.length===2 || (process.argv.length===3 && ['--check','--details'].includes(process.argv[2])),
+  'Expected no arguments, --check or --details');
+const details=process.argv[2]==='--details'?[]:null;
 const root=fileURLToPath(new URL('../',import.meta.url));
 const digest=text=>createHash('sha256').update(text).digest('hex');
 const catalog=await readFile(join(root,'data/cases/catalog.json'));
@@ -55,12 +58,23 @@ for(const c of cases) {
   const row={id:c.id,split:c.split,category:c.category,sourceSha256:c.sourceSha256,
     initial:c.initialExpectation,diagnostics:[],matched:false,clues:[],edit:null,recompiled:null};
   rows.push(row);
+  const sample={id:c.id,title:c.title,source:text,error:null,changed:null};
+  if(details) details.push(sample);
   // A successful input may be logically wrong. Don't try to infer intent from tests.
   if(!failure)continue;
   const report=await service.explain({record:original});
   const errors=report.issues.filter(i=>i.severity==='error');
   assert.ok(errors.length,c.id);
   const first=errors[0];
+  if(details){
+    const {title,line,column,code,reason,action,clues}=first;
+    const raw=view.diagnostics.filter(d=>d.severity==='error').map(({message,code,line,column,hint})=>
+      ({code,line,column,message,hint:hint||''}));
+    assert.deepEqual(raw.map(d=>d.code),errors.map(e=>e.code));
+    assert.equal(raw[0].line,line);
+    assert.equal(typeof title,'string');
+    sample.error={title,line,column,code,raw,reason,action,clues:clues.map(c=>({line:c.line,detail:c.detail}))};
+  }
   row.diagnostics=errors.map(e=>e.code);
   row.matched=first.matched;
   row.clues=first.clues.map(c=>c.kind);
@@ -69,6 +83,7 @@ for(const c of cases) {
   if(!first.suggestion)continue;
   const patch=editPreview(text,first);
   assert.ok(patch,'Editor rejected '+c.id+' / '+first.suggestion.kind);
+  if(details)sample.changed=patch.changed;
   const check=await capture(patch.changed);
   row.edit={kind:first.suggestion.kind,line:patch.line,before:patch.before,after:patch.after,
     changedSha256:digest(patch.changed)};
@@ -86,11 +101,11 @@ const result={kind:'cjdiag-course-compile-only',catalogSha256:digest(catalog),
   library:release.version,commit:release.commit,sdk:'1.0.5',executed:false,
   scope:'retrospective on known programs, first error only, no output or learning inference',
   summary,rows};
-if(process.argv[2]==='--check' && process.argv.length===3){
+if(process.argv[2]==='--check' || details){
   const saved=JSON.parse(await readFile(join(root,'docs','cjdiag','course-'+release.version+'.json')));
   assert.deepEqual(result,saved);
-  console.log('PASS: reproduced all rows, no programs executed.',summary);
+  if(details)console.log(JSON.stringify({result,details}));
+  else console.log('PASS: reproduced all rows, no programs executed.',summary);
 }else{
-  assert.equal(process.argv.length,2,'Expected no arguments or --check');
   console.log(JSON.stringify(result,null,2));
 }

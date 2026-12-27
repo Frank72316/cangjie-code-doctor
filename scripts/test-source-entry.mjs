@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 export async function testSourceEntry(browser,url,folder) {
-  const context=await browser.newContext({viewport:{width:1366,height:860}});
+  const context=await browser.newContext({viewport:{width:1366,height:860},deviceScaleFactor:process.env.DOCTOR_SCREENSHOTS?2:1});
   const page=await context.newPage(),errors=[],posts=[];
   const q=s=>page.locator(s);
   const shot=async(name,selector)=>{

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<title>cjdiag · 仓颉离线诊断库 | 第 14 组</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.10.0</small></div>
+  <nav aria-label="查看内容">
+    <button data-tab="demo" aria-current="page">诊断演示</button>
+    <button data-tab="output">输出验证</button>
+    <button data-tab="course">30 例复核</button>
+    <button data-tab="use">接入与复现</button>
+  </nav>
+  <span class="offline"><i></i>离线记录</span>
+</div></header>
+<main class="wrap">
+  <section id="demo" aria-label="诊断演示">
+    <div class="eyebrow">仓颉语言程序设计　/　第 14 组　·　开源库实测</div>
+    <h1>从编译报错到一处有依据的修改</h1>
+    <p class="lead">cjdiag 在本地读取仓颉编译器的报错，核对源码和类型。Doctor 将建议展示给用户，确认后才修改副本。</p>
+    <div id="topics" class="switch" role="group" aria-label="选择演示"></div>
+    <div class="demoArea">
+      <article class="explain">
+        <div id="step" class="eyebrow"></div>
+        <h2 id="stepTitle" aria-live="polite"></h2>
+        <pre class="code" id="snippet"></pre>
+        <p id="why"></p>
+        <div class="answer" id="what"></div>
+        <div class="bar">
+          <button class="plain" id="prev">← 上一步</button>
+          <button class="cta" id="next">下一步 →</button>
+        </div>
+      </article>
+      <figure>
+        <figcaption><span>Doctor 实测截图</span><button class="text" id="download">保存原图 ↓</button></figcaption>
+        <button class="shot" id="openShot" aria-label="放大工作台截图"><img id="picture" alt=""></button>
+        <p class="caption">点击截图放大　·　使用键盘 ← → 切换步骤</p>
+      </figure>
+    </div>
+  </section>
+  <section id="output" hidden>
+    <div class="eyebrow">运行验证　/　数组切片</div>
+    <h1>能编译，为什么还多输出了 66？</h1>
+    <p class="lead">要求从 [52, 81, 94, 66] 中取出中间两个分数。原调用 <code>scores.slice(1..3)</code> 只传入一个范围，编译失败。</p>
+    <div class="signature"><pre id="signature"></pre>
+      <p>第二个参数 <code>len</code> 表示要取的个数。下面是两次手动修改后的真实运行结果。</p>
+      <div class="row"><button data-img="01-diagnostic" class="text">查看原诊断 ↗</button><button data-img="02-parameters" class="text">查看官方参数说明 ↗</button></div>
+    </div>
+    <div class="compare">
+      <article><div class="eyebrow">第一次修改　/　多取一项</div>
+        <h2>scores.slice(1, 3)</h2><button class="shot" data-img="03-extra"><img id="extra" alt="第一次运行多输出了 66，点击放大"></button>
+        <p>实际输出 <strong id="first"></strong></p>
+      </article>
+      <article><div class="eyebrow">第二次修改　/　符合本题</div>
+        <h2>scores.slice(1, 2)</h2><button class="shot" data-img="04-correct"><img id="correct" alt="第二次运行符合题目预期，点击放大"></button>
+        <p>实际输出 <strong id="second"></strong></p>
+      </article>
+    </div>
+    <p class="note">库负责解释、建议和可选的复编。两次实际运行由 Doctor 在用户确认后发起。本次检查只覆盖这个输入。完整的记录编号与校验值见下方。</p>
+    <details><summary>本次运行的记录</summary><div id="trail"></div></details>
+  </section>
+  <section id="course" hidden>
+    <div class="eyebrow">已知课程程序　/　同一批代码的版本对照</div>
+    <h1>19 个程序编译报错，10 份修改副本通过复编</h1>
+    <p class="lead">30 个程序中，11 个起初就能编译。对其余 19 个只看首条错误，优先核对新版本多给出的 4 个改法。</p>
+    <div class="numbers">
+      <div><span>有针对性的中文解释</span><strong>17 → 19</strong></div>
+      <div><span>有改法且复编通过</span><strong>6 → 10</strong></div>
+      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.10.0</p>
+    </div>
+    <div class="row choices">
+      <label for="filter">查看</label>
+      <select id="filter"><option value="new">新增改法 · 4</option><option value="fixed">复编通过 · 10</option>
+        <option value="explain">只做解释 · 9</option><option value="compiled">原本能编译 · 11</option><option value="all">全部程序 · 30</option></select>
+      <label for="which">程序</label><select id="which"></select>
+    </div>
+    <div class="sample">
+      <div><div class="eyebrow">原始源码</div><pre class="code" id="original"></pre>
+        <div id="after"><div class="eyebrow">修改后的行</div><pre class="code" id="patched"></pre></div>
+      </div>
+      <article id="finding" aria-live="polite"><div class="eyebrow" id="outcome"></div><h2 id="findingTitle"></h2>
+        <p id="findingReason"></p><p id="action"></p><details id="raw"><summary>编译器原文</summary><pre id="messages"></pre></details>
+      </article>
+    </div>
+    <p class="note">这批程序曾用于定位问题，适合检查版本改动。复查没有运行这 30 个程序，也没有测量学生学习效果。</p>
+  </section>
+  <section id="use" hidden>
+    <div class="eyebrow">MIT 许可　/　仓颉 SDK 1.0.5</div>
+    <h1>在自己的仓颉项目中使用</h1>
+    <p class="lead">只依赖仓颉标准库。首次从 GitCode 下载后可在本地检查，无需 Doctor 服务或模型密钥。</p>
+    <div class="access">
+      <article>
+        <h2>1　添加 CJPM 依赖</h2>
+        <p>在项目 <code>cjpm.toml</code> 已有的 <code>[dependencies]</code> 下添加这一行。</p>
+        <pre class="code" id="dep"></pre>
+        <h2>2　检查一段可信源码</h2>
+        <p>保留 <code>src/main.cj</code> 原来的包名，在它下方放入示例。</p>
+        <pre class="code" id="code"></pre>
+        <p>配置完整的仓颉 SDK 后，在项目根目录执行 <code>cjpm run</code>。输出会指出 <code>three → 3</code>，建议副本复编状态为 <code>compile_passed</code>。</p>
+        <p class="note">适用于可信的 UTF-8 单文件，最多 64 KiB。不会改写原文件或执行被检查的程序。已有编译器 JSON 时可直接调用 <code>cjdiag.diagnose</code>。</p>
+      </article>
+      <article class="ledger">
+        <div class="eyebrow">开发回归　/　与课程 30 例分开</div>
+        <h2>188 个手写报错程序</h2>
+        <div class="tally"><strong>92</strong><span>预设的单处修改通过复编，涉及 28 类改法。</span></div>
+        <div class="tally"><strong>96</strong><span>不应改写的对照，全部保留原文。</span></div>
+        <p>这些是针对已知规则设计的验收用例。数字不能用来估计任意程序的修复率。</p>
+        <h3>导出原始资料</h3>
+        <div id="exports"></div>
+        <h3>在线复核</h3>
+        <div id="repos"></div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>cjdiag　·　仓颉程序诊断库</span><span>Doctor 工作台实测　/　页面离线回放</span></footer>
+<dialog id="zoom"><form method="dialog"><span id="bigTitle"></span><button id="save" type="button" class="text">保存原图 ↓</button><button class="plain" autofocus>关闭 ×</button></form><img id="large" alt=""></dialog>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

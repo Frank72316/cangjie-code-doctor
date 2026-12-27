@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 
 export async function testCjdiagBrowser(browser,url,output) {
-  const context=await browser.newContext({viewport:{width:1366,height:850}});
+  const context=await browser.newContext({viewport:{width:1366,height:850},deviceScaleFactor:process.env.DOCTOR_SCREENSHOTS?2:1});
   const page=await context.newPage(),errors=[],posts=[];
   const q=s=>page.locator(s);
   const edit=q('#source');
@@ -183,9 +183,26 @@ export async function testCjdiagBrowser(browser,url,output) {
       assert.ok(posts.slice(before).every(path=>path==='/api/cjdiag'),
         'preview/undo unexpectedly submitted '+posts.slice(before).join(', '));
     }
-    assert.equal(posts.filter(p=>p==='/api/local-checks').length,3+cases.length);
+    // Same spelling as the count exercise, but no expected type or unique intent.
+    const ambiguous='main() {\n    println(three)\n}\n';
+    await edit.fill(ambiguous);
+    const untyped=ready('local-checks'),explain=ready('cjdiag');
+    await click('#local-check-run');
+    const unclear=await (await untyped).json();
+    assert.equal(unclear.status,'compile_failed');
+    assert.ok(!unclear.run);
+    const reply=await (await explain).json();
+    const primary=reply.issues.find(i=>i.severity==='error');
+    assert.ok(primary && !primary.suggestion);
+    const empty=q('#local-result .check-diagnosis');
+    await empty.filter({hasText:'要输出数字、文字，还是变量'}).waitFor();
+    assert.match(await empty.innerText(),/println\(3\)[\s\S]*println\("three"\)[\s\S]*声明/);
+    assert.equal(await empty.locator('.cjdiag-apply').count(),0);
+    assert.equal(await edit.inputValue(),ambiguous);
+    await shot('36-ambiguous','#local-result .check-diagnosis');
+    assert.equal(posts.filter(p=>p==='/api/local-checks').length,4+cases.length);
     assert.ok(!posts.some(p=>p.includes('/ai/')));
     assert.deepEqual(errors,[]);
-    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, '+cases.length+' additional proposals applied and undone.');
+    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, '+cases.length+' additional proposals applied and undone. Ambiguous output deliberately left unchanged.');
   } finally {await context.close();}
 }

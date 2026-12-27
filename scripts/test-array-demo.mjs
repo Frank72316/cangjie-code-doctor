@@ -9,7 +9,7 @@ import {outputText} from '../web/local-check.mjs';
 
 export async function testArrayDemo(browser,url,output,forDefense=false) {
   const shots=new Map();
-  const context=await browser.newContext({viewport:{width:1480,height:1060},deviceScaleFactor:1.5});
+  const context=await browser.newContext({viewport:{width:1480,height:1060},deviceScaleFactor:process.env.DOCTOR_SCREENSHOTS?2:1.5});
   const page=await context.newPage(),writes=[],errors=[];
   const q=selector=>page.locator(selector),click=selector=>q(selector).click();
   const shot=async(name,selector)=>{

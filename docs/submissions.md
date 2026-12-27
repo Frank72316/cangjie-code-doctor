@@ -911,3 +911,9 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 | 库源码 | `0696e3785ef39dd812775970715ac7f810aca0148b84ab2e500ecac34d0b3096` |
 | Windows 独立版 | `8aabee8e2775dff79ef0f7b96e694845114082769bc9aa489a117c02ce249785` |
 | Windows 工作台版 | `3b96704ac9a8e9db0d64d3eac326b996ad7c8961b58df42cf44cdcfecbfbee86` |
+
+## 第一百七十三轮　离线演示与证据核对（2026-12-28）
+
+上一轮工作台 `8fc53b2c8e8e677bc5a9d4afeb342424cd337533` 于北京时间 2026-12-27 23:51:05 提交。23:51:24 创建的[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52133098259)于 23:53:27 完成并成功，[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52133098352)于 23:54:06 完成并成功。23:51:33 复查了两个项目在 GitCode 与 GitHub 上的 main、`v0.10.0` 标签指向和共同日志。平台精确上传完成时间未留存。
+
+本节所在提交增加离线材料生成和浏览器验收，仍使用已发布的库 `71503759454eed68f0e2190726aa12a86b251621`。本次从已核对的工作台 ZIP 实测生成的 HTML 摘要是 `f7ebed5b97a994e10612490a1c5659c605cf759f0c301227f3ad5b3d787ca4ae`。再次真实运行时会产生新的记录编号与摘要。仓库保留构建步骤和脚本，截图、运行目录及可执行包均不加入 Git。
