@@ -859,3 +859,9 @@
 `8b9fef5ce10cc4a54f5dc913745099dfc45bfa3b` 于北京时间 21:18:22 提交，GitCode 与 GitHub 两端 main 一致。[原生与工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52114465463)和[独立库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52114465493)于 21:18:37 创建，均已通过。精确上传时间未留存。
 
 本轮将消费者对齐到 [cjdiag 主仓库](https://gitcode.com/A72316/cjdiag)的 `f5c24827f488d228e42bb9cc92356401a9642a4b`，核对说明、未声明名字、API 声明和 SARIF 坐标。新增只读的双项目同步检查，所需仓库与命令见[接入说明](cjdiag.md)。
+
+## 第一百六十六轮　工作台调用独立库（2026-12-27）
+
+Doctor 上一轮 `42510cd2c6c1b6e400bc1a2848d9244213acf32d` 于北京时间 21:26:36 提交，两个平台 main 已核对相同。[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52115452600)和[独立库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52115452595)于 21:26:51 创建，均成功。
+
+本轮对接库提交 `65935b7f79e9af13844f2767205fc20dabdd59c7`，北京时间 21:43:07 创建。[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52117415644)于 21:43:22 创建并通过，GitCode 主仓与 GitHub 副本的 main 和 v0.5.0 均核实指向该提交。以上均无精确上传完成时间。工作台接入、界面和解压版测试以包含本节的提交为准。

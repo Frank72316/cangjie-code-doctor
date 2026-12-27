@@ -1,0 +1,92 @@
+// Read-only. Input is a saved cjc diagnostic or a verified local check ID.
+// The bridge receives two byte strings on stdin, never user-supplied paths.
+import {isDeepStrictEqual} from 'node:util';
+import {readRecord, compileView} from '../web/report.mjs';
+import {localDiagnosticRecord} from '../web/local-check.mjs';
+import {runLocalProcess} from './local-process.mjs';
+import {installedBridge, release} from './cjdiag-release.mjs';
+
+const reject = (message,status=422)=>Object.assign(new Error(message),{status});
+const unavailable = ()=>reject('本地诊断说明暂不可用，请查看编译器原文。',503);
+const hex = text=>Buffer.from(text,'utf8').toString('hex');
+const sdk = /^Cangjie Compiler: 1\.0\.5(?:\s|$)/;
+const rawOutput = p=>{
+  if (!p || p.reason || p.signal || p.exitCode !== 0 || p.stderr) throw unavailable();
+  return new TextDecoder('utf-8',{fatal:true}).decode(Buffer.from(p.stdout,'base64')).trim();
+};
+
+async function readInput(input, checks) {
+  if (!input || typeof input!=='object' || Array.isArray(input) || Object.keys(input).length!==1)
+    throw reject('请提交一份诊断记录或一个本机验证编号。',400);
+  let record;
+  if (Object.hasOwn(input,'checkId')) {
+    if (typeof input.checkId !== 'string' || !/^[a-f0-9]{32}$/.test(input.checkId)) throw reject('验证编号无效。',400);
+    try {
+      const check = await checks.get(input.checkId);
+      if (check.checkId !== input.checkId) throw Error();
+      record = localDiagnosticRecord(check);
+    } catch { throw reject('无法核对本机验证记录，请重新验证。'); }
+    if (!record) throw reject('这次验证没有完整的编译错误。');
+  } else {
+    record = input.record;
+    if (!record || record.producer === 'trusted-local-check' || Object.hasOwn(record,'checkId'))
+      throw reject('请使用本机验证编号核对修改后的报错。',400);
+  }
+  try { record = await readRecord(JSON.stringify(record)); }
+  catch { throw reject('无法核对诊断记录与源码。'); }
+  const view = compileView(record);
+  const c = record.compiler;
+  if (!sdk.test(c.version) || !['compile_failed','compile_passed'].includes(view.status) ||
+      view.parseState!=='complete' || c.timedOut || !view.diagnostics.length || view.diagnostics.length>32 ||
+      !view.diagnostics.every(d=>d.canLocate && d.column>0) ||
+      ![record.source.text,c.stderr,c.stdout].every(s=>s.isWellFormed()))
+    throw reject('只支持仓颉 1.0.5 当前文件的完整诊断，最多 32 条。');
+  if (record.producer === 'cangjie-core') {
+    // Check the raw stream independently of the supplied normalized fields.
+    const raw = compileView({...record,producer:undefined});
+    if (raw.status!==view.status || raw.parseState!==view.parseState || !isDeepStrictEqual(view.diagnostics,raw.diagnostics))
+      throw reject('原始报错与记录中的诊断不一致。');
+  }
+  return {record,view};
+}
+
+function validate(data,record,view) {
+  const sameIssue = (issue,i)=>{
+    const d=view.diagnostics[i];
+    return issue && ['code','severity','line','column'].every(k=>d[k]===issue[k]) &&
+      ['identifier','title','reason','action'].every(k=>typeof issue[k]==='string') && typeof issue.matched==='boolean';
+  };
+  if (data?.schemaVersion!==1 || data.libraryVersion!==release.version || data.status!==view.status ||
+      data.parseState!==view.parseState || data.exitCode!==record.compiler.exitCode ||
+      data.diagnosticCount!==view.diagnostics.length || !Array.isArray(data.issues) ||
+      data.issues.length!==view.diagnostics.length || !data.issues.every(sameIssue) || !Array.isArray(data.evidence))
+    throw unavailable();
+  return {...data,sourceSha256:record.source.sha256,...(record.checkId ? {checkId:record.checkId} : {})};
+}
+
+export async function openCjdiag(root,{run=runLocalProcess,locate=installedBridge}={}) {
+  let file;
+  try {
+    file=await locate(root);
+    const result=await run(file.executable,['--version'],{cwd:file.dir,timeout:4000,maxOutput:1024,sdkLibraries:true});
+    if (rawOutput(result)!==release.version) return null;
+  } catch { return null; }
+  let running=0;
+  return {
+    health:{available:true,version:release.version},
+    async explain(input,{checks,signal}={}) {
+      const {record,view}=await readInput(input,checks);
+      if (running>=2) throw reject('正在解析其他记录，请稍后重试。',429);
+      const {compiler:c,source}=record;
+      const stdin=[c.exitCode,hex(source.text),hex(c.stderr+c.stdout),'end'].join('\n');
+      running++;
+      try {
+        const result=await run(file.executable,['--explain'],{
+          cwd:file.dir,stdin,timeout:5000,maxOutput:256*1024,signal,sdkLibraries:true
+        });
+        return validate(JSON.parse(rawOutput(result)),record,view);
+      } catch { throw unavailable(); }
+      finally { running--; }
+    }
+  };
+}

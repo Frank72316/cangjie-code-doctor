@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { NativeBridge, EXAMPLE_IDS, runNative } from './native-bridge.mjs';
+import { openCjdiag } from './cjdiag-service.mjs';
 import { localEnvironment } from './local-process.mjs';
 import { createStudentWorkspace } from './student-trial.mjs';
 import { PAGE_ROUTES } from '../web/navigation.mjs';
@@ -37,6 +38,8 @@ const routes = new Map([
   ['/research.mjs', ['web/research.mjs','text/javascript; charset=utf-8']],
   ['/research.css', ['web/research.css','text/css; charset=utf-8']],
   ['/signature-reference.mjs', ['web/signature-reference.mjs', 'text/javascript; charset=utf-8']],
+  ['/cjdiag.mjs', ['web/cjdiag.mjs', 'text/javascript; charset=utf-8']],
+  ['/cjdiag.css', ['web/cjdiag.css', 'text/css; charset=utf-8']],
   ['/signature-hints.mjs', ['web/signature-hints.mjs', 'text/javascript; charset=utf-8']],
   ['/signature-hints.css', ['web/signature-hints.css', 'text/css; charset=utf-8']],
   ['/navigation.mjs', ['web/navigation.mjs', 'text/javascript; charset=utf-8']],
@@ -63,16 +66,18 @@ const routes = new Map([
   ...['type_mismatch', 'undefined_name', 'argument_count', 'hello', 'api_slice', 'scope_example', 'call_example'].map(name =>
     [`/fixtures/${name}.json`, [`tests/fixtures/${name}.json`, 'application/json; charset=utf-8']])
 ]);
-export function makeServer({bridge = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null, studentTrial = false, offlineDemo = false,
+export function makeServer({bridge = null, cjdiagService = null, revisionStore = bridge?.root ? new RevisionStore(bridge.root) : null, verificationService = null, localCheckService = null, aiService = null, previewTheme = null, workbenchTheme = null, studentTrial = false, offlineDemo = false,
   storageService = bridge?.root ? new StorageService({root:bridge.root,revisionStore,verificationService}) : null} = {}) {
   if (previewTheme !== null && previewTheme !== 'voxel') throw new Error('Unknown preview theme');
   if (workbenchTheme !== null && workbenchTheme !== 'voxel') throw new Error('Unknown workbench theme');
   if (previewTheme && workbenchTheme) throw new Error('Choose preview or workbench theme');
-  if (previewTheme && (bridge || revisionStore || verificationService || localCheckService || storageService || aiService)) throw new Error('Design previews cannot connect to workbench services');
+  if (previewTheme && (bridge || cjdiagService || revisionStore || verificationService || localCheckService || storageService || aiService)) throw new Error('Design previews cannot connect to workbench services');
   const voxel = previewTheme === 'voxel' || workbenchTheme === 'voxel';
   const activeRoutes = voxel ? new Map([...routes, ...voxelRoutes]) : routes;
   if (offlineDemo && !studentTrial) throw Error('Offline demos require an isolated offline session');
   const signatures=Boolean(bridge && (!studentTrial || offlineDemo));
+  const cjdiag=signatures && cjdiagService?.health.available ? cjdiagService : null;
+  const supported={signatureHints:signatures,cjdiag:cjdiag?.health ?? {available:false}};
   let signatureService, reportSignatures;
   const showResearch=Boolean(bridge && !studentTrial && !previewTheme);
   let researchRead;
@@ -89,7 +94,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
       let writeHeld = false, exportHeld = false, scanHeld = false;
       try {
         if (req.method === 'GET' && req.url === '/api/health') {
-          send(200, {...(bridge?.health ?? {available:false, code:'preview_only', detail:previewTheme ? '这是独立界面试稿，未连接编译与保存服务。请通过页面顶部“原工作台”继续实际操作；此处未检测本机 SDK。' : '静态记录预览，未配置仓颉核心。'}), token:bridge?.token, signatureHints:signatures, busy:bridge?.busy ?? false,
+          send(200, {...(bridge?.health ?? {available:false, code:'preview_only', detail:previewTheme ? '这是独立界面试稿，未连接编译与保存服务。请通过页面顶部“原工作台”继续实际操作；此处未检测本机 SDK。' : '静态记录预览，未配置仓颉核心。'}), token:bridge?.token, ...supported, busy:bridge?.busy ?? false,
             localCheck:localCheckService?.health ?? {available:false},
             verification:verificationService?.health ?? {available:false,code:'not_configured',detail:'当前服务尚未配置 Linux 容器验证；已保存修改仍可浏览。'}}); return;
         }
@@ -170,7 +175,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           if (bridge.busy) { send(409, {error:'正在编译，请稍后检查环境。'}); return; }
           const native = await bridge.probe();
           if (verificationService) await verificationService.probe();
-          send(200, {...native, token:bridge.token, busy:bridge.busy,verification:verificationService?.health,localCheck:localCheckService?.health}); return;
+          send(200, {...native, token:bridge.token, ...supported, busy:bridge.busy,verification:verificationService?.health,localCheck:localCheckService?.health}); return;
         }
         if (req.method === 'GET' && req.url === '/api/history') { send(200, {...await bridge.history(),busy:bridge.busy}); return; }
         if (req.url === '/api/local-checks' || req.url.startsWith('/api/local-checks/')) {
@@ -241,7 +246,7 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           }
           send(404,{error:'Unknown revision API'}); return;
         }
-        if (req.method === 'POST' && ['/api/retrieve','/api/retrieval-history','/api/signatures'].includes(req.url)) {
+        if (req.method === 'POST' && ['/api/retrieve','/api/retrieval-history','/api/signatures','/api/cjdiag'].includes(req.url)) {
           if (req.headers['content-type'] !== 'application/json') { send(415,{error:'Expected JSON'}); return; }
           const chunks = []; let bytes = 0;
           for await (const chunk of req) {
@@ -252,6 +257,16 @@ export function makeServer({bridge = null, revisionStore = bridge?.root ? new Re
           let input;
           try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
           catch { send(400,{error:'Invalid JSON'}); return; }
+          if (req.url==='/api/cjdiag') {
+            if (!cjdiag) { send(404,{error:'当前模式未启用本地诊断说明。'}); return; }
+            const controller=new AbortController();
+            const cancel=()=>{ if(!res.writableEnded)controller.abort(); };
+            res.on('close',cancel);
+            if (res.destroyed) controller.abort();
+            try { send(200,await cjdiag.explain(input,{checks:localCheckService,signal:controller.signal})); }
+            finally { res.removeListener('close',cancel); }
+            return;
+          }
           if(req.url==='/api/signatures'){
             if(!signatures){ send(404,{error:'当前模式不提供签名匹配。'}); return; }
             signatureService??=(await import('./signature-hints.mjs')).createSignatureHints();
@@ -363,7 +378,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const workbenchTheme = studentTrial ? 'voxel' : process.env.DOCTOR_WORKBENCH_THEME || 'voxel';
   const config = studentTrial ? {ready:false, detail:'学生试用使用离线文档，本场未启用模型。'} : await loadAIConfig(root);
   const aiService = new AIService({root:workspace,config});
-  const server = makeServer({bridge,revisionStore,verificationService,localCheckService,workbenchTheme,aiService,studentTrial,offlineDemo});
+  const cjdiagService = (!studentTrial || offlineDemo) ? await openCjdiag(root) : null;
+  const server = makeServer({bridge,cjdiagService,revisionStore,verificationService,localCheckService,workbenchTheme,aiService,studentTrial,offlineDemo});
   server.on('error', e => { console.error(e.message); process.exitCode = 1; });
   server.listen(port, '127.0.0.1', () => {
     if (studentTrial) {
@@ -379,6 +395,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(`Doctor workbench: http://127.0.0.1:${port}/tutorial (Ctrl+C to stop)`);
     console.log(`Native compiler: ${bridge.health.available ? 'ready' : 'unavailable'}; trusted local check: ${localCheckService.health.available ? 'ready' : 'unavailable'}`);
     console.log(`Isolated container tests: ${verificationService.health.available ? 'ready' : 'not configured (optional; local check is separate)'}`);
+    if (!studentTrial || offlineDemo) console.log(cjdiagService ? 'Offline guidance: cjdiag '+cjdiagService.health.version : 'Offline guidance: original diagnostics (optional cjdiag not loaded)');
     if (!bridge.health.available) console.log(bridge.health.detail);
   });
 }

@@ -100,9 +100,24 @@ private func rankCases(io: Frames): Unit {
     }
 }
 
-main() {
+main(args: Array<String>): Int64 {
+    if (args.size == 1 && args[0] == "--version") {
+        println(cjdiagVersion())
+        return 0
+    }
+    if (args.size == 1 && args[0] == "--explain") {
+        try {
+            explainInput()
+            return 0
+        } catch (_: Exception) {
+            // Never print compiler output or user code on a protocol error.
+            return 2
+        }
+    }
+    if (args.size != 0) { return 2 }
     let io = Frames()
     checkCaptures(io)
     rankCases(io)
     io.finish()
+    return 0
 }

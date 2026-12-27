@@ -1,0 +1,22 @@
+/* Adapt the existing verdict card without adding another step. */
+#diagnostics:has(> .diagnostic:only-child .cjdiag-count) + #signature-spot .signature-count { display:none; }
+.cjdiag-copy { min-width:0; overflow-wrap:anywhere; }
+.cjdiag-copy .cjdiag-title { display:block; color:#324128; }
+#diagnostics .cjdiag-copy .cjdiag-reason, #local-result .cjdiag-copy .cjdiag-reason {
+  color:#332f24; font:600 15px/1.7 var(--sans,system-ui,sans-serif); margin:6px 0;
+}
+#diagnostics .cjdiag-copy .cjdiag-action, #local-result .cjdiag-copy .cjdiag-action {
+  font:14px/1.7 var(--sans,system-ui,sans-serif); color:#575846; margin:6px 0 10px;
+}
+.cjdiag-copy .cjdiag-declaration {
+  display:block; background:#28372c; color:#f0f6de; padding:10px 12px;
+  white-space:pre-wrap; font:13px/1.55 var(--mono,monospace);
+}
+.cjdiag-copy .cjdiag-raw { border-top:1px solid #59653542; margin:10px 0 0; }
+.cjdiag-raw summary { color:#465539; cursor:pointer; font-size:13px; padding:10px 0 2px; }
+.cjdiag-raw summary span { display:inline-block; margin-inline-start:12px; color:#66634f; font-size:12px; }
+#diagnostics .cjdiag-raw p, #local-result .cjdiag-raw p {
+  margin:8px 0 4px; white-space:pre-line; color:#504a3a; font:13px/1.65 var(--mono,monospace);
+}
+.cjdiag-raw code { font-size:12px; overflow-wrap:anywhere; }
+.cjdiag-raw summary:focus-visible { outline:2px solid #395e24; outline-offset:2px; }

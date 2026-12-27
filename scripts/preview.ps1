@@ -14,6 +14,10 @@ if (-not $NodePath) {
     if (Test-Path -LiteralPath $bundled) { $NodePath = $bundled }
 }
 if (-not $NodePath) { throw 'Install Node.js 22 or newer, or pass -NodePath with a node.exe path.' }
+if ((-not $StudentTrial -or $OfflineDemo) -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'build-cjdiag.mjs'))) {
+    & $NodePath (Join-Path $PSScriptRoot 'build-cjdiag.mjs') --if-available
+    if ($LASTEXITCODE -ne 0) { Write-Warning 'Optional cjdiag build failed. Continuing with the original compiler diagnostics.' }
+}
 $launchOptions = @()
 if ($OfflineDemo) { $launchOptions += '--offline-demo' }
 elseif ($StudentTrial) { $launchOptions += '--student-trial' }

@@ -20,7 +20,13 @@ export function initSignatureHints({context,locate}) {
       requestAnimationFrame(()=>panel.scrollIntoView({block:'center'}));
     });
     spot.replaceChildren(headline);
-    if(lead.cue)spot.append(el('span',lead.cue,'signature-cue'));
+    if(lead.cue){
+      const count=lead.cue.match(/^(编译器需要 \d+ 个参数，当前给了 \d+ 个。)(.+)$/);
+      const cue=el('span','','signature-cue');
+      if(count)cue.append(el('span',count[1],'signature-count'),count[2]);
+      else cue.textContent=lead.cue;
+      spot.append(cue);
+    }
     spot.append(el('code',first.declaration),link);
     spot.hidden=false;
     document.getElementById('general-next-action').hidden=true;

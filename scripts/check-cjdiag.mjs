@@ -2,9 +2,9 @@
 // Usage: node scripts/check-cjdiag.mjs [--explain] [--cjdiag] [path/to/cjdiag]
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
-import {tmpdir} from 'node:os';
-import {basename, dirname, join, resolve} from 'node:path';
+import {readFile, writeFile} from 'node:fs/promises';
+import {join, resolve} from 'node:path';
+import {withBridge} from './build-cjdiag.mjs';
 import {fileURLToPath} from 'node:url';
 import {compileView, readRecord} from '../web/report.mjs';
 import {rankApiSignatures} from './api-signature-ranking.mjs';
@@ -69,36 +69,12 @@ function frames(buffer) {
   return {read, finish: () => assert.equal(at, buffer.length, 'Unexpected bridge output')};
 }
 
-async function stage(project, destination) {
-  const manifest = await readFile(join(project, 'cjpm.toml'), 'utf8');
-  if (project === library) {
-    assert.match(manifest, /^\s*name\s*=\s*"cjdiag"\s*$/m, 'Expected the cjdiag library');
-    assert.match(manifest, /\[dependencies\]\s*$/, 'Offline check requires the dependency-free cjdiag package');
-  }
-  await mkdir(join(destination, 'src'), {recursive: true});
-  await writeFile(join(destination, 'cjpm.toml'), manifest);
-  for (const entry of await readdir(join(project, 'src'), {withFileTypes: true})) {
-    if (entry.isFile() && entry.name.endsWith('.cj') && !entry.name.endsWith('_test.cj'))
-      await copyFile(join(project, 'src', entry.name), join(destination, 'src', entry.name));
-  }
-}
-
 async function invoke(input) {
-  const base = resolve(/^[\x20-\x7e]+$/.test(tmpdir()) ? tmpdir() :
-    process.platform === 'win32' ? join(process.env.SystemRoot, 'Temp') : '/tmp');
-  assert.match(base, /^[\x20-\x7e]+$/, 'Use an ASCII temp directory for cjc');
-  const scratch = await mkdtemp(join(base, 'doctor-cjdiag-'));
-  try {
-    const cwd = join(scratch, 'consumer');
-    await stage(library, join(scratch, 'cjdiag'));
-    await stage(join(root, 'scripts', 'cjdiag-bridge'), cwd);
+  return withBridge(library, async ({cwd,executable})=>{
     await writeFile(join(cwd, 'bridge.in'), input);
-    execFileSync('cjpm', ['run', '--skip-script'], {cwd, windowsHide: true, timeout: 180000, stdio: ['ignore', 'pipe', 'inherit']});
+    execFileSync(executable, [], {cwd, windowsHide:true, timeout:60000, stdio:['ignore','pipe','inherit']});
     return frames(await readFile(join(cwd, 'bridge.out')));
-  } finally {
-    assert.ok(dirname(scratch) === base && /^doctor-cjdiag-[A-Za-z0-9]{6}$/.test(basename(scratch)));
-    await rm(scratch, {recursive: true, force: true, maxRetries: 3});
-  }
+  });
 }
 
 function checkCapture(output, record, label) {

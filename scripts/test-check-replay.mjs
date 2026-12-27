@@ -72,6 +72,7 @@ try {
   const health=await (await fetch(new URL('/api/health',url))).json();
   assert.ok(health.localCheck?.available,health.localCheck?.detail);
   assert.equal(health.signatureHints,demo);
+  if(!demo || process.env.DOCTOR_TEST_CJDIAG==='1')assert.equal(health.cjdiag.available,demo);
   const headers={'X-Doctor-Token':health.token};
   const get=async path=>(await fetch(new URL(path,url),{headers})).json();
   assert.equal((await get('/api/ai/status')).configured,false);
@@ -84,6 +85,10 @@ try {
     if(handout){
       const {exportVerifiedPage}=await import('./defense/verify.mjs');
       await exportVerifiedPage(browser,sessionRoot,handout,capture);
+    }
+    if(process.env.DOCTOR_TEST_CJDIAG==='1'){
+      const {testCjdiagBrowser}=await import('./test-cjdiag-browser.mjs');
+      await testCjdiagBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
     }
   } else await testRecovery(browser,url);
 } finally {

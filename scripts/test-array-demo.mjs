@@ -37,6 +37,13 @@ export async function testArrayDemo(browser,url,output,forDefense=false) {
   await q('#feedback').filter({hasText:'已完成本次编译'}).waitFor();
   await q('#signature-spot a').waitFor();
   assert.match(await q('#signature-spot').innerText(),/start: Int64, len: Int64/);
+  if(process.env.DOCTOR_TEST_CJDIAG==='1'){
+    await q('#diagnostics .cjdiag-copy').waitFor();
+    assert.match(await q('#diagnostics .cjdiag-reason').innerText(),/需要 2 个参数，实际传入了 1 个/);
+    await click('#diagnostics [data-location]');
+    assert.equal(await q('#source').evaluate(n=>n.value.slice(n.selectionStart,n.selectionEnd)),'(1..3)');
+    await shot('01-workspace');
+  }
   await shot('01-diagnostic','#prior-diagnosis');
   await click('#signature-spot a');
   await q('#signature-panel .signature-entry').first().waitFor();
@@ -47,6 +54,7 @@ export async function testArrayDemo(browser,url,output,forDefense=false) {
     const text=source.replace('1..3','1, '+length);
     assert.ok([2,3].includes(length));
     await q('#source').fill(text);
+    assert.equal(await q('#diagnostics .cjdiag-copy').count(),0);
     assert.equal(await q('.slice-figure:visible').count(),0);
     const finished=response('local-checks');
     await click('#local-check-run');

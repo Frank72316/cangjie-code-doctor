@@ -79,14 +79,14 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 完整解压后，在 DoctorTrial 目录中选择一个入口。无需另装仓颉、Node.js 或填写密钥。
 
 “启动工作台.cmd”打开答辩演示
-1. 查看数组切片样例，点“重新编译原始样例”。点“查看参数说明”，看 start 和 len。
+1. 重新编译数组切片样例。看 cjdiag 本地解释，点第 3 行定位参数，再点“查看参数说明”。
 2. 返回第 3 行，把 scores.slice(1..3) 改成 scores.slice(1, 3)，点击“运行并验证”。
 3. 对照格子和输出。多出来的 66 是怎么取到的？
 4. 保持期望不变，改成 scores.slice(1, 2) 再验证。点“查看修复过程”。
 5. 下载 HTML 可直接回看。过程 JSON 可在“记录与报告 → 已有报告回看”中打开。
 
 “启动学生试用.cmd”进入基础练习
-从“类型不匹配”开始。试用入口关闭 API 声明提示与答辩案例。
+从“类型不匹配”开始。试用入口关闭 cjdiag 补充解释、API 声明提示与答辩案例。
 若只去掉 three 的引号，请查看新报错、查文档，再按题意修改。
 刷新页面后，在“记录与报告 → 本机修改验证”中点“继续修改”，可接着上次的代码操作。
 切换样例或在运行区勾选“下一次单独记录”可重新开始。旧记录保持不变。
@@ -97,7 +97,7 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 每次启动创建独立记录目录。换人请关闭窗口后重新启动。需要的报告请在关闭前导出。
 目录位于 %LOCALAPPDATA%\CangjieDoctor\student-trials。不会自动上交代码或记录。
 源码、输入、输出和引用可能进入报告，转发前请自行检查。单次输出只覆盖本次条件。
-随包附有仓颉 SDK、Node.js、官方文档和界面素材的许可。声明与参数摘自仓颉运行时
+随包附有 cjdiag（MIT）、仓颉 SDK、Node.js、官方文档和界面素材的许可。声明与参数摘自仓颉运行时
 1.0.5 固定版官方文档，去除部分排版标记，来源与许可见 app\data\docs。
 """
 
@@ -139,7 +139,12 @@ def stage(folder, node, sdk, license_file):
         copy(ROOT / fixture, 'app/' + fixture)
         if name not in ('scope_example', 'call_example'):
             copy(ROOT / f'examples/{name}.cj', f'app/examples/{name}.cj')
-    for rel in ['target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
+    # Package only the checked executable, receipt and MIT license, never the build tree.
+    subprocess.run([node, '--input-type=module', '-e',
+        "import {installedBridge} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());"],
+        cwd=ROOT, check=True)
+    for rel in ['target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
+                'target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
                 'data/docs/cangjie-1.0.5.json', 'data/docs/COPYRIGHT.txt', 'data/docs/LICENSE-CC-BY-4.0.txt']:
         copy(ROOT / rel, 'app/' + rel)
     for name in ['UPSTREAM-COPYRIGHT.txt', 'UPSTREAM-LICENSE.txt']:

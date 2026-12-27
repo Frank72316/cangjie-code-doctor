@@ -233,7 +233,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       const actions = el('div','','local-check-actions');
       if (first.canLocate) {
         const locate = el('button','定位第 ' + first.line + ' 行');
-        locate.addEventListener('click', () => { if (diagnosis() === request.diagnosis) onLocate(first.line); });
+        locate.addEventListener('click', () => { if (diagnosis() === request.diagnosis) onLocate(first.line,first); });
         actions.append(locate);
       }
       const lookup = el('button','查这次报错的文档 →','primary');

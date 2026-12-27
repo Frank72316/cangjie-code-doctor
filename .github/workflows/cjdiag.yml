@@ -4,7 +4,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/cjdiag.yml'
-      - 'scripts/check-cjdiag.mjs'
+      - 'scripts/*cjdiag*.mjs'
+      - 'tests/*cjdiag*.mjs'
+      - 'web/*cjdiag*'
       - 'scripts/cjdiag-bridge/**'
   workflow_dispatch:
 permissions:
@@ -21,7 +23,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: f5c24827f488d228e42bb9cc92356401a9642a4b
+          ref: 65935b7f79e9af13844f2767205fc20dabdd59c7
           path: ci-cjdiag
           persist-credentials: false
       - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"
@@ -30,3 +32,5 @@ jobs:
         run: |
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
           node scripts/check-cjdiag.mjs --cjdiag ./ci-cjdiag
+          node scripts/build-cjdiag.mjs ./ci-cjdiag
+          DOCTOR_TEST_CJDIAG=1 node --test tests/cjdiag*.test.mjs

@@ -1,0 +1,112 @@
+import {compileView, lineRange} from './report.mjs';
+
+const el=(tag,text,cls='')=>{
+  const n=document.createElement(tag);
+  n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+};
+
+// CJC columns count UTF-8 bytes. Only the checked 0-based UTF-16 span may
+// narrow a whole-line selection. A compiler underline may cover just the
+// first character of a name, so expand only an exact, source-confirmed name.
+export function editorSelection(text,issue) {
+  const {start,end}=issue?.range ?? {};
+  if(!start || !end || start.line!==issue.line-1 || start.line!==end.line) return null;
+  const line=lineRange(text,issue.line);
+  if(!line) return null;
+  const within=n=>Number.isSafeInteger(n) && n>=0 && n<=line.end-line.start;
+  if(!within(start.character) || !within(end.character) || end.character<start.character) return null;
+  const from=line.start+start.character;
+  let to=line.start+end.character;
+  const splitsPair=p=>/[\uD800-\uDBFF]/.test(text.charAt(p-1)) && /[\uDC00-\uDFFF]/.test(text.charAt(p));
+  if(splitsPair(from) || splitsPair(to)) return null;
+  const id=issue.identifier;
+  if(id && text.startsWith(id,from) && from+id.length<=line.end) to=from+id.length;
+  return to>from ? {start:from,end:to} : null;
+}
+
+const key=d=>[d.line,d.column,d.code,d.severity].join('|');
+export function matchesRecord(data,record,version) {
+  if(!record || !data || data.schemaVersion!==1 || data.libraryVersion!==version ||
+      data.sourceSha256!==record?.source?.sha256 || data.checkId!==record.checkId ||
+      !Array.isArray(data.issues))return false;
+  const view=compileView(record);
+  return data.status===view.status && data.issues.length===view.diagnostics.length &&
+    data.issues.every((item,i)=>item && key(item)===key(view.diagnostics[i]));
+}
+
+function enrich(host,issue,d,data,local) {
+  const nodes=Array.from(host.childNodes);
+  const actions=host.querySelector(local?'.local-check-actions':'.diagnostic-top');
+  if(!actions || !issue.matched) return;
+  const body=el('div','','cjdiag-copy');
+  if(d.code==='sema_wrong_number_of_arguments')body.classList.add('cjdiag-count');
+  const title=el(local?'strong':'h3',issue.title,'cjdiag-title');
+  body.append(title,el('p',issue.reason,'cjdiag-reason'));
+  const evidence=data.evidence?.find(e=>e.line===d.line && e.column===d.column);
+  // The original sample has its own full SDK card. For a new error after
+  // editing there is no such card, so include the library's short declaration.
+  if(local && evidence?.hits?.length) {
+    body.append(el('code',evidence.hits[0].declaration,'cjdiag-declaration'));
+  } else if(!evidence && issue.action && issue.action!==issue.reason) {
+    body.append(el('p',issue.action,'cjdiag-action'));
+  }
+  const more=el('details','','cjdiag-raw');
+  const toggle=el('summary','编译器原文');
+  toggle.append(el('span','cjdiag '+data.libraryVersion+' · 本地规则'));
+  more.append(toggle,el('p',d.message+(d.hint?'\n'+d.hint:'')),el('code',d.code));
+  if (issue.range) {
+    const name=issue.identifier?'，已核对完整名称 '+issue.identifier:'';
+    more.append(el('p',(issue.range.fromHint?'按编译器标注选择源码':'按编译器位置定位')+name+'。'));
+  }
+  const example=host.querySelector('.type-example');
+  if(example)more.append(example.cloneNode(true));
+  body.append(more);
+  if(local)host.replaceChildren(body,actions);
+  else host.replaceChildren(actions,body);
+  return ()=>{ if(body.parentNode===host)host.replaceChildren(...nodes); };
+}
+
+// One request per record, including when switching between the original
+// example and a failed re-check. Never associate an old answer by line alone.
+export function initCjdiag({context,request=fetch}) {
+  let target,token,version,controller,restore=[],items=[];
+  const live=()=>context().target===target && context().token===token;
+  function refresh() {
+    const state=context();
+    const enabled=state.token && state.health?.available && state.target;
+    const next=enabled?state.target:null;
+    if(next===target && state.token===token && version===state.health?.version) return;
+    controller?.abort();
+    for(const undo of restore)undo();
+    restore=[];items=[];controller=null;
+    target=next;token=state.token;version=state.health?.version;
+    if(!target)return;
+    const view=compileView(target);
+    if(!view.diagnostics.length || view.status==='tool_error' || view.parseState!=='complete')return;
+    const pending=new AbortController();controller=pending;
+    const local=target.producer==='trusted-local-check';
+    request('/api/cjdiag',{method:'POST',signal:pending.signal,
+      headers:{'Content-Type':'application/json','X-Doctor-Token':token},
+      body:JSON.stringify(local?{checkId:target.checkId}:{record:target})})
+      .then(async response=>{
+        if(!response.ok)return;
+        const data=await response.json();
+        if(pending!==controller || !live() || !matchesRecord(data,target,version))return;
+        items=data.issues;
+        const hosts=local?[document.querySelector('#local-result .check-diagnosis')]:
+          Array.from(document.querySelectorAll('#diagnostics .diagnostic'));
+        for(const [i,host] of hosts.entries()){
+          const at=local?view.diagnostics.findIndex(d=>d.severity==='error'):i;
+          if(!host || at<0 || !items[at])continue;
+          const undo=enrich(host,items[at],view.diagnostics[at],data,local);
+          if(undo)restore.push(undo);
+        }
+      }).catch(()=>{}); // Independent of compilation, editing and document search.
+  }
+  return {refresh,selection(text,d){
+    if(!target || !d || !live() || text!==target.source.text.replace(/\r\n?/g,'\n'))return null;
+    return editorSelection(text,items.find(i=>key(i)===key(d)));
+  }};
+}

@@ -7,10 +7,13 @@ export function localEnvironment() {
   const allowed = /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|TEMP|TMP|CANGJIE_HOME|CANGJIE_PATH|CANGJIE_STDX_PATH)$/i;
   return Object.fromEntries(Object.entries(process.env).filter(([key]) => allowed.test(key)));
 }
-export function runLocalProcess(executable, args, {cwd, stdin='', timeout=5000, maxOutput=65536, signal}={}) {
+export function runLocalProcess(executable, args, {cwd, stdin='', timeout=5000, maxOutput=65536, signal, sdkLibraries=false}={}) {
   return new Promise(resolve => {
     if (signal?.aborted) return resolve({exitCode:null,signal:null,reason:'cancelled',stdout:'',stderr:''});
-    const child=spawn(executable,args,{cwd,env:localEnvironment(),shell:false,windowsHide:true,
+    const env=localEnvironment();
+    // Only our pinned SDK bridge needs the Linux loader's SDK search path.
+    if(sdkLibraries && process.platform==='linux' && process.env.LD_LIBRARY_PATH)env.LD_LIBRARY_PATH=process.env.LD_LIBRARY_PATH;
+    const child=spawn(executable,args,{cwd,env,shell:false,windowsHide:true,
       detached:process.platform!=='win32',stdio:['pipe','pipe','pipe']});
     const out=[],err=[]; let size=0,reason='',exited=false;
     const stop=why=>{
