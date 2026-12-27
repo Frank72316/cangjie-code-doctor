@@ -5,9 +5,9 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 export const release = Object.freeze({
-  version:'0.8.0',
-  commit:'512b8edc6adf11c727ba665c17c63a8c28889fdc',
-  sourceDigest:'8c08d658761c91af5611aea900bd4de5578228c638f2d5aaf6ef7b9b484cec58',
+  version:'0.9.0',
+  commit:'e51877a0e2d807300a8779bd063aa0806be3583b',
+  sourceDigest:'6acc32dd61325f5a9e9e652e74aeb254d4eeb3be478046bf29dec892efcbee5a',
   origin:'https://gitcode.com/A72316/cjdiag.git'
 });
 export const exeName = 'cjdiag-bridge' + (process.platform === 'win32' ? '.exe' : '');

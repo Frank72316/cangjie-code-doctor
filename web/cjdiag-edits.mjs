@@ -25,6 +25,7 @@ export function sourceSpan(text,range,line){
 // Plain replacements stay on one line. Insertions require additional source
 // evidence. A single standard import is the only permitted extra line.
 const kinds=Object.freeze({
+  builtin_type:'sema_undeclared_type_name',output_name:'sema_undeclared_identifier',
   number_word:'sema_undeclared_identifier',integer_text:'sema_mismatched_types',boolean_text:'sema_mismatched_types',
   similar_function:'sema_undeclared_identifier',similar_local:'sema_undeclared_identifier',
   property_read:'sema_no_match_operator_function_call',array_slice:'sema_wrong_number_of_arguments',
@@ -38,6 +39,9 @@ const kinds=Object.freeze({
 const word=/^[\p{L}_][\p{L}\p{N}_]*$/u;
 function shape({kind,before,after}){
   switch(kind) {
+    case 'builtin_type':return /^(?:U?Int(?:8|16|32|64)|Bool|String)$/.test(after) && word.test(before) &&
+      (before.toLowerCase()===after.toLowerCase() || (before.toLowerCase()==='boolean' && after==='Bool'));
+    case 'output_name':return word.test(before) && ['print','println'].includes(after);
     case 'number_word':return word.test(before) && /^\d+$/.test(after);
     case 'integer_text':return /^"[^"\\]+"$/u.test(before) && /^-?\d+$/.test(after);
     case 'boolean_text':return ['true','false'].includes(after) && before==='"'+after+'"';
@@ -101,7 +105,7 @@ export function editPreview(text,issue) {
     if(!checked)return null;
     ({line,after}=checked);
   }else if(!part(before) || !part(after) || before===after || !shape(edit))return null;
-  if(['similar_member','named_argument','condition_parentheses','escaped_keyword'].includes(edit.kind)){
+  if(['similar_member','named_argument','condition_parentheses','escaped_keyword','builtin_type','output_name'].includes(edit.kind)){
     const report=sourceSpan(text,issue.range,issue.line),patch=sourceSpan(text,edit.range,line);
     if(issue.code!==kinds[edit.kind] || !patch || !report || report.start!==patch.start)return null;
     if(edit.kind==='similar_member' && text.slice(0,patch.start).trimEnd().at(-1)!=='.')return null;

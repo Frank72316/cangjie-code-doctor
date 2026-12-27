@@ -136,9 +136,14 @@ export async function testCjdiagBrowser(browser,url,output) {
       ['16-member','similar_member','main() { let a = [9,8]; println(a.szie) }\n','szie','size'],
       ['17-condition','condition_parentheses','main() { let ok=true; if ok {println(4)} }\n','if ok','if (ok)'],
       ['18-named','named_argument','func shipping(weight!: Int64): Int64 { weight * 2 }\nmain() { println(shipping(3)) }\n','shipping(3)','shipping(weight: 3)'],
+      ['24-parameter','number_word','func square(n:Int64):Int64 {n*n}\nmain(){println(square(three))}\n','three','3','parameter_type','Int64'],
+      ['25-result','integer_text','func answer():UInt8 {\n    return "35"\n}\nmain(){println(answer())}\n','"35"','35','return_type','UInt8'],
+      ['26-variable','boolean_case','main(){\n    var on:Bool = false\n    on = True\n    println(on)\n}\n','True','true','assignment_type','Bool'],
+      ['27-built-in','builtin_type','main(){let n:int64=30;println(n)}\n','int64','Int64'],
+      ['28-print','output_name','main(){Println(4)}\n','Println','println'],
       ['19-keyword','escaped_keyword','main(){ let prop = 1; println("done") }\n','prop','\x60prop\x60']
     ];
-    for(const [name,kind,src,from,to] of cases) {
+    for(const [name,kind,src,from,to,clue,type] of cases) {
       await edit.fill(src);
       const send=ready('local-checks'),response=ready('cjdiag');
       await click('#local-check-run');
@@ -150,6 +155,15 @@ export async function testCjdiagBrowser(browser,url,output) {
       assert.equal(first?.suggestion?.kind,kind,JSON.stringify(first));
       const card=q('#local-result .cjdiag-proposal[data-kind="'+kind+'"]');
       await card.waitFor();
+      if(clue){
+        assert.equal(first.clues?.[0]?.kind,clue);
+        const link=q('#local-result .cjdiag-copy > .cjdiag-clue button');
+        await link.waitFor();
+        await link.click();
+        assert.equal(await selection(),type);
+        assert.equal(await edit.inputValue(),src);
+        assert.equal(await q('#local-result .cjdiag-raw .cjdiag-clue').count(),0);
+      }
       await shot(name,'#local-result .check-diagnosis');
       const before=posts.length;
       await card.locator('button').click();
@@ -165,6 +179,6 @@ export async function testCjdiagBrowser(browser,url,output) {
     assert.equal(posts.filter(p=>p==='/api/local-checks').length,3+cases.length);
     assert.ok(!posts.some(p=>p.includes('/ai/')));
     assert.deepEqual(errors,[]);
-    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, six additional proposals applied and undone.');
+    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, '+cases.length+' additional proposals applied and undone.');
   } finally {await context.close();}
 }

@@ -40,13 +40,14 @@ function enrich(host,issue,d,data,local,text,active,edits,locate) {
   const title=el(local?'strong':'h3',issue.title,'cjdiag-title');
   body.append(title,el('p',issue.reason,'cjdiag-reason'));
   const proposed=edits && renderEdit(body,issue,text,active,edits.apply);
-  const clues=!proposed && renderClues(body,issue,text,active,locate);
+  const showType=issue.clues?.some(c=>['assignment_type','return_type','parameter_type'].includes(c.kind));
+  const clues=(!proposed || showType) && renderClues(body,issue,text,active,locate);
   const evidence=data.evidence?.find(e=>e.line===d.line && e.column===d.column);
   // The original sample has its own full SDK card. For a new error after
   // editing there is no such card, so include the library's short declaration.
   if(local && evidence?.hits?.length) {
     body.append(el('code',evidence.hits[0].declaration,'cjdiag-declaration'));
-  } else if(!proposed && (!clues || issue.clues?.some(c=>['previous_definition','opening_delimiter'].includes(c.kind)))
+  } else if(!proposed && (!clues || issue.clues?.some(c=>['previous_definition','opening_delimiter','similar_local'].includes(c.kind)))
       && !evidence && issue.action && issue.action!==issue.reason) {
     body.append(el('p',issue.action,'cjdiag-action'));
   }
@@ -58,7 +59,7 @@ function enrich(host,issue,d,data,local,text,active,edits,locate) {
     const name=issue.identifier?'，已核对完整名称 '+issue.identifier:'';
     more.append(el('p',(issue.range.fromHint?'按编译器标注选择源码':'按编译器位置定位')+name+'。'));
   }
-  if(proposed && issue.clues?.length)renderClues(more,issue,text,active,locate);
+  if(proposed && !clues && issue.clues?.length)renderClues(more,issue,text,active,locate);
   const example=host.querySelector('.type-example');
   if(example)more.append(example.cloneNode(true));
   body.append(more);

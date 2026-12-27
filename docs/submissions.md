@@ -889,3 +889,11 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 上一轮 `eb96c236670687cbe9453910c2bac46d03775eee` 于北京时间 22:58:14 提交。22:58:29 创建的[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52126486906)和[接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52126486879)均成功。22:58:48 的跨项目复核确认 GitCode 和 GitHub 上两个项目的 main、库 v0.8.0 及共同进度一致。精确上传完成时间未留存。
 
 本次在工作台增加粘贴和导入、只编译副本、确认来源与撤销等待操作。仍使用上一轮已核对的库标签。Windows 试用包的 SHA-256 为 `56ac3f625030272929173cb66b6d305b178df9966e7ac81c18233855c3847936`。此摘要对应本轮本地构建，未将二进制包或个人试用记录提交进仓库。
+
+## 第一百七十一轮　单文件接口与 30 例复核（2026-12-27）
+
+工作台 `dffa3e4a3c52f2cda948a835ea3a9c38f731140c` 在北京时间 23:08:36 提交。[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52127797787)于 23:08:54 创建并成功。23:08:57 复核过两个项目在两平台的 main、v0.8.0 和共同日志。平台精确上传完成时间未留存。
+
+本轮库 `e51877a0e2d807300a8779bd063aa0806be3583b` 23:21:12 提交。在 GitCode、GitHub 两边核对 main，[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52129389633)于 23:21:30 创建并通过后，两平台都核对了带注释的 v0.9.0 标签所指向的提交。校验源码 ZIP 后从带中文和空格的目录构建并验证独立 CLI，源码 ZIP 的 SHA-256 为 `0d9f7488ed63ae55543818005effae6592f9127cd7771be9ed6ec322afe3755a`。
+
+本节所属的工作台提交接入 v0.9.0，显示类型所在行，加入与旧题目录绑定的只编译复核及版本化工程基线。固定问题的回归结果见[进度](progress.md)。

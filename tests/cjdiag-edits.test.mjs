@@ -129,6 +129,9 @@ test('the only additional line allowed is a source-confirmed standard collection
 
 test('new local rules only replace the token identified by the compiler',()=>{
   for(const [kind,code,before,after] of [
+    ['builtin_type','sema_undeclared_type_name','int64','Int64'],
+    ['builtin_type','sema_undeclared_type_name','boolean','Bool'],
+    ['output_name','sema_undeclared_identifier','Println','println'],
     ['similar_member','sema_not_member_of','szie()','size'],
     ['condition_parentheses','parse_expected_left_paren_after','ok','(ok)'],
     ['escaped_keyword','parse_expected_one_of_identifier_or_pattern','prop','\x60prop\x60'],

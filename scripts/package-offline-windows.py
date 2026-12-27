@@ -194,8 +194,9 @@ def attach_cli(folder, library, sdk):
     with TemporaryDirectory(prefix='doctor-cli-') as tmp:
         stage = Path(tmp)
         sources = git('ls-tree', '-r', '--name-only', ref, '--', 'src', 'examples/cli/src').decode().splitlines()
-        selected = [p for p in sources if re.fullmatch(r'(?:examples/cli/)?src/[a-zA-Z0-9_]+\.cj', p)
+        selected = [p for p in sources if re.fullmatch(r'(?:examples/cli/src|src(?:/compiler)?)/[a-zA-Z0-9_]+\.cj', p)
                     and not p.endswith('_test.cj')]
+        require('src/compiler/check.cj' in selected, 'Missing single-file compiler adapter')
         for name in selected + ['cjpm.toml', 'examples/cli/cjpm.toml']:
             dest = stage / name
             dest.parent.mkdir(parents=True, exist_ok=True)
