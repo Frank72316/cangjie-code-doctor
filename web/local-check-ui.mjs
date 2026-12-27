@@ -1,6 +1,7 @@
 import {confirmedCountExample, validateLocalCheck, localCheckHTML, localResultTitle, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
 
 import {sliceElement} from './check-report.mjs';
+import {exerciseFor} from './source-capture.mjs';
 import {compileView} from './report.mjs';
 import {localDiagnosticTips} from './document-guide.mjs';
 
@@ -107,8 +108,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
   }
   function render() {
     const c = context();
-    const example = c.source.name === c.record?.source.name &&
-      c.health.localCheck?.examples?.find(x => x.sourceSha256 === c.record?.source.sha256);
+    const example = exerciseFor(c.record,c.source.name,c.health.localCheck?.examples);
     if (previousBase !== c.record) {
       previousBase = c.record;
       previous = null;
@@ -474,7 +474,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     if (busy || $('local-check-run').disabled) return;
     clearTimeout(recoveryTimer);
     const c = context();
-    const sample = c.record?.source.name === c.source.name && c.health.localCheck?.examples?.find(x => x.sourceSha256 === c.record.source.sha256);
+    const sample = exerciseFor(c.record,c.source.name,c.health.localCheck?.examples);
     const request = {base:c.record, source:{...c.source}, test:customTest(),
       previous:previous && !$('check-new-trail').checked ? {...previous} : null,
       guide:['正在验证当前修改','编译通过后会自动运行，请稍候。']};

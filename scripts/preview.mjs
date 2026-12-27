@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { NativeBridge, EXAMPLE_IDS, runNative } from './native-bridge.mjs';
+import { canCapture, captureLimit, captureSource } from './local-source.mjs';
 import { openCjdiag } from './cjdiag-service.mjs';
 import { localEnvironment } from './local-process.mjs';
 import { createStudentWorkspace } from './student-trial.mjs';
@@ -38,6 +39,9 @@ const routes = new Map([
   ['/research.mjs', ['web/research.mjs','text/javascript; charset=utf-8']],
   ['/research.css', ['web/research.css','text/css; charset=utf-8']],
   ['/signature-reference.mjs', ['web/signature-reference.mjs', 'text/javascript; charset=utf-8']],
+  ['/source-capture.mjs', ['web/source-capture.mjs', 'text/javascript; charset=utf-8']],
+  ['/source-entry.mjs', ['web/source-entry.mjs', 'text/javascript; charset=utf-8']],
+  ['/source-entry.css', ['web/source-entry.css', 'text/css; charset=utf-8']],
   ['/cjdiag-edits.mjs', ['web/cjdiag-edits.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag.mjs', ['web/cjdiag.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag.css', ['web/cjdiag.css', 'text/css; charset=utf-8']],
@@ -78,7 +82,8 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
   if (offlineDemo && !studentTrial) throw Error('Offline demos require an isolated offline session');
   const signatures=Boolean(bridge && (!studentTrial || offlineDemo));
   const cjdiag=signatures && cjdiagService?.health.available ? cjdiagService : null;
-  const supported={signatureHints:signatures,cjdiag:cjdiag?.health ?? {available:false}};
+  const ownSource=()=>signatures && canCapture(localCheckService);
+  const supported={get sourceCapture(){return ownSource();},signatureHints:signatures,cjdiag:cjdiag?.health ?? {available:false}};
   let signatureService, reportSignatures;
   const showResearch=Boolean(bridge && !studentTrial && !previewTheme);
   let researchRead;
@@ -124,7 +129,7 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
           } else send(404,{error:'离线试用未启用 AI。'});
           return;
         }
-        const writes = ['/api/probe','/api/compile-example','/api/retrieve','/api/revisions','/api/verifications','/api/local-checks','/api/ai/explain'];
+        const writes = ['/api/local-sources','/api/probe','/api/compile-example','/api/retrieve','/api/revisions','/api/verifications','/api/local-checks','/api/ai/explain'];
         if (req.method === 'POST' && writes.includes(req.url)) {
           if (storageExporting) { send(409,{error:'正在整理材料，请待导出结束后重试。'}); return; }
           activeWrites++; writeHeld = true;
@@ -179,6 +184,26 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
           send(200, {...native, token:bridge.token, ...supported, busy:bridge.busy,verification:verificationService?.health,localCheck:localCheckService?.health}); return;
         }
         if (req.method === 'GET' && req.url === '/api/history') { send(200, {...await bridge.history(),busy:bridge.busy}); return; }
+        if(req.method==='POST' && req.url==='/api/local-sources'){
+          if(!signatures){send(404,{error:'当前模式未启用自带源码编译。'});return;}
+          if(!ownSource()){send(503,{error:'本机单文件编译未就绪。'});return;}
+          if(req.headers['content-type']!=='application/json'){send(415,{error:'Expected JSON'});return;}
+          const chunks=[];let bytes=0;
+          for await(const chunk of req){
+            bytes+=chunk.length;
+            if(bytes>captureLimit){send(413,{error:'单文件请求过大。'});return;}
+            chunks.push(chunk);
+          }
+          let input;
+          try{input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));}
+          catch{send(400,{error:'请提供 UTF-8 格式的单文件内容。'});return;}
+          const controller=new AbortController(),cancel=()=>{if(!res.writableEnded)controller.abort();};
+          res.on('close',cancel);
+          if(res.destroyed)controller.abort();
+          try{send(200,await captureSource(localCheckService,input,controller.signal));}
+          finally{res.removeListener('close',cancel);}
+          return;
+        }
         if (req.url === '/api/local-checks' || req.url.startsWith('/api/local-checks/')) {
           if (!localCheckService) { send(503,{error:'本机修改验证未启用。'}); return; }
           if(req.method==='GET' && /^\/api\/local-checks\/[a-f0-9]{32}\/trail$/.test(req.url)){

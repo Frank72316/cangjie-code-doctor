@@ -883,3 +883,9 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 上轮 Doctor `4810aa7ea46795b5d1ac5fa52216fac6341e18cb` 于北京时间 22:38:13 提交。22:38:33 创建的[工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52124080918)和[第三方库接入](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52124080905)均成功。22:38:42 已核对两个平台各自的两个主分支、库 v0.7.0 及两边的共同进度。
 
 这一轮使用 `512b8edc6adf11c727ba665c17c63a8c28889fdc`，库在北京时间 22:52:20 提交。[Linux 原生检查](https://github.com/Frank72316/cjdiag/actions/runs/52125796589)于 22:52:38 创建并成功。GitCode 和 GitHub 的 main 与 v0.8.0 均已核实。空 CJPM 项目用 GitCode 依赖成功编译并运行。Doctor 从 GitCode 构建后复核 7 份诊断和 96 组排序，均与原始记录一致。精确上传完成时间未留存。
+
+## 第一百七十轮　独立的个人源码入口（2026-12-27）
+
+上一轮 `eb96c236670687cbe9453910c2bac46d03775eee` 于北京时间 22:58:14 提交。22:58:29 创建的[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52126486906)和[接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52126486879)均成功。22:58:48 的跨项目复核确认 GitCode 和 GitHub 上两个项目的 main、库 v0.8.0 及共同进度一致。精确上传完成时间未留存。
+
+本次在工作台增加粘贴和导入、只编译副本、确认来源与撤销等待操作。仍使用上一轮已核对的库标签。Windows 试用包的 SHA-256 为 `56ac3f625030272929173cb66b6d305b178df9966e7ac81c18233855c3847936`。此摘要对应本轮本地构建，未将二进制包或个人试用记录提交进仓库。

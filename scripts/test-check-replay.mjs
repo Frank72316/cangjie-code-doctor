@@ -1,5 +1,5 @@
 // Explicit Windows regression. Run only with a trusted local SDK and build.
-// Starts its own offline workbench and uses only the fixed count or array exercise.
+// Starts its own offline workbench and uses fixed, reviewed programs only.
 import {testArrayDemo} from './test-array-demo.mjs';
 import assert from 'node:assert/strict';
 import {spawn,spawnSync,execFileSync} from 'node:child_process';
@@ -110,7 +110,10 @@ try {
   assert.deepEqual((await get('/api/revisions')).revisions,[]);
   assert.equal((await fetch(new URL('/research',url))).status,404);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
-  if(demo) {
+  if(demo && process.argv.includes('--source-entry-only')) {
+    const {testSourceEntry}=await import('./test-source-entry.mjs');
+    await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo) {
     const capture=await testArrayDemo(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot,!!handout);
     if(handout){
       const {exportVerifiedPage}=await import('./defense/verify.mjs');
@@ -119,6 +122,8 @@ try {
     if(process.env.DOCTOR_TEST_CJDIAG==='1'){
       const {testCjdiagBrowser}=await import('./test-cjdiag-browser.mjs');
       await testCjdiagBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testSourceEntry}=await import('./test-source-entry.mjs');
+      await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
     }
   } else await testRecovery(browser,url);
 } finally {

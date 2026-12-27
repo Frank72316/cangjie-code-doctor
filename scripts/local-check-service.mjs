@@ -6,6 +6,7 @@ import {sha256} from '../web/report.mjs';
 import {validateLocalCheck,localOutcome,canCompareRun,countTypeConflict,localDiagnosticRecord} from '../web/local-check.mjs';
 import {validContinuation,validateCheckTrail,MAX_TRAIL_CHECKS,MAX_TRAIL_BYTES} from '../web/check-trail.mjs';
 import {readCompletedRetrieval} from './retrieval-evidence-store.mjs';
+import {exerciseFor} from '../web/source-capture.mjs';
 import {runLocalProcess} from './local-process.mjs';
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const keys=(x,list)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===list.length&&list.every(k=>Object.hasOwn(x,k));
@@ -38,7 +39,7 @@ export class LocalCheckService{
     this.bridge.busy=true;
     try{
       const revision=await this.revisionStore.get(input.revisionId);
-      const example=revision.source.name===revision.baseRecord.source.name&&this.examples.find(x=>x.sourceSha256===revision.baseRecord.source.sha256);
+      const example=exerciseFor(revision.baseRecord,revision.source.name,this.examples);
       const test=input.test||{stdin:example?.test?.stdin||'',expectedStdout:example?.test?.expectedStdout??null};
       const checkId=randomBytes(16).toString('hex'),startedAt=new Date().toISOString();
       const request={checkId,startedAt,revision,test,mode:'trusted-local',testMode:input.test === null ? 'default' : 'custom'};

@@ -6,6 +6,7 @@
   <title>使用教程与简介 · Doctor</title><link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/signature-hints.css">
   <link rel="stylesheet" href="/cjdiag.css">
+  <link rel="stylesheet" href="/source-entry.css">
   <link rel="stylesheet" href="/research.css">
 </head>
 <body data-page="tutorial">
@@ -44,6 +45,7 @@
       <section id="usage-guide" class="app-page tutorial" data-page-view aria-labelledby="tutorial-title">
         <div class="intro"><div><p class="eyebrow">GETTING STARTED</p><h1 id="tutorial-title">第一次使用，从这里开始</h1><p class="lead">照着下面 4 步操作：打开样例 → 改一个值 → 点验证 → 看实际输出。</p></div><span class="offline-label">新手入门</span></div>
         <div class="onboarding-availability" role="status"><strong>先做下面的小练习，不用点击编译，也不用填密钥</strong><p id="onboarding-capability">正在检查本机服务；已有样例记录可以先查看。</p></div>
+        <button id="tutorial-own" class="context-link" type="button" hidden>有自己的 .cj 文件？检查我的代码 →</button>
         <section class="first-practice" aria-labelledby="practice-title"><div class="practice-heading"><div><span class="tutorial-kicker">第一次只做这一件事</span><h2 id="practice-title">改一行代码，运行并查看结果</h2><p>目标是用整数变量存放数量，并单独输出一行数字 3。</p></div><a class="tutorial-start" href="/diagnostics" data-route>去做第 1 步：打开样例 →</a></div>
         <ol class="practice-cards">
           <li><span class="practice-number">1</span><div><h3>打开样例，找到第 2 行</h3><p>点击上面的绿色按钮。在新页面上方的<strong>“选择样例”</strong>中选择<strong>“类型不匹配”</strong>。</p><p class="practice-expect">你会看到：左边是代码，右边是已有的“编译未通过”记录。点右边带“第 2 行”的按钮，左边会选中出错位置。</p></div></li>
@@ -70,13 +72,32 @@
       </section>
       <section id="workspace" class="app-page workbench" data-page-view aria-labelledby="page-title">
         <div class="intro"><div><p class="eyebrow">DIAGNOSE</p><h1 id="page-title">编译诊断</h1><p class="lead">先读代码，再看诊断。点击报错行号，就能找到出错的位置。</p></div><a class="context-link" href="/tutorial" data-route>查看使用教程 ↗</a></div>
+        <section id="source-entry" class="panel" hidden aria-labelledby="entry-title">
+          <div class="entry-head"><h2 id="entry-title">检查我的代码</h2><button type="button" id="entry-back">返回原来的代码</button></div>
+          <p class="entry-lead" id="entry-lead">粘贴你信任的仓颉代码，或选择一个 .cj 文件。确认后只在本机编译副本，不运行程序。</p>
+          <div class="entry-body">
+            <div class="entry-box">
+              <div class="entry-file"><span id="entry-name" dir="auto">main.cj</span><button type="button" id="entry-pick">选择 .cj 文件</button></div>
+              <textarea id="entry-text" aria-label="要检查的仓颉源码" aria-describedby="entry-lead entry-info" autocapitalize="off" spellcheck="false" autocomplete="off" wrap="off" rows="10" placeholder="在这里粘贴包含 main 的完整程序"></textarea>
+              <div class="entry-meta"><span id="entry-size">0 行</span><button type="button" id="entry-clear">清空</button></div>
+            </div>
+            <aside class="entry-notes" aria-label="编译范围">
+              <h3>可以检查什么？</h3>
+              <p id="entry-info">单个 UTF-8 文件，最多 200 行、64 KiB。使用仓颉 1.0.5，不读取项目里的其他文件。</p>
+              <h3>检查后怎么做？</h3>
+              <p>点报错行号定位，核对建议后修改副本。原文件不会改变。</p>
+              <p>只有你点「运行并验证」后才会运行。自己的程序没有预设答案。</p>
+            </aside>
+          </div>
+          <div class="entry-actions"><button id="entry-compile" type="button" class="primary" disabled>只编译这份副本</button><button type="button" id="entry-cancel" hidden>取消编译</button><span id="entry-status" role="status">请只使用自己信任的代码。</span></div>
+        </section>
         <aside class="beginner-guide" aria-label="当前操作提示"><strong id="beginner-title">先查看示例报错</strong><a id="located-next" href="/documents" data-route hidden>查找文档依据 →</a><p id="beginner-detail">正在载入记录…</p></aside>
         <details class="practice-inline"><summary>第一次用？展开“类型不匹配”练习步骤</summary><ol><li>点击报错卡片的“第 2 行”定位。再点上方“查找文档依据”。</li><li>看看等号左右两边的类型。想一想，带引号的值能直接存进整数变量吗？<details class="practice-answer"><summary>看参考答案</summary><p>去掉引号，保留 <code>Int64</code>，用整数作为初始值。</p><pre>let count: Int64 = 3</pre></details></li><li>修改后在代码框下点“运行并验证”。单独保存副本不会运行。</li><li>核对实际输出是否只有一行数字 3，再确认变量存的是整数。</li></ol></details>
-        <section class="diagnosis-toolbar" aria-label="选择并编译样例"><div class="sample-picker"><label for="sample-select">选择样例</label><select id="sample-select"><option value="" disabled>当前载入的记录</option><option value="type_mismatch" selected>类型不匹配</option><option value="undefined_name">未定义名称</option><option value="scope_example">余票变量在哪里定义？（诊断记录）</option><option value="call_example">食堂小票：函数名拼错了（诊断记录）</option><option value="api_slice">数组切片 · 取中间两个成绩</option><option value="argument_count">参数数量</option><option value="hello">正常程序</option></select></div><div class="actions"><button id="compile-example" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-code"/></svg>重新编译原始样例</button><button id="cancel-compile" hidden>取消编译</button></div></section>
+        <section class="diagnosis-toolbar" aria-label="选择样例或检查自己的程序"><div class="sample-picker"><label for="sample-select">选择样例</label><select id="sample-select"><option value="" disabled>当前载入的记录</option><option value="type_mismatch" selected>类型不匹配</option><option value="undefined_name">未定义名称</option><option value="scope_example">余票变量在哪里定义？（诊断记录）</option><option value="call_example">食堂小票：函数名拼错了（诊断记录）</option><option value="api_slice">数组切片 · 取中间两个成绩</option><option value="argument_count">参数数量</option><option value="hello">正常程序</option></select></div><div class="actions"><button id="compile-example" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="/assets/doctor-icons.svg#i-code"/></svg>重新编译原始样例</button><button id="cancel-compile" hidden>取消编译</button></div><button id="open-source-entry" type="button" aria-controls="source-entry" hidden>检查我的代码</button></section>
         <details id="environment" class="environment"><summary><span class="status-dot" aria-hidden="true"></span><strong id="runtime-title">正在检查本机环境…</strong><span id="runtime-summary">环境详情</span></summary><div class="environment-body"><p id="compile-guidance" class="compile-guidance" role="status">先浏览已采集记录；点击编译后获取本次结果。</p><p id="runtime-detail">历史诊断记录可正常浏览。</p><button id="refresh-health">检查环境</button></div></details>
         <div class="workspace">
           <section class="panel source-panel" aria-label="源码副本">
-            <div class="panel-head"><div class="panel-title"><span class="step-number">01</span><h2>源码副本</h2></div><details class="action-menu"><summary>源码操作</summary><div class="menu-items"><button id="import-source">导入 .cj 文件</button><button id="save-source">下载当前副本</button><small>导入自己信任的源码后，可在代码框下保存并验证。</small></div></details></div>
+            <div class="panel-head"><div class="panel-title"><span class="step-number">01</span><h2>源码副本</h2></div><details class="action-menu"><summary>源码操作</summary><div class="menu-items"><button id="import-source">导入 .cj 文件</button><button id="save-source">下载当前副本</button><small id="import-source-hint">仅导入自己信任的源码。运行前请先核对副本。</small></div></details></div>
             <div class="filebar"><div class="file-tab"><span class="file-icon" aria-hidden="true">CJ</span><span id="filename">载入中…</span></div><span id="source-state" class="tag">记录原文</span></div>
             <div class="editor-wrap"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="source" aria-label="仓颉源码副本" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
             <div class="editor-footer"><div><span class="editor-dot" aria-hidden="true"></span><span id="line-count">0 行 / 200 行</span><span class="encoding">UTF-8</span></div><span>仅编辑副本</span></div>

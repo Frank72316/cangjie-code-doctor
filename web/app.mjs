@@ -2,6 +2,8 @@ import { readRecord, compileView, sourceIsCurrent, validateSource, lineRange, MA
 import { validateTask, taskLabel } from './task.mjs';
 import { initResearch } from './research.mjs';
 import { initEditNotice } from './cjdiag-edits.mjs';
+import { initSourceEntry } from './source-entry.mjs';
+import { ownProgram } from './source-capture.mjs';
 import { initCjdiag } from './cjdiag.mjs';
 import { initSignatureHints } from './signature-hints.mjs';
 import { initNavigation, updateJourney } from './navigation.mjs';
@@ -44,6 +46,7 @@ let savingRevision = false;
 let revisionListRequest = 0;
 let verificationUI = null;
 let localCheckUI = null;
+let sourceEntry = null;
 let aiUI = null;
 function feedback(message = '') { $('feedback').textContent = message; $('feedback').hidden = !message; }
 function element(tag, text, className) { const e = document.createElement(tag); e.textContent = text; if (className) e.className = className; return e; }
@@ -413,6 +416,11 @@ function refreshBeginnerGuide() {
       : '当前未连接保存服务。在“源码操作”中选择“下载当前副本”保留修改；右侧仍是原诊断。';
   } else if (compiling || health.busy || retrievingDocuments) {
     title = '正在处理，请稍等'; detail = '结果返回后再查看报错位置；这时不需要重复点击编译。';
+  } else if (ownProgram(record) && locatedLine===null && !documentEvidence) {
+    const passed=compileView(record).status==='compile_passed';
+    title=passed?'你的程序编译通过了':'看看你的程序哪里出错';
+    detail=passed?'只编译了临时副本，尚未运行。若有警告，也可以点行号查看。':
+      '点击报错行号定位。核对改法后点「应用到副本」，或直接在源码框修改。';
   } else if (selectedCase==='api_slice') {
     title='取中间两个成绩'; detail='需要逐行输出 81 和 94。对照第 3 行的参数说明，想想第二个数代表位置还是长度。';
   } else if (documentEvidence) {
@@ -456,6 +464,7 @@ function refreshSource() {
   $('compile-guidance').textContent = loadingSample ? '正在载入样例…' :
     !record ? '尚未载入诊断，请从上方选择一个样例重试。' :
     !current() ? '副本已修改。请点击代码框下“运行并验证”；上方按钮只重新编译原始样例。' :
+    ownProgram(record) ? '已用本机仓颉编译这份副本，原文件未改变。自己的程序不使用练习答案。' :
     !selectedCase ? '当前为导入或历史记录。要发起新编译，请从上方选择审核样例。' :
     selectedCase === 'scope_example' ? '已载入编译器记录。打开「文档依据」，点击「检索文档」，看看第 6 行可以用哪一个余票数。' :
     selectedCase === 'call_example' ? '打开「文档依据」，点击「检索文档」，对照第 5 行的调用和文件里的函数定义。' :
@@ -467,6 +476,7 @@ function refreshSource() {
   aiUI?.refresh();
   refreshRevisionControls();
   verificationUI?.refreshControls();
+  sourceEntry?.refresh();
 }
 function focusSourceLine(line,diagnostic=null,selection=null) {
   const editor = $('source'), range = selection || cjdiagUI.selection(editor.value,diagnostic) || lineRange(editor.value, line);
@@ -569,6 +579,7 @@ $('import-source').addEventListener('click', () => $('source-file').click());
 $('import-record').addEventListener('click', () => $('record-file').click());
 $('source-file').addEventListener('change', async event => {
   const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+  if(sourceEntry.enabled() || sourceEntry.visible())return sourceEntry.loadFile(file);
   if (!allowSourceReplacement()) return;
   resetDocumentEvidence(true); refreshDocumentControls();
   const ticket = ++loading;
@@ -878,6 +889,21 @@ localCheckUI = initLocalCheckUI({
   onLookup:lookupDiagnostic, onLocate:focusSourceLine, onRecords:() => navigation.navigate('/records'),
   onStateChange:() => { refreshDocumentControls(); refreshBeginnerGuide(); },
   saveRevision:saveCurrentRevision, refreshHealth:() => refreshHealth(), download
+});
+sourceEntry=initSourceEntry({
+  context:()=>({health,record,ticket:loading,editor:$('source').value,
+    busy:compiling||loadingSample||savingRevision||retrievingDocuments}),
+  refreshHealth,allowReplace:allowSourceReplacement,activate:()=>navigation.navigate('/diagnostics'),
+  accept:result=>{
+    ++loading;
+    selectedCase=null;
+    selectSample(null);
+    showRecord(result);
+    const guide=$('beginner-title');
+    guide.setAttribute('tabindex','-1');
+    guide.focus({preventScroll:true});
+    guide.closest('aside').scrollIntoView({block:'center'});
+  }
 });
 const navigation = initNavigation();
 initResearch({download});

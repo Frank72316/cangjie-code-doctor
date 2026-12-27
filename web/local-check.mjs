@@ -1,3 +1,4 @@
+import {exerciseFor,ownProgram} from './source-capture.mjs';
 import {validateRevision,validRevisionId} from './revision.mjs';
 import {sha256, compileView} from './report.mjs';
 import {scanCangjieSource} from './scope-guidance.mjs';
@@ -139,8 +140,7 @@ const countExercise = '59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff
 // not say whether the user chose a preset. Do not guess or silently change it.
 export function replaySettings(report, examples = []) {
   const {source,baseRecord} = report.revision;
-  const example = source.name === baseRecord.source.name &&
-    examples.find(x=>x.sourceSha256===baseRecord.source.sha256);
+  const example = exerciseFor(baseRecord,source.name,examples);
   const {stdin,expectedStdout} = report.test;
   const currentDefault = (example?.test?.stdin ?? '') === stdin &&
     (example?.test?.expectedStdout ?? null) === expectedStdout;
@@ -175,7 +175,7 @@ export function presetSummary(expected) {
 // Narrow exercise reminder, independent of the evidence and output comparison.
 // Match only the initial count declaration in the built-in main function.
 function countTypeIssue(r) {
-  if (r.status !== 'passed' || r.revision.baseRecord.source.sha256 !== countExercise) return null;
+  if (r.status !== 'passed' || ownProgram(r.revision.baseRecord) || r.revision.baseRecord.source.sha256 !== countExercise) return null;
   const source = r.revision.source?.text || '';
   const tokens = scanCangjieSource(source);
   if (!tokens || tokens.slice(0,4).map(t=>t.value).join(' ') !== 'main ( ) {' ||
@@ -189,7 +189,7 @@ function countTypeIssue(r) {
 // exact built-in exercise and its unchanged test. It cannot certify other code.
 export function confirmedCountExample(r) {
   if (r?.status!=='passed' || r.testMode!=='default' || r.test?.stdin!=='' || r.test.expectedStdout!=='3\n' ||
-      r.revision?.baseRecord?.source?.sha256!==countExercise || r.compile?.exitCode!==0 || r.run?.exitCode!==0)
+      ownProgram(r.revision?.baseRecord) || r.revision?.baseRecord?.source?.sha256!==countExercise || r.compile?.exitCode!==0 || r.run?.exitCode!==0)
     return false;
   const expected='main() {\n    let count: Int64 = 3\n    println(count)\n}\n';
   return r.revision.source?.text?.replace(/\r\n/g,'\n')===expected;
@@ -227,7 +227,7 @@ export function runIndicator({changed,saved,pending,stale,status,conflict}) {
 export function localPassHint(r) {
   if (r.status !== 'passed') return '';
   if (confirmedCountExample(r)) return '副本中 count 声明为 Int64，初始值是整数 3。运行结果与题目要求的 3 一致。';
-  if (r.revision.baseRecord.source.sha256 === countExercise) {
+  if (!ownProgram(r.revision.baseRecord) && r.revision.baseRecord.source.sha256 === countExercise) {
     const issue = countTypeIssue(r);
     if (issue) {
       const detail = issue === 'declared' ? '当前声明写的是 String' : '当前初始值是字符串';
