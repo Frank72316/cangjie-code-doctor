@@ -38,6 +38,7 @@ const routes = new Map([
   ['/research.mjs', ['web/research.mjs','text/javascript; charset=utf-8']],
   ['/research.css', ['web/research.css','text/css; charset=utf-8']],
   ['/signature-reference.mjs', ['web/signature-reference.mjs', 'text/javascript; charset=utf-8']],
+  ['/cjdiag-edits.mjs', ['web/cjdiag-edits.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag.mjs', ['web/cjdiag.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag.css', ['web/cjdiag.css', 'text/css; charset=utf-8']],
   ['/signature-hints.mjs', ['web/signature-hints.mjs', 'text/javascript; charset=utf-8']],

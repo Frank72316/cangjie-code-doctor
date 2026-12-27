@@ -1,4 +1,4 @@
-import {validateLocalCheck, localCheckHTML, localResultTitle, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
+import {confirmedCountExample, validateLocalCheck, localCheckHTML, localResultTitle, outputText, localOutputDiff, localPassHint, localDiagnosticRecord, compareRuns, countTypeConflict, canCompareRun, runIndicator, presetSummary, comparisonSummary} from './local-check.mjs';
 
 import {sliceElement} from './check-report.mjs';
 import {compileView} from './report.mjs';
@@ -216,7 +216,8 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     verdict.append(el('h3',title));
     if (r.status === 'passed') {
       const reminder = el('div','','pass-reminder');
-      reminder.append(el('strong',request.conflict ? '请改用整数变量' : '还需自己确认'),el('p',hint));
+      const heading=confirmedCountExample(r)?'整数声明与输出已核对':request.conflict?'请改用整数变量':'还需自己确认';
+      reminder.append(el('strong',heading),el('p',hint));
       verdict.append(reminder);
     } else verdict.append(el('p',hint));
     area.append(verdict);

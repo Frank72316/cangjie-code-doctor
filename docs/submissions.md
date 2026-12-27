@@ -865,3 +865,9 @@
 Doctor 上一轮 `42510cd2c6c1b6e400bc1a2848d9244213acf32d` 于北京时间 21:26:36 提交，两个平台 main 已核对相同。[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52115452600)和[独立库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52115452595)于 21:26:51 创建，均成功。
 
 本轮对接库提交 `65935b7f79e9af13844f2767205fc20dabdd59c7`，北京时间 21:43:07 创建。[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52117415644)于 21:43:22 创建并通过，GitCode 主仓与 GitHub 副本的 main 和 v0.5.0 均核实指向该提交。以上均无精确上传完成时间。工作台接入、界面和解压版测试以包含本节的提交为准。
+
+## 第一百六十七轮　支持用户确认并应用本地修改（2026-12-27）
+
+`ee068f25669a3d9174ef2a208c5f4af0e701c01a` 于北京时间 21:55:00 提交，GitCode、GitHub 两端 main 一致。[原生与工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52118822292)和[独立库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52118822259)均于 21:55:25 创建，结果成功。21:55:37 的跨项目复核核对了两个项目的四处分支、库标签与相同的共同记录。
+
+本轮升级到 `43f4ee848b96075adcd65aa9e7715c1e9462a8d1`（北京时间 22:07:01 创建）。该库的[Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52120259787)于 22:07:18 创建，已通过。GitCode、GitHub 的 main 以及 v0.6.0 均核实，公开主仓空项目试装通过。精确上传完成时间均未留存。

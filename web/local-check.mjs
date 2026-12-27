@@ -185,6 +185,15 @@ function countTypeIssue(r) {
   return tokens[6]?.value === '=' && tokens[7]?.value === '<literal>' &&
     ['print','println'].includes(tokens[8]?.value) && tokens[8].line > tokens[7].line ? 'literal' : null;
 }
+// This is deliberately narrower than a source analyzer. Confirm only the
+// exact built-in exercise and its unchanged test. It cannot certify other code.
+export function confirmedCountExample(r) {
+  if (r?.status!=='passed' || r.testMode!=='default' || r.test?.stdin!=='' || r.test.expectedStdout!=='3\n' ||
+      r.revision?.baseRecord?.source?.sha256!==countExercise || r.compile?.exitCode!==0 || r.run?.exitCode!==0)
+    return false;
+  const expected='main() {\n    let count: Int64 = 3\n    println(count)\n}\n';
+  return r.revision.source?.text?.replace(/\r\n/g,'\n')===expected;
+}
 export function countTypeConflict(r) {
   return Boolean(countTypeIssue(r));
 }
@@ -217,6 +226,7 @@ export function runIndicator({changed,saved,pending,stale,status,conflict}) {
 // A match here is a reason to show the task reminder, not a source-level pass.
 export function localPassHint(r) {
   if (r.status !== 'passed') return '';
+  if (confirmedCountExample(r)) return '副本中 count 声明为 Int64，初始值是整数 3。运行结果与题目要求的 3 一致。';
   if (r.revision.baseRecord.source.sha256 === countExercise) {
     const issue = countTypeIssue(r);
     if (issue) {

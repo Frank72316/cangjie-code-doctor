@@ -20,3 +20,36 @@
 }
 .cjdiag-raw code { font-size:12px; overflow-wrap:anywhere; }
 .cjdiag-raw summary:focus-visible { outline:2px solid #395e24; outline-offset:2px; }
+
+#diagnostics:has(.cjdiag-proposal[data-kind="array_slice"]) + #signature-spot .signature-cue { display:none; }
+#diagnostics:has(.cjdiag-proposal) ~ #general-next-action small { display:none; }
+#diagnostics:has(.cjdiag-proposal) ~ #general-next-action a { border:none; box-shadow:none; background:transparent; padding:0; font-size:14px; }
+.cjdiag-proposal { display:grid; gap:2px; margin:12px 0; min-width:0; }
+.cjdiag-before,.cjdiag-after { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:baseline; gap:8px; padding:9px 10px; }
+.cjdiag-before { background:#f7e7dc; color:#703d26; border-left:3px solid #b66542; }
+.cjdiag-after { background:#e4efd8; color:#2e4d29; border-left:3px solid #54843a; }
+.cjdiag-proposal code { color:inherit; font:14px/1.6 var(--mono,monospace); white-space:pre-wrap; overflow-wrap:anywhere; }
+.cjdiag-proposal mark { padding:1px 2px; color:inherit; font-weight:700; border-bottom:2px solid currentColor; }
+.cjdiag-before mark { background:#f1d0b9; }
+.cjdiag-after mark { background:#c8e9a7; }
+.cjdiag-proposal span { font-size:13px; }
+.cjdiag-edit-actions,.cjdiag-notice:not([hidden]),.cjdiag-clue { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.cjdiag-edit-actions { margin-top:10px; color:#575846; }
+.cjdiag-edit-actions button { font-size:14px; padding:7px 15px; min-height:36px; }
+.cjdiag-notice:not([hidden]) { background:#edf5e2; color:#344f28; padding:12px 18px; justify-content:space-between; border-block:1px solid #b1c5a3; font-size:14px; }
+.cjdiag-notice button,.cjdiag-clue button { font-size:13px; min-height:32px; padding:5px 10px; }
+.cjdiag-clue { margin:10px 0; flex-wrap:nowrap; font:14px/1.65 system-ui,sans-serif; color:#40482c; }
+.cjdiag-clue button { flex:none; }
+@media (max-width:520px) {
+  .cjdiag-before,.cjdiag-after { grid-template-columns:minmax(0,1fr); gap:2px; }
+  .cjdiag-edit-actions { gap:8px; }
+  .cjdiag-edit-actions button { width:100%; }
+  .cjdiag-clue { flex-wrap:wrap; gap:4px; }
+}
+
+#local-result .check-diagnosis:has(.cjdiag-proposal) .local-check-actions button {
+  background:transparent; color:#38532c; border:0; box-shadow:none; text-decoration:underline;
+  font-weight:500; font-size:13px; min-height:32px; padding:4px 3px;
+}
+#local-result .check-diagnosis:has(.cjdiag-proposal) .local-check-actions button:hover { color:#21381b; background:#e5eed8; }
+#local-result .check-diagnosis:has(.cjdiag-proposal) .local-check-actions { margin-top:8px; }

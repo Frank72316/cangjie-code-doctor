@@ -1,4 +1,5 @@
-import {compileView, lineRange} from './report.mjs';
+import {compileView} from './report.mjs';
+import {sourceSpan,renderEdit,renderClues} from './cjdiag-edits.mjs';
 
 const el=(tag,text,cls='')=>{
   const n=document.createElement(tag);
@@ -11,18 +12,12 @@ const el=(tag,text,cls='')=>{
 // narrow a whole-line selection. A compiler underline may cover just the
 // first character of a name, so expand only an exact, source-confirmed name.
 export function editorSelection(text,issue) {
-  const {start,end}=issue?.range ?? {};
-  if(!start || !end || start.line!==issue.line-1 || start.line!==end.line) return null;
-  const line=lineRange(text,issue.line);
-  if(!line) return null;
-  const within=n=>Number.isSafeInteger(n) && n>=0 && n<=line.end-line.start;
-  if(!within(start.character) || !within(end.character) || end.character<start.character) return null;
-  const from=line.start+start.character;
-  let to=line.start+end.character;
-  const splitsPair=p=>/[\uD800-\uDBFF]/.test(text.charAt(p-1)) && /[\uDC00-\uDFFF]/.test(text.charAt(p));
-  if(splitsPair(from) || splitsPair(to)) return null;
+  const span=sourceSpan(text,issue?.range,issue?.line);
+  if(!span)return null;
+  const from=span.start;
+  let to=span.end;
   const id=issue.identifier;
-  if(id && text.startsWith(id,from) && from+id.length<=line.end) to=from+id.length;
+  if(id && text.startsWith(id,from) && from+id.length<=span.last) to=from+id.length;
   return to>from ? {start:from,end:to} : null;
 }
 
@@ -36,7 +31,7 @@ export function matchesRecord(data,record,version) {
     data.issues.every((item,i)=>item && key(item)===key(view.diagnostics[i]));
 }
 
-function enrich(host,issue,d,data,local) {
+function enrich(host,issue,d,data,local,text,active,edits,locate) {
   const nodes=Array.from(host.childNodes);
   const actions=host.querySelector(local?'.local-check-actions':'.diagnostic-top');
   if(!actions || !issue.matched) return;
@@ -44,12 +39,14 @@ function enrich(host,issue,d,data,local) {
   if(d.code==='sema_wrong_number_of_arguments')body.classList.add('cjdiag-count');
   const title=el(local?'strong':'h3',issue.title,'cjdiag-title');
   body.append(title,el('p',issue.reason,'cjdiag-reason'));
+  const proposed=edits && renderEdit(body,issue,text,active,edits.apply);
+  const clues=!proposed && renderClues(body,issue,text,active,locate);
   const evidence=data.evidence?.find(e=>e.line===d.line && e.column===d.column);
   // The original sample has its own full SDK card. For a new error after
   // editing there is no such card, so include the library's short declaration.
   if(local && evidence?.hits?.length) {
     body.append(el('code',evidence.hits[0].declaration,'cjdiag-declaration'));
-  } else if(!evidence && issue.action && issue.action!==issue.reason) {
+  } else if(!proposed && !clues && !evidence && issue.action && issue.action!==issue.reason) {
     body.append(el('p',issue.action,'cjdiag-action'));
   }
   const more=el('details','','cjdiag-raw');
@@ -60,6 +57,7 @@ function enrich(host,issue,d,data,local) {
     const name=issue.identifier?'，已核对完整名称 '+issue.identifier:'';
     more.append(el('p',(issue.range.fromHint?'按编译器标注选择源码':'按编译器位置定位')+name+'。'));
   }
+  if(proposed && issue.clues?.length)renderClues(more,issue,text,active,locate);
   const example=host.querySelector('.type-example');
   if(example)more.append(example.cloneNode(true));
   body.append(more);
@@ -70,10 +68,11 @@ function enrich(host,issue,d,data,local) {
 
 // One request per record, including when switching between the original
 // example and a failed re-check. Never associate an old answer by line alone.
-export function initCjdiag({context,request=fetch}) {
+export function initCjdiag({context,request=fetch,edits=null,locate=()=>{}}) {
   let target,token,version,controller,restore=[],items=[];
   const live=()=>context().target===target && context().token===token;
   function refresh() {
+    edits?.refresh();
     const state=context();
     const enabled=state.token && state.health?.available && state.target;
     const next=enabled?state.target:null;
@@ -100,7 +99,9 @@ export function initCjdiag({context,request=fetch}) {
         for(const [i,host] of hosts.entries()){
           const at=local?view.diagnostics.findIndex(d=>d.severity==='error'):i;
           if(!host || at<0 || !items[at])continue;
-          const undo=enrich(host,items[at],view.diagnostics[at],data,local);
+          const active=()=>pending===controller && live();
+          const source=target.source.text.replace(/\r\n?/g,'\n');
+          const undo=enrich(host,items[at],view.diagnostics[at],data,local,source,active,edits,locate);
           if(undo)restore.push(undo);
         }
       }).catch(()=>{}); // Independent of compilation, editing and document search.

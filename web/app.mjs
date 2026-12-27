@@ -1,6 +1,7 @@
 import { readRecord, compileView, sourceIsCurrent, validateSource, lineRange, MAX_REPORT_BYTES, MAX_SOURCE_BYTES } from './report.mjs';
 import { validateTask, taskLabel } from './task.mjs';
 import { initResearch } from './research.mjs';
+import { initEditNotice } from './cjdiag-edits.mjs';
 import { initCjdiag } from './cjdiag.mjs';
 import { initSignatureHints } from './signature-hints.mjs';
 import { initNavigation, updateJourney } from './navigation.mjs';
@@ -467,8 +468,8 @@ function refreshSource() {
   refreshRevisionControls();
   verificationUI?.refreshControls();
 }
-function focusSourceLine(line,diagnostic=null) {
-  const editor = $('source'), range = cjdiagUI.selection(editor.value,diagnostic) || lineRange(editor.value, line);
+function focusSourceLine(line,diagnostic=null,selection=null) {
+  const editor = $('source'), range = selection || cjdiagUI.selection(editor.value,diagnostic) || lineRange(editor.value, line);
   if (!range) return;
   editor.focus({preventScroll:true});
   editor.scrollIntoView({block:'center'});
@@ -881,7 +882,9 @@ localCheckUI = initLocalCheckUI({
 const navigation = initNavigation();
 initResearch({download});
 const cjdiagUI=initCjdiag({
-  context:()=>({target:loadingSample?null:documentTarget(),token:health.token,health:health.cjdiag})
+  context:()=>({target:loadingSample || compiling ? null:documentTarget(),token:health.token,health:health.cjdiag}),
+  edits:initEditNotice({editor:$('source'),notice:$('cjdiag-notice'),getBase:()=>record}),
+  locate:(line,span,source)=>{if($('source').value===source)focusSourceLine(line,null,span);}
 });
 const signatureUI=initSignatureHints({
   context:()=>({record,current:current() && !loadingSample,token:health.token,enabled:health.signatureHints}),
