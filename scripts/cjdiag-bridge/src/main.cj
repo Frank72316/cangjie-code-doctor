@@ -40,13 +40,34 @@ private class Frames {
 }
 
 private func checkCaptures(io: Frames): Unit {
+    let analyzer = OfflineAnalyzer()
     for (_ in 0..io.number()) {
         let source = io.read()
         let file = io.read()
         let exitCode = io.number()
-        let report = parseDiagnostics(io.read(), exitCode)
-        io.write(report.toJson())
-        io.write(editorDiagnostics(source, file, report))
+        let report = analyzer.analyze(source, file, io.read(), exitCode)
+        io.write(report.result.toJson())
+        io.write(report.editorJson)
+        io.write(sarifReport(source, file, "src/" + file, report.result))
+        io.write(report.issues.size.toString())
+        for (issue in report.issues) {
+            io.write(issue.diagnostic.code)
+            io.write(issue.advice.matched.toString())
+            io.write(issue.advice.title)
+            io.write(issue.advice.action)
+            io.write(issue.identifier)
+            if (let Some(span) <- issue.span) {
+                io.write(source[span.start.byteOffset..span.end.byteOffset])
+            } else {
+                io.write("")
+            }
+        }
+        io.write(report.signatures.evidence.size.toString())
+        for (call in report.signatures.evidence) {
+            io.write(call.owner)
+            io.write(call.member)
+            io.write(call.hits[0].declaration)
+        }
     }
 }
 

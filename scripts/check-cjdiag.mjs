@@ -1,5 +1,5 @@
 // Offline downstream check. Only the bridge and the local library are built.
-// Usage: node scripts/check-cjdiag.mjs [--cjdiag] [path/to/cjdiag]
+// Usage: node scripts/check-cjdiag.mjs [--explain] [--cjdiag] [path/to/cjdiag]
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
@@ -13,11 +13,13 @@ import {workbenchSignatures} from './workbench-signatures.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
+const explain = args[0] === '--explain';
+if (explain) args.shift();
 if (args[0] === '--cjdiag') {
   args.shift();
   assert.ok(args[0], '--cjdiag needs a local checkout path');
 }
-assert.ok(args.length <= 1 && !args[0]?.startsWith('-'), 'Usage: node scripts/check-cjdiag.mjs [path/to/cjdiag]');
+assert.ok(args.length <= 1 && !args[0]?.startsWith('-'), 'Usage: node scripts/check-cjdiag.mjs [--explain] [path/to/cjdiag]');
 const library = resolve(args[0] ?? join(root, '..', 'cjdiag'));
 const captureNames = ['api_slice', 'argument_count', 'call_example', 'hello',
   'scope_example', 'type_mismatch', 'undefined_name'];
@@ -117,6 +119,45 @@ function checkCapture(output, record, label) {
   }
   const ranges = items.map(d => ({start: position(d.MainHint.Range.Begin), end: position(d.MainHint.Range.End)}));
   assert.deepEqual(JSON.parse(output.read()).map(d => d.range), ranges, label + ' UTF-16 ranges');
+  const sarif = JSON.parse(output.read());
+  assert.equal(sarif.version, '2.1.0');
+  const run = sarif.runs[0];
+  assert.equal(run.columnKind, 'utf16CodeUnits');
+  assert.equal(run.results.length, items.length);
+  for (const [i, finding] of run.results.entries()) {
+    assert.equal(finding.ruleId, items[i].DiagKind, label + ' SARIF rule');
+    assert.equal(finding.level, items[i].Severity, label + ' SARIF level');
+    const {artifactLocation, region} = finding.locations[0].physicalLocation;
+    assert.equal(artifactLocation.uri, 'src/' + record.compiler.inputName);
+    const {start, end} = ranges[i];
+    assert.deepEqual(region, {startLine: start.line + 1, startColumn: start.character + 1,
+      endLine: end.line + 1, endColumn: end.character + 1}, label + ' SARIF region');
+  }
+  assert.equal(output.read(), String(items.length), label + ' issue count');
+  const issues = items.map((item, i) => {
+    assert.equal(output.read(), item.DiagKind, label);
+    assert.equal(output.read(), 'true', label + ' recognized guidance');
+    const title = output.read(), action = output.read(), identifier = output.read(), selection = output.read();
+    assert.ok(title && action, label + ' guidance');
+    const {start, end} = ranges[i];
+    assert.equal(start.line, end.line, 'These seven fixtures have single-line ranges');
+    assert.equal(selection, lines[start.line].slice(start.character, end.character), label + ' selected text');
+    const names = {call_example: 'subtotl', scope_example: 'tickets', undefined_name: 'total'};
+    assert.equal(identifier, names[label] ?? '', label + ' source-confirmed identifier');
+    return {title, action, compilerSelection: selection, ...(identifier ? {identifier} : {})};
+  });
+  const count = Number(output.read());
+  assert.ok(Number.isSafeInteger(count) && count >= 0 && count <= items.length, label + ' evidence count');
+  const evidence = Array.from({length: count}, () => ({
+    owner: output.read(), member: output.read(), declaration: output.read()
+  }));
+  if (label === 'api_slice') {
+    assert.equal(issues[0].compilerSelection, '(1..3)');
+    assert.deepEqual(evidence, [{owner: 'Array', member: 'slice',
+      declaration: 'func slice(start: Int64, len: Int64): Array<T>'}]);
+  }
+  if (label === 'hello') assert.deepEqual(evidence, []);
+  return {label, status: actual.status, issues, evidence};
 }
 
 const captures = await Promise.all(captureNames.map(async name =>
@@ -126,7 +167,7 @@ assert.equal(rows.length, 48);
 assert.equal(new Set(rows.map(r => r.id)).size, 48);
 assert.equal(corpus.documents.length, 339);
 const output = await invoke(encode(captures, corpus.documents, rows));
-captures.forEach((record, i) => checkCapture(output, record, captureNames[i]));
+const verified = captures.map((record, i) => checkCapture(output, record, captureNames[i]));
 
 const top3 = {baseline: 0, noOwner: 0, withOwner: 0};
 for (const row of rows) {
@@ -150,4 +191,5 @@ for (const row of rows) {
 output.finish();
 assert.deepEqual(top3, {baseline: 21, noOwner: 41, withOwner: 47});
 console.log(JSON.stringify({library: 'cjdiag', captures: captures.length, documents: corpus.documents.length,
-  cases: rows.length, orderedRankings: rows.length * 2, top3}, null, 2));
+  cases: rows.length, orderedRankings: rows.length * 2, top3,
+  ...(explain ? {verified} : {})}, null, 2));

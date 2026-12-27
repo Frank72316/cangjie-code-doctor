@@ -853,3 +853,9 @@
 上一轮提交 `4162b53665939c32c8c9d57f868365241afc149f` 于北京时间 2026-12-22 00:14:57 创建，GitCode、GitHub 两端 main 已核对相同。[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/50843604004)于北京时间 00:15:07 创建，结果成功。精确上传时间未留存。
 
 本轮从独立 CJPM 工程调用 [cjdiag 主仓](https://gitcode.com/A72316/cjdiag) 提交 `aa0cf89f114ef8d5fc6f0aee7f4a8f28d7c51382`。该提交在库的两个平台已核对一致。Doctor 增加接入检查、复核说明和共同进度，提交身份以包含此节的提交为准。
+
+## 第一百六十五轮　复核第三方库的入门接口和标准报告（2026-12-27）
+
+`8b9fef5ce10cc4a54f5dc913745099dfc45bfa3b` 于北京时间 21:18:22 提交，GitCode 与 GitHub 两端 main 一致。[原生与工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52114465463)和[独立库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52114465493)于 21:18:37 创建，均已通过。精确上传时间未留存。
+
+本轮将消费者对齐到 [cjdiag 主仓库](https://gitcode.com/A72316/cjdiag)的 `f5c24827f488d228e42bb9cc92356401a9642a4b`，核对说明、未声明名字、API 声明和 SARIF 坐标。新增只读的双项目同步检查，所需仓库与命令见[接入说明](cjdiag.md)。

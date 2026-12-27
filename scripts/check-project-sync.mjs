@@ -1,0 +1,44 @@
+// Read-only verification. No credentials, repository files or source text enter the report.
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {fileURLToPath} from 'node:url';
+import {resolve, join} from 'node:path';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const lib = resolve(process.argv[2] ?? join(root, '..', 'cjdiag'));
+const projects = [['cangjie-code-doctor', root], ['cjdiag', lib]];
+const platforms = [['GitCode', 'https://gitcode.com/A72316/'], ['GitHub', 'https://github.com/Frank72316/']];
+const exec = promisify(execFile);
+async function git(cwd, ...args) {
+  const {stdout} = await exec('git', args, {cwd, windowsHide: true, timeout: 45000,
+    env: {...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never'}});
+  return stdout.trim();
+}
+
+async function project(name, path) {
+  const [commit, committedAt] = (await git(path, 'show', '-s', '--format=%H %cI', 'HEAD')).split(' ');
+  const logBlob = await git(path, 'rev-parse', 'HEAD:docs/cjdiag-progress.md');
+  const tags = name === 'cjdiag' ? (await git(path, 'tag', '--points-at', 'HEAD')).split('\n')
+    .filter(t => /^v\d+\.\d+\.\d+$/.test(t)) : [];
+  const endpoints = await Promise.all(platforms.map(async ([platform, base]) => {
+    const url = base + name;
+    const refs = await git(path, 'ls-remote', '--symref', url + '.git', 'HEAD', 'refs/heads/main',
+      ...tags.map(t => 'refs/tags/' + t + '*'));
+    const remote = Object.fromEntries(refs.split(/\r?\n/).map(line => line.split('\t')).map(([id, ref]) => [ref,id]));
+    assert.ok(refs.includes('ref: refs/heads/main\tHEAD'), platform + ' ' + name + ' default branch');
+    assert.equal(remote['refs/heads/main'], commit, platform + ' ' + name + ' main');
+    assert.equal(remote.HEAD, commit, platform + ' ' + name + ' HEAD');
+    for (const tag of tags) {
+      const ref = 'refs/tags/' + tag;
+      assert.equal(remote[ref], await git(path, 'rev-parse', ref), platform + ' ' + tag);
+      assert.equal(remote[ref + '^{}'] ?? remote[ref], commit, platform + ' ' + tag + ' commit');
+    }
+    return {platform, url, main: remote.HEAD, tags};
+  }));
+  return {name, commit, committedAt, logBlob, endpoints};
+}
+
+const results = await Promise.all(projects.map(([name,path]) => project(name,path)));
+assert.equal(results[0].logBlob, results[1].logBlob, 'Cross-project progress log differs');
+console.log(JSON.stringify({verifiedAt: new Date().toISOString(), projects: results}, null, 2));
