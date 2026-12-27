@@ -1,0 +1,87 @@
+package doctor_bridge
+
+import cjdiag.*
+import std.collection.ArrayList
+import std.convert.*
+import std.fs.File
+
+// The host stages UTF-8 byte-counted frames. Source text is data, never code.
+private class Frames {
+    private let input = File.readFrom("bridge.in")
+    private let output = StringBuilder()
+    private var at: Int64 = 0
+
+    func read(): String {
+        let start = at
+        while (at < input.size && input[at] >= 48 && input[at] <= 57) { at++ }
+        if (at == start || at == input.size || input[at] != 58) {
+            throw Exception("Invalid frame header")
+        }
+        let size = Int64.parse(String.fromUtf8(input[start..at]))
+        at++
+        if (size > input.size - at) { throw Exception("Truncated frame") }
+        let value = String.fromUtf8(input[at..at + size])
+        at += size
+        value
+    }
+
+    func number(): Int64 { Int64.parse(read()) }
+
+    func write(value: String): Unit {
+        output.append(value.size.toString())
+        output.append(":")
+        output.append(value)
+    }
+
+    func finish(): Unit {
+        if (at != input.size) { throw Exception("Unexpected trailing input") }
+        File.writeTo("bridge.out", output.toString().toArray())
+    }
+}
+
+private func checkCaptures(io: Frames): Unit {
+    for (_ in 0..io.number()) {
+        let source = io.read()
+        let file = io.read()
+        let exitCode = io.number()
+        let report = parseDiagnostics(io.read(), exitCode)
+        io.write(report.toJson())
+        io.write(editorDiagnostics(source, file, report))
+    }
+}
+
+private func rankCases(io: Frames): Unit {
+    let catalog = ArrayList<ApiEntry>()
+    for (_ in 0..io.number()) {
+        let id = io.read()
+        let owner = io.read()
+        catalog.add(ApiEntry(id, owner, io.read()))
+    }
+    let index = SignatureIndex(catalog.toArray())
+    for (_ in 0..io.number()) {
+        let source = io.read()
+        let diagnostics = ArrayList<Diagnostic>()
+        for (_ in 0..io.number()) {
+            let code = io.read()
+            let severity = io.read()
+            let message = io.read()
+            let hint = io.read()
+            let line = io.number()
+            diagnostics.add(Diagnostic(code, severity, message, hint, "input.cj", line, io.number()))
+        }
+        let baseline = ArrayList<String>()
+        for (_ in 0..io.number()) { baseline.add(io.read()) }
+        for (enabled in [false, true]) {
+            let ids = index.rank(source, diagnostics.toArray(), baseline.toArray(), useOwner: enabled)
+            io.write(ids.size.toString())
+            for (id in ids) { io.write(id) }
+        }
+    }
+}
+
+main() {
+    let io = Frames()
+    checkCaptures(io)
+    rankCases(io)
+    io.finish()
+}

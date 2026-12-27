@@ -1,5 +1,7 @@
 # Cangjie Code Doctor
 
+[GitCode 主仓库](https://gitcode.com/A72316/cangjie-code-doctor) · [GitHub 同步副本](https://github.com/Frank72316/cangjie-code-doctor) · [独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) · [跨项目复核](docs/cjdiag.md)
+
 仓颉程序诊断助手服务于正在调试程序的学生。工作台读取仓颉编译器的报错，定位到源码，显示同版本官方文档；学生核对依据、修改代码副本，然后重新编译运行，用实际输出来判断修改是否符合题意。首次使用可在项目目录运行 `./scripts/preview.ps1`，打开[工作台教程](http://127.0.0.1:8765/tutorial)。
 
 ## 项目回答什么问题

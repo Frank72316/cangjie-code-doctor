@@ -847,3 +847,9 @@
 上一轮打包提交 a05ad06eac473bce84483cc6353aee857db8cf27 于北京时间 2026-12-22 00:01:00 创建。已核对 GitHub、GitCode 两端 main 一致。[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/50840779097)于北京时间 00:01:12 创建并成功完成。精确上传时间未留存。
 
 本轮提交演示模板、实测捕获、记录核对、断网放映检查、单元测试和说明。生成文件与本机运行记录不入库。以包含本节的提交与对应推送检查为准。
+
+## 第一百六十四轮　复核第三方库诊断与检索结果（2026-12-27）
+
+上一轮提交 `4162b53665939c32c8c9d57f868365241afc149f` 于北京时间 2026-12-22 00:14:57 创建，GitCode、GitHub 两端 main 已核对相同。[推送检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/50843604004)于北京时间 00:15:07 创建，结果成功。精确上传时间未留存。
+
+本轮从独立 CJPM 工程调用 [cjdiag 主仓](https://gitcode.com/A72316/cjdiag) 提交 `aa0cf89f114ef8d5fc6f0aee7f4a8f28d7c51382`。该提交在库的两个平台已核对一致。Doctor 增加接入检查、复核说明和共同进度，提交身份以包含此节的提交为准。

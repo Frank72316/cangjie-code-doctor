@@ -1,0 +1,8 @@
+[package]
+  name = "doctor_bridge"
+  version = "0.1.0"
+  cjc-version = "1.0.5"
+  output-type = "executable"
+
+[dependencies]
+  cjdiag = { path = "../cjdiag" }

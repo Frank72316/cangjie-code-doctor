@@ -1,0 +1,32 @@
+name: Verify cjdiag from Doctor
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cjdiag.yml'
+      - 'scripts/check-cjdiag.mjs'
+      - 'scripts/cjdiag-bridge/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-consumer:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch pinned mirror of the GitCode library
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Frank72316/cjdiag
+          ref: aa0cf89f114ef8d5fc6f0aee7f4a8f28d7c51382
+          path: ci-cjdiag
+          persist-credentials: false
+      - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"
+      - name: Compare diagnostics and ranked IDs without model requests
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          node scripts/check-cjdiag.mjs --cjdiag ./ci-cjdiag
