@@ -52,10 +52,12 @@ function overview({summary:s,rows},choose) {
   const grid=node('div','','study-summary-grid');
   grid.append(
     box(label('01 / 找到依据'),title('目标文档进入前三'),
-      bar('普通检索',r.B.top3,n,'b'),bar('签名检索',r.C.top3,n,'c'),
-      note('看题目预先标注的官方条目。进入前三只说明找到了这条资料。')),
+      bar('普通检索',r.B.top3,n,'b'),bar('仅匹配签名',r.noOwner.top3,n,'plain'),
+      bar('签名＋对象类型',r.C.top3,n,'c'),
+      note('加入对象类型后，目标条目进入前三的题数从 '+r.noOwner.top3+' 变为 '+r.C.top3+'。中间一行只重放检索，没有额外请求模型。')),
     box(label('02 / 程序修复'),title('编译成功且 100 组输出全对'),
-      ...arms.map(a=>bar(a+'  '+names[a],c[a].passed,n,a.toLowerCase()))));
+      ...arms.map(a=>bar(a+'  '+names[a],c[a].passed,n,a.toLowerCase())),
+      note('C 使用签名匹配和对象类型约束。D 重复 C 的输入，单独报告。')));
   const result=node('div','','study-finding');
   const headline=node('div');
   headline.append(label('主要比较  /  C 对 A'),node('strong',delta(deltaPP)+' 个百分点'),
@@ -131,7 +133,7 @@ function methods({summary:s,strength}) {
     node('p','主要比较采用配对双侧精确 McNemar 检验，其余四项做 Holm 校正。12 个类型块整体翻转的双侧 p '+probability(families.exactSignFlipP)+'。逐块删除后的差值范围为 '+families.leaveOutRangePP.map(delta).join(' 至 ')+' 个百分点。'),
     note('这些题由同一方编写和标注，存在同类题相关性。结果不代表真实作业、学生学习效果或其他模型。'));
   const ablation=box(label('04 / 检索机制'),title('识别调用对象有什么用？'),
-    table(['方法','首位命中','前三命中','前三名倒数排名均值'],[['B 普通检索',g.B],['不限制接收类型',g.noOwner],['C 签名检索',g.C]]
+    table(['方法','首位命中','前三命中','前三名倒数排名均值'],[['B 普通检索',g.B],['仅匹配签名',g.noOwner],['C 签名＋对象类型',g.C]]
       .map(([k,v])=>[k,v.first,v.top3,v.mrr3.toFixed(3)])),
     note('关闭接收类型限制只重放排序，没有额外请求模型。标注的是参考解涉及的关键条目，其他写法也可能正确。'));
   const base='https://github.com/Frank72316/cangjie-code-doctor/';

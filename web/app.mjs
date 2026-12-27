@@ -895,5 +895,13 @@ verificationUI = initVerificationUI({getHealth:() => health, refreshHealth:() =>
   onActivityChange:active => { if (active) health.busy = true; refreshSource(); }});
 initStorageUI({getHealth:() => health, download});
 const reviewUI=initEvidenceReviewUI({download});
-loadCase(document.body.hasAttribute('data-offline-demo')?'api_slice':'type_mismatch');
-refreshHealth().then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));
+// A direct visit to the read-only experiment should not open a sample,
+// request explanations, or load personal workspace history in the background.
+function startWorkspace(){
+  if(document.body.dataset.page==='research')return;
+  document.removeEventListener('doctor-page',startWorkspace);
+  loadCase(document.body.hasAttribute('data-offline-demo')?'api_slice':'type_mismatch');
+  refreshHealth().then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));
+}
+document.addEventListener('doctor-page',startWorkspace);
+startWorkspace();

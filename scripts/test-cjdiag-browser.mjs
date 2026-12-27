@@ -109,8 +109,29 @@ export async function testCjdiagBrowser(browser,url,output) {
     assert.match(await q('#local-result .pass-reminder').innerText(),/整数声明与输出已核对/);
     await shot('12-verified','#local-result');
     assert.equal(posts.filter(p=>p==='/api/local-checks').length,2);
+    // Same trusted count exercise, with an immutable declaration on a
+    // different line than the compiler error. Only the broken copy is compiled.
+    const immutable='main() {\n    let count: Int64 = 1\n    count += 2\n    println(count)\n}\n';
+    await edit.fill(immutable);
+    const checkLet=ready('local-checks'),reportLet=ready('cjdiag');
+    await click('#local-check-run');
+    const failed=await (await checkLet).json();
+    assert.equal(failed.status,'compile_failed');
+    const diagnostics=await (await reportLet).json();
+    assert.equal(diagnostics.issues[0].line,3);
+    const message=q('#local-result .cjdiag-change-line');
+    await message.waitFor();
+    assert.match(await message.innerText(),/第 3 行.*第 2 行/);
+    await shot('13-declaration','#local-result .check-diagnosis');
+    await click('#local-result .cjdiag-apply');
+    assert.equal(await edit.inputValue(),immutable.replace('let','var'));
+    assert.match(await q('#cjdiag-notice').innerText(),/第 2 行/);
+    assert.equal(await selection(),'var');
+    await click('.cjdiag-undo');
+    assert.equal(await edit.inputValue(),immutable);
+    assert.equal(posts.filter(p=>p==='/api/local-checks').length,3);
     assert.ok(!posts.some(p=>p.includes('/ai/')));
     assert.deepEqual(errors,[]);
-    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3.');
+    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration.');
   } finally {await context.close();}
 }

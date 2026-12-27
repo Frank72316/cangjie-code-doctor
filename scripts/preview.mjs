@@ -386,6 +386,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (studentTrial) {
       const url = `http://127.0.0.1:${server.address().port}/diagnostics`;
       console.log(`${offlineDemo?'离线演示入口':'学生试用入口'}  ${url}\n本场文件夹    ${workspace}\n结束后关闭本场标签，按 Ctrl+C 停止服务。下一位同学请重新启动。`);
+      // In a private acceptance session the parent owns stdin. Stop this
+      // server when that pipe closes, including if the parent is interrupted.
+      if (process.argv.includes('--no-browser') && process.env.DOCTOR_SESSION_PIPE==='1' && !process.stdin.isTTY) {
+        process.stdin.once('end', () => {
+          server.close();
+          server.closeAllConnections();
+        });
+        process.stdin.resume();
+      }
       if (!process.argv.includes('--no-browser')) {
         const browser = spawn(join(process.env.SystemRoot, 'explorer.exe'), [url], {stdio:'ignore', windowsHide:true});
         browser.once('error', () => console.error('请复制上方试用网址，在本机浏览器打开。'));

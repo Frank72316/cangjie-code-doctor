@@ -106,7 +106,114 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 """
 
 
-def stage(folder, node, sdk, license_file):
+
+CLI_NAME = '离线查错.cmd'
+CLI_GUIDE = r"""“离线查错.cmd”只检查一个文件，不打开浏览器
+先双击试一次。内置例子会把 three 识别为未声明的名字，并在临时副本中试改为 3。
+查自己的文件时，把一个可信的 .cj 文件拖到“离线查错.cmd”上，或在终端执行
+.\离线查错.cmd "D:\作业\练习 1.cj"
+它只启动本机编译器，检查一个 UTF-8 单文件（最多 64 KiB）。确定一处建议时会再编译临时副本。
+它不改写原文件、不运行产物，不替你判断程序是否符合题意。请自己确认并保存修改。
+要查 CJPM 工程、使用额外依赖或检查陌生代码时，请改用合适的构建或隔离环境。
+
+"""
+# cmd.exe may split literal UTF-8 messages into commands while reading
+# a long batch file. Keep executable syntax ASCII and stream the text files.
+CLI_TEXT = {
+    'usage': '每次请拖入一个 .cj 文件。',
+    'file': '正在检查自己的源码，仅编译临时副本。',
+    'demo': '内置示例　我们希望 count 的值是整数 3。',
+    'result': '原文件未修改。工具不会运行程序，请自行核对题目要求和输出。',
+    'next': '再试一次，把你自己写的 .cj 文件拖到“离线查错.cmd”上。',
+}
+CLI_LAUNCHER = r"""@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+set "src="
+set "invalid="
+if not "%~2"=="" set "invalid=1"
+if not "%~1"=="" if /i not "%~x1"==".cj" set "invalid=1"
+if defined invalid (
+  type "%~dp0app\cli\usage.txt"
+  if not "%DOCTOR_SESSION_PIPE%"=="1" pause
+  exit /b 2
+)
+if not "%~1"=="" set "src=%~f1"
+set "missing="
+if not exist "%~dp0app\cli\cjdiag.exe" set "missing=1"
+if not exist "%~dp0app\cli\cjdiag.exe.manifest" set "missing=1"
+if not exist "%~dp0app\sdk\bin\cjc.exe" set "missing=1"
+if defined missing (
+  echo Missing files. Please extract the entire ZIP archive.
+  if not "%DOCTOR_SESSION_PIPE%"=="1" pause
+  exit /b 2
+)
+pushd "%~dp0app" || exit /b 2
+set "CANGJIE_HOME=%CD%\sdk"
+set "CANGJIE_PATH="
+set "CANGJIE_STDX_PATH="
+set "PATH=%CANGJIE_HOME%\runtime\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\bin;%CANGJIE_HOME%\third_party\llvm\bin;%SystemRoot%\System32;%SystemRoot%"
+if defined src (
+  type "cli\file.txt"
+  "cli\cjdiag.exe" --verify "%src%"
+) else (
+  type "cli\demo.txt"
+  echo let count: Int64 = three
+  echo.
+  "cli\cjdiag.exe" --verify --demo
+)
+set "rc=%errorlevel%"
+popd
+echo.
+type "%~dp0app\cli\result.txt"
+if not defined src type "%~dp0app\cli\next.txt"
+if not "%DOCTOR_SESSION_PIPE%"=="1" pause
+exit /b %rc%
+"""
+
+
+def attach_cli(folder, library, sdk):
+    """Only build tracked sources from the same verified commit as the installed bridge."""
+    import json
+    receipt = json.loads((folder / 'app/target/debug/cjdiag-bridge.json').read_bytes())
+    ref = receipt['commit']
+    require(re.fullmatch('[0-9a-f]{40}', ref), 'Invalid release commit')
+    target = folder / 'app/cli'
+    target.mkdir()
+
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=library, timeout=30)
+
+    def blob(name):
+        return git('cat-file', 'blob', ref + ':' + name)
+
+    with TemporaryDirectory(prefix='doctor-cli-') as tmp:
+        stage = Path(tmp)
+        sources = git('ls-tree', '-r', '--name-only', ref, '--', 'src', 'examples/cli/src').decode().splitlines()
+        selected = [p for p in sources if re.fullmatch(r'(?:examples/cli/)?src/[a-zA-Z0-9_]+\.cj', p)
+                    and not p.endswith('_test.cj')]
+        for name in selected + ['cjpm.toml', 'examples/cli/cjpm.toml']:
+            dest = stage / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(blob(name))
+        cwd = stage / 'examples/cli'
+        env = {k: v for k, v in os.environ.items() if k.upper() in {
+            'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'PATH', 'PATHEXT', 'COMSPEC', 'USERPROFILE', 'CANGJIE_PATH'}}
+        env['CANGJIE_HOME'] = str(sdk)
+        subprocess.run([sdk / 'tools/bin/cjpm.exe', 'build', '--skip-script'], cwd=cwd, check=True, timeout=180, env=env)
+        (target / 'cjdiag.exe.manifest').write_bytes(blob('examples/cli/cjdiag.exe.manifest'))
+        exe = target / 'cjdiag.exe'
+        shutil.copyfile(cwd / 'target/release/bin/main.exe', exe)
+        version = subprocess.check_output([exe, '--version'], timeout=15, cwd=target, env=env).decode().strip()
+        require(version == receipt['version'], 'Wrong CLI release')
+        metadata = dict(version=version, commit=ref, sha256=digest(exe))
+        (target / 'build.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+    for key, message in CLI_TEXT.items():
+        (target / (key + '.txt')).write_text(message + '\n', encoding='utf-8', newline='\r\n')
+    (folder / CLI_NAME).write_text(CLI_LAUNCHER, encoding='ascii', newline='\r\n')
+
+
+def stage(folder, node, sdk, license_file, library=None):
     def copy(source, dest):
         target = folder / dest
         require(source.is_file() and not source.is_symlink(), f'Invalid input: {source.name}')
@@ -174,7 +281,10 @@ def stage(folder, node, sdk, license_file):
             copy(file, 'app/sdk/third_party/llvm/bin/' + file.name)
     write(DEMO, launcher('--offline-demo', '离线演示'))
     write(TRIAL, launcher('--student-trial', '学生试用'))
-    write('00_先读我.txt', GUIDE, 'utf-8-sig')
+    if library:
+        attach_cli(folder, library, sdk)
+    guide = GUIDE.replace('“启动工作台.cmd”', CLI_GUIDE + '“启动工作台.cmd”', 1) if library else GUIDE
+    write('00_先读我.txt', guide, 'utf-8-sig')
 
 
 def archive(folder, output):
@@ -206,6 +316,7 @@ def main():
     parser.add_argument('--sdk', type=Path, default=os.environ.get('CANGJIE_HOME'), required=not os.environ.get('CANGJIE_HOME'))
     parser.add_argument('--node', type=Path, default=shutil.which('node'), required=not shutil.which('node'))
     parser.add_argument('--node-license', type=Path, required=True)
+    parser.add_argument('--library', type=Path, help='Local cjdiag Git repository, for the optional standalone CLI')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     output = args.output.resolve()
@@ -213,7 +324,7 @@ def main():
     output.parent.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(prefix='doctor-portable-', dir=output.parent) as base:
         folder = Path(base) / 'DoctorTrial'
-        stage(folder, args.node.resolve(), args.sdk.resolve(), args.node_license.resolve())
+        stage(folder, args.node.resolve(), args.sdk.resolve(), args.node_license.resolve(), args.library)
         archive(folder, output)
 
 

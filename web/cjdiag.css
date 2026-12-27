@@ -24,6 +24,7 @@
 #diagnostics:has(.cjdiag-proposal[data-kind="array_slice"]) + #signature-spot .signature-cue { display:none; }
 #diagnostics:has(.cjdiag-proposal) ~ #general-next-action small { display:none; }
 #diagnostics:has(.cjdiag-proposal) ~ #general-next-action a { border:none; box-shadow:none; background:transparent; padding:0; font-size:14px; }
+.cjdiag-proposal .cjdiag-change-line { color:#394f36; margin:0 0 5px; font-size:14px; font-weight:650; }
 .cjdiag-proposal { display:grid; gap:2px; margin:12px 0; min-width:0; }
 .cjdiag-before,.cjdiag-after { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:baseline; gap:8px; padding:9px 10px; }
 .cjdiag-before { background:#f7e7dc; color:#703d26; border-left:3px solid #b66542; }

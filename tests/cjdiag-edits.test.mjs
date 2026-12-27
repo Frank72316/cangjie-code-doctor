@@ -66,3 +66,29 @@ test('real library edits match original records while two competing declarations
       }
     }
   });
+
+test('a reassignment can only edit its checked let declaration, even on a different line',()=>{
+  const src='main() {\n    let count: Int64 = 1\n    count += 2\n    println(count)\n}\n';
+  const keyword=range(4,7),reported=range(4,9,2);
+  const issue={line:3,code:'sema_cannot_assign_to_immutable',range:reported,
+    clues:[{kind:'immutable_binding',name:'let',range:keyword,line:2}],
+    suggestion:{kind:'mutable_binding',before:'let',after:'var',range:keyword}};
+  const preview=editPreview(src,issue);
+  assert.equal(preview.line,2);
+  assert.equal(preview.changed,src.replace('let','var'));
+  for(const bad of [{clues:[]},{clues:issue.clues.concat(issue.clues)}, {range:null},
+    {code:'sema_undeclared_identifier'}, {clues:[{...issue.clues[0],line:1}]},
+    {clues:[{...issue.clues[0],range:range(5,8)}]}, {suggestion:{...issue.suggestion,after:'var x = 3'}}])
+    assert.equal(editPreview(src,{...issue,...bad}),null);
+  assert.equal(editPreview(src.replace('let','letters'),issue),null);
+});
+
+test('typed proposal text is constrained before it reaches an editable copy',()=>{
+  for(const [kind,before,after] of [['boolean_case','True','true'],['text_literal','-3','"-3"'],
+    ['float_literal','-42','-42.0'],['array_length','length()','size'],['boolean_call','isEmpty','isEmpty()'],
+    ['compare_equal','=','=='],['array_slice','1..3','1, 2'],['number_word','三','3']]){
+    const show=value=>editPreview(before,{line:1,suggestion:{kind,before,after:value,range:range(0,before.length,0)}});
+    assert.equal(show(after).changed,after);
+    assert.equal(show('another() + 2'),null,kind);
+  }
+});

@@ -2,11 +2,11 @@
 // Starts its own offline workbench and uses only the fixed count or array exercise.
 import {testArrayDemo} from './test-array-demo.mjs';
 import assert from 'node:assert/strict';
-import {spawn,execFileSync} from 'node:child_process';
+import {spawn,spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {existsSync} from 'node:fs';
-import {mkdtemp,readFile,copyFile,readdir,realpath} from 'node:fs/promises';
+import {mkdtemp,readFile,writeFile,copyFile,readdir,realpath} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
@@ -48,12 +48,34 @@ async function verifyPackage(folder) {
 }
 if(packed) await verifyPackage(packed);
 const {SystemRoot,TEMP,TMP,USERPROFILE,ComSpec}=process.env;
-const packageEnv={SystemRoot,TEMP,TMP,USERPROFILE,ComSpec,LOCALAPPDATA:sessionRoot,
+const packageEnv={SystemRoot,TEMP,TMP,USERPROFILE,ComSpec,LOCALAPPDATA:sessionRoot,DOCTOR_SESSION_PIPE:'1',
   Path:join(SystemRoot,'System32'),PATHEXT:'.COM;.EXE;.BAT;.CMD',WINDIR:SystemRoot};
+if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
+  // Check what a new user gets with no SDK on PATH, under a Chinese file name.
+  const file=join(sessionRoot,'计数 & 练习 1.cj');
+  const source='main() {\r\n    let count: Int64 = three\r\n    println(count)\r\n}\r\n';
+  await writeFile(file,source,{flag:'wx'});
+  const check=(args,expected)=>{
+    const p=spawnSync(ComSpec,['/d','/c','离线查错.cmd'+args],{
+      cwd:packed,env:{...packageEnv,DOCTOR_CLI_INPUT:file},windowsHide:true,windowsVerbatimArguments:true,
+      encoding:'utf8',timeout:110000,stdio:['ignore','pipe','pipe']
+    });
+    assert.equal(p.status,expected,[p.error,p.stderr,p.stdout].join('\n'));
+    assert.equal(p.stderr,'');
+    return p.stdout;
+  };
+  assert.match(check('',1),/内置示例[\s\S]*three → 3[\s\S]*建议副本已重新编译通过/);
+  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/自己的源码[\s\S]*three → 3[\s\S]*建议副本已重新编译通过/);
+  assert.equal(await readFile(file,'utf8'),source);
+  await writeFile(file,source.replace('three','3'));
+  assert.match(check(' "%DOCTOR_CLI_INPUT%"',0),/编译通过。运行结果仍需单独验证/);
+  assert.match(check(' sample.txt',2),/每次请拖入一个/);
+  console.log('PASS CLI demo, Chinese drag-and-drop path, unchanged input, successful original, invalid extension.');
+}
 const preview = packed ? spawn(ComSpec,['/d','/c',demo?'启动工作台.cmd':'启动学生试用.cmd','-NoBrowser'],{
-  cwd:packed,env:packageEnv,windowsHide:true,stdio:['ignore','pipe','pipe']
+  cwd:packed,env:packageEnv,windowsHide:true,stdio:['pipe','pipe','pipe']
 }) : spawn(process.execPath,[join(root,'scripts/preview.mjs'),demo?'--offline-demo':'--student-trial','--no-browser'],{
-  cwd:root,env:{...localEnvironment(),LOCALAPPDATA:sessionRoot},windowsHide:true,stdio:['ignore','pipe','pipe']
+  cwd:root,env:{...localEnvironment(),LOCALAPPDATA:sessionRoot,DOCTOR_SESSION_PIPE:'1'},windowsHide:true,stdio:['pipe','pipe','pipe']
 });
 let browser;
 try {
@@ -95,9 +117,23 @@ try {
   await browser?.close();
   if(preview.exitCode===null && preview.signalCode===null) {
     const exited=once(preview,'exit');
-    if(packed) execFileSync(join(SystemRoot,'System32','taskkill.exe'),['/T','/F','/PID',String(preview.pid)],{stdio:'ignore',windowsHide:true});
-    else preview.kill();
-    await exited;
+    preview.stdin.end();
+    const timeout=setTimeout(()=>{
+      // Only this test's child, for older archives without session-pipe support.
+      if(preview.exitCode!==null || preview.signalCode!==null)return;
+      if(!packed)preview.kill();
+      else {
+        try { execFileSync(join(SystemRoot,'System32','taskkill.exe'),['/T','/F','/PID',String(preview.pid)],{
+          stdio:'ignore',windowsHide:true,timeout:5000
+        }); }
+        catch(e){ if(e.status!==128)throw e; }
+      }
+    },8000);
+    try {
+      const [code,signal]=await exited;
+      assert.equal(code,0,'Offline service should exit on pipe close, received '+(signal??code));
+      console.log('PASS offline session exited on stdin close.');
+    } finally { clearTimeout(timeout); }
   }
 }
 

@@ -871,3 +871,9 @@ Doctor 上一轮 `42510cd2c6c1b6e400bc1a2848d9244213acf32d` 于北京时间 21:2
 `ee068f25669a3d9174ef2a208c5f4af0e701c01a` 于北京时间 21:55:00 提交，GitCode、GitHub 两端 main 一致。[原生与工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52118822292)和[独立库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52118822259)均于 21:55:25 创建，结果成功。21:55:37 的跨项目复核核对了两个项目的四处分支、库标签与相同的共同记录。
 
 本轮升级到 `43f4ee848b96075adcd65aa9e7715c1e9462a8d1`（北京时间 22:07:01 创建）。该库的[Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52120259787)于 22:07:18 创建，已通过。GitCode、GitHub 的 main 以及 v0.6.0 均核实，公开主仓空项目试装通过。精确上传完成时间均未留存。
+
+## 第一百六十八轮　用独立仓颉库检查自己的单文件（2026-12-27）
+
+Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提交，双平台 main 已核实。22:13:27 创建的[原生与工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52121017847)及[接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52121017910)均成功。22:13:30 完成的跨项目复核还确认了两个项目四处 main、库的 v0.6.0 标签和共同进度的一致性。
+
+本轮接入库 `2b7b2b959f2a2f871c3d571db7acfb599ec0f14d`，北京时间 22:25:12 提交。[Linux 构建、单元测试、消费项目与修改验证](https://github.com/Frank72316/cjdiag/actions/runs/52122487432)于 22:25:29 创建并成功。GitCode 主仓和 GitHub 镜像的 main 与 v0.7.0 均复核一致。Doctor 从 GitCode 克隆该版本后成功构建，另用空 CJPM 项目验证了 README 的依赖写法。精确上传完成时间未留存。

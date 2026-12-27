@@ -19,8 +19,9 @@ body[data-page="research"] #research {display:block;}
 #research .study-card {min-width:0;background:var(--study-paper);padding:22px 24px;border:1px solid var(--study-line);box-shadow:var(--study-shadow);}
 #research .study-kicker {overflow-wrap:anywhere;display:block;letter-spacing:.09em;color:#516c46;font-size:12px;font-weight:700;}
 #research .study-note {font-size:13px;color:var(--study-note);margin:13px 0 0;}
-#research .study-bar {--bar:#677578;display:grid;grid-template-columns:6.8em minmax(30px,1fr) 4.4em;gap:12px;align-items:center;margin:10px 0;line-height:1.4;font-size:14px;}
+#research .study-bar {--bar:#677578;display:grid;grid-template-columns:7.4em minmax(30px,1fr) 4.4em;gap:12px;align-items:center;margin:10px 0;line-height:1.4;font-size:14px;}
 #research .study-bar.b {--bar:#547692;}
+#research .study-bar.plain {--bar:#577e79;}
 #research .study-bar.c {--bar:#477833;}
 #research .study-bar.d {--bar:#7b6997;}
 #research .study-bar b{font-size:14px;font-variant-numeric:tabular-nums;text-align:right;}
