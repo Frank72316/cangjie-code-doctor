@@ -22,15 +22,18 @@ export function sourceSpan(text,range,line){
   return split(from)||split(to)?null:{start:from,end:to,first,last:bounds.end};
 }
 
-// Preview only the known classes of single-line edits. Refuse surprising text,
-// incomplete code points, multiple lines and obsolete snapshots.
+// Plain replacements stay on one line. Insertions require additional source
+// evidence. A single standard import is the only permitted extra line.
 const kinds=Object.freeze({
   number_word:'sema_undeclared_identifier',integer_text:'sema_mismatched_types',boolean_text:'sema_mismatched_types',
   similar_function:'sema_undeclared_identifier',similar_local:'sema_undeclared_identifier',
   property_read:'sema_no_match_operator_function_call',array_slice:'sema_wrong_number_of_arguments',
   boolean_case:'sema_undeclared_identifier',text_literal:'sema_cannot_convert_literal',
   float_literal:'sema_cannot_convert_literal',mutable_binding:'sema_cannot_assign_to_immutable',
-  array_length:'sema_not_member_of',boolean_call:'sema_mismatched_types',compare_equal:'sema_mismatched_types'
+  array_length:'sema_not_member_of',boolean_call:'sema_mismatched_types',compare_equal:'sema_mismatched_types',
+  similar_member:'sema_not_member_of',escaped_keyword:'parse_expected_one_of_identifier_or_pattern',
+  named_argument:'sema_need_named_argument',condition_parentheses:'parse_expected_left_paren_after',
+  close_delimiter:'parse_expected_right_delimiter',collection_import:'sema_undeclared_identifier'
 });
 const word=/^[\p{L}_][\p{L}\p{N}_]*$/u;
 function shape({kind,before,after}){
@@ -48,17 +51,61 @@ function shape({kind,before,after}){
     case 'array_length':return (before==='length()'||before==='length') && after==='size';
     case 'boolean_call':return word.test(before) && after===before+'()';
     case 'compare_equal':return before==='=' && after==='==';
+    case 'similar_member':return word.test(before.replace(/\(\)$/,'')) && word.test(after);
+    case 'condition_parentheses':return word.test(before) && after==='('+before+')';
+    case 'escaped_keyword':return word.test(before) && after==='\x60'+before+'\x60';
+    case 'named_argument':{
+      const head=after.indexOf(': ');
+      return head>0 && word.test(after.slice(0,head)) && after.slice(head+2)===before &&
+        (word.test(before) || /^\d+$/.test(before) || /^"(?:[^"\\]|\\.)*"$/u.test(before));
+    }
     default:return false;
   }
 }
+function insertionAt(text,issue) {
+  const {suggestion:edit,clues}=issue;
+  const line=edit.range?.start?.line+1;
+  const where=sourceSpan(text,edit.range,line),reported=sourceSpan(text,issue.range,issue.line);
+  if(!issue.code || edit.before!=='' || typeof edit.after!=='string' || !where || !reported ||
+     where.start!==where.end || !Number.isSafeInteger(line))return null;
+  if(edit.kind==='close_delimiter'){
+    const clue=clues?.[0],pairs=new Map([['(',')'],['[',']'],['{',' }']]);
+    if(!Array.isArray(clues) || clues.length!==1 || clue?.kind!=='opening_delimiter' ||
+       !pairs.has(clue.name) || pairs.get(clue.name)!==edit.after || reported.start!==where.start ||
+       line!==issue.line || (clue.name==='{' && text.slice(where.start).trim()))return null;
+    const opening=sourceSpan(text,clue.range,clue.line);
+    if(!opening || text.slice(opening.start,opening.end)!==clue.name || opening.end>=where.start)return null;
+    return {line,after:edit.after};
+  }
+  if(edit.kind!=='collection_import' || line>issue.line || where.start!==where.first ||
+     !/^main[ \t]*\(/.test(text.slice(where.start)))return null;
+  const match=/^import std\.collection\.(ArrayList|HashSet|HashMap)\r?\n$/.exec(edit.after);
+  if(!match || match[0]!==edit.after || !text.startsWith(match[1],reported.start) ||
+     /[\p{L}\p{N}_.]/u.test(text.charAt(reported.start-1)) ||
+     /[\p{L}\p{N}_]/u.test(text.charAt(reported.start+match[1].length)) ||
+     /^\s*import\s/m.test(text.slice(0,where.start)))return null;
+  return {line,after:edit.after.replace('\r\n','\n')};
+}
+
 export function editPreview(text,issue) {
   const edit=issue?.suggestion;
-  if(!edit || !Object.hasOwn(kinds,edit.kind) || (issue.code && issue.code!==kinds[edit.kind]))return null;
-  const {before,after}=edit;
+  if(!edit || !Object.hasOwn(kinds,edit.kind) || (issue.code && issue.code!==kinds[edit.kind] &&
+      !(edit.kind==='collection_import' && issue.code==='sema_undeclared_type_name')))return null;
+  const {before}=edit;
+  let {after}=edit;
+  let line=issue.line;
   const part=s=>typeof s==='string' && s.length>0 && s.length<=192 && s.isWellFormed() &&
     !/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]/u.test(s);
-  if(!part(before) || !part(after) || before===after || !shape(edit))return null;
-  let line=issue.line;
+  if(edit.kind==='close_delimiter' || edit.kind==='collection_import'){
+    const checked=insertionAt(text,issue);
+    if(!checked)return null;
+    ({line,after}=checked);
+  }else if(!part(before) || !part(after) || before===after || !shape(edit))return null;
+  if(['similar_member','named_argument','condition_parentheses','escaped_keyword'].includes(edit.kind)){
+    const report=sourceSpan(text,issue.range,issue.line),patch=sourceSpan(text,edit.range,line);
+    if(issue.code!==kinds[edit.kind] || !patch || !report || report.start!==patch.start)return null;
+    if(edit.kind==='similar_member' && text.slice(0,patch.start).trimEnd().at(-1)!=='.')return null;
+  }
   if(edit.kind==='mutable_binding'){
     const clue=issue.clues?.[0];
     if(issue.code!==kinds.mutable_binding || issue.clues?.length!==1 || clue?.kind!=='immutable_binding' ||
@@ -127,13 +174,22 @@ export function renderEdit(body,issue,text,active,apply){
   if(!preview)return false;
   const box=el('div','','cjdiag-proposal');
   box.dataset.kind=issue.suggestion.kind;
-  if(preview.line!==issue.line){
+  const importing=issue.suggestion.kind==='collection_import';
+  if(importing){
+    box.append(el('p','在第 '+preview.line+' 行的 main 前新增一行，原来的代码保留。','cjdiag-change-line'));
+  }else if(preview.line!==issue.line){
     box.append(el('p','第 '+issue.line+' 行报错，下面修改第 '+preview.line+' 行的声明。','cjdiag-change-line'));
   }
   for(const [key,label] of [['before','修改前'],['after','建议']]){
     const line=el('div','','cjdiag-'+key);
     const code=el('code');
-    code.append(preview.prefix,el('mark',preview[key]),preview.suffix);
+    if(importing && key==='before')code.append(preview.suffix);
+    else if(importing)code.append(el('mark',preview.after.trimEnd()),'\n',preview.suffix);
+    else {
+      const mark=el('mark',preview[key]||'▏');
+      if(!preview[key])mark.setAttribute('aria-label','插入位置');
+      code.append(preview.prefix,mark,preview.suffix);
+    }
     line.append(el('span',label),code);
     box.append(line);
   }

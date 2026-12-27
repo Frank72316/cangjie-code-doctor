@@ -67,10 +67,18 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
   assert.match(check('',1),/内置示例[\s\S]*three → 3[\s\S]*建议副本已重新编译通过/);
   assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/自己的源码[\s\S]*three → 3[\s\S]*建议副本已重新编译通过/);
   assert.equal(await readFile(file,'utf8'),source);
+  const double='main() { let n: Int64 = three; let ok: Bool = False; println(n); println(ok) }\n';
+  await writeFile(file,double);
+  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/共试改 2 处[\s\S]*建议副本已重新编译通过/);
+  assert.equal(await readFile(file,'utf8'),double);
+  const conflict='main() { let a=HashSet<Int64>(); let b=ArrayList<Int64>(); println(a.size+b.size) }\n';
+  await writeFile(file,conflict);
+  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/多条建议涉及同一位置.*未合并或再次编译/);
+  assert.equal(await readFile(file,'utf8'),conflict);
   await writeFile(file,source.replace('three','3'));
   assert.match(check(' "%DOCTOR_CLI_INPUT%"',0),/编译通过。运行结果仍需单独验证/);
   assert.match(check(' sample.txt',2),/每次请拖入一个/);
-  console.log('PASS CLI demo, Chinese drag-and-drop path, unchanged input, successful original, invalid extension.');
+  console.log('PASS CLI demo, Chinese drag-and-drop path, combined edits, conflict rejection, unchanged input, successful original, invalid extension.');
 }
 const preview = packed ? spawn(ComSpec,['/d','/c',demo?'启动工作台.cmd':'启动学生试用.cmd','-NoBrowser'],{
   cwd:packed,env:packageEnv,windowsHide:true,stdio:['pipe','pipe','pipe']

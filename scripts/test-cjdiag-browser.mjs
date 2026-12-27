@@ -1,5 +1,5 @@
-// Windows acceptance of the optional bridge, with the same fixed count exercise
-// already reviewed by test-check-replay. No arbitrary program or model candidate.
+// Windows acceptance uses only fixed, reviewed exercises and broken copies.
+// New malformed inputs stop at compilation. No model candidates.
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 
@@ -130,8 +130,41 @@ export async function testCjdiagBrowser(browser,url,output) {
     await click('.cjdiag-undo');
     assert.equal(await edit.inputValue(),immutable);
     assert.equal(posts.filter(p=>p==='/api/local-checks').length,3);
+    const cases=[
+      ['14-delimiter','close_delimiter','main() {\n    println("你好🐰"\n}\n','🐰"','🐰")'],
+      ['15-collection','collection_import','main() {\n    let a = ArrayList<Int64>()\n    println(a.size)\n}\n','main()', 'import std.collection.ArrayList\nmain()'],
+      ['16-member','similar_member','main() { let a = [9,8]; println(a.szie) }\n','szie','size'],
+      ['17-condition','condition_parentheses','main() { let ok=true; if ok {println(4)} }\n','if ok','if (ok)'],
+      ['18-named','named_argument','func shipping(weight!: Int64): Int64 { weight * 2 }\nmain() { println(shipping(3)) }\n','shipping(3)','shipping(weight: 3)'],
+      ['19-keyword','escaped_keyword','main(){ let prop = 1; println("done") }\n','prop','\x60prop\x60']
+    ];
+    for(const [name,kind,src,from,to] of cases) {
+      await edit.fill(src);
+      const send=ready('local-checks'),response=ready('cjdiag');
+      await click('#local-check-run');
+      const outcome=await (await send).json();
+      assert.equal(outcome.status,'compile_failed',kind);
+      assert.ok(!outcome.run,kind);
+      const answer=await (await response).json();
+      const first=answer.issues.find(i=>i.severity==='error');
+      assert.equal(first?.suggestion?.kind,kind,JSON.stringify(first));
+      const card=q('#local-result .cjdiag-proposal[data-kind="'+kind+'"]');
+      await card.waitFor();
+      await shot(name,'#local-result .check-diagnosis');
+      const before=posts.length;
+      await card.locator('button').click();
+      assert.equal(await edit.inputValue(),src.replace(from,to),kind);
+      await click('.cjdiag-undo');
+      assert.equal(await edit.inputValue(),src,kind);
+      // Undo restores the original snapshot. It may request the same read-only
+      // explanation again, never a new save, compile, run or model request.
+      await card.waitFor();
+      assert.ok(posts.slice(before).every(path=>path==='/api/cjdiag'),
+        'preview/undo unexpectedly submitted '+posts.slice(before).join(', '));
+    }
+    assert.equal(posts.filter(p=>p==='/api/local-checks').length,3+cases.length);
     assert.ok(!posts.some(p=>p.includes('/ai/')));
     assert.deepEqual(errors,[]);
-    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration.');
+    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, six additional proposals applied and undone.');
   } finally {await context.close();}
 }

@@ -6,7 +6,7 @@
 
 ## 试用开源库
 
-[独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 采用 MIT 许可。库可以单独导入，只读分析仓颉编译器的 JSON。Doctor 是一个实际调用它的应用，提供编译、修改副本、运行验证和报告。两者都能离线使用。只想查自己一份 `.cj` 源码的错误时，可使用[仓颉命令行工具](https://gitcode.com/A72316/cjdiag/blob/v0.7.0/examples/cli/README.md)。选择 `--verify` 能额外编译一次采用建议的副本，无需提供模型密钥。
+[独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 采用 MIT 许可。库可以单独导入，只读分析仓颉编译器的 JSON。Doctor 是一个实际调用它的应用，提供编译、修改副本、运行验证和报告。两者都能离线使用。只想查自己一份 `.cj` 源码的错误时，可使用[仓颉命令行工具](https://gitcode.com/A72316/cjdiag/blob/v0.8.0/examples/cli/README.md)。`--verify` 试改第一条，`--verify-all` 将多处互不冲突的建议合成一份临时副本复编。只编译，不运行，无需提供模型密钥。
 
 有仓颉 SDK 1.0.5 和 Node.js 22 时，若仅下载了 Doctor，在仓库根目录执行一次 `node scripts/build-cjdiag.mjs --from-gitcode`。若两个项目为同级目录，可执行 `node scripts/build-cjdiag.mjs` 直接使用本地版本。然后启动工作台，在「编译诊断」选「数组切片」，点报错上的行号。选区应为 `(1..3)`，下方列出起点和长度两个形参。也可选择「类型不匹配」，比较引号里的 `"three"`、被当作名字的 `three` 和数字 `3`。核对修改前后，点「应用到副本」后再决定是否运行。详见[接入与独立复核](docs/cjdiag.md)。
 

@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: 2b7b2b959f2a2f871c3d571db7acfb599ec0f14d
+          ref: 512b8edc6adf11c727ba665c17c63a8c28889fdc
           path: ci-cjdiag
           persist-credentials: false
       - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"

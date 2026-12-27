@@ -112,7 +112,7 @@ CLI_GUIDE = r"""“离线查错.cmd”只检查一个文件，不打开浏览器
 先双击试一次。内置例子会把 three 识别为未声明的名字，并在临时副本中试改为 3。
 查自己的文件时，把一个可信的 .cj 文件拖到“离线查错.cmd”上，或在终端执行
 .\离线查错.cmd "D:\作业\练习 1.cj"
-它只启动本机编译器，检查一个 UTF-8 单文件（最多 64 KiB）。确定一处建议时会再编译临时副本。
+它只启动本机编译器，检查一个 UTF-8 单文件（最多 64 KiB）。最多把 8 处互不冲突的建议放入同一份临时副本，再编译一次。遇到冲突时请逐处核对。
 它不改写原文件、不运行产物，不替你判断程序是否符合题意。请自己确认并保存修改。
 要查 CJPM 工程、使用额外依赖或检查陌生代码时，请改用合适的构建或隔离环境。
 
@@ -155,7 +155,7 @@ set "CANGJIE_STDX_PATH="
 set "PATH=%CANGJIE_HOME%\runtime\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\bin;%CANGJIE_HOME%\third_party\llvm\bin;%SystemRoot%\System32;%SystemRoot%"
 if defined src (
   type "cli\file.txt"
-  "cli\cjdiag.exe" --verify "%src%"
+  "cli\cjdiag.exe" --verify-all "%src%"
 ) else (
   type "cli\demo.txt"
   echo let count: Int64 = three

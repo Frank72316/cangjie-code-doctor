@@ -92,3 +92,52 @@ test('typed proposal text is constrained before it reaches an editable copy',()=
     assert.equal(show('another() + 2'),null,kind);
   }
 });
+
+test('a closer needs the same insertion point, a real opener and the matching pair',()=>{
+  const text='main() {\n    println("你好🐰"\n}';
+  const stop=text.split('\n')[1].length;
+  const clue={kind:'opening_delimiter',name:'(',line:2,range:range(11,12)};
+  const issue={code:'parse_expected_right_delimiter',line:2,clues:[clue],range:range(stop,stop),
+    suggestion:{kind:'close_delimiter',before:'',after:')',range:range(stop,stop)}};
+  assert.equal(editPreview(text,issue).changed,text.replace('🐰"','🐰")'));
+  for(const bad of [{clues:[]},{clues:[clue,clue]},{clues:[{...clue,name:'['}]},
+    {clues:[{...clue,range:range(10,11)}]},{line:1},{code:''},{range:null},{range:range(0,0)}])
+    assert.equal(editPreview(text,{...issue,...bad}),null);
+  for(const bad of [{after:']'},{after:')\n'},{after:') + 1'},{range:range(0,0)},{before:'a'}])
+    assert.equal(editPreview(text,{...issue,suggestion:{...issue.suggestion,...bad}}),null);
+});
+
+test('the only additional line allowed is a source-confirmed standard collection import',()=>{
+  const text='package demo\nmain() {\n    let a = ArrayList<Int64>()\n}';
+  const issue={line:3,code:'sema_undeclared_identifier',range:range(12,13,2),
+    suggestion:{kind:'collection_import',before:'',after:'import std.collection.ArrayList\r\n',range:range(0,0)}};
+  const preview=editPreview(text,issue);
+  assert.equal(preview.changed,text.replace('main()', 'import std.collection.ArrayList\nmain()'));
+  assert.equal(preview.line,2);
+  assert.equal(preview.start,preview.end);
+  assert.equal(preview.after,'import std.collection.ArrayList\n');
+  assert.ok(editPreview(text,{...issue,code:'sema_undeclared_type_name'}));
+  for(const changed of [text.replace('main','Main'),text.replace('package','import'),text.replace('ArrayList','HashMap'),
+     text.replace('ArrayList','ArrayList2'),text.replace('ArrayList','ArrayList_外')])
+    assert.equal(editPreview(changed,issue),null);
+  for(const bad of [{line:1},{code:undefined},{code:'sema_mismatched_types'},{range:null},{range:range(0,0,2)}])
+    assert.equal(editPreview(text,{...issue,...bad}),null);
+  for(const after of ['import std.collection.HashMap\n','import std.collection.ArrayList',
+     'import std.collection.ArrayList\n\n','import std.collection.*\n','import std.collection.ArrayList\nx\n','\r\n'])
+    assert.equal(editPreview(text,{...issue,suggestion:{...issue.suggestion,after}}),null);
+});
+
+test('new local rules only replace the token identified by the compiler',()=>{
+  for(const [kind,code,before,after] of [
+    ['similar_member','sema_not_member_of','szie()','size'],
+    ['condition_parentheses','parse_expected_left_paren_after','ok','(ok)'],
+    ['escaped_keyword','parse_expected_one_of_identifier_or_pattern','prop','\x60prop\x60'],
+    ['named_argument','sema_need_named_argument','"Amy"','name: "Amy"']]){
+    const prefix=kind==='similar_member'?'a.':'  ',src=prefix+before;
+    const issue={line:1,code,range:range(2,3,0),suggestion:{kind,before,after,range:range(2,src.length,0)}};
+    assert.equal(editPreview(src,issue).changed,prefix+after,kind);
+    assert.equal(editPreview(src,{...issue,range:range(1,1,0)}),null);
+    assert.equal(editPreview(src,{...issue,suggestion:{...issue.suggestion,after:after+'()'}}),null);
+    if(kind==='similar_member')assert.equal(editPreview('  '+before,issue),null);
+  }
+});

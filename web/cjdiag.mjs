@@ -46,7 +46,8 @@ function enrich(host,issue,d,data,local,text,active,edits,locate) {
   // editing there is no such card, so include the library's short declaration.
   if(local && evidence?.hits?.length) {
     body.append(el('code',evidence.hits[0].declaration,'cjdiag-declaration'));
-  } else if(!proposed && !clues && !evidence && issue.action && issue.action!==issue.reason) {
+  } else if(!proposed && (!clues || issue.clues?.some(c=>['previous_definition','opening_delimiter'].includes(c.kind)))
+      && !evidence && issue.action && issue.action!==issue.reason) {
     body.append(el('p',issue.action,'cjdiag-action'));
   }
   const more=el('details','','cjdiag-raw');

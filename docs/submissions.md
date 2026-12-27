@@ -877,3 +877,9 @@ Doctor 上一轮 `42510cd2c6c1b6e400bc1a2848d9244213acf32d` 于北京时间 21:2
 Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提交，双平台 main 已核实。22:13:27 创建的[原生与工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52121017847)及[接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52121017910)均成功。22:13:30 完成的跨项目复核还确认了两个项目四处 main、库的 v0.6.0 标签和共同进度的一致性。
 
 本轮接入库 `2b7b2b959f2a2f871c3d571db7acfb599ec0f14d`，北京时间 22:25:12 提交。[Linux 构建、单元测试、消费项目与修改验证](https://github.com/Frank72316/cjdiag/actions/runs/52122487432)于 22:25:29 创建并成功。GitCode 主仓和 GitHub 镜像的 main 与 v0.7.0 均复核一致。Doctor 从 GitCode 克隆该版本后成功构建，另用空 CJPM 项目验证了 README 的依赖写法。精确上传完成时间未留存。
+
+## 第一百六十九轮　六类修改进入工作台，离线命令复查多处建议（2026-12-27）
+
+上轮 Doctor `4810aa7ea46795b5d1ac5fa52216fac6341e18cb` 于北京时间 22:38:13 提交。22:38:33 创建的[工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52124080918)和[第三方库接入](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52124080905)均成功。22:38:42 已核对两个平台各自的两个主分支、库 v0.7.0 及两边的共同进度。
+
+这一轮使用 `512b8edc6adf11c727ba665c17c63a8c28889fdc`，库在北京时间 22:52:20 提交。[Linux 原生检查](https://github.com/Frank72316/cjdiag/actions/runs/52125796589)于 22:52:38 创建并成功。GitCode 和 GitHub 的 main 与 v0.8.0 均已核实。空 CJPM 项目用 GitCode 依赖成功编译并运行。Doctor 从 GitCode 构建后复核 7 份诊断和 96 组排序，均与原始记录一致。精确上传完成时间未留存。
