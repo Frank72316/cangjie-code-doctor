@@ -19,13 +19,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Fetch pinned mirror of the GitCode library
+      - name: Fetch the pinned library and its additional editor fixtures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: 71503759454eed68f0e2190726aa12a86b251621
+          ref: 09c087701e949ea2d9f60e7f80ee8f42d7748e97
+          fetch-depth: 2
           path: ci-cjdiag
           persist-credentials: false
+      - name: Require the same library and example code as the published release
+        shell: bash
+        run: |
+          pinned=$(node --input-type=module -e "import {release} from './scripts/cjdiag-release.mjs'; console.log(release.commit)")
+          git -C ci-cjdiag merge-base --is-ancestor "$pinned" HEAD
+          git -C ci-cjdiag diff --exit-code "$pinned" HEAD -- src cjpm.toml LICENSE examples
       - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"
       - name: Compare diagnostics and ranked IDs without model requests
         shell: bash
@@ -41,3 +48,9 @@ jobs:
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
           python3 ci-cjdiag/scripts/check-repairs.py --interop "$RUNNER_TEMP/interop.json"
           node scripts/check-cjdiag-previews.mjs "$RUNNER_TEMP/interop.json"
+      - name: Replay Unicode and BOM layouts through the workbench
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          python3 ci-cjdiag/scripts/check-layout.py --interop "$RUNNER_TEMP/layouts.json"
+          node scripts/check-cjdiag-previews.mjs "$RUNNER_TEMP/layouts.json"

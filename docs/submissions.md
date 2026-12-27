@@ -917,3 +917,11 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 上一轮工作台 `8fc53b2c8e8e677bc5a9d4afeb342424cd337533` 于北京时间 2026-12-27 23:51:05 提交。23:51:24 创建的[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52133098259)于 23:53:27 完成并成功，[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52133098352)于 23:54:06 完成并成功。23:51:33 复查了两个项目在 GitCode 与 GitHub 上的 main、`v0.10.0` 标签指向和共同日志。平台精确上传完成时间未留存。
 
 本节所在提交增加离线材料生成和浏览器验收，仍使用已发布的库 `71503759454eed68f0e2190726aa12a86b251621`。本次从已核对的工作台 ZIP 实测生成的 HTML 摘要是 `f7ebed5b97a994e10612490a1c5659c605cf759f0c301227f3ad5b3d787ca4ae`。再次真实运行时会产生新的记录编号与摘要。仓库保留构建步骤和脚本，截图、运行目录及可执行包均不加入 Git。
+
+## 第一百七十四轮　编辑器接入与标签核对（2026-12-28）
+
+北京时间 00:00:58 的工作台 `4a335f131c6a8d12e3286ca96c82af07680184bd` 在 GitCode 与 GitHub 主分支均核对一致。00:01:13 创建的[主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52134295182)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52134295240)均成功。00:01:32 核对两项目四个 main、v0.10.0 标签与共同日志，00:08:35 用补充后的脚本再次验证固定版本。
+
+库 `09c087701e949ea2d9f60e7f80ee8f42d7748e97` 于 00:09:57 提交，按 GitCode、GitHub 顺序推送并核对两个 main。00:10:12 创建的[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52135424573)已经成功，包含 Linux 原生测试、8 个示例、原有回归和新增格式复核。包含编辑器示例的本地源码归档 SHA-256 为 `c191cad0f2e8234e761b315fcb9bd1fa22e2558220fb2bc5271e818ee089d34f`。平台精确上传完成时间未留存。
+
+本节所在工作台提交使用额外的测试脚本，CI 要求补充提交与原发行版的仓颉源码和示例一致。正式依赖仍指向 `71503759454eed68f0e2190726aa12a86b251621`，未覆盖发行标签。页面持续使用已验证的同一份库实现。

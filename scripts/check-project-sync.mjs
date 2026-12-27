@@ -4,6 +4,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {resolve, join} from 'node:path';
+import {release} from './cjdiag-release.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lib = resolve(process.argv[2] ?? join(root, '..', 'cjdiag'));
@@ -19,8 +20,17 @@ async function git(cwd, ...args) {
 async function project(name, path) {
   const [commit, committedAt] = (await git(path, 'show', '-s', '--format=%H %cI', 'HEAD')).split(' ');
   const logBlob = await git(path, 'rev-parse', 'HEAD:docs/cjdiag-progress.md');
-  const tags = name === 'cjdiag' ? (await git(path, 'tag', '--points-at', 'HEAD')).split('\n')
-    .filter(t => /^v\d+\.\d+\.\d+$/.test(t)) : [];
+  // A docs or adapter commit on main must not silently skip the tag Doctor uses.
+  const tags=[];
+  if(name==='cjdiag') {
+    const pinned='v'+release.version;
+    assert.match(pinned,/^v\d+\.\d+\.\d+$/);
+    assert.match(release.commit,/^[a-f0-9]{40}$/);
+    assert.equal(await git(path,'rev-parse','refs/tags/'+pinned+'^{commit}'),release.commit,'Pinned tag');
+    await git(path,'merge-base','--is-ancestor',release.commit,commit);
+    const local=(await git(path,'tag','--points-at',commit)).split('\n').filter(t=>/^v\d+\.\d+\.\d+$/.test(t));
+    tags.push(...new Set([pinned,...local]));
+  }
   const endpoints = await Promise.all(platforms.map(async ([platform, base]) => {
     const url = base + name;
     const refs = await git(path, 'ls-remote', '--symref', url + '.git', 'HEAD', 'refs/heads/main',
@@ -32,11 +42,13 @@ async function project(name, path) {
     for (const tag of tags) {
       const ref = 'refs/tags/' + tag;
       assert.equal(remote[ref], await git(path, 'rev-parse', ref), platform + ' ' + tag);
-      assert.equal(remote[ref + '^{}'] ?? remote[ref], commit, platform + ' ' + tag + ' commit');
+      const target=tag==='v'+release.version?release.commit:commit;
+      assert.equal(remote[ref + '^{}'] ?? remote[ref], target, platform + ' ' + tag + ' commit');
     }
     return {platform, url, main: remote.HEAD, tags};
   }));
-  return {name, commit, committedAt, logBlob, endpoints};
+  const pinned=name==='cjdiag'?{dependency:{version:release.version,commit:release.commit}}:{};
+  return {name, commit, committedAt, logBlob, ...pinned, endpoints};
 }
 
 const results = await Promise.all(projects.map(([name,path]) => project(name,path)));
