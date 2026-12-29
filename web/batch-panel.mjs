@@ -40,6 +40,14 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
   const available=()=>enabled() && !context().busy && !context().health.busy;
   const focus=()=>list.children[selected?.index-1]?.focus({preventScroll:true});
 
+  // A jump selects another preview only. Opening it in the editor is a
+  // separate action and still checks for unsaved changes.
+  function nextFailure(){
+    if(!selected || selected.status!=='compile_passed' || running ||
+        revisedText(selected,context())!==null)return null;
+    return [...rows.slice(selected.index),...rows.slice(0,selected.index-1)]
+      .find(row=>row.status==='compile_failed')??null;
+  }
   function populate(){
     list.replaceChildren();
     for(const row of rows){
@@ -110,6 +118,13 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
       preview(text,line);
       view={row:selected,text,line};
     }
+    const next=nextFailure();
+    $('batch-next').hidden=!next;
+    $('batch-open').classList.toggle('primary',!next);
+    if(next)put('batch-next','查看第 '+next.index+' 份报错 →');
+    const guidance=!locked && changed===null && selected.status==='compile_failed'?selected.hint?.body:'';
+    $('batch-guidance').hidden=!guidance;
+    put('batch-guidance',guidance||'');
     $('batch-open').hidden=locked || !selected.record || changed!==null;
     $('batch-open').disabled=Boolean(state.busy || state.health.busy);
     put('batch-open',selected.status==='compile_failed'?'打开诊断并修复 →':'打开这份程序 →');
@@ -118,8 +133,8 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
     put('batch-heading',changed!==null?'当前代码有修改':title(selected) || '先核对这份代码');
     put('batch-tip',changed!==null?problem || '复查只编译上方显示的副本。拿到结果后才更新汇总，原文件保持不变。':
       selected.record?selected.status==='compile_failed'?
-        (selected.demo && !selected.rechecked?(selected.index===3?'目标是算出 2 + 3，请给参数 b 填 3。':'目标是输出数字 3，请把 three 改成数字 3。'):'')+
-        '打开诊断后修改，再点「返回批量检查」复查这一份。':
+        (selected.demo && !selected.rechecked?(selected.index===3?'练习目标是算出 2 + 3，给参数 b 填 3。':'练习目标是输出数字 3。'):'')+
+        '修改后点「返回批量检查」，只复查这一份。':
         '编译通过只说明编译器接受了这份代码。请在单份页面核对输出。':
       selected.status==='input_error'?'这份文件不会提交编译。请核对格式后重新选择。':
       selected.status==='tool_error'?'其余文件的结果已保留，检查环境后可单独重试。':
@@ -177,7 +192,7 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
           result={status:'tool_error',detail};
         }
         if(!ok()){note='内容已切换，未采用延迟返回的结果。';return;}
-        if(!row.first)row.first={status:result.status,firstErrorLine:result.firstErrorLine};
+        if(!row.first)row.first={status:result.status,firstErrorLine:result.firstErrorLine,hint:{kind:result.hint?.kind}};
         forgetResult(row.record);
         Object.assign(row,result);
         if(update)row.rechecked=true;
@@ -201,7 +216,7 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
     for(const row of rows)forgetResult(row.record);
     rows=[];selected=null;view=null;note='';version=null;
     list.replaceChildren();preview(null,0);
-    for(const id of ['batch-name','batch-heading','batch-tip','batch-status','batch-summary','batch-copy-hint'])put(id,'');
+    for(const id of ['batch-name','batch-heading','batch-guidance','batch-tip','batch-status','batch-summary','batch-copy-hint'])put(id,'');
     refreshEntry();
     $('entry-text').focus();
   }
@@ -219,8 +234,17 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
   $('batch-check').addEventListener('click',()=>run());
   $('batch-recheck').addEventListener('click',()=>run(true));
   $('batch-stop').addEventListener('click',stop);
+  $('batch-next').addEventListener('click',()=>{
+    const next=nextFailure();
+    if(!visible() || !next)return;
+    hideWarning();selected=next;refresh();focus();
+  });
   $('batch-open').addEventListener('click',()=>{
-    if(running || !visible() || !selected?.record || revisedText(selected,context())!==null || !allowReplace())return;
+    if(running || !visible() || !selected?.record || revisedText(selected,context())!==null)return;
+    const state=context();
+    const kept=rows.find(row=>row.rechecked && row.opened===state.record && row.name===state.name &&
+      row.record?.source?.text===state.editor && row.text===state.editor);
+    if(!allowReplace(kept?'第 '+kept.index+' 份的复查副本仍在本批列表中。切换会替换编辑框，结束本批前请下载要保留的副本。继续打开第 '+selected.index+' 份吗？':undefined))return;
     hideWarning();
     selected.opened=selected.record;
     close();

@@ -961,3 +961,16 @@ cjdiag 提交 `6f28ef63ec18865c491961993f9dfdae9668d824` 于 2026-12-29 北京�
 | Windows x64 工作台与批量检查 | `d48ac3ab4397ca59e52a4672f7e00a9e803b2e506a844e7c7c51d142fcb3c626` |
 | Windows x64 独立查错与批量检查 | `3b7915b73acc643975c9982ebd10072891f882f18ccd20cbfe8732045ff73d2e` |
 | 独立批量检查仓颉工程 | `ab40cb195f7980a7fe9bdf26ef82a7fc45b76274cbe3b4d7eb84e198edd250ae` |
+
+Doctor 提交 `cbf770c8e0c011265f54f0d91f80a285b3ef07da` 于 2026-12-29 北京时间 22:08:44 增加多文件逐项编译、返回复查、匿名对照报告和选择性导出副本。先推送 GitCode 主仓，再同步 GitHub。两边 main 一致。22:09:04 创建的 [Doctor 检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52537916600)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52537916705)均通过。22:09:18 核对四个 main、库、扩展、批量示例标签及共同进度文件。精确上传完成时间未留存。
+
+cjdiag 提交 `561c45877e6e577d024dbe4e1d5a0c42e5f5182b` 于 2026-12-29 北京时间 22:19:23 改进独立批量工程的错误解释和下一步操作。先推 GitCode 主仓，再推 GitHub，两端 main 一致。[22:19:43 创建的 push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52539861736)通过。22:27:36 创建附注标签 `batch-v0.2.0`，两端均核对到同一对象 `1abf09723260a217a473253047bed4c3cc47bf99` 和目标提交。库与扩展标签未移动。未留存精确上传完成时间。
+
+包含本段的提交更新 Doctor 的批量错误提示、下一份导航、打印分类和离线工程下载。三份交付包已从实际解压目录复验。SHA-256 记录本次 Windows 构建及可重复生成的工程包。库仓库独立导出的 ZIP 使用压缩和导出时间，工作台下载采用固定时间和无压缩存储。两种 ZIP 中的 39 项相对路径与文件内容逐项一致。
+
+| 交付内容 | SHA-256 |
+| --- | --- |
+| Windows x64 工作台与批量提示 | `bc49c2251a08cf500d7e474f470de3586e01fd54fb33c75a327e508b4cbd0b78` |
+| Windows x64 独立查错与批量提示 | `77b09a30dee18a3f495cc9e2b071ce2067ac42cb95a539cb6b26873cf2ecd674` |
+| 工作台下载与交付的独立源码工程 | `41e5de4bdae9b62ed00f6051a0a3f83427927dd48ca2d62ff5f5da921f5b7cf8` |
+| 同源的 Python 压缩导出 | `e8882deeae79072188bcea9c82efd2c535e39b29eae71d142277683d466036c8` |

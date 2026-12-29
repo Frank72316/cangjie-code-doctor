@@ -17,6 +17,26 @@ export function initLibrary(){
     put('message',message);
     timer=setTimeout(()=>put('message',''),3600);
   }
+  const batch=page.querySelector('.lib-batch');
+  let checkingBatch=false;
+  batch.addEventListener('toggle',async()=>{
+    if(!batch.open || checkingBatch)return;
+    const link=$('batch-download'),path='/downloads/cjdiag-batch.zip';
+    checkingBatch=true;
+    link.hidden=true;
+    link.removeAttribute('href');
+    put('batch-state','正在检查本机工程包…');
+    let ok=false;
+    try{
+      const head=await fetch(path,{method:'HEAD',cache:'no-store'});
+      ok=head.ok && head.headers.get('content-type')==='application/zip' &&
+        head.headers.get('content-disposition')==='attachment; filename="'+link.download+'"';
+    }catch{ /* Leave the upstream link available. */ }
+    checkingBatch=false;
+    if(ok){link.href=path;link.hidden=false;}
+    put('batch-state',ok?'ZIP · 约 253 KiB · 含 MIT 许可，构建时无需联网。':
+      '本机没有通过校验的工程包。可从下方 GitCode 查看源码与构建说明。');
+  });
   async function checkDownload(){
     if(pending || checked)return;
     pending=true;

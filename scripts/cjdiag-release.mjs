@@ -13,7 +13,7 @@ export const release = Object.freeze({
 // The extension is released independently. Doctor links to the guide but does not load the VSIX.
 export const editorRelease = Object.freeze({tag:'vscode-v0.2.0',commit:'370938a2e34ad98966a5ddb970fc96112645b056'});
 // Separate application of the same cjdiag API. No change to the library pin.
-export const batchRelease = Object.freeze({tag:'batch-v0.1.0',commit:'6f28ef63ec18865c491961993f9dfdae9668d824'});
+export const batchRelease = Object.freeze({tag:'batch-v0.2.0',commit:'561c45877e6e577d024dbe4e1d5a0c42e5f5182b'});
 export const exeName = 'cjdiag-bridge' + (process.platform === 'win32' ? '.exe' : '');
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 
@@ -30,10 +30,19 @@ export async function installedBridge(root) {
 // The HTTP route never accepts a path or version from a request.
 export const starterName='cjdiag-starter-0.13.0.zip';
 export const starterHash='83430b3783a36b961de144381b65e8da17e0f0d819a59dc19211dd222597bee0';
-export async function readStarter(file=join(process.cwd(),'target','debug',starterName)){
+export const batchName='cjdiag-batch-0.2.0.zip';
+export const batchHash='41e5de4bdae9b62ed00f6051a0a3f83427927dd48ca2d62ff5f5da921f5b7cf8';
+export const batchSize=259470;
+export function readStarter(file=join(process.cwd(),'target','debug',starterName)){
+  return readProject(file,250442,starterHash);
+}
+export function readBatchProject(file=join(process.cwd(),'target','debug',batchName)){
+  return readProject(file,batchSize,batchHash);
+}
+async function readProject(file,size,hash){
   const info=await lstat(file);
-  if(!info.isFile() || info.size!==250442)throw Error('cjdiag 示例工程缺失或不完整。');
+  if(!info.isFile() || info.size!==size)throw Error('cjdiag 示例工程缺失或不完整。');
   const data=await readFile(file);
-  if(createHash('sha256').update(data).digest('hex')!==starterHash)throw Error('cjdiag 示例工程版本不一致。');
+  if(createHash('sha256').update(data).digest('hex')!==hash)throw Error('cjdiag 示例工程版本不一致。');
   return data;
 }

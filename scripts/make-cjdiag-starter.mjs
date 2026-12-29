@@ -45,16 +45,19 @@ stale=true 表示原文被改过以后，旧结果不再可用。
 
 // ZIP32, stored entries, no directories, attributes or optional fields. Use
 // the release commit time for every entry so the bytes are reproducible.
-function archive(files){
+function archive(files,batch=false){
   const local=[],central=[];
   let position=0;
   for(const [key,value] of files){
-    assert.match(key,/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-z0-9]+)?$/);
-    const name=Buffer.from('cjdiag-starter/'+key),data=Buffer.from(value);
+    // The batch project also contains a Windows UTF-8 manifest (XML).
+    if(!batch || key!=='cjdiag-batch.exe.manifest')
+      assert.match(key,/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-z0-9]+)?$/);
+    const name=Buffer.from((batch?'cjdiag-batch/':'cjdiag-starter/')+key),data=Buffer.from(value);
     const a=Buffer.alloc(30),b=Buffer.alloc(46);
     a.writeUInt32LE(0x04034b50,0);a.writeUInt16LE(20,4);a.writeUInt16LE(0x800,6);
-    // DOS timestamps round 21:10:53 on 2026-12-29 down to an even second.
-    a.writeUInt16LE((21<<11)|(10<<5)|26,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
+    // DOS timestamps, in two-second increments. The two source releases
+    // were committed at 21:10:53 and 22:19:23 (Beijing time) on 2026-12-29.
+    a.writeUInt16LE(batch?(22<<11)|(19<<5)|11:(21<<11)|(10<<5)|26,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
     a.writeUInt32LE(crc32(data),14);a.writeUInt32LE(data.length,18);a.writeUInt32LE(data.length,22);
     a.writeUInt16LE(name.length,26);
     b.writeUInt32LE(0x02014b50,0);b.writeUInt16LE(20,4);
@@ -70,8 +73,7 @@ function archive(files){
   return Buffer.concat([...local,toc,end]);
 }
 
-export async function assembleStarter(library){
-  const files=new Map([['README.txt','\uFEFF'+instructions]]);
+async function addLibrary(library,files,prefix){
   async function text(file){
     const full=join(library,file),info=await lstat(full);
     assert.ok(info.isFile() && info.size>0 && info.size<=262144,file);
@@ -84,8 +86,15 @@ export async function assembleStarter(library){
       if(/^[a-z0-9_]+\.cj$/.test(name) && !name.endsWith('_test.cj'))src.push(dir+'/'+name);
     }
   }
-  for(const name of src)files.set('cjdiag/'+name,await text(name));
-  assert.ok(files.get('cjdiag/cjpm.toml').includes('version = "'+release.version+'"'));
+  for(const name of src)files.set(prefix+name,await text(name));
+  assert.ok(files.get(prefix+'cjpm.toml').includes('version = "'+release.version+'"'));
+  assert.ok((await lstat(join(library,'examples'))).isDirectory());
+  return text;
+}
+
+export async function assembleStarter(library){
+  const files=new Map([['README.txt','\uFEFF'+instructions]]);
+  const text=await addLibrary(library,files,'cjdiag/');
   for(const [name,program] of Object.entries(programs)){
     assert.match(name,/^(singlefile|review|decisions|arguments)$/);
     assert.ok((await lstat(join(library,'examples',name))).isDirectory());
@@ -98,5 +107,27 @@ export async function assembleStarter(library){
     files.set(name+'/src/main.cj',code);
   }
   const bytes=archive(files);
+  return {bytes,sha256:createHash('sha256').update(bytes).digest('hex'),count:files.size};
+}
+
+// The same source tree as cjdiag/scripts/make-batch.py. Stable path order,
+// LF and stored entries let both Windows and Linux verify identical bytes.
+export async function assembleBatch(library){
+  const files=new Map();
+  const text=await addLibrary(library,files,'vendor/cjdiag/');
+  for(const dir of ['batch','batch/src','batch/samples']){
+    assert.ok((await lstat(join(library,'examples',dir))).isDirectory());
+  }
+  for(const key of ['cjpm.toml','README.md','src/main.cj','src/next_step.cj','cjdiag-batch.exe.manifest',
+    'samples/ok.cj','samples/count.cj','samples/add.cj']){
+    let content=await text('examples/batch/'+key);
+    if(key==='cjpm.toml'){
+      assert.equal(content.split('cjdiag = { path = "../.." }').length,2);
+      content=content.replace('path = "../.."','path = "./vendor/cjdiag"');
+    }
+    files.set(key,content);
+  }
+  assert.equal(files.size,39);
+  const bytes=archive(files,true);
   return {bytes,sha256:createHash('sha256').update(bytes).digest('hex'),count:files.size};
 }

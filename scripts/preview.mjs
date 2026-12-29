@@ -6,7 +6,7 @@ import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { NativeBridge, EXAMPLE_IDS, runNative } from './native-bridge.mjs';
 import { canCapture, captureLimit, captureSource } from './local-source.mjs';
-import {readStarter,starterName} from './cjdiag-release.mjs';
+import {readStarter,starterName,readBatchProject,batchName} from './cjdiag-release.mjs';
 import { openCjdiag } from './cjdiag-service.mjs';
 import { localEnvironment } from './local-process.mjs';
 import { createStudentWorkspace } from './student-trial.mjs';
@@ -46,6 +46,7 @@ const routes = new Map([
   ['/source-capture.mjs', ['web/source-capture.mjs', 'text/javascript; charset=utf-8']],
   ['/source-entry.mjs', ['web/source-entry.mjs', 'text/javascript; charset=utf-8']],
   ['/source-batch.mjs', ['web/source-batch.mjs', 'text/javascript; charset=utf-8']],
+  ['/batch-guidance.mjs', ['web/batch-guidance.mjs', 'text/javascript; charset=utf-8']],
   ['/batch-report.mjs', ['web/batch-report.mjs', 'text/javascript; charset=utf-8']],
   ['/batch-copies.mjs', ['web/batch-copies.mjs', 'text/javascript; charset=utf-8']],
   ['/batch-panel.mjs', ['web/batch-panel.mjs', 'text/javascript; charset=utf-8']],
@@ -364,15 +365,17 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, {...headers, Allow: 'GET, HEAD'}).end(); return; }
     const path = req.url?.split('?')[0];
-    if (!showLibrary && ['/library','/downloads/cjdiag-starter.zip'].includes(path)) {
+    const batchFile=path==='/downloads/cjdiag-batch.zip';
+    if (!showLibrary && (batchFile || ['/library','/downloads/cjdiag-starter.zip'].includes(path))) {
       res.writeHead(404,headers).end('Not found');return;
     }
-    if (path==='/downloads/cjdiag-starter.zip') {
+    if (batchFile || path==='/downloads/cjdiag-starter.zip') {
       let data;
-      try {data=await readStarter(join(root,'target','debug',starterName));}
+      const name=batchFile?batchName:starterName,read=batchFile?readBatchProject:readStarter;
+      try {data=await read(join(root,'target','debug',name));}
       catch {res.writeHead(404,headers).end('Example project unavailable');return;}
       res.writeHead(200,{...headers,'Content-Type':'application/zip','Content-Length':data.length,
-        'Content-Disposition':'attachment; filename="'+starterName+'"'});
+        'Content-Disposition':'attachment; filename="'+name+'"'});
       res.end(req.method==='HEAD'?undefined:data);return;
     }
     if (path==='/research' && !showResearch) {res.writeHead(404,headers).end('Not found');return;}

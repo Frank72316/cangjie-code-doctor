@@ -3,6 +3,7 @@
 import {MAX_SOURCE_BYTES,compileView} from './report.mjs';
 import {validateOwnFile,sourceSnapshot,readSourceResult} from './source-capture.mjs';
 import {matchesRecord} from './cjdiag.mjs';
+import {explainFirst} from './batch-guidance.mjs';
 
 export const batchLimit=8;
 export const examples=[
@@ -75,6 +76,7 @@ export async function checkItem(name,text,{token,cjdiag},signal,request=fetch) {
   const {status,diagnostics,parseState}=compileView(record);
   const at=diagnostics.findIndex(d=>d.severity==='error');
   const first=diagnostics[at];
+  let hint=null;
   let detail=status==='compile_passed'?'编译通过，程序还没有运行。':
     first?.message || '编译报错，请打开这份诊断，查看原始记录。';
   // The optional explanation must belong to this exact capture. The trusted
@@ -88,6 +90,7 @@ export async function checkItem(name,text,{token,cjdiag},signal,request=fetch) {
         const issue=data?.issues?.[at];
         if(matchesRecord(data,record,cjdiag.version)){
           if(issue?.matched && typeof issue.title==='string' && issue.title.trim())detail=issue.title;
+          hint=explainFirst(text,data,at);
           if(status==='compile_failed' && diagnostics.length<=32){
             const snapshot=JSON.stringify(record);
             if(snapshot.length<=262144)confirmedFailures.set(record,{snapshot,report:data,token,version:cjdiag.version});
@@ -97,7 +100,7 @@ export async function checkItem(name,text,{token,cjdiag},signal,request=fetch) {
     }catch{ /* Original diagnostic remains available. */ }
   }
   signal.throwIfAborted();
-  return {record,status,text,detail,firstErrorLine:first?.canLocate?first.line:0};
+  return {record,status,text,detail,hint,firstErrorLine:first?.canLocate?first.line:0};
 }
 
 export const readyToCheck=row=>row.status==='pending' || row.status==='tool_error';

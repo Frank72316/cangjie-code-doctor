@@ -7,8 +7,8 @@ import {copyFile, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile} from 
 import {tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {exeName, hashFile, installedBridge, release, starterName, starterHash, readStarter} from './cjdiag-release.mjs';
-import {assembleStarter} from './make-cjdiag-starter.mjs';
+import {exeName, hashFile, installedBridge, release, starterName, starterHash, readStarter, batchName, batchHash, readBatchProject} from './cjdiag-release.mjs';
+import {assembleStarter,assembleBatch} from './make-cjdiag-starter.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const run = (file, args, cwd) => execFileSync(file, args, {
@@ -67,11 +67,35 @@ export async function withBridge(library,fn) {
   }
 }
 
+// The original library tag predates the batch example. Install source
+// separately, without compiling or running any part of the supplied checkout.
+async function batchProject(library){
+  const dir=join(root,'target','debug');
+  const pack=await assembleBatch(library);
+  assert.equal(pack.sha256,batchHash,'Batch sources differ from the pinned release.');
+  await mkdir(dir,{recursive:true});
+  await writeFile(join(dir,batchName),pack.bytes);
+  await readBatchProject(join(dir,batchName));
+}
+
 async function install(args) {
+  if(args[0]==='--batch-only'){
+    assert.ok(args.length<=2 && !args[1]?.startsWith('-'),'Usage: node scripts/build-cjdiag.mjs --batch-only [../cjdiag]');
+    await batchProject(resolve(args[1]??join(root,'..','cjdiag')));
+    console.log('Verified '+batchName+' from local source, without invoking the compiler.');
+    return;
+  }
   const auto = args[0] === '--if-available';
   if (auto) args.shift();
   assert.ok(args.length <= 1 && (!args[0]?.startsWith('-') || args[0] === '--from-gitcode'),
     'Usage: node scripts/build-cjdiag.mjs [../cjdiag | --from-gitcode | --if-available]');
+  const local=resolve(args[0]??join(root,'..','cjdiag'));
+  if(args[0]!=='--from-gitcode' &&
+     !await readBatchProject(join(root,'target','debug',batchName)).then(()=>true).catch(()=>false) &&
+     await lstat(join(local,'examples','batch','src','next_step.cj')).then(s=>s.isFile()).catch(()=>false)){
+    try{await batchProject(local);}
+    catch{console.warn('批量工程包版本核对未通过，单份诊断仍可使用。');}
+  }
   if (auto) {
     const existing = await installedBridge(root).catch(()=>null);
     if (existing && existing.info.adapter === (await files(join(root,'scripts','cjdiag-bridge'),false)).digest &&

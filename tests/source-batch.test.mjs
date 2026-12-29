@@ -5,6 +5,7 @@ import {batchStart,forgetResult,readBatch,readOwnInput,compileInput,checkItem,co
 import {sourceSnapshot} from '../web/source-capture.mjs';
 import {sourceArchive,eligibleCopies} from '../web/batch-copies.mjs';
 import {batchReport} from '../web/batch-report.mjs';
+import {groupSteps,explainFirst} from '../web/batch-guidance.mjs';
 import {release} from '../scripts/cjdiag-release.mjs';
 
 const health={token:'test-local',cjdiag:{available:true,version:release.version}};
@@ -195,4 +196,41 @@ test('reuse is restricted to the identical active batch record, confirmed body, 
   assert.ok(batchStart(start));
   forgetResult(record);
   assert.equal(batchStart(start),null);
+});
+
+test('batch next steps require complete source-linked evidence, preserve a real clue and refuse malformed edits',()=>{
+  const location=(line,start,end)=>({start:{line,character:start},end:{line,character:end}});
+  const input='let limit = 9\nprintln(limt)';
+  const issue={severity:'error',matched:true,line:2,code:'sema_undeclared_identifier',range:location(1,8,12),
+    action:'核对拼写。',clues:[{name:'limit',line:1,range:location(0,4,9)}]};
+  const report={parseState:'complete',status:'compile_failed',schemaVersion:1,issues:[issue]};
+  const guide=(changes,meta={})=>explainFirst(input,{...report,...meta,issues:[{...issue,...changes}]},0);
+  assert.deepEqual(guide({}),{kind:'inspect',body:'对照第 1 行。核对拼写。'});
+  assert.deepEqual(guide({clues:[{...issue.clues[0],name:'notAtThatLine'}]}),{kind:'inspect',body:'核对拼写。'});
+  for(const change of [{matched:false},{matched:'true'},{line:3},{range:null},{severity:'warning'},
+    {action:'a\u202E.txt'},{action:'x\u0000'},{action:'x'.repeat(361)},
+    {argument:{ordinal:1}},{choices:[]},{suggestion:{kind:'similar_local',before:'limt',after:'limit',range:location(1,0,4)}}]){
+    assert.equal(guide(change),null);
+  }
+  assert.equal(guide({},{parseState:'partial'}),null);
+  assert.equal(guide({},{status:'compile_passed'}),null);
+});
+
+test('anonymous categories follow physical positions and the first and latest results independently',()=>{
+  const error=kind=>({status:'compile_failed',hint:{kind,body:'PRIVATE_LABEL'},index:93,detail:'PRIVATE_NAME'});
+  const rows=[
+    {...error('output'),first:error('argument')},
+    {status:'compile_passed',first:error('output'),rechecked:true},
+    {...error('<script>evil</script>'),first:{status:'input_error'}},
+    {...error('output'),first:error('constructor')},
+    {status:'tool_error',hint:{kind:'edit',body:'PRIVATE_NAME'}},
+    {status:'input_error'}
+  ];
+  const groups=groupSteps(rows);
+  assert.deepEqual(groups.map(g=>[g.title,g.first,g.current]),[
+    ['核对参数',['01'],[]],['确认输出',['02'],['01','04']],['对照诊断',['04'],['03']]]);
+  assert.doesNotMatch(batchReport(rows,release.version),/PRIVATE|script>|constructor|evil|第 93/);
+  assert.doesNotMatch(JSON.stringify(batchSummary(rows,release.version)),/hint|output|argument|PRIVATE|evil/);
+  assert.equal(groupSteps([{status:'compile_passed'}]).length,0);
+  assert.doesNotMatch(batchReport([{status:'compile_passed'}],release.version),/报错后，先查哪里/);
 });

@@ -72,8 +72,8 @@ function chosenReference() {
   return $('attach-document-evidence').checked && revisionReference?.baseRecord === record ? revisionReference.evidence : null;
 }
 function savedCurrent() { return matchesEditor(savedRevision) && (savedRevision.retrievalId || null) === (chosenReference()?.retrievalId || null); }
-function allowSourceReplacement() {
-  return !record || current() || savedCurrent() || window.confirm('当前修改尚未保存。继续会替换编辑框中的副本。要放弃这些未保存的修改吗？');
+function allowSourceReplacement(batchMessage) {
+  return !record || current() || savedCurrent() || window.confirm(typeof batchMessage==='string'?batchMessage:'当前修改尚未保存。继续会替换编辑框中的副本。要放弃这些未保存的修改吗？');
 }
 function revisionStatus(message = '') {
   $('revision-status').textContent = message; $('revision-status').hidden = !message;

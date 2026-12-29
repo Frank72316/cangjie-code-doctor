@@ -98,3 +98,8 @@ body[data-page="library"] #library {display:block;}
 #library .lib-batch summary { font-size:16px; font-weight:700; cursor:pointer; }
 #library .lib-batch p { line-height:1.75; margin:9px 0; }
 #library .lib-batch button { margin:6px 0 4px; font-size:15px; white-space:normal; }
+
+#library .batch-entry-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+#library .batch-entry-actions .lib-download { padding:9px 14px; font-size:15px; }
+#library .batch-entry-actions [hidden] { display:none; }
+#library #lib-batch-state { color:#495d43; font-size:14px; }

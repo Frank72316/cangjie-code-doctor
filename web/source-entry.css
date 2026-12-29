@@ -83,6 +83,8 @@ body[data-page="diagnostics"]:has(#workspace[data-entering-source]) .journey-nav
 #batch-code > .batch-error-line::before { color:#93401f; font-weight:700; }
 #source-batch .batch-detail { padding:16px; overflow-wrap:anywhere; }
 #source-batch #batch-heading { font-size:17px; line-height:1.5; }
+#source-batch #batch-guidance { font-size:15px; line-height:1.7; padding:8px 12px; margin:9px 0; background:#fffdf6; border-left:3px solid #ae6429; color:#49341f; white-space:pre-wrap; overflow-wrap:anywhere; }
+#source-batch #batch-next { margin:6px 0; }
 #source-batch #batch-tip { font-size:14px; margin:5px 0 12px; }
 #source-batch #batch-status { font-size:14px; padding:10px 14px; background:#eaf0e0; border-left:3px solid #76945a; margin:18px 0 0; overflow-wrap:anywhere; }
 #source-entry #entry-demo { max-width:100%; min-width:0; }

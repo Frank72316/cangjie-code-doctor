@@ -34,6 +34,8 @@ export async function testBatchKit({packed,packageEnv,sessionRoot,ComSpec}){
     return json?JSON.parse(result.stdout):result.stdout;
   };
   const label=command([],1);
+  assert.match(label,/three → 3/);
+  assert.match(label,/第 1 行声明.*add 的第 2 个参数 b（Int64）/);
   assert.match(label,/ok\.cj.*编译通过[\s\S]*count\.cj.*第 2 行[\s\S]*add\.cj.*第 3 行/);
   assert.match(command(['TEST_BAD','TEST_OK'],1),/题目 \(1\) & 3 !\.cj.*第 2 行[\s\S]*正确的 副本\.cj.*编译通过/);
   assert.equal(command(['TEST_OK'],0,true).passed,1);

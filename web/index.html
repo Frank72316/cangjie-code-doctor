@@ -111,7 +111,9 @@
                 <pre id="batch-code" aria-label="源码预览" tabindex="0"></pre>
                 <div class="batch-detail">
                   <h3 id="batch-heading"></h3>
+                  <p id="batch-guidance" hidden dir="auto"></p>
                   <p id="batch-tip"></p>
+                  <button type="button" id="batch-next" class="primary" hidden>查看下一份报错</button>
                   <button type="button" id="batch-open" class="primary" hidden>打开本份诊断</button>
                   <button type="button" id="batch-recheck" class="primary" hidden>复查并更新这一项</button>
                 </div>
@@ -354,9 +356,14 @@
         <p id="lib-message" role="status" aria-live="polite"></p>
         <details class="lib-batch">
           <summary>怎样一次检查多份独立程序？</summary>
-          <p>逐份调用 <code>checkSource(source).original</code>。读取 <code>view.result.status</code> 判断编译状态，用 <code>view.primary</code> 显示第一条错误。示例一次最多收 8 个文件。</p>
-          <p>在 Windows 免安装包里，可把多份文件拖到「批量检查.cmd」。独立工程及构建步骤见 <a href="https://gitcode.com/A72316/cjdiag/blob/batch-v0.1.0/examples/batch/README.md" target="_blank" rel="noopener noreferrer">GitCode 批量示例 ↗</a>。</p>
-          <button type="button" id="lib-batch-try" data-batch-demo>先试三份练习 →</button>
+          <p>选择 2 至 8 个各自有 <code>main()</code> 的文件。先核对内容再编译，逐份查看改法、参数或需要你决定的选项。只试用功能可点下方「先试三份练习」。</p>
+          <p>开发者可下载独立的仓颉工程。解压到英文路径，按 README.md 构建。已含 cjdiag 0.13.0 源码和三份练习，只需完整的仓颉 SDK 1.0.5。</p>
+          <div class="batch-entry-actions">
+            <button type="button" id="lib-batch-try" data-batch-demo>先试三份练习 →</button>
+            <a class="lib-download" id="lib-batch-download" download="cjdiag-batch-0.2.0.zip" hidden>下载批量检查工程 ↓</a>
+          </div>
+          <p id="lib-batch-state" role="status"></p>
+          <p>从 <code>src/main.cj</code> 的 <code>checkOne</code> 看如何用 <code>checkSource(source).original</code> 读诊断。再看 <code>src/next_step.cj</code>，了解怎样显示下一步。<a href="https://gitcode.com/A72316/cjdiag/blob/batch-v0.2.0/examples/batch/README.md" target="_blank" rel="noopener noreferrer">在 GitCode 看说明 ↗</a></p>
         </details>
         <div class="lib-end"><p>只检查可信的 UTF-8 单文件，最大 64 KiB。复编不执行被检查的程序。</p>
           <a href="https://gitcode.com/A72316/cjdiag" target="_blank" rel="noopener noreferrer">GitCode 主仓 ↗</a>

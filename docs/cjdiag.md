@@ -95,16 +95,21 @@ main() {
 
 **换自己的文件。** 结束本批，点「选择 .cj 文件（可多选）」。选一份会进入原来的单文件编辑器。可用 Ctrl 多选 2 至 8 份可信、彼此独立的 UTF-8 程序，每份最多 200 行、64 KiB。窗口按选择顺序编号，同名文件也分开。超过 8 份时不读取。文件无效时显示原因，其他文件仍可检查。每次只把一个经确认的副本交给本机编译器，程序不会运行，原件不会写回。依赖其他源文件的项目请在原工程构建。
 
-- 只看报错时，按高亮行查看首条可定位错误。打开单份诊断可以看其他错误、查文档或预览修复。
+- 编译后先看高亮行和下方的提示。比如在整数声明中，`three` 可能应改成 `3`。如果是 `println(three)`，要先区分输出数字、文字或读取变量。修复预览仍在单份诊断中，只有用户明确采用才替换编辑框里的副本。
+- 复查通过后，有其他错误时会出现「查看第 … 份报错」。点它只切换预览，输入框仍是原来的内容。再点「打开诊断并修复」时才确认切换。已复查的文本留在本批列表，结束前记得下载副本。
 - 中途停止或切换页面会停止后续工作，返回可继续剩余项。环境问题可重试，已经完成的项不重复编译。编译器报错和工具未完成分开统计。
-- 「下载检查报告」生成可离线打开、打印的 HTML，按序号对比首次和当前状态。「汇总 JSON」只导出最新一次检查的状态、首条错误行与统计。两者均不写入文件名、路径、源码、用户输入或原始报错。
+- 「下载检查报告」生成可离线打开、打印的 HTML，按序号对比首次和当前状态。下方将首条报错分为核对参数、确认输出、检查下标、确认条件、核对改法和对照诊断。各类型下分别列首次和当前对应的序号。某类消失也可能是首条错误变了，是否通过要看上表。「汇总 JSON」只导出最新一次检查的状态、首条错误行与统计。两者均不写入文件名、路径、源码、用户输入或原始报错。
 - 「下载已复查副本」生成**包含源码**的 ZIP，只有复查通过且未再编辑的副本入包。例如第 3 份会命名为 `exercise_03.cj`。其余程序可在单份页面的「源码操作」里单独下载。确认已保存再清空列表或关闭页面。列表不跨刷新保存。
 
 「编译通过」只表示编译阶段通过。要确认输出，请打开单份可信程序，自己设置输入与期望并明确选择「运行并验证」。这些练习是功能验收，和正式修复实验、学生试用分别记录。
 
 **独立使用第三方库。** Windows x64 包支持将 1 至 8 个可信文件一起拖到「批量检查.cmd」。直接双击显示相同的三份内置练习。要看机器可读的结果，在 PowerShell 运行 `.\批量检查.cmd --json "D:\练习\一.cj" "D:\练习\二.cj"`。退出码 0 表示全部编译通过，1 表示有编译报错且已查完，2 表示至少一项未完成或输入不合要求。命令行沿用库的 64 KiB 上限，网页另有 200 行上限和文件名检查。Windows 工作台与独立工具不需要自行安装 SDK。
 
-自行集成时，查看 [GitCode 独立示例源码](https://gitcode.com/A72316/cjdiag/blob/batch-v0.1.0/examples/batch/src/main.cj) 和[构建说明](https://gitcode.com/A72316/cjdiag/blob/batch-v0.1.0/examples/batch/README.md)。示例来自 `batch-v0.1.0`，调用 `cjdiag 0.13.0` 的 `checkSource(source).original`。开发者完整 SDK 与最终用户免安装包分开。打包脚本核对两版的库源码树、清单和许可一致，打包后另存 `app/cli/batch-build.json`。Windows 维护者可用 `node scripts/test-check-replay.mjs --offline-demo --batch-only` 和 `node scripts/test-check-replay.mjs --cli-only --batch-kit-only --package <解压后的CjdiagKit>` 单独复验。
+**把批量工程带走。** 工作台左栏选择「开源库接入」，展开「怎样一次检查多份独立程序？」，点「下载批量检查工程」。完整解压到英文路径，进入 `cjdiag-batch`，用已加载仓颉 SDK 1.0.5 的终端按 README.md 构建。工程使用 `vendor/cjdiag`，不依赖 Doctor、密钥或网络。查看 `src/main.cj` 中的 `checkOne` 和 [下一步提示实现](https://gitcode.com/A72316/cjdiag/blob/batch-v0.2.0/examples/batch/src/next_step.cj)。普通输出可能有代码片段，分享时优先使用 `--json`。
+
+若自行搭建工作台，已有匹配的两个仓库时运行 `node scripts/build-cjdiag.mjs --batch-only ../cjdiag` 只构建源码包。也可以将参数替换为从 GitCode 取到的批量示例标签目录。用 `python3 scripts/check-cjdiag-batch.py` 核对下载包、从空目录构建并验证三份练习。Windows 可用 `py -3` 替代 `python3`。只有原版 `v0.13.0` 目录时仍可下载四个单文件示例。批量工程下载需要后来增加的示例源码。
+
+自行集成时，查看 [GitCode 独立示例源码](https://gitcode.com/A72316/cjdiag/blob/batch-v0.2.0/examples/batch/src/main.cj) 和[构建说明](https://gitcode.com/A72316/cjdiag/blob/batch-v0.2.0/examples/batch/README.md)。示例来自 `batch-v0.2.0`，调用 `cjdiag 0.13.0` 的 `checkSource(source).original`。开发者完整 SDK 与最终用户免安装包分开。打包脚本核对两版的库源码树、清单和许可一致，打包后另存 `app/cli/batch-build.json`。Windows 维护者可用 `node scripts/test-check-replay.mjs --offline-demo --batch-only` 和 `node scripts/test-check-replay.mjs --cli-only --batch-kit-only --package <解压后的CjdiagKit>` 单独复验。
 
 #### 重做离线图解
 

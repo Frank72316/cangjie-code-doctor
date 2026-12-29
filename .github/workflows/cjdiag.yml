@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/cjdiag.yml'
       - 'scripts/*cjdiag*.mjs'
+      - 'scripts/check-cjdiag-batch.py'
+      - 'tests/source-batch.test.mjs'
+      - 'web/*batch*.mjs'
       - 'tests/*cjdiag*.mjs'
       - 'web/*cjdiag*'
       - 'web/library*'
@@ -28,11 +31,21 @@ jobs:
           fetch-depth: 1
           path: ci-cjdiag
           persist-credentials: false
+      - name: Fetch the independent batch example pinned by Doctor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Frank72316/cjdiag
+          ref: 561c45877e6e577d024dbe4e1d5a0c42e5f5182b
+          fetch-depth: 1
+          path: ci-batch
+          persist-credentials: false
       - name: Require the same library and example code as the published release
         shell: bash
         run: |
           pinned=$(node --input-type=module -e "import {release} from './scripts/cjdiag-release.mjs'; console.log(release.commit)")
           test "$(git -C ci-cjdiag rev-parse HEAD)" = "$pinned"
+          batch=$(node --input-type=module -e "import {batchRelease} from './scripts/cjdiag-release.mjs'; console.log(batchRelease.commit)")
+          test "$(git -C ci-batch rev-parse HEAD)" = "$batch"
       - run: bash scripts/install-ci-sdk.sh "$RUNNER_TEMP/sdk"
       - name: Compare diagnostics and ranked IDs without model requests
         shell: bash
@@ -41,7 +54,9 @@ jobs:
           node scripts/check-cjdiag.mjs --cjdiag ./ci-cjdiag
           node scripts/build-cjdiag.mjs ./ci-cjdiag
           node scripts/check-cjdiag-starter.mjs
-          DOCTOR_TEST_CJDIAG=1 node --test tests/cjdiag*.test.mjs
+          node scripts/build-cjdiag.mjs --batch-only ./ci-batch
+          python3 scripts/check-cjdiag-batch.py
+          DOCTOR_TEST_CJDIAG=1 DOCTOR_TEST_BATCH=1 node --test tests/cjdiag*.test.mjs tests/source-batch.test.mjs
           node scripts/audit-cjdiag-course.mjs --check
       - name: Rebuild and compare every editor preview with real compiler inputs
         shell: bash

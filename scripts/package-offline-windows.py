@@ -97,10 +97,11 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 演示只运行自己的可信示例。修改、复编和运行是分开的操作。
 
 一次检查多份独立练习
+在“开源库接入”展开“怎样一次检查多份独立程序？”，可下载含库源码和样例的独立 CJPM 工程。
 1. 点“检查我的代码”，在下方示例里选“批量检查 · 三份独立练习”，也可以直接多选 2 至 8 个可信文件。
 2. 核对预览后点“逐份编译”。示例中 1 份通过、2 份报错。选第 3 份，点“打开诊断并修复”。
 3. 练习目标是算出 2 + 3。点“填写参数 b”，填 3，复编，核对后采用。再点“返回批量检查”和“复查并更新这一项”。
-4. 通过数现在是 2。打开第 2 份，按提示把 three 改成数字 3，复查后应有 3 份编译通过。
+4. 通过数现在是 2。点“查看第 2 份报错”，打开诊断。按提示把 three 改成数字 3，复查后应有 3 份编译通过。
 5. 下载检查报告可打印前后对照。汇总 JSON 只含最近的检查结果。二者均没有文件名或代码。
 6. 需要代码时单独下载已复查副本，ZIP 中每份按序号命名。结束本批或刷新页面前先保存。
 这一步只编译，不运行。请在每份程序里另行核对输出。文件相互引用的项目请使用原工程构建。
@@ -210,7 +211,8 @@ exit /b %rc%
 
 BATCH_NAME = '批量检查.cmd'
 BATCH_GUIDE = r"""批量检查多份练习
-双击「批量检查.cmd」先看三份样例。第一份通过，第二份第 2 行有未声明的名字，第三份第 3 行少传参数。
+双击「批量检查.cmd」先看三份样例。第二份提示核对 three → 3，第三份提示对照第 1 行，填写第 2 个参数 b。
+普通模式会显示本地代码片段，分享统计请用 --json。批量检查只给提示，仍需在自己确认修改后复编。
 也可以把 1 到 8 个可信的 .cj 文件一并拖到「批量检查.cmd」。每份都是独立程序，不会组成多文件工程。
 只编译、不运行、不改原文件。按编号找到有问题的文件，再单独拖到「离线查错.cmd」看改法。
 从 PowerShell 运行 .\批量检查.cmd --json "D:\作业\一.cj" "D:\作业\二.cj" 可获取不含文件名或源码的汇总。
@@ -418,7 +420,7 @@ def attach_batch(folder, stage, sdk, env, git, receipt, only):
         require(git('rev-parse', ref + ':' + path) == git('rev-parse', receipt['commit'] + ':' + path),
                 'Batch consumer uses another library')
     work = stage / 'examples/batch'
-    files = ['cjpm.toml', 'src/main.cj', 'cjdiag-batch.exe.manifest', 'README.md',
+    files = ['cjpm.toml', 'src/main.cj', 'src/next_step.cj', 'cjdiag-batch.exe.manifest', 'README.md',
              'samples/ok.cj', 'samples/count.cj', 'samples/add.cj']
     for name in files:
         data = git('cat-file', 'blob', ref + ':examples/batch/' + name)
@@ -445,11 +447,15 @@ def attach_batch(folder, stage, sdk, env, git, receipt, only):
     require(info['libraryVersion'] == receipt['version'] and info['executed'] is False and
             [i['firstErrorLine'] for i in info['items']] == [0, 2, 3] and
             [info['passed'], info['failed'], info['unchecked']] == [1, 2, 0], 'Batch sample results differ')
+    summary = subprocess.run([exe, '--demo'], timeout=100, cwd=target, env=env, stdin=subprocess.DEVNULL,
+                             capture_output=True, check=False, encoding='utf-8')
+    require(summary.returncode == 1 and not summary.stderr and 'three → 3' in summary.stdout and
+            '第 2 个参数 b（Int64）' in summary.stdout, 'Missing batch hints')
     meta = dict(library=receipt['commit'], libraryVersion=receipt['version'], example=ref, tag=tag, sha256=digest(exe))
     (target / 'batch-build.json').write_text(json.dumps(meta, indent=2) + '\n', encoding='utf-8')
     (target / 'batch.txt').write_text(
         '仓颉批量检查    1 至 8 份可信的独立程序    仅编译副本，不执行程序。\n'
-        '不传文件时显示三份内置示例。按编号选择报错文件，单独拖到「离线查错.cmd」看建议。\n\n',
+        '不传文件时显示三份内置示例。提示可能包含代码片段。单独拖到「离线查错.cmd」可预览并复编。\n\n',
         encoding='utf-8', newline='\r\n')
     (target / 'batch-count.txt').write_text('每次请拖入 1 至 8 份独立练习。没有检查任何文件。\n', encoding='utf-8', newline='\r\n')
     (folder / BATCH_NAME).write_text(batch_launcher(), encoding='ascii', newline='\r\n')
@@ -556,9 +562,9 @@ def stage(folder, node, sdk, license_file, library=None):
             copy(ROOT / f'examples/{name}.cj', f'app/examples/{name}.cj')
     # Package only the checked executable, receipt and MIT license, never the build tree.
     subprocess.run([node, '--input-type=module', '-e',
-        "import {installedBridge,readStarter} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());await readStarter();"],
+        "import {installedBridge,readStarter,readBatchProject} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());await readStarter();await readBatchProject();"],
         cwd=ROOT, check=True)
-    for rel in ['target/debug/cjdiag-starter-0.13.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
+    for rel in ['target/debug/cjdiag-batch-0.2.0.zip', 'target/debug/cjdiag-starter-0.13.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
                 'target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
                 'data/docs/cangjie-1.0.5.json', 'data/docs/COPYRIGHT.txt', 'data/docs/LICENSE-CC-BY-4.0.txt']:
         copy(ROOT / rel, 'app/' + rel)
