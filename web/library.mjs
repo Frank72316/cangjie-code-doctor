@@ -2,10 +2,14 @@ import {programs} from './library-programs.mjs';
 
 const $=id=>document.getElementById('lib-'+id);
 const put=(tag,value)=>{$(tag).textContent=value;};
+function zipLabel(response){
+  const size=Number(response.headers.get('content-length'));
+  return Number.isSafeInteger(size) && size>0?'ZIP · 约 '+Math.ceil(size/1024)+' KiB':'ZIP';
+}
 const archive='/downloads/cjdiag-starter.zip';
 const modes={starter:'准备仓颉 SDK 1.0.5',project:'在自己的工程中试用',editor:'安装 cjdiag 离线扩展'};
 const windows='.\\target\\release\\bin\\main.exe',linux='./target/release/bin/main';
-const dependency='cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.13.0" }';
+const dependency='cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.14.0" }';
 
 export function initLibrary(){
   const page=document.getElementById('library');
@@ -26,29 +30,32 @@ export function initLibrary(){
     link.hidden=true;
     link.removeAttribute('href');
     put('batch-state','正在检查本机工程包…');
-    let ok=false;
+    let ok=false,info='ZIP';
     try{
       const head=await fetch(path,{method:'HEAD',cache:'no-store'});
+      info=zipLabel(head);
       ok=head.ok && head.headers.get('content-type')==='application/zip' &&
         head.headers.get('content-disposition')==='attachment; filename="'+link.download+'"';
     }catch{ /* Leave the upstream link available. */ }
     checkingBatch=false;
     if(ok){link.href=path;link.hidden=false;}
-    put('batch-state',ok?'ZIP · 约 253 KiB · 含 MIT 许可，构建时无需联网。':
+    put('batch-state',ok?info+' · 含 MIT 许可，构建时无需联网。':
       '本机没有通过校验的工程包。可从下方 GitCode 查看源码与构建说明。');
   });
   async function checkDownload(){
     if(pending || checked)return;
     pending=true;
+    let info='ZIP';
     try{
       const r=await fetch(archive,{method:'HEAD',cache:'no-store'});
+      info=zipLabel(r);
       checked=r.ok && r.headers.get('content-type')==='application/zip';
     }catch{checked=false;}
     finally{pending=false;}
     $('download').hidden=!checked;
     if(checked)$('download').href=archive;
     else $('download').removeAttribute('href');
-    put('available',checked?'ZIP · 约 245 KiB · 含库源码与 MIT 许可':
+    put('available',checked?info+' · 含库源码与 MIT 许可':
       '本机没有可用的示例包。可切到“接入已有工程”，使用 GitCode 依赖。');
   }
   function render(){

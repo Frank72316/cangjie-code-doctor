@@ -20,12 +20,16 @@ export async function testBatchKit({packed,packageEnv,sessionRoot,ComSpec}){
   const source='main() {\r\n    let count: Int64 = three\r\n    println(count)\r\n}\r\n';
   await writeFile(bad,source,{flag:'wx'});
   await writeFile(ok,source.replace('three','3'),{flag:'wx'});
-  const command=(slots,rc,json=false)=>{
+  const entry=join(packed,'共同编译示例','entry.cj'),helper=join(packed,'共同编译示例','math.cj');
+  const repair=join(sessionRoot,'入口 (1) & 3 !.cj');
+  const before=await readFile(entry,'utf8');
+  await writeFile(repair,before.replace('add(2)','add(2, 3)'),{flag:'wx'});
+  const command=(slots,rc,json=false,shared=false)=>{
     // Filenames are passed through fixed, quoted slots, never as cmd.exe syntax.
-    assert.ok(slots.every(x=>['TEST_OK','TEST_BAD','TEST_UNKNOWN'].includes(x)));
+    assert.ok(slots.every(x=>['TEST_OK','TEST_BAD','TEST_UNKNOWN','TEST_ENTRY','TEST_FUNC','TEST_FIXED'].includes(x)));
     const args=slots.map(s=>' "%'+s+'%"').join('');
-    const env={...packageEnv,TEST_OK:ok,TEST_BAD:bad,TEST_UNKNOWN:join(sessionRoot,'missing.cj')};
-    const result=spawnSync(ComSpec,['/d','/c','批量检查.cmd'+(json?' --json':'')+args],{
+    const env={...packageEnv,TEST_ENTRY:entry,TEST_FUNC:helper,TEST_FIXED:repair,TEST_OK:ok,TEST_BAD:bad,TEST_UNKNOWN:join(sessionRoot,'missing.cj')};
+    const result=spawnSync(ComSpec,['/d','/c',(shared?'一起编译.cmd':'批量检查.cmd')+(json?' --json':'')+args],{
       cwd:packed,env,windowsHide:true,windowsVerbatimArguments:true,
       encoding:'utf8',timeout:110000,stdio:['ignore','pipe','pipe']
     });
@@ -33,6 +37,19 @@ export async function testBatchKit({packed,packageEnv,sessionRoot,ComSpec}){
     assert.equal(result.stderr,'');
     return json?JSON.parse(result.stdout):result.stdout;
   };
+  const demo=command([],1,false,true);
+  assert.match(demo,/entry\.cj[\s\S]*math\.cj[\s\S]*候选声明/);
+  const group=command(['TEST_ENTRY','TEST_FUNC'],1,true,true);
+  assert.equal(group.mode,'together');
+  assert.equal(group.issues[0].references[0].part,2);
+  assert.doesNotMatch(JSON.stringify(group),/\.cj|add\(|候选声明|main\(/);
+  const fixed=command(['TEST_FUNC','TEST_FIXED'],0,true,true);
+  assert.equal(fixed.status,'compile_passed');
+  assert.equal(fixed.executed,false);
+  assert.equal(command(['TEST_FUNC'],2,true,true).error,'file_count');
+  assert.equal(command(Array(9).fill('TEST_FUNC'),2,true,true).mode,'together');
+  assert.equal(await readFile(entry,'utf8'),before);
+  console.log('PASS packaged shared-program launcher: demo, ordered candidate, private JSON, recompiled copy, counts and unchanged fixture.');
   const label=command([],1);
   assert.match(label,/three → 3/);
   assert.match(label,/第 1 行声明.*add 的第 2 个参数 b（Int64）/);

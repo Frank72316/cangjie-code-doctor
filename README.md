@@ -1,10 +1,12 @@
 # Cangjie Code Doctor
 
-[GitCode 主仓库](https://gitcode.com/A72316/cangjie-code-doctor) · [GitHub 同步副本](https://github.com/Frank72316/cangjie-code-doctor) · [独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 使用 MIT 许可。接入自己的仓颉项目只需要仓颉 SDK 1.0.5，可从 [reviewSource 的最小示例](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/examples/review/src/main.cj) 开始。已有仓颉编译器 JSON 时，也能直接分析。库离线工作，无需模型或工作台。
+[GitCode 主仓库](https://gitcode.com/A72316/cangjie-code-doctor) · [GitHub 同步副本](https://github.com/Frank72316/cangjie-code-doctor) · [独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 使用 MIT 许可。接入自己的仓颉项目只需要仓颉 SDK 1.0.5，可从 [reviewSource 的最小示例](https://gitcode.com/A72316/cjdiag/blob/v0.14.0/examples/review/src/main.cj) 开始。已有仓颉编译器 JSON 时，也能直接分析。库离线工作，无需模型或工作台。
 
-**把查错功能接入自己的工程**　在工作台左侧打开「开源库接入 → 先跑个示例 → 下载示例工程」。四个工程含库源码与本地依赖，可用 SDK 1.0.5 断网构建。已有工程可直接复制依赖和代码。用 VS Code 可另装离线扩展。见[接入步骤和预期输出](docs/cjdiag.md#从工作台接入自己的工程)。
+**把查错功能接入自己的工程**　在工作台左侧打开「开源库接入 → 先跑个示例 → 下载示例工程」。五个工程含库源码与本地依赖，可用 SDK 1.0.5 断网构建。已有工程可直接复制依赖和代码。用 VS Code 可另装离线扩展。见[接入步骤和预期输出](docs/cjdiag.md#从工作台接入自己的工程)。
 
-**一次检查多份练习**　在「检查我的代码」中多选 2 至 8 个独立文件，或从下方示例选「批量检查 · 三份独立练习」。每份报错会给出首条诊断与下一步。复查后可跳到另一份报错，再导出带分类的前后对照和已改副本。在「开源库接入」展开批量示例，可以直接下载独立的离线 CJPM 工程。要直接用命令行，也可把文件拖进「批量检查.cmd」。[跟做一次](docs/cjdiag.md#批量检查独立练习) · [GitCode 仓颉示例](https://gitcode.com/A72316/cjdiag/blob/batch-v0.2.0/examples/batch/README.md)
+**入口和函数分在两个文件**　在「开源库接入 → 怎样一次检查多个文件？」点「试试跨文件查错」。把 `entry.cj` 和 `math.cj` 一起编译，从报错位置跳到另一份文件的函数声明。改好后复编整组，可下载全部副本。也可将同一个包里共用一个 `main` 的 2 到 8 份可信文件拖进「一起编译.cmd」。[跟做一次](docs/cjdiag.md#一起编译同一个程序) · [将 checkTogether 接入自己的项目](https://gitcode.com/A72316/cjdiag/blob/v0.14.0/docs/together.md)
+
+**一次检查多份练习**　在「检查我的代码」中多选 2 至 8 个独立文件，或从下方示例选「批量检查 · 三份独立练习」。每份报错会给出首条诊断与下一步。复查后可跳到另一份报错，再导出带分类的前后对照和已改副本。在「开源库接入」展开批量示例，可以直接下载独立的离线 CJPM 工程。要直接用命令行，也可把文件拖进「批量检查.cmd」。[跟做一次](docs/cjdiag.md#批量检查独立练习) · [GitCode 仓颉示例](https://gitcode.com/A72316/cjdiag/blob/batch-v0.3.0/examples/batch/README.md)
 
 **先用工作台试一次**　编译诊断 → 检查我的代码 → 填入报错示例 → 输出数字还是单词 → 只编译这份副本。点「选择输出内容」，试把 `println(three)` 改成 `println("three")`。核对后采用这 1 处修改，运行应显示 `three`。改选数字则显示 `3`。还有[条件判断与数组越界示例](docs/cjdiag.md#同一个报错有多种改法)。
 
@@ -12,7 +14,7 @@
 
 **体验多轮修复**　从空白输入框选择「多处报错 · 计数器」 → 只编译这份副本 → 预览修复。先看第一轮如何区分代码标点和中文内容，再看第二轮为何要把 `let count： Int64 = three` 改为 `var count: Int64 = 3`。点「采用这 6 处修改」才改编辑框，可以整次撤销。单独点「运行并验证」才会运行自己信任的代码。详见[逐步说明](docs/cjdiag.md#一次核对多轮修改)。
 
-**已有 Windows 独立试用包**　解压后双击「离线查错.cmd」看示例，也可将自己的一个 `.cj` 文件拖到它上面。新版独立包有 13 个单文件例子和 5 个导入库的工程，包含批量检查。把 05 号示例拖到入口，输入 `1` 选数字、`2` 选单词，直接回车保留原文。把 13 号示例拖到入口，输入 `3`，查看 `add(2, 3)`。命令行用 `--review --ask --diff` 可核对每轮临时修改和复编结果，只编译，不运行。无需安装 Doctor。打包与验证见[独立版](docs/cjdiag.md#独立版)。
+**已有 Windows 独立试用包**　解压后双击「离线查错.cmd」看示例，也可将自己的一个 `.cj` 文件拖到它上面。新版独立包有 13 个单文件例子和 6 个导入库的工程，包含批量检查。把 05 号示例拖到入口，输入 `1` 选数字、`2` 选单词，直接回车保留原文。把 13 号示例拖到入口，输入 `3`，查看 `add(2, 3)`。命令行用 `--review --ask --diff` 可核对每轮临时修改和复编结果，只编译，不运行。无需安装 Doctor。打包与验证见[独立版](docs/cjdiag.md#独立版)。
 
 有仓颉 SDK 1.0.5 和 Node.js 22 时，若仅下载了 Doctor，在仓库根目录执行一次 `node scripts/build-cjdiag.mjs --from-gitcode`。若两个项目为同级目录，可执行 `node scripts/build-cjdiag.mjs` 直接使用本地版本。然后启动工作台，在「编译诊断」选「数组切片」，点报错上的行号。选区应为 `(1..3)`，下方列出起点和长度两个形参。也可选择「类型不匹配」，比较引号里的 `"three"`、被当作名字的 `three` 和数字 `3`。核对修改前后，点「应用到副本」后再决定是否运行。详见[接入与独立复核](docs/cjdiag.md)。
 

@@ -6,10 +6,12 @@ import {readFile, writeFile, stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {validateCheckTrail} from '../../../web/check-trail.mjs';
 import {release,readStarter,starterName} from '../../cjdiag-release.mjs';
+import {togetherDemo} from '../../../web/together.mjs';
 import {programs} from '../../../web/library-programs.mjs';
 
 export const hash=value=>createHash('sha256').update(value).digest('hex');
-const keys=['02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous',
+const keys=['81-shared-preview','82-call-error','83-candidate','85-revised','86-shared-pass',
+  '02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous',
   '42-options-output','43-chosen','44-print_text','44-print_number','42-options-condition','44-if_positive','44-if_nonzero','42-options-index','44-index_1',
   '61-argument','62-zero','64-output-2','62-fill','63-preview','65-output-5',
   '30-param-colon',
@@ -60,7 +62,7 @@ export function checkCourse(current,before,run){
   assert.deepEqual(run.result,current);
   assert.equal(current.commit,release.commit);
   assert.equal(current.library,release.version);
-  assert.equal(current.library,'0.13.0','Inspect the original reports again when updating this comparison.');
+  assert.equal(current.library,'0.14.0','Inspect the original reports again when updating this comparison.');
   assert.equal(before.library,'0.9.0');
   assert.equal(before.catalogSha256,current.catalogSha256);
   assert.deepEqual([current.executed,before.executed],[false,false]);
@@ -140,5 +142,10 @@ export async function reviewData(folder,report,run){
   // Only this checked, source-only package downloaded by the browser test is embedded.
   const kit=await readStarter(join(folder,starterName));
   const starter={name:starterName,archive:kit.toString('base64'),programs};
-  return {shots,array,samples,current,before,matrix,reviews,choices,answers,receipt,starter};
+  // Only the two fixed tutorial strings may be offered as source downloads.
+  assert.deepEqual(togetherDemo,[
+    ['entry.cj','main() {\n    println(add(2))\n}'],
+    ['math.cj','func add(a: Int64, b: Int64): Int64 {\n    a + b\n}']
+  ]);
+  return {shots,array,samples,current,before,matrix,reviews,choices,answers,receipt,starter,togetherDemo};
 }

@@ -19,6 +19,22 @@ private func decodeField(field: String, limit: Int64): String {
     String.fromUtf8(result)
 }
 
+// One ordered set of snapshots plus the stderr of ONE cjc invocation.
+// No file paths are supplied by the user. This mode also only parses data.
+func explainTogether(): Unit {
+    let data = getStdIn().readToEnd() ?? ""
+    if (data.size > 3145744) { throw Exception("Input too large") }
+    let fields = data.split("\n")
+    if (fields.size < 5 || fields.size > 11 || fields[fields.size - 1] != "end" ||
+        (fields[0] != "1" && fields[0] != "0")) { throw Exception("Invalid request") }
+    let units = Array<SourceUnit>(fields.size - 3, { i =>
+        SourceUnit("part${i + 1}.cj", decodeField(fields[i + 2], 65536))
+    })
+    let code: Int64 = if (fields[0] == "1") { 1 } else { 0 }
+    let report = diagnoseTogether(units, decodeField(fields[1], 1048576), code)
+    println(report.toJson(includeText: true))
+}
+
 func explainInput(): Unit {
     let data = getStdIn().readToEnd() ?? ""
     if (data.size > 2228240) { throw Exception("Input too large") }

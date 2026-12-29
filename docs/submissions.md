@@ -974,3 +974,23 @@ cjdiag 提交 `561c45877e6e577d024dbe4e1d5a0c42e5f5182b` 于 2026-12-29 北京�
 | Windows x64 独立查错与批量提示 | `77b09a30dee18a3f495cc9e2b071ce2067ac42cb95a539cb6b26873cf2ecd674` |
 | 工作台下载与交付的独立源码工程 | `41e5de4bdae9b62ed00f6051a0a3f83427927dd48ca2d62ff5f5da921f5b7cf8` |
 | 同源的 Python 压缩导出 | `e8882deeae79072188bcea9c82efd2c535e39b29eae71d142277683d466036c8` |
+
+cjdiag 提交 `561c45877e6e577d024dbe4e1d5a0c42e5f5182b` 于 2026-12-29 北京时间 22:19:23 增加批量首条报错的具体改法。[Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52539861736)于 22:19:43 创建并通过。标签 `batch-v0.2.0` 指向此提交。
+
+Doctor 提交 `a08248c3959f77427359eceb7b331016d4297914` 于 2026-12-29 北京时间 22:32:52 接入同一套提示、下一份报错和批量工程下载。GitCode 推送后回读遇到一次 TLS 握手失败，再次读取成功后同步 GitHub。22:33:36 创建的[工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52542404402)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52542404509)均通过。22:33:43 核对两个项目的 GitCode、GitHub 主分支和依赖标签，共同记录一致。精确上传完成时间未留存。
+
+## 2026-12-29（北京时间）｜接入共同编译的已核对版本
+
+cjdiag 提交 `2d59ec3a6965a3ffb29633f6c5a3f3dd8d0fd09b` 于 22:55:26 增加多文件诊断、源码位置关联和共同编译接口。推送前查询 GitHub 时遇到一次 TLS 连接失败，重试成功。先推 GitCode，22:55:42 回读主分支一致。再同步 GitHub，22:55:48 回读一致。同秒创建的 [Linux 库检查](https://github.com/Frank72316/cjdiag/actions/runs/52546449582) 于 23:02:41 完成，结果为通过。
+
+标签 `v0.14.0`、`batch-v0.3.0` 和 `vscode-v0.2.1` 均指向上述提交。23:03:23 回读 GitCode，23:03:30 回读 GitHub，两个平台上的标签对象、解引用提交均一致。以上为提交时间、本地回读时间及平台创建和更新时间，未留存精确上传完成时间。
+
+| Windows x64 或源码包 | SHA-256 |
+| --- | --- |
+| 工作台与多文件检查 | `d74ca49b92ca96c7ba3aaba2033dd34d2fc6725c51f1c8827ffa586ffebdfbfd` |
+| 独立查错工具与六个接入工程 | `419b216dc759cedb19dee9335a46d982d2214de33efa2506c015491a8e9aa32f` |
+| 五个最小接入工程 | `b31e69529ad2e8aad28323c630ab90d3a729819490956e0ce5403d31d9f4f574` |
+| 批量及共同编译工程 | `1cc9c6d78528f643fa5b45d3d12330bc3eafd8048473afa0a061d2e11410d1bf` |
+| Windows x64 单文件扩展 0.2.1 | `312373c58639c27d9c9087950198c0436ee35a349b98c2efcd8f64f243fab760` |
+
+Windows 包以本轮本地构建和解压检查为准。当前 Doctor 提交的最终编号及 Actions 结果在推送后记录，不能写入本提交自身。

@@ -8,9 +8,9 @@ import {crc32} from 'node:zlib';
 import {release} from './cjdiag-release.mjs';
 import {programs} from '../web/library-programs.mjs';
 
-const instructions=`开始使用 cjdiag 0.13.0
+const instructions=`开始使用 cjdiag 0.14.0
 
-本目录有四个相互独立的 CJPM 工程和随附的开源库。使用完整的仓颉 SDK 1.0.5。
+本目录有五个相互独立的 CJPM 工程和随附的开源库。使用完整的仓颉 SDK 1.0.5。
 先解压整个目录。Windows 请使用英文路径，例如 D:\\cj\\cjdiag-starter。
 不需要 Doctor 服务、网络、API Key 或额外的第三方依赖。
 
@@ -29,17 +29,20 @@ const instructions=`开始使用 cjdiag 0.13.0
 在 arguments 目录执行相同的命令，查看如何提问、填入 3 和复编 add(2, 3)。
 invalid=true 表示程序拒绝了一项不符合类型的输入。
 stale=true 表示原文被改过以后，旧结果不再可用。
+在 together 目录执行相同的命令，查看如何用 checkTogether([entry, math]) 一起检查两份文件。
+先定位到文件 1 第 2 行和文件 2 第 1 行，补足第二个参数后再次编译，看到 compile_passed。
 每个工程的主要代码在 src/main.cj。更换可信的示例输入时，请保留字符串转义。
 
 三、在自己的仓颉工程中使用
 把新工程放到与 singlefile 同级的位置。在 cjpm.toml 已有的 [dependencies] 下添加一行
   cjdiag = { path = "../cjdiag" }
 保留 src/main.cj 的 package 行，在其下导入 import cjdiag.compiler.*，参考 singlefile/src/main.cj。
-只检查可信的单文件，最大 64 KiB。建议复编最多 3 轮、合计 8 处。
+只检查可信代码，每份最多 64 KiB。同一包共用一个入口时可一起编译 2 至 8 份。
+单文件的建议复编最多 3 轮、合计 8 处。
 编译通过不代表运行结果正确，请单独核对输出。
 
 主仓  https://gitcode.com/A72316/cjdiag
-版本  v0.13.0
+版本  v0.14.0
 许可  cjdiag/LICENSE
 `;
 
@@ -55,9 +58,8 @@ function archive(files,batch=false){
     const name=Buffer.from((batch?'cjdiag-batch/':'cjdiag-starter/')+key),data=Buffer.from(value);
     const a=Buffer.alloc(30),b=Buffer.alloc(46);
     a.writeUInt32LE(0x04034b50,0);a.writeUInt16LE(20,4);a.writeUInt16LE(0x800,6);
-    // DOS timestamps, in two-second increments. The two source releases
-    // were committed at 21:10:53 and 22:19:23 (Beijing time) on 2026-12-29.
-    a.writeUInt16LE(batch?(22<<11)|(19<<5)|11:(21<<11)|(10<<5)|26,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
+    // Both source archives use the release commit time in Beijing (ZIP precision is 2s).
+    a.writeUInt16LE((22<<11)|(55<<5)|13,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
     a.writeUInt32LE(crc32(data),14);a.writeUInt32LE(data.length,18);a.writeUInt32LE(data.length,22);
     a.writeUInt16LE(name.length,26);
     b.writeUInt32LE(0x02014b50,0);b.writeUInt16LE(20,4);
@@ -96,6 +98,21 @@ export async function assembleStarter(library){
   const files=new Map([['README.txt','\uFEFF'+instructions]]);
   const text=await addLibrary(library,files,'cjdiag/');
   for(const [name,program] of Object.entries(programs)){
+    if(name==='together'){
+      // The upstream tutorial contains a tiny consumer. Keep it independent
+      // of the batch CLI and pin both the code and the expected console text.
+      assert.ok((await lstat(join(library,'docs'))).isDirectory());
+      const guide=await text('docs/together.md');
+      const code=guide.split('```cangjie\n')[1]?.split('```')[0].trim();
+      const output=guide.split('```text\n')[1]?.split('```')[0].trim();
+      assert.equal('package together\n\n'+code,program.source,'Together tutorial changed');
+      assert.equal(output,program.expected,'Together output changed');
+      const toml=files.get('arguments/cjpm.toml');
+      assert.ok(toml.includes('name = "arguments"'));
+      files.set('together/cjpm.toml',toml.replace('name = "arguments"','name = "together"'));
+      files.set('together/src/main.cj',program.source+'\n');
+      continue;
+    }
     assert.match(name,/^(singlefile|review|decisions|arguments)$/);
     assert.ok((await lstat(join(library,'examples',name))).isDirectory());
     assert.ok((await lstat(join(library,'examples',name,'src'))).isDirectory());
@@ -118,8 +135,8 @@ export async function assembleBatch(library){
   for(const dir of ['batch','batch/src','batch/samples']){
     assert.ok((await lstat(join(library,'examples',dir))).isDirectory());
   }
-  for(const key of ['cjpm.toml','README.md','src/main.cj','src/next_step.cj','cjdiag-batch.exe.manifest',
-    'samples/ok.cj','samples/count.cj','samples/add.cj']){
+  for(const key of ['cjpm.toml','README.md','src/main.cj','src/next_step.cj','src/together.cj','cjdiag-batch.exe.manifest',
+    'samples/ok.cj','samples/count.cj','samples/add.cj','samples/entry.cj','samples/math.cj']){
     let content=await text('examples/batch/'+key);
     if(key==='cjpm.toml'){
       assert.equal(content.split('cjdiag = { path = "../.." }').length,2);
@@ -127,7 +144,7 @@ export async function assembleBatch(library){
     }
     files.set(key,content);
   }
-  assert.equal(files.size,39);
+  assert.equal(files.size,43);
   const bytes=archive(files,true);
   return {bytes,sha256:createHash('sha256').update(bytes).digest('hex'),count:files.size};
 }

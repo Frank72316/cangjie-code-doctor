@@ -1,5 +1,6 @@
 import {validateOwnFile,ownProgram} from './source-capture.mjs';
 import {readBatch,readOwnInput,compileInput,examples} from './source-batch.mjs';
+import {togetherDemo} from './together.mjs';
 import {initBatchPanel} from './batch-panel.mjs';
 
 const $=id=>document.getElementById(id);
@@ -11,6 +12,7 @@ const defaultName='main.cj';
 export function initSourceEntry({context,allowReplace,accept,refreshHealth,activate,download,onVisibility=()=>{}}){
   const panel=$('source-entry'),editor=$('entry-text'),status=$('entry-status'),open=$('open-source-entry');
   const submit=$('entry-compile'),demoActions=document.querySelectorAll('[data-batch-demo]');
+  const programActions=document.querySelectorAll('[data-together-demo]');
   let name=defaultName,serial=0,reading=false,pending=null,notice='',error=false,invalidFile=false;
   const enabled=()=>Boolean(context().health.sourceCapture && context().health.token);
   const visible=()=>!panel.hidden;
@@ -32,6 +34,11 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
       action.disabled=open.disabled || reading || Boolean(pending);
       action.textContent=batch.active()?'返回本批文件 →':'先试三份练习 →';
     }
+    for(const action of programActions){
+      action.hidden=!health.together || open.hidden || batch.active();
+      action.disabled=open.disabled || reading || Boolean(pending);
+    }
+    $('entry-together').hidden=!health.together;
     open.textContent=batch.active()?'返回批量检查（'+batch.size()+'）':ownProgram(record)?'检查另一份代码':'检查我的代码';
     $('compile-example').hidden=ownProgram(record);
     $('sample-select').options[0].textContent=ownProgram(record)?'我的程序':'当前载入的记录';
@@ -173,20 +180,27 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     condition:['condition.cj','main() {\n    let n = -2\n    if (n) {\n        println("进入分支")\n    } else {\n        println("跳过分支")\n    }\n}'],
     index:['scores.cj','main() {\n    let scores = [52, 81, 94, 66]\n    println(scores[4])\n}']
   };
-  function tryBatch(){
+  function tryBatch(shared=false){
     if(batch.active()){show();return;}
-    return loadFiles(examples.map(([file,text])=>new File([text],file,{type:'text/plain'})),true);
+    const inputs=shared?togetherDemo:examples;
+    return loadFiles(inputs.map(([file,text])=>new File([text],file,{type:'text/plain'})),shared?'together':true);
   }
-  for(const action of demoActions)action.addEventListener('click',async()=>{
+  for(const action of [...demoActions,...programActions])action.addEventListener('click',async()=>{
+    const shared=action.hasAttribute('data-together-demo');
     const before=serial;
     await activate();
     if(before!==serial || $('workspace').hidden || visible())return;
+    if(shared && !context().health.together){
+      $('feedback').textContent='一起编译需要仓颉 SDK 1.0.5 和 cjdiag 0.14.0。可使用新版 Windows 离线工作台。';
+      $('feedback').hidden=false;
+      return;
+    }
     if(!enabled() && !batch.active()){
       $('feedback').textContent='批量检查需要本机仓颉编译器。请打开环境详情，或使用附带编译器的 Windows 离线包。';
       $('feedback').hidden=false;
       return;
     }
-    tryBatch();
+    tryBatch(shared);
   });
   $('entry-demo').addEventListener('change',event=>{
     const key=event.target.value;
@@ -194,6 +208,7 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     if(editor.value || reading || pending || !visible() || batch.active() ||
        !enabled() || $('entry-demo').hidden)return;
     if(key==='batch')return tryBatch();
+    if(key==='together' && context().health.together)return tryBatch(true);
     if(!Object.hasOwn(starter,key))return;
     [name,editor.value]=starter[key];
     editor.dispatchEvent(new Event('input',{bubbles:true}));

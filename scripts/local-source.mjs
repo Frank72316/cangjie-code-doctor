@@ -1,10 +1,11 @@
-// Only compile a manually confirmed single file. This module never invokes the
+// Only compile manually confirmed, trusted source snapshots. This module never invokes the
 // build artifact, package manager, model or a command supplied by the client.
-import {lstat,mkdtemp,realpath,rm,writeFile} from 'node:fs/promises';
+import {lstat,mkdtemp,readFile,realpath,rm,writeFile} from 'node:fs/promises';
 import {dirname,basename,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {sourceSnapshot,readSourceResult} from '../web/source-capture.mjs';
 import {MAX_SOURCE_BYTES} from '../web/report.mjs';
+import {togetherSources,readTogether,partName} from '../web/together.mjs';
 
 const fail=(status,message)=>Object.assign(Error(message),{status});
 const exact=(x,keys)=>x!==null && typeof x==='object' && !Array.isArray(x) &&
@@ -33,6 +34,38 @@ export async function captureSource(service,input,signal){
   let source;
   try{source=await sourceSnapshot(name,text);}catch(e){throw fail(400,e.message);}
   if(source.sha256!==sha256)throw fail(422,'文件已经改变，请重新确认编译。');
+  return compileSnapshots(service,[source],signal,async compiler=>{
+    const record={schemaVersion:1,kind:'trusted-development-capture',producer:'trusted-local-source',
+      capturedAt:new Date().toISOString(),source,compiler:{...compiler,inputName:'input.cj'},
+      execution:{attempted:false,testStatus:'not_run'}};
+    try{return await readSourceResult(record,source);}
+    catch{throw fail(422,'未取得可核对的编译结果。请确认文件可作为独立的仓颉单文件编译。');}
+  });
+}
+
+export async function captureTogether(service,cjdiag,input,signal){
+  if(!exact(input,['sources','confirmed']) || input.confirmed!==true ||
+      !Array.isArray(input.sources) || !input.sources.every(s=>exact(s,['text','sha256'])))
+    throw fail(400,'请只提交已确认的整组代码和摘要。');
+  if(!canCapture(service)||!cjdiag?.health?.available || typeof cjdiag.explainTogether!=='function')
+    throw fail(503,'本机仓颉环境或多文件诊断未就绪。');
+  let sources;
+  try{sources=await togetherSources(input.sources.map(s=>s.text));}catch(e){throw fail(400,e.message);}
+  if(!sources.every((s,i)=>s.sha256===input.sources[i].sha256))
+    throw fail(422,'部分文件已经改变，请重新确认。');
+  return compileSnapshots(service,sources,signal,async compiler=>{
+    if(compiler.artifactCreated!==(compiler.exitCode===0) || (compiler.stderr.trim() && compiler.stdout.trim()))
+      throw fail(422,'编译状态与产物不一致，未显示整组结果。');
+    const response=await cjdiag.explainTogether(sources,compiler,signal);
+    if(signal?.aborted)throw fail(409,'已经取消本次编译。');
+    try{
+      if(response.exitCode!==compiler.exitCode)throw Error();
+      return readTogether({...response,executed:false,hashes:sources.map(s=>s.sha256)},sources,cjdiag.health.version);
+    }catch{throw fail(422,'诊断与这组代码不一致，请重新编译。');}
+  });
+}
+
+async function compileSnapshots(service,sources,signal,consume){
   const {bridge,runner}=service;
   if(bridge.busy)throw fail(409,'本机已有任务，请等待完成。');
   if(signal?.aborted)throw fail(409,'已经取消本次编译。');
@@ -42,9 +75,13 @@ export async function captureSource(service,input,signal){
     const cwd=await mkdtemp(join(root,prefix));
     try{
       await checkedScratch(root,cwd);
-      await writeFile(join(cwd,'input.cj'),source.text,{flag:'wx',mode:0o600});
+      const single=sources.length===1;
+      const names=single?['input.cj']:sources.map((_,i)=>partName(i));
+      for(const [i,name] of names.entries())
+        await writeFile(join(cwd,name),sources[i].text,{flag:'wx',mode:0o600});
+      if(signal?.aborted)throw fail(409,'已经取消本次编译。');
       const result=await runner(bridge.compiler,
-        ['--diagnostic-format=json','--error-count-limit','8','input.cj','-o','program.exe'],
+        ['--diagnostic-format=json','--error-count-limit',single?'8':'16',...names,'-o','program.exe'],
         {cwd,timeout:60000,maxOutput:1048576,signal});
       if(signal?.aborted || result.reason==='cancelled')throw fail(409,'已经取消本次编译。');
       if(result.reason==='timeout')throw fail(504,'编译超过 60 秒，请检查源码或编译环境。');
@@ -57,13 +94,15 @@ export async function captureSource(service,input,signal){
       });
       if(artifact && (!artifact.isFile() || artifact.isSymbolicLink()))
         throw fail(503,'编译产物无效，无法确认本次编译。');
-      const record={schemaVersion:1,kind:'trusted-development-capture',producer:'trusted-local-source',
-        capturedAt:new Date().toISOString(),source,
-        compiler:{inputName:'input.cj',version:bridge.health.compilerVersion,exitCode:result.exitCode,
-          timedOut:false,artifactCreated:Boolean(artifact),stdout:decode(result.stdout),stderr:decode(result.stderr)},
-        execution:{attempted:false,testStatus:'not_run'}};
-      try{return await readSourceResult(record,source);}
-      catch{throw fail(422,'未取得可核对的编译结果。请确认文件可作为独立的仓颉单文件编译。');}
+      for(const [i,name] of names.entries()){
+        const path=join(cwd,name),info=await lstat(path);
+        if(!info.isFile() || info.isSymbolicLink() || info.size>MAX_SOURCE_BYTES ||
+           !Buffer.from(sources[i].text).equals(await readFile(path)))
+          throw fail(422,'临时副本已变化，请重新编译。');
+      }
+      if(!single && artifact && !artifact.size)throw fail(422,'整组编译未生成有效产物。');
+      return await consume({version:bridge.health.compilerVersion,exitCode:result.exitCode,timedOut:false,
+        artifactCreated:Boolean(artifact),stdout:decode(result.stdout),stderr:decode(result.stderr)});
     }finally{
       await checkedScratch(root,cwd);
       await rm(cwd,{recursive:true,force:false,maxRetries:3,retryDelay:120});

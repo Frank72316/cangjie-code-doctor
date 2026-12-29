@@ -1,4 +1,4 @@
-// Kept identical to the four checked CJPM consumers by make-cjdiag-starter.
+// Kept identical to the five checked CJPM consumers by make-cjdiag-starter.
 export const programs = Object.freeze({
   "singlefile": {
     "shortName": "单条建议",
@@ -31,5 +31,13 @@ export const programs = Object.freeze({
     "source": "package arguments\n\nimport cjdiag.compiler.*\n\nmain() {\n    let source = \"func add(a: Int64, b: Int64): Int64 { a + b }\\nmain() { println(add(2)) }\"\n    let report = reviewSource(source)\n    if (let Some(prompt) <- report.argument) {\n        println(prompt.question)\n        // This example explicitly asks for 2 + 3. In your app, ask the user.\n        if (let Some(checked) <- report.supply(source, \"3\")) {\n            if (let Some(copy) <- checked.verifiedCopy(source)) {\n                println(copy)\n            }\n        }\n    }\n    let invalid = report.supply(source, \"3 + 4\").isNone()\n    let stale = report.supply(source + \" \", \"3\").isNone()\n    println(\"invalid=${invalid} stale=${stale}\")\n}",
     "expected": "若前面的实参顺序正确，add 的第 2 个参数 b（Int64）要填什么？\nfunc add(a: Int64, b: Int64): Int64 { a + b }\nmain() { println(add(2, 3)) }\ninvalid=true stale=true",
     "explain": "复编通过后显示修改后的源码。invalid 和 stale 都为 true，说明表达式和原文变化后的旧回答都被拒绝。程序还没有运行。"
+  },
+  "together": {
+    "shortName": "一起编译",
+    "name": "两个文件共用一个入口，哪里传错了？",
+    "note": "entry 调用 add，math 声明了两个参数。检查工具一次接收两份源码，打印调用和声明所在的行。",
+    "source": "package together\n\nimport cjdiag.compiler.*\n\nmain() {\n    let entry = \"main() {\\n    println(add(2))\\n}\"\n    let math = \"func add(a: Int64, b: Int64): Int64 { a + b }\"\n    let report = checkTogether([entry, math])\n    for (issue in report.issues) {\n        if (let Some(p) <- issue.location) {\n            println(\"文件 ${p.part} 第 ${p.position.line} 行  \" + issue.reason)\n        }\n        for (ref in issue.references) {\n            println(\"文件 ${ref.part} 第 ${ref.position.line} 行  \" + ref.position.lineText)\n        }\n    }\n    // 本例的题意是计算 2 + 3。由调用者确认第二个值后，再一起编译副本。\n    let revised = \"main() {\\n    println(add(2, 3))\\n}\"\n    println(checkTogether([revised, math]).result.status)\n}",
+    "expected": "文件 1 第 2 行  这里需要 2 个参数，实际传入了 1 个。\n文件 2 第 1 行  func add(a: Int64, b: Int64): Int64 { a + b }\ncompile_passed",
+    "explain": "前两行定位到调用和候选声明。题目指定要算 2 + 3，确认后补上 3。最后一行只表示整组复编通过，程序尚未运行。"
   }
 });

@@ -67,8 +67,7 @@ export async function withBridge(library,fn) {
   }
 }
 
-// The original library tag predates the batch example. Install source
-// separately, without compiling or running any part of the supplied checkout.
+// Verify the separately versioned batch project without running it or build scripts.
 async function batchProject(library){
   const dir=join(root,'target','debug');
   const pack=await assembleBatch(library);
@@ -106,6 +105,7 @@ async function install(args) {
   await withBridge(library, async ({executable,adapter,license,sourceDir})=>{
     const dir = join(root,'target','debug');
     await mkdir(dir,{recursive:true});
+    if(args[0]==='--from-gitcode')await batchProject(sourceDir);
     const executableDigest = await hashFile(executable);
     await copyFile(executable,join(dir,exeName));
     await writeFile(join(dir,'cjdiag-LICENSE.txt'),license);

@@ -8,6 +8,8 @@ on:
       - 'scripts/check-cjdiag-batch.py'
       - 'tests/source-batch.test.mjs'
       - 'web/*batch*.mjs'
+      - 'web/together*.mjs'
+      - 'scripts/local-source.mjs'
       - 'tests/*cjdiag*.mjs'
       - 'web/*cjdiag*'
       - 'web/library*'
@@ -27,7 +29,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: 370938a2e34ad98966a5ddb970fc96112645b056
+          ref: 2d59ec3a6965a3ffb29633f6c5a3f3dd8d0fd09b
           fetch-depth: 1
           path: ci-cjdiag
           persist-credentials: false
@@ -35,7 +37,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: 561c45877e6e577d024dbe4e1d5a0c42e5f5182b
+          ref: 2d59ec3a6965a3ffb29633f6c5a3f3dd8d0fd09b
           fetch-depth: 1
           path: ci-batch
           persist-credentials: false

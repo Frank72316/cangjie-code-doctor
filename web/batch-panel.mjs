@@ -1,4 +1,5 @@
 import {checkItem,forgetResult,countRows,batchSummary,readyToCheck,revisedText} from './source-batch.mjs';
+import {initTogetherPanel} from './together-panel.mjs';
 import {batchReport} from './batch-report.mjs';
 import {eligibleCopies,sourceArchive} from './batch-copies.mjs';
 import {validateOwnFile} from './source-capture.mjs';
@@ -38,7 +39,21 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
   const unsent=()=>rows.filter(row=>row.rechecked && row.record && !exported.has(row.record));
   const hideWarning=()=>{$('batch-exit').hidden=true;put('batch-warning','');};
   const available=()=>enabled() && !context().busy && !context().health.busy;
-  const focus=()=>list.children[selected?.index-1]?.focus({preventScroll:true});
+  const together=initTogetherPanel({context,visible,download,refreshHealth,refreshEntry,hideWarning});
+  const focus=()=>together.active()?together.focus():list.children[selected?.index-1]?.focus({preventScroll:true});
+  const switchable=()=>active() && context().health.together && rows.every(r=>typeof r.text==='string' &&
+    !r.rechecked && revisedText(r,context())===null);
+  function changeMode(shared){
+    if(!visible() || !switchable() || Boolean(running) || together.pending() || together.active()===shared)return;
+    if(!shared && together.changed())return;
+    hideWarning();
+    if(shared)together.start(rows,false);
+    else together.reset();
+    refreshEntry();
+    focus();
+  }
+  $('mode-together').addEventListener('click',()=>changeMode(true));
+  $('mode-separate').addEventListener('click',()=>changeMode(false));
 
   // A jump selects another preview only. Opening it in the editor is a
   // separate action and still checks for unsaved changes.
@@ -67,11 +82,26 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
     const show=active();
     $('source-batch').hidden=!show;
     $('source-entry').toggleAttribute('data-batch',show);
-    $('entry-back').disabled=Boolean(running);
+    $('entry-back').disabled=Boolean(running)||together.pending();
     put('entry-title',show?'批量检查':'检查我的代码');
     put('entry-back',show?'返回当前代码':'返回原来的代码');
     if(!show)return;
-    const state=context(),locked=Boolean(running);
+    const state=context(),shared=together.active(),locked=Boolean(running)||together.pending();
+    $('program-modes').hidden=!shared && !switchable();
+    $('mode-separate').setAttribute('aria-pressed',String(!shared));
+    $('mode-together').setAttribute('aria-pressed',String(shared));
+    $('mode-separate').disabled=locked || (shared && together.changed());
+    $('mode-together').disabled=locked || !state.health.together;
+    $('program-panel').hidden=!shared;
+    $('independent-panel').hidden=shared;
+    $('batch-end').disabled=locked;
+    if(shared){
+      $('batch-status').hidden=true;
+      put('entry-title','一起编译');
+      put('batch-summary','同一个程序 · '+rows.length+' 个文件');
+      together.refresh();
+      return;
+    }
     const {passed,failed,unchecked}=countRows(rows);
     const plan=rows.filter(readyToCheck);
     const pending=rows.some(row=>row.status==='pending');
@@ -138,13 +168,14 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
         '编译通过只说明编译器接受了这份代码。请在单份页面核对输出。':
       selected.status==='input_error'?'这份文件不会提交编译。请核对格式后重新选择。':
       selected.status==='tool_error'?'其余文件的结果已保留，检查环境后可单独重试。':
-        '每份都要有独立的 main。需要相互引用的文件请在原工程构建。');
+        switchable()?'每份都要有独立的 main。若共用一个 main，点上方「同一个程序」。':'每份都要有独立的 main。');
     put('batch-status',note || (pending?'仅在本页预览，点击编译后才会把代码发给本机编译器。':''));
     $('batch-status').hidden=!$('batch-status').textContent;
   }
 
   function set(items,demo){
-    for(const row of items)row.demo=demo;
+    for(const row of items)row.demo=demo===true;
+    if(demo==='together' && context().health.together)together.start(items,true);
     rows=items;version=context().health.cjdiag?.available?context().health.cjdiag.version:null;
     selected=rows[0];note='';view=null;
     populate();
@@ -152,6 +183,7 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
     focus();
   }
   function stop(){
+    together.stop();
     if(!running)return;
     running.abort();running=null;current=null;
     note='已停止。已完成的结果仍在列表中，其余文件没有计入通过或报错。';
@@ -159,7 +191,7 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
   }
 
   async function run(update=false){
-    if(!active() || !visible() || running || !available())return;
+    if(!active() || !visible() || running || together.active() || !available())return;
     const start=context(),revision=update?revisedText(selected,start):null;
     if(update && revision===null)return;
     const queue=update?[selected]:rows.filter(readyToCheck);
@@ -211,7 +243,8 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
   }
 
   function end(){
-    if(!active() || running || !visible())return;
+    if(!active() || running || together.pending() || !visible())return;
+    together.reset();
     hideWarning();
     for(const row of rows)forgetResult(row.record);
     rows=[];selected=null;view=null;note='';version=null;
@@ -221,7 +254,13 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
     $('entry-text').focus();
   }
   $('batch-end').addEventListener('click',()=>{
-    if(!active() || running || !visible())return;
+    if(!active() || running || together.pending() || !visible())return;
+    if(together.hasUnexported()){
+      $('batch-exit').hidden=false;
+      put('batch-warning','有修改还没下载。可以逐份另存草稿，或一起编译通过后下载整组副本。清空列表会丢失这些修改。');
+      $('batch-keep').focus();
+      return;
+    }
     const pending=unsent();
     if(!pending.length){end();return;}
     $('batch-exit').hidden=false;
@@ -297,5 +336,5 @@ export function initBatchPanel({context,enabled,visible,accept,allowReplace,down
       '点「填写参数 b」，填 3 并复编。确认 add(2, 3) 后采用，再返回批量检查。'];
     return null;
   }
-  return {active,refresh,stop,set,guidance,hideWarning,hasUnexported:()=>unsent().length>0,size:()=>rows.length,pending:()=>Boolean(running)};
+  return {active,refresh,stop,set,guidance,hideWarning,hasUnexported:()=>unsent().length>0||together.hasUnexported(),size:()=>rows.length,pending:()=>Boolean(running)||together.pending()};
 }

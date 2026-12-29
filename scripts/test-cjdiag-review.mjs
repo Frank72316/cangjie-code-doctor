@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {hash} from './defense/cjdiag/data.mjs';
 import {starterHash,starterName} from './cjdiag-release.mjs';
+import {togetherDemo} from '../web/together.mjs';
 import {programs} from '../web/library-programs.mjs';
 
 const {chromium}=createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT||'playwright');
@@ -30,14 +31,29 @@ try{
   };
   await page.goto(pathToFileURL(process.argv[2]).href);
   const {current,before,samples,matrix,reviews,choices,answers,receipt}=JSON.parse(await q('#data').textContent());
-  assert.equal(await q('#topics button').count(),9);
-  const shotKeys=['02-locate','03-review','07-counter-output','09-new-error','12-verified','07-types','24-parameter','36-ambiguous',
+  assert.equal(await q('#topics button').count(),10);
+  for(const [i,key] of ['entryFile','mathFile'].entries()){
+    const {name,bytes}=await capture(q('#'+key));
+    assert.deepEqual([name,bytes.toString('utf8')],togetherDemo[i]);
+  }
+  await q('#seeTogether').click();
+  assert.equal(await q('#useTogether').getAttribute('aria-pressed'),'true');
+  assert.match(await q('#code').textContent(),/checkTogether\(\[entry, math\]\)/);
+  await q('#useChoice').click();
+  await tab('demo');
+  const shotKeys=['81-shared-preview','82-call-error','83-candidate','85-revised','86-shared-pass',
+    '02-locate','03-review','07-counter-output','09-new-error','12-verified','07-types','24-parameter','36-ambiguous',
     '42-options-output','43-chosen','44-print_text','44-print_number','42-options-condition','44-if_positive','44-if_nonzero','42-options-index','44-index_1',
     '30-param-colon','22-own-diagnostic','23-own-output',
     '61-argument','62-zero','64-output-2','62-fill','63-preview','65-output-5'];
+  const labels=[5,3,3,1,5,3,2,1,2,6].flatMap(n=>Array.from({length:n},(_,i)=>
+    String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')));
+  assert.equal(labels.length,shotKeys.length);
   for(const [idx,key] of shotKeys.entries()){
     if(idx)await page.keyboard.press('ArrowRight');
-    assert.ok((await q('#step').innerText()).startsWith(String(idx+1).padStart(2,'0')+' / '+String(shotKeys.length).padStart(2,'0')));
+    assert.equal(await q('#sharedLinks').isVisible(),idx<5);
+    assert.ok((await q('#step').innerText()).startsWith(labels[idx]));
+    if(idx===4)assert.match(await q('#next').innerText(),/多轮修复/);
     await q('#picture').evaluate(img=>img.decode());
     await fit();
     const shot=await capture(q('#download'));
@@ -79,7 +95,7 @@ try{
   const kit=await capture(q('#starter'));
   assert.equal(kit.name,starterName);
   assert.equal(hash(kit.bytes),starterHash);
-  for(const [button,key] of [['useSingle','singlefile'],['useReview','review'],['useArgument','arguments'],['useChoice','decisions']]){
+  for(const [button,key] of [['useTogether','together'],['useSingle','singlefile'],['useReview','review'],['useArgument','arguments'],['useChoice','decisions']]){
     await q('#'+button).click();
     assert.equal(await q('#folder').textContent(),'cjdiag-starter/'+key);
     assert.equal(await q('#code').textContent(),programs[key].source.replace(/^package [a-z]+\n\n/,''));
@@ -121,5 +137,5 @@ try{
   }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
-  console.log('PASS offline review: 30 original PNGs, 30 records, 5 filters, 6 data downloads, 1 source ZIP, 4 exact examples, 6 screen widths, 0 external requests.');
+  console.log('PASS offline review: 35 original PNGs, two input files, 30 records, 5 filters, 6 data downloads, 1 source ZIP, 5 exact examples, 6 screen widths, 0 external requests.');
 }finally{await browser.close();}

@@ -133,6 +133,7 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
     for(const [name,pattern] of [['demo',/three → 3[\s\S]*compile_passed/],['review',/verified 2\/3[\s\S]*stale=true/],
       ['decisions',/print_number[\s\S]*println\("three"\)[\s\S]*stale=true/],
       ['arguments',/第 2 个参数 b[\s\S]*add\(2, 3\)[\s\S]*invalid=true stale=true/],
+      ['together',/文件 1 第 2 行[\s\S]*文件 2 第 1 行[\s\S]*compile_passed/],
       ['batch',/cjdiag-batch --demo/]]) {
       const cwd=join(starter,name);
       assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
@@ -144,7 +145,7 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       assert.match(trial.stdout,pattern);
     }
     await verifyPackage(packed);
-    console.log('PASS standalone kit, all 13 examples, four explicit choices, two typed arguments, cancellation, unchanged files and five CJPM consumers.');
+    console.log('PASS standalone kit, all 13 examples, four explicit choices, two typed arguments, cancellation, unchanged files and six CJPM consumers.');
   }
 }
 if(kit) process.exit(0);
@@ -181,6 +182,9 @@ try {
   if(demo && process.argv.includes('--library-only')) {
     const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');
     await testLibrary(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo && process.argv.includes('--together-only')) {
+    const {testTogether}=await import('./test-together.mjs');
+    await testTogether(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   } else if(demo && process.argv.includes('--batch-only')) {
     const {testBatchBrowser}=await import('./test-source-batch.mjs');
     await testBatchBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
@@ -213,6 +217,8 @@ try {
       await testArgumentBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testBatchBrowser}=await import('./test-source-batch.mjs');
       await testBatchBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testTogether}=await import('./test-together.mjs');
+      await testTogether(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');

@@ -97,14 +97,21 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 演示只运行自己的可信示例。修改、复编和运行是分开的操作。
 
 一次检查多份独立练习
-在“开源库接入”展开“怎样一次检查多份独立程序？”，可下载含库源码和样例的独立 CJPM 工程。
+在“开源库接入”展开“怎样一次检查多个文件？”，可下载含库源码和样例的独立 CJPM 工程。
 1. 点“检查我的代码”，在下方示例里选“批量检查 · 三份独立练习”，也可以直接多选 2 至 8 个可信文件。
 2. 核对预览后点“逐份编译”。示例中 1 份通过、2 份报错。选第 3 份，点“打开诊断并修复”。
 3. 练习目标是算出 2 + 3。点“填写参数 b”，填 3，复编，核对后采用。再点“返回批量检查”和“复查并更新这一项”。
 4. 通过数现在是 2。点“查看第 2 份报错”，打开诊断。按提示把 three 改成数字 3，复查后应有 3 份编译通过。
 5. 下载检查报告可打印前后对照。汇总 JSON 只含最近的检查结果。二者均没有文件名或代码。
 6. 需要代码时单独下载已复查副本，ZIP 中每份按序号命名。结束本批或刷新页面前先保存。
-这一步只编译，不运行。请在每份程序里另行核对输出。文件相互引用的项目请使用原工程构建。
+这一步只编译，不运行。请在每份程序里另行核对输出。若多个文件共用一个入口，请使用下面的“一起编译”。
+
+同一个程序拆成多份文件
+1. 在“检查我的代码”里选“一起编译 · 入口和函数”，或从“开源库接入”点“试试跨文件查错”。
+2. 先看 entry.cj 和 math.cj 两个标签。点“一起编译”，从第 1 份文件的报错跳到第 2 份的候选声明。
+3. 点“报错位置”返回。练习要求计算 2 + 3，把 add(2) 改成 add(2, 3)。重新编译整组。
+4. 下载整组副本，保留 ZIP 中所有文件。只检查同一个包里共用 main 的 2 至 8 份源码，不会执行。
+5. 批量选择自己的代码时，先选“同一个程序”。跨包、第三方依赖或构建步骤请在原工程中处理。
 
 把查错功能接入自己的工程
 侧栏打开“开源库接入”，点“下载示例工程”。用仓颉 SDK 1.0.5 可以断网构建。
@@ -210,6 +217,7 @@ exit /b %rc%
 
 
 BATCH_NAME = '批量检查.cmd'
+PROGRAM_NAME = '一起编译.cmd'
 BATCH_GUIDE = r"""批量检查多份练习
 双击「批量检查.cmd」先看三份样例。第二份提示核对 three → 3，第三份提示对照第 1 行，填写第 2 个参数 b。
 普通模式会显示本地代码片段，分享统计请用 --json。批量检查只给提示，仍需在自己确认修改后复编。
@@ -218,10 +226,17 @@ BATCH_GUIDE = r"""批量检查多份练习
 从 PowerShell 运行 .\批量检查.cmd --json "D:\作业\一.cj" "D:\作业\二.cj" 可获取不含文件名或源码的汇总。
 退出码 0 为全部编译通过，1 为存在编译报错，2 为文件或环境问题。内置示例故意有报错。
 
+一个程序拆成多份文件
+若几个文件属于同一包，共用一个 main，请拖到「一起编译.cmd」。每次 2 至 8 份。只编译可信代码，不运行、不改原件。
+双击「一起编译.cmd」可先看示例。entry.cj 第 2 行少传参数，候选声明在 math.cj 第 1 行。
+在「共同编译示例」里选择两份文件，一起拖入。练习要求 2 + 3，可以自己把入口副本里的 add(2) 改成 add(2, 3)，再将两份一起拖入。
+从 PowerShell 运行 .\一起编译.cmd --json "D:\作业\entry.cj" "D:\作业\math.cj" 可获取不含源码、原名的定位信息。
+跨包、外部依赖和工程构建步骤仍需在原工程中处理。
+
 """
 
 
-def batch_launcher():
+def batch_launcher(together=False):
     # Do not pass the raw command line through call, delayed expansion, or a
     # second shell. Accept only fixed switches. Quote each absolute path.
     lines = [r"""@echo off
@@ -255,6 +270,8 @@ if not defined mode type "cli\batch.txt"
 goto run%count%"""]
     for i in range(9):
         args = ' '.join(f'"%src{j}%"' for j in range(1, i+1)) if i else '--demo'
+        if together:
+            args = '--together ' + args
         lines += [f':run{i}', r'"cli\cjdiag-batch.exe" %mode% ' + args, 'set "rc=%errorlevel%"', 'goto done']
     lines += [r""":done
 popd
@@ -273,7 +290,12 @@ echo Missing files. Please extract the entire ZIP archive. 1>&2
 if not defined mode if not "%DOCTOR_SESSION_PIPE%"=="1" pause
 exit /b 2
 """]
-    return '\n'.join(lines)
+    result = '\n'.join(lines)
+    if together:
+        result = result.replace(r'cli\batch.txt', r'cli\together.txt').replace(
+            r'cli\batch-count.txt', r'cli\together-count.txt').replace(
+            '"executed":false', '"mode":"together","executed":false')
+    return result
 
 
 def stage_sdk(copy, sdk):
@@ -336,11 +358,12 @@ KIT_README = """cjdiag  {version}    仓颉单文件离线查错工具    Window
 在编号菜单中，选一项按回车即可复编。菜单中输入 0 或直接回车取消。大多数报错无需选择。
 注意，菜单的编号从 1 开始，仓颉数组下标从 0 开始。
 
-仅检查可信的单文件、UTF-8 编码、不超过 64 KiB。不运行生成的程序，不处理陌生源码或多文件工程。
+「离线查错.cmd」只收一份可信的 UTF-8 文件，最多 64 KiB，不运行生成的程序。
+同一包的多份文件请用「一起编译.cmd」。跨包或需要工程依赖时请用原工程构建。
 工具最多复编 3 轮、试改 8 处，遇到矛盾会停止。退出码 0 表示原文能编译，1 表示原文报错，2 表示检查工具或输入问题。
 
 如果你是开发者
-这里有四个已配好本地依赖的示范项目，请看 starter 目录。使用命令行查错不需要打开它。
+这里有六个已配好本地依赖的示范项目，请看 starter 目录。使用命令行查错不需要打开它。
 仓颉库与命令行按 MIT 授权，见 starter/cjdiag/LICENSE。随附 SDK 1.0.5 的编译所需组件，
 其许可与第三方说明在 app/sdk 下。SDK 组件保留原始文件。本包不含完整开发工具。
 GitCode 主仓 https://gitcode.com/A72316/cjdiag
@@ -365,6 +388,10 @@ demo 是单次复编示例，review 展示逐轮复查，decisions 展示按用�
 
 进入 arguments 目录，按同样方式构建和运行。程序会展示如何询问缺少的参数、填入 3 和复编 add(2, 3)。
 接入时展示 report.argument 的问题，确认顺序后调用 report.supply(当前全文, 用户输入)。不代填。详见 cjdiag/docs/arguments.md。
+
+进入 together 目录，按同样方式构建和运行。checkTogether([entry, math]) 接收两份正文。
+核对第一份文件第 2 行的报错和第二份文件第 1 行的声明。修订后再次编译，显示 compile_passed。
+batch 是在此基础上接受文件路径、处理多份输入和输出 JSON 的命令行工具。
 
 自己的项目放在 demo 旁边即可。找到项目 cjpm.toml 里已有的 [dependencies]，添加一行
 cjdiag = {{ path = "../cjdiag" }}
@@ -404,7 +431,7 @@ def stage_kit(folder, library, sdk):
     for name, text in KIT_EXAMPLES.items():
         (demo / name).write_text(text, encoding='utf-8', newline='\n')
     (folder / '00_先读我.txt').write_text(KIT_README.format(**receipt) + '\n' + BATCH_GUIDE, encoding='utf-8-sig', newline='\r\n')
-    (folder / 'starter/接入说明.txt').write_text(STARTER_README.format(**receipt) + '\n在 batch 下运行 cjpm build --skip-script。按 batch/README.md 查看多份独立练习的结果。\n', encoding='utf-8-sig', newline='\r\n')
+    (folder / 'starter/接入说明.txt').write_text(STARTER_README.format(**receipt) + '\n在 batch 下运行 cjpm build --skip-script。按 batch/README.md 查看多份独立练习的结果。共用一个 main 时请用 --together，参见 cjdiag/docs/together.md。\n', encoding='utf-8-sig', newline='\r\n')
 
 
 def attach_batch(folder, stage, sdk, env, git, receipt, only):
@@ -420,8 +447,8 @@ def attach_batch(folder, stage, sdk, env, git, receipt, only):
         require(git('rev-parse', ref + ':' + path) == git('rev-parse', receipt['commit'] + ':' + path),
                 'Batch consumer uses another library')
     work = stage / 'examples/batch'
-    files = ['cjpm.toml', 'src/main.cj', 'src/next_step.cj', 'cjdiag-batch.exe.manifest', 'README.md',
-             'samples/ok.cj', 'samples/count.cj', 'samples/add.cj']
+    files = ['cjpm.toml', 'src/main.cj', 'src/next_step.cj', 'src/together.cj', 'cjdiag-batch.exe.manifest', 'README.md',
+             'samples/ok.cj', 'samples/count.cj', 'samples/add.cj', 'samples/entry.cj', 'samples/math.cj']
     for name in files:
         data = git('cat-file', 'blob', ref + ':examples/batch/' + name)
         dest = work / name
@@ -459,6 +486,17 @@ def attach_batch(folder, stage, sdk, env, git, receipt, only):
         encoding='utf-8', newline='\r\n')
     (target / 'batch-count.txt').write_text('每次请拖入 1 至 8 份独立练习。没有检查任何文件。\n', encoding='utf-8', newline='\r\n')
     (folder / BATCH_NAME).write_text(batch_launcher(), encoding='ascii', newline='\r\n')
+    (target / 'together.txt').write_text(
+        '仓颉一起编译    2 至 8 份文件，共用一个 main。只编译副本，不执行程序。\n'
+        '不传文件时展示一对相关文件。多个入口的独立练习请用「批量检查.cmd」。\n\n',
+        encoding='utf-8', newline='\r\n')
+    (target / 'together-count.txt').write_text('每次请拖入 2 至 8 份同一程序的文件。没有检查任何文件。\n',
+                                               encoding='utf-8', newline='\r\n')
+    (folder / PROGRAM_NAME).write_text(batch_launcher(True), encoding='ascii', newline='\r\n')
+    sample = folder / '共同编译示例'
+    sample.mkdir()
+    for name in ('entry.cj', 'math.cj'):
+        shutil.copyfile(work / 'samples' / name, sample / name)
 
 
 def attach_cli(folder, library, sdk, receipt=None):
@@ -501,7 +539,18 @@ def attach_cli(folder, library, sdk, receipt=None):
                 sample = blob(relative + '/cjpm.toml').decode().replace('path = "../.."','path = "../cjdiag"')
                 require('path = "../cjdiag"' in sample, 'Example layout changed')
                 (project / name / 'cjpm.toml').write_text(sample, encoding='utf-8', newline='\n')
-            for doc in ['docs/review.md', 'docs/choices.md', 'docs/arguments.md', 'docs/compiler.md', 'docs/clues.md', 'adapters/README.md', 'adapters/editor.mjs', 'adapters/argument.mjs']:
+            # Keep the same tiny two-file consumer as the workbench download.
+            # Both inputs are from the pinned Git object, not a working tree.
+            guide = blob('docs/together.md').decode('utf-8')
+            snippet = guide.split('```cangjie\n', 1)[1].split('```', 1)[0].strip()
+            require('checkTogether([entry, math])' in snippet, 'Missing shared program tutorial')
+            shared = project / 'together'
+            (shared / 'src').mkdir(parents=True)
+            (shared / 'src/main.cj').write_text('package together\n\n' + snippet + '\n', encoding='utf-8', newline='\n')
+            toml = (project / 'arguments/cjpm.toml').read_text(encoding='utf-8')
+            require('name = "arguments"' in toml, 'Missing template package')
+            (shared / 'cjpm.toml').write_text(toml.replace('name = "arguments"', 'name = "together"'), encoding='utf-8', newline='\n')
+            for doc in ['docs/review.md', 'docs/choices.md', 'docs/arguments.md', 'docs/together.md', 'docs/compiler.md', 'docs/clues.md', 'adapters/README.md', 'adapters/editor.mjs', 'adapters/argument.mjs']:
                 path = project / 'cjdiag' / doc
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(blob(doc))
@@ -564,7 +613,7 @@ def stage(folder, node, sdk, license_file, library=None):
     subprocess.run([node, '--input-type=module', '-e',
         "import {installedBridge,readStarter,readBatchProject} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());await readStarter();await readBatchProject();"],
         cwd=ROOT, check=True)
-    for rel in ['target/debug/cjdiag-batch-0.2.0.zip', 'target/debug/cjdiag-starter-0.13.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
+    for rel in ['target/debug/cjdiag-batch-0.3.0.zip', 'target/debug/cjdiag-starter-0.14.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
                 'target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
                 'data/docs/cangjie-1.0.5.json', 'data/docs/COPYRIGHT.txt', 'data/docs/LICENSE-CC-BY-4.0.txt']:
         copy(ROOT / rel, 'app/' + rel)

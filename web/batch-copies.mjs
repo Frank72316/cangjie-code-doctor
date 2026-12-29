@@ -3,6 +3,7 @@
 // for ZIP structure. Only the latest explicitly rechecked, passing text is sent.
 import {batchLimit,revisedText} from './source-batch.mjs';
 import {readSourceResult,sourceSnapshot} from './source-capture.mjs';
+import {partName,togetherSources,readTogether} from './together.mjs';
 
 export function eligibleCopies(rows,state){
   return rows.filter((row,i)=>i<batchLimit && row.index===i+1 && row.rechecked===true &&
@@ -30,14 +31,28 @@ function header(size){
 export async function sourceArchive(rows,state){
   const selected=eligibleCopies(rows,state);
   if(!selected.length)throw Error('当前没有已复查通过的副本。');
+  const files=[];
+  for(const {name,text,record,index} of selected){
+    await readSourceResult(record,await sourceSnapshot(name,text));
+    files.push({key:'exercise_'+String(index).padStart(2,'0')+'.cj',text});
+  }
+  return pack(files);
+}
+
+// A passing shared program must stay together, including unchanged files.
+export async function programArchive(texts,report,version){
+  const inputs=await togetherSources(texts);
+  if(readTogether(report,inputs,version).status!=='compile_passed')throw Error('请先一起编译通过。');
+  return pack(inputs.map(({text},i)=>({key:partName(i),text})));
+}
+
+function pack(selected){
   const sections=[],directory=[],now=new Date();
   const time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
   const date=(Math.max(0,Math.min(127,now.getFullYear()-1980))<<9)|((now.getMonth()+1)<<5)|now.getDate();
   let offset=0,dirSize=0;
-  for(const {name,text,record,index} of selected){
-    // Recheck the binding offline before putting a byte into the archive.
-    await readSourceResult(record,await sourceSnapshot(name,text));
-    const filename=encode('exercise_'+String(index).padStart(2,'0')+'.cj');
+  for(const {key,text} of selected){
+    const filename=encode(key);
     const data=encode(text);
     const local=header(30),central=header(46);
     local.u32(0,0x04034b50);local.u16(4,20);local.u16(6,0x800);

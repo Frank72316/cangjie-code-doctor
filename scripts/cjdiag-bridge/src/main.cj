@@ -105,9 +105,9 @@ main(args: Array<String>): Int64 {
         println(cjdiagVersion())
         return 0
     }
-    if (args.size == 1 && args[0] == "--explain") {
+    if (args.size == 1 && (args[0] == "--explain" || args[0] == "--explain-together")) {
         try {
-            explainInput()
+            if (args[0] == "--explain") { explainInput() } else { explainTogether() }
             return 0
         } catch (_: Exception) {
             // Never print compiler output or user code on a protocol error.

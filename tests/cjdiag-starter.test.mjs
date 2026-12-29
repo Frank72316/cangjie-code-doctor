@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {makeServer} from '../scripts/preview.mjs';
-import {readStarter,release,starterHash,starterName,editorRelease,batchRelease,batchName,batchSize,batchHash,readBatchProject} from '../scripts/cjdiag-release.mjs';
+import {readStarter,release,starterHash,starterName,starterSize,editorRelease,batchRelease,batchName,batchSize,batchHash,readBatchProject} from '../scripts/cjdiag-release.mjs';
 import {programs} from '../web/library-programs.mjs';
 import {createHash} from 'node:crypto';
 
@@ -29,7 +29,7 @@ test('library route, fixed examples and both versioned installation paths are re
   assert.ok(page.includes('/blob/'+editorRelease.tag+'/docs/vscode.md'));
   assert.ok(page.includes('/blob/'+batchRelease.tag+'/examples/batch/README.md'));
   assert.match(batchRelease.commit,/^[a-f0-9]{40}$/);
-  for(const asset of ['source-batch','batch-panel','batch-copies','batch-report','batch-guidance']){
+  for(const asset of ['source-batch','batch-panel','batch-copies','batch-report','batch-guidance','together','together-panel']){
     const response=await get('/'+asset+'.mjs');
     assert.equal(response.status,200);
     assert.match(response.headers.get('content-type'),/javascript/);
@@ -39,7 +39,7 @@ test('library route, fixed examples and both versioned installation paths are re
   assert.ok(js.includes('path = "../cjdiag"'));
   assert.equal((await get('/library.css')).status,200);
   assert.equal((await get('/library-programs.mjs')).status,200);
-  assert.deepEqual(Object.keys(programs),['singlefile','review','decisions','arguments']);
+  assert.deepEqual(Object.keys(programs),['singlefile','review','decisions','arguments','together']);
   for(const [id,p] of Object.entries(programs)){
     assert.ok(page.includes('value="'+id+'"'));
     assert.ok(p.source.startsWith('package '+id+'\n\nimport cjdiag.compiler.*'));
@@ -70,7 +70,7 @@ test('missing, truncated, same-length substituted and non-file packages are reje
   await assert.rejects(readStarter(dir),/不完整/);
   await writeFile(bad,'wrong');
   await assert.rejects(readStarter(bad),/不完整/);
-  await writeFile(bad,Buffer.alloc(250442));
+  await writeFile(bad,Buffer.alloc(starterSize));
   await assert.rejects(readStarter(bad),/版本不一致/);
   await assert.rejects(readBatchProject(bad),/不完整/);
   await writeFile(bad,Buffer.alloc(batchSize));
@@ -84,7 +84,7 @@ test('offline demo serves exactly the digest-checked example bytes and no HEAD b
   const head=await get(endpoint,'HEAD');
   assert.equal(head.status,200);
   assert.equal(head.headers.get('content-type'),'application/zip');
-  assert.equal(head.headers.get('content-length'),'250442');
+  assert.equal(head.headers.get('content-length'),String(starterSize));
   assert.equal(head.headers.get('content-disposition'),'attachment; filename="'+starterName+'"');
   assert.equal(await head.text(),'');
   const file=await get(endpoint);

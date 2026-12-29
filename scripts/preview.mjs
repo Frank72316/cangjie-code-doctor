@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { NativeBridge, EXAMPLE_IDS, runNative } from './native-bridge.mjs';
-import { canCapture, captureLimit, captureSource } from './local-source.mjs';
+import { canCapture, captureLimit, captureSource, captureTogether } from './local-source.mjs';
 import {readStarter,starterName,readBatchProject,batchName} from './cjdiag-release.mjs';
 import { openCjdiag } from './cjdiag-service.mjs';
 import { localEnvironment } from './local-process.mjs';
@@ -49,6 +49,8 @@ const routes = new Map([
   ['/batch-guidance.mjs', ['web/batch-guidance.mjs', 'text/javascript; charset=utf-8']],
   ['/batch-report.mjs', ['web/batch-report.mjs', 'text/javascript; charset=utf-8']],
   ['/batch-copies.mjs', ['web/batch-copies.mjs', 'text/javascript; charset=utf-8']],
+  ['/together.mjs', ['web/together.mjs', 'text/javascript; charset=utf-8']],
+  ['/together-panel.mjs', ['web/together-panel.mjs', 'text/javascript; charset=utf-8']],
   ['/batch-panel.mjs', ['web/batch-panel.mjs', 'text/javascript; charset=utf-8']],
   ['/source-entry.css', ['web/source-entry.css', 'text/css; charset=utf-8']],
   ['/cjdiag-argument.mjs', ['web/cjdiag-argument.mjs', 'text/javascript; charset=utf-8']],
@@ -96,7 +98,8 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
   const signatures=Boolean(bridge && (!studentTrial || offlineDemo));
   const cjdiag=signatures && cjdiagService?.health.available ? cjdiagService : null;
   const ownSource=()=>signatures && canCapture(localCheckService);
-  const supported={get sourceCapture(){return ownSource();},signatureHints:signatures,cjdiag:cjdiag?.health ?? {available:false}};
+  const together=()=>ownSource() && typeof cjdiag?.explainTogether==='function';
+  const supported={get sourceCapture(){return ownSource();},get together(){return together();},signatureHints:signatures,cjdiag:cjdiag?.health ?? {available:false}};
   let signatureService, reportSignatures;
   const showLibrary=!studentTrial || offlineDemo;
   const showResearch=Boolean(bridge && !studentTrial && !previewTheme);
@@ -198,23 +201,26 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
           send(200, {...native, token:bridge.token, ...supported, busy:bridge.busy,verification:verificationService?.health,localCheck:localCheckService?.health}); return;
         }
         if (req.method === 'GET' && req.url === '/api/history') { send(200, {...await bridge.history(),busy:bridge.busy}); return; }
-        if(req.method==='POST' && req.url==='/api/local-sources'){
+        if(req.method==='POST' && ['/api/local-sources','/api/local-program'].includes(req.url)){
+          const shared=req.url==='/api/local-program';
+          if(shared && !together()){send(404,{error:'当前环境没有启用一起编译。'});return;}
           if(!signatures){send(404,{error:'当前模式未启用自带源码编译。'});return;}
           if(!ownSource()){send(503,{error:'本机单文件编译未就绪。'});return;}
           if(req.headers['content-type']!=='application/json'){send(415,{error:'Expected JSON'});return;}
           const chunks=[];let bytes=0;
           for await(const chunk of req){
             bytes+=chunk.length;
-            if(bytes>captureLimit){send(413,{error:'单文件请求过大。'});return;}
+            if(bytes>(shared?8:1)*captureLimit){send(413,{error:'源码请求过大。'});return;}
             chunks.push(chunk);
           }
           let input;
           try{input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks)));}
-          catch{send(400,{error:'请提供 UTF-8 格式的单文件内容。'});return;}
+          catch{send(400,{error:'请提供 UTF-8 格式的源码内容。'});return;}
           const controller=new AbortController(),cancel=()=>{if(!res.writableEnded)controller.abort();};
           res.on('close',cancel);
           if(res.destroyed)controller.abort();
-          try{send(200,await captureSource(localCheckService,input,controller.signal));}
+          try{send(200,shared?await captureTogether(localCheckService,cjdiag,input,controller.signal):
+            await captureSource(localCheckService,input,controller.signal));}
           finally{res.removeListener('close',cancel);}
           return;
         }

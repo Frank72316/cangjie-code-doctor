@@ -6,6 +6,7 @@ import {localDiagnosticRecord} from '../web/local-check.mjs';
 import {argumentPrompt} from '../web/cjdiag-argument.mjs';
 import {runLocalProcess} from './local-process.mjs';
 import {installedBridge, release} from './cjdiag-release.mjs';
+import {partName} from '../web/together.mjs';
 
 const reject = (message,status=422)=>Object.assign(new Error(message),{status});
 const unavailable = ()=>reject('本地诊断说明暂不可用，请查看编译器原文。',503);
@@ -97,6 +98,34 @@ function validate(data,record,view) {
   return {...data,sourceSha256:record.source.sha256,...(record.checkId ? {checkId:record.checkId} : {})};
 }
 
+// Require each link to be present in this exact cjc capture. Never infer
+// one from a matching function name in another file.
+function verifyProgram(raw,report){
+  const original=raw.trim()?JSON.parse(raw).Diags:[];
+  if(!Array.isArray(original) || report.issues.length!==Math.min(64,original.length) ||
+     report.truncated!==(original.length>64))throw unavailable();
+  const matches=(point,p)=>p && p.File===partName(point.part-1) &&
+    p.Line===point.line && p.Column===point.column;
+  for(const [i,issue] of report.issues.entries()){
+    const d=original[i];
+    if(d.DiagKind!==issue.code || d.Severity!==issue.severity ||
+       (issue.location && !matches(issue.location,d.Location)))throw unavailable();
+    for(const ref of issue.references){
+      const secondary=[...(d.Notes??[]).map(n=>[n.MainHint?.Range,n.Message]),
+        ...(d.OtherHints??[]).map(h=>[h.Range,''])];
+      if(!secondary.some(([range,text])=>{
+        if(!matches(ref,range?.Begin) || range.End?.File!==range.Begin.File)return false;
+        if(ref.role==='candidate')return text==='found candidate';
+        if(ref.role==='conflict')return text==='conflict with the declaration';
+        if(ref.role==='package')return d.DiagKind==='package_multiple_package_declarations' &&
+          text?.startsWith('another different package declaration ');
+        return ref.role==='related';
+      }))throw unavailable();
+    }
+  }
+  return report;
+}
+
 export async function openCjdiag(root,{run=runLocalProcess,locate=installedBridge}={}) {
   let file;
   try {
@@ -107,6 +136,22 @@ export async function openCjdiag(root,{run=runLocalProcess,locate=installedBridg
   let running=0;
   return {
     health:{available:true,version:release.version},
+    // Only invoked on the local compiler's output for this same request.
+    async explainTogether(sources,compiler,signal){
+      if(running>=2)throw reject('正在解析其他记录，请稍后重试。',429);
+      const raw=compiler.stderr+compiler.stdout;
+      const stdin=[compiler.exitCode,hex(raw),...sources.map(s=>hex(s.text)),'end'].join('\n');
+      running++;
+      try{
+        const result=await run(file.executable,['--explain-together'],{
+          cwd:file.dir,stdin,timeout:8000,maxOutput:1024*1024,signal,sdkLibraries:true
+        });
+        return verifyProgram(raw,JSON.parse(rawOutput(result)));
+      }catch{
+        if(signal?.aborted)throw reject('已经取消本次编译。',409);
+        throw reject('未取得可核对的多文件诊断，请检查本机编译环境并重试。',422);
+      }finally{running--;}
+    },
     async explain(input,{checks,signal}={}) {
       const {record,view}=await readInput(input,checks);
       if (running>=2) throw reject('正在解析其他记录，请稍后重试。',429);

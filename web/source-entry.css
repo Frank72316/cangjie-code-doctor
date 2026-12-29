@@ -108,3 +108,48 @@ body[data-page="diagnostics"]:has(#workspace[data-entering-source]) .journey-nav
   #source-batch .batch-detail button { width:100%; padding-inline:8px; }
   #source-batch .batch-actions { gap:8px; }
 }
+
+/* The two modes use different units of success. Keep the group editor
+   separate from the list of independent compilation records. */
+#program-modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:5px; margin:0 0 16px; background:#eaf0e2; border:1px solid #bac8af; }
+#program-modes button,#program-files button { border:1px solid transparent; background:transparent; box-shadow:none; min-width:0; max-width:100%; min-height:40px; margin:0; padding:7px 14px; font-size:15px; line-height:1.55; color:#40563c; font-weight:700; white-space:normal; overflow-wrap:anywhere; border-radius:0; }
+#program-modes button[aria-pressed=true],#program-files button[aria-pressed=true] { background:#fffef8; border-color:#879d79; box-shadow:inset 0 -3px #547f43; color:#254629; }
+#program-modes button:not(:disabled):hover,#program-files button:hover { background:#fbfff4; }
+#program-modes button { display:block; text-align:center; }
+#program-modes button span { margin-left:12px; font-size:14px; font-weight:400; }
+#program-panel .program-body { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr); gap:clamp(14px,2vw,24px); align-items:start; }
+#program-panel #program-task { margin:0 0 14px; overflow-wrap:anywhere; }
+#program-files { display:flex; flex-wrap:wrap; gap:4px; padding:6px; }
+#program-files button { font:600 14px/1.5 var(--mono,monospace); text-align:left; }
+#program-panel .program-edit { display:grid; grid-template-columns:3.3em minmax(0,1fr); background:#fffefa; border-block:1px solid #a2ac97; --leading:25px; --inset:14px; }
+#program-panel .program-edit :is(pre,textarea) { padding:var(--inset) 12px; margin:0; border:none; border-radius:0; font:15px/var(--leading) var(--mono,monospace); box-shadow:none; color:#172f2b; white-space:pre; tab-size:4; box-sizing:border-box; }
+#program-panel #program-numbers { background:#edf1e7; color:#56664f; text-align:right; height:0; min-height:100%; overflow:hidden; user-select:none; padding-bottom:42px; }
+#program-panel #program-text { display:block; background-color:transparent; background-attachment:local; width:100%; min-width:0; height:clamp(230px,34vh,396px); min-height:146px; resize:vertical; scroll-margin:110px; }
+#program-panel #program-text:focus { outline:2px solid #446d38; outline-offset:-2px; }
+#program-panel #program-text[data-mark] { --start:calc(var(--inset) + var(--program-line)*var(--leading)); --stripe:#ffebcf; background-image:linear-gradient(transparent var(--start),var(--stripe) var(--start) calc(var(--start) + var(--leading)),transparent calc(var(--start) + var(--leading))); }
+#program-panel #program-text[data-mark=link] { --stripe:#dbefce; }
+#program-side { min-width:0; background:#f6f8f0; border:1px solid #b6c0ae; padding:18px; overflow-wrap:anywhere; }
+#program-panel #program-side .batch-actions { margin:0 0 12px; gap:10px; }
+#program-side .batch-actions button { max-width:100%; white-space:normal; font-size:15px; padding:8px 15px; }
+#program-side #program-status { margin:0; font-size:14px; }
+#program-side #program-status[data-state=pass] { color:#255e2e; font-weight:700; }
+#program-issues:not(:empty) { border-top:1px solid #bcc7b6; margin-top:14px; padding-top:12px; }
+#program-issues h3[data-level=error] { color:#8b401e; }
+#program-issues select { width:100%; height:38px; margin-bottom:14px; font-size:14px; }
+#program-issues .program-link { width:100%; padding:8px 11px; margin-bottom:7px; color:#29492c; background:#fffef8; border:1px solid #a6b89d; box-shadow:0 2px #c2ceb9; text-align:left; line-height:1.65; font-size:14px; white-space:normal; overflow-wrap:anywhere; }
+#program-issues .program-link:hover { border-color:#49743e; background:#eff7db; }
+#program-issues p { margin:7px 0 12px; }
+#program-issues summary,#program-issues pre { font-size:14px; cursor:pointer; }
+#program-issues pre { padding:10px; margin:8px 0 0; cursor:text; color:#263b30; background:#e7ece2; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:1000px) {
+  #program-panel .program-body { grid-template-columns:minmax(0,1fr); }
+  #program-panel #program-text { height:206px; }
+}
+@media (max-width:650px) {
+  #program-modes button { padding:7px 3px; font-size:14px; }
+  #program-modes button span { display:block; margin:2px 0; font-size:12px; }
+  #program-panel .program-edit { grid-template-columns:2.4em minmax(0,1fr); --leading:23px; --inset:10px; }
+  #program-panel .program-edit :is(pre,textarea) { font-size:13px; padding-inline:7px; }
+  #program-side { padding:12px; }
+  #program-files button { font-size:13px; padding:6px; }
+}

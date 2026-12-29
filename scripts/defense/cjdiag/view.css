@@ -45,6 +45,8 @@ mark{color:#202e22;background:var(--lime);padding:0 2px}
 #why{margin:20px 0 14px;font-size:17px}
 .answer{padding:12px 17px;margin-bottom:24px;background:#edf5e7;border-left:4px solid #629a52;overflow-wrap:anywhere}
 .bar{justify-content:space-between;margin-top:auto}
+#sharedLinks{margin:4px 0 22px;column-gap:16px;row-gap:6px}
+#sharedLinks .text{font-size:14px;padding:4px 0}
 figure{background-color:#ebefe6;background-image:linear-gradient(#becbb533 1px,transparent 1px),linear-gradient(90deg,#becbb533 1px,transparent 1px);background-size:22px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 26px 14px;border-left:1px solid var(--rule)}
 figcaption{font-size:14px;font-weight:700;justify-content:space-between}
 .shot{display:block;cursor:zoom-in;width:100%}

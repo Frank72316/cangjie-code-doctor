@@ -9,7 +9,7 @@
 </head>
 <body>
 <header><div class="wrap head">
-  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.13.0</small></div>
+  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.14.0</small></div>
   <nav aria-label="查看内容">
     <button data-tab="demo" aria-current="page">诊断演示</button>
     <button data-tab="output">输出验证</button>
@@ -22,7 +22,7 @@
   <section id="demo" aria-label="诊断演示">
     <div class="eyebrow">仓颉语言程序设计　/　第 14 组　·　开源库实测</div>
     <h1>从编译报错到可复查的修改</h1>
-    <p class="lead">先看懂报错，再核对每轮改法。Doctor 只在你确认后修改编辑框，运行时再检查实际输出。</p>
+    <p class="lead">任选一个示例，用左右方向键逐步查看。点击工作台截图可放大，也能下载原图。</p>
     <div id="topics" class="switch" role="group" aria-label="选择演示"></div>
     <div class="demoArea">
       <article class="explain">
@@ -31,6 +31,11 @@
         <pre class="code" id="snippet"></pre>
         <p id="why"></p>
         <div class="answer" id="what"></div>
+        <div id="sharedLinks" class="row" hidden>
+          <button class="text" id="seeTogether">查看接入代码 →</button>
+          <button class="text" id="entryFile">entry.cj ↓</button>
+          <button class="text" id="mathFile">math.cj ↓</button>
+        </div>
         <div class="bar">
           <button class="plain" id="prev">← 上一步</button>
           <button class="cta" id="next">下一步 →</button>
@@ -71,7 +76,7 @@
     <div class="numbers">
       <div><span>有针对性的中文解释</span><strong>17 → 19</strong></div>
       <div><span>有改法且复编通过</span><strong>6 → 10</strong></div>
-      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.13.0</p>
+      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.14.0</p>
     </div>
     <div class="row choices">
       <label for="filter">查看</label>
@@ -92,10 +97,10 @@
   <section id="use" hidden>
     <div class="eyebrow">MIT 许可　/　仓颉 SDK 1.0.5</div>
     <h1>在自己的仓颉项目中使用</h1>
-    <p class="lead">有仓颉 SDK 1.0.5 就能试。先下载配好依赖的四个源码工程，或按下方步骤接入已有工程。</p>
+    <p class="lead">有仓颉 SDK 1.0.5 就能试。先下载配好依赖的五个源码工程，或按下方步骤接入已有工程。</p>
     <div class="starter">
       <button type="button" class="cta" id="starter">下载示例工程 ↓</button>
-      <span>ZIP · 245 KiB · 含库源码与 MIT 许可，断网可用。完整解压后进入 <code id="folder"></code>，从第 3 步开始。</span>
+      <span>ZIP · 约 255 KiB · 含库源码与 MIT 许可，断网可用。完整解压后进入 <code id="folder"></code>，从第 3 步开始。</span>
     </div>
     <div class="access">
       <article>
@@ -106,9 +111,10 @@
         <h2>2　选择一个例子</h2>
         <div class="switch" role="group" aria-label="接入目的">
           <button id="useChoice" aria-pressed="true">让用户选改法</button>
-          <button id="useArgument" aria-pressed="false">填写缺少的参数</button>
-          <button id="useReview" aria-pressed="false">检查多轮修改</button>
-          <button id="useSingle" aria-pressed="false">只看一条建议</button>
+          <button id="useTogether" aria-pressed="false">一起编译</button>
+          <button id="useArgument" aria-pressed="false">填写参数</button>
+          <button id="useReview" aria-pressed="false">多轮修复</button>
+          <button id="useSingle" aria-pressed="false">单条建议</button>
         </div>
         <p id="explanation"></p>
         <p>在测试工程里，保留 <code>src/main.cj</code> 的包名，用以下代码替换空的 <code>main</code>。</p>
@@ -119,7 +125,7 @@
         <p id="meaning"></p>
         <pre class="code" id="expected"></pre>
         <div id="selected" role="status" aria-live="polite"></div>
-        <p class="note">适用于可信的 UTF-8 单文件，最多 64 KiB。不会改写原文件或执行被检查的程序。已有编译器 JSON 时可直接调用 <code>cjdiag.diagnose</code>。</p>
+        <p class="note">支持单文件或同一包的 2 至 8 份可信文件。每份 UTF-8，最多 64 KiB。不会改写原文件或执行被检查的程序。已有编译器 JSON 时可直接调用 <code>cjdiag.diagnose</code>。</p>
       </article>
       <article class="ledger">
         <div class="eyebrow">开发回归　/　与课程 30 例分开</div>

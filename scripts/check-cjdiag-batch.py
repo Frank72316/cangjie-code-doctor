@@ -33,7 +33,7 @@ with TemporaryDirectory(prefix='doctor-batch-consumer-') as raw:
     base = Path(raw)
     with ZipFile(archive) as z:
         names = z.namelist()
-        if sha256(archive.read_bytes()).hexdigest() != expected or len(names) != 39 or len(set(names)) != len(names):
+        if sha256(archive.read_bytes()).hexdigest() != expected or len(names) != 43 or len(set(names)) != len(names):
             raise SystemExit('Unexpected release package')
         if any(not n.startswith('cjdiag-batch/') or '\\' in n or ':' in n or
                any(part in ('', '.', '..') for part in n.split('/')) for n in names) or z.testzip():
@@ -59,4 +59,17 @@ with TemporaryDirectory(prefix='doctor-batch-consumer-') as raw:
         raise SystemExit('Unexpected batch summary')
     if originals != [s.read_bytes() for s in samples]:
         raise SystemExit('Originals changed')
-    print('PASS downloaded batch project: 39 fixed files, clean SDK build, human hints and anonymous JSON.')
+    related = [project / 'samples' / (s + '.cj') for s in ('entry','math')]
+    human = run([program, '--together', *related], project, 1)
+    problem = json.loads(run([program,'--json','--together', *related], project, 1))
+    first = problem['issues'][0]
+    if ('候选声明' not in human or problem['executed'] or first['location']['part']!=1 or
+            first['references'][0]['part']!=2 or first['references'][0]['role']!='candidate'):
+        raise SystemExit('Missing cross-file explanation')
+    copy = project / 'fixed.cj'
+    copy.write_text('main() { println(add(2, 3)) }',encoding='utf8')
+    fixed = json.loads(run([program,'--json','--together',copy,related[1]], project, 0))
+    if fixed['status']!='compile_passed' or fixed['issues'] or fixed['executed']:
+        raise SystemExit('Wrong combined build result')
+    print('PASS related program: candidate in second file, confirmed compile-only copy')
+    print('PASS downloaded batch project: 43 fixed files, clean SDK build, human hints and anonymous JSON.')

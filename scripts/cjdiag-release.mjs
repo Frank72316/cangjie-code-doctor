@@ -5,15 +5,15 @@ import {lstat,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 export const release = Object.freeze({
-  version:'0.13.0',
-  commit:'370938a2e34ad98966a5ddb970fc96112645b056',
-  sourceDigest:'15537dae4b49b85a731680ebe5bc607505df2ce9a0ce03d8c0c8d6a83d75dc3c',
+  version:'0.14.0',
+  commit:'2d59ec3a6965a3ffb29633f6c5a3f3dd8d0fd09b',
+  sourceDigest:'fd810a75240a48c467d073a001723285c7ed2ad09ff3418a69b2379914bddef2',
   origin:'https://gitcode.com/A72316/cjdiag.git'
 });
 // The extension is released independently. Doctor links to the guide but does not load the VSIX.
-export const editorRelease = Object.freeze({tag:'vscode-v0.2.0',commit:'370938a2e34ad98966a5ddb970fc96112645b056'});
-// Separate application of the same cjdiag API. No change to the library pin.
-export const batchRelease = Object.freeze({tag:'batch-v0.2.0',commit:'561c45877e6e577d024dbe4e1d5a0c42e5f5182b'});
+export const editorRelease = Object.freeze({tag:'vscode-v0.2.1',commit:'2d59ec3a6965a3ffb29633f6c5a3f3dd8d0fd09b'});
+// Batch and shared-program examples are versioned independently of the library API.
+export const batchRelease = Object.freeze({tag:'batch-v0.3.0',commit:'2d59ec3a6965a3ffb29633f6c5a3f3dd8d0fd09b'});
 export const exeName = 'cjdiag-bridge' + (process.platform === 'win32' ? '.exe' : '');
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 
@@ -26,15 +26,16 @@ export async function installedBridge(root) {
   return {dir, executable, info};
 }
 
-// This is the exact, deterministic source-only archive built from v0.13.0.
+// This is the exact, deterministic source-only archive built from v0.14.0.
 // The HTTP route never accepts a path or version from a request.
-export const starterName='cjdiag-starter-0.13.0.zip';
-export const starterHash='83430b3783a36b961de144381b65e8da17e0f0d819a59dc19211dd222597bee0';
-export const batchName='cjdiag-batch-0.2.0.zip';
-export const batchHash='41e5de4bdae9b62ed00f6051a0a3f83427927dd48ca2d62ff5f5da921f5b7cf8';
-export const batchSize=259470;
+export const starterName='cjdiag-starter-0.14.0.zip';
+export const starterHash='b31e69529ad2e8aad28323c630ab90d3a729819490956e0ce5403d31d9f4f574';
+export const starterSize=260838;
+export const batchName='cjdiag-batch-0.3.0.zip';
+export const batchHash='1cc9c6d78528f643fa5b45d3d12330bc3eafd8048473afa0a061d2e11410d1bf';
+export const batchSize=274911;
 export function readStarter(file=join(process.cwd(),'target','debug',starterName)){
-  return readProject(file,250442,starterHash);
+  return readProject(file,starterSize,starterHash);
 }
 export function readBatchProject(file=join(process.cwd(),'target','debug',batchName)){
   return readProject(file,batchSize,batchHash);

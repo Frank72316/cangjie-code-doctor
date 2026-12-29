@@ -59,9 +59,10 @@
           <h3>想知道为什么报错？</h3><p>点击“查找文档依据”会自动检索。修改后如果编译失败，点结果里的“查这次报错的文档”，就能看到新报错的解读。</p>
           <h3>想测试自己的输入？</h3><p>代码框下勾选“自定义输入或期望输出”，再运行。取消“对比期望输出”时，只展示实际结果。多个公开测试的容器验证保留在“进阶容器测试”页，属于进阶功能，不是入门必经步骤。</p>
           <div id="tutorial-multiple" hidden>
-            <h3>有好几份练习要检查？</h3>
-            <p>点「检查我的代码」后多选 .cj 文件。每份程序要能独立编译，不能相互引用。</p>
+            <h3>选了多个文件，怎么编译？</h3>
+            <p>多选 .cj 文件后看入口。每份都有 main 用「逐份编译」，同一个包共用一个 main 用「一起编译」。</p>
             <button class="context-link" id="tutorial-batch" type="button" data-batch-demo hidden>先试三份练习 →</button>
+            <button class="context-link" id="tutorial-together" type="button" data-together-demo hidden>试试跨文件查错 →</button>
           </div>
           <!-- library-start --><h3>想在自己的工程里使用诊断库？</h3><p>在<a href="/library" data-route>开源库接入</a>下载四个配好依赖的仓颉工程，或查看 VS Code 用法。</p><!-- library-end -->
           <h3>别人给了你报告文件？</h3><p>去“记录与报告”，在“已有报告回看”里选择修改或验证 JSON、材料包。它只是回看历史结果，不运行程序。没有这类文件也不影响上面的入门练习。</p>
@@ -82,8 +83,12 @@
         <div class="intro"><div><p class="eyebrow">DIAGNOSE</p><h1 id="page-title">编译诊断</h1><p class="lead">先读代码，再看诊断。点击报错行号，就能找到出错的位置。</p></div><a class="context-link" href="/tutorial" data-route>查看使用教程 ↗</a></div>
         <section id="source-entry" class="panel" hidden aria-labelledby="entry-title">
           <div class="entry-head"><h2 id="entry-title">检查我的代码</h2><button type="button" id="entry-back">返回原来的代码</button></div>
-          <p class="entry-lead" id="entry-lead">粘贴代码，或选 1 至 8 个独立的 .cj 文件。只在本机编译可信代码的副本，不运行程序。</p>
+          <p class="entry-lead" id="entry-lead">粘贴代码，或选 1 至 8 个 .cj 文件。只在本机编译可信代码的副本，不运行程序。</p>
           <section id="source-batch" hidden aria-labelledby="batch-summary">
+            <div id="program-modes" hidden role="group" aria-label="这些文件如何编译">
+              <button type="button" id="mode-separate" aria-pressed="true">独立练习<span>每份都有 main</span></button>
+              <button type="button" id="mode-together" aria-pressed="false">同一个程序<span>共用一个 main</span></button>
+            </div>
             <div class="batch-top">
               <h3 id="batch-summary"></h3>
               <button type="button" id="batch-end">结束本批</button>
@@ -93,7 +98,33 @@
               <button type="button" id="batch-keep">继续保留</button>
               <button type="button" id="batch-discard">清空本批列表</button>
             </div>
-            <div class="batch-body">
+            <section id="program-panel" aria-label="一起编译同一个程序" hidden>
+              <p id="program-task"></p>
+              <div class="program-body">
+                <div class="entry-box">
+                  <div id="program-files" role="group" aria-label="切换文件"></div>
+                  <div class="program-edit">
+                    <pre id="program-numbers" aria-hidden="true"></pre>
+                    <textarea id="program-text" aria-label="当前文件副本，可编辑" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" rows="10"></textarea>
+                  </div>
+                  <div class="entry-meta">
+                    <span id="program-position"></span>
+                    <button type="button" id="program-save" hidden>另存这份草稿</button>
+                    <button type="button" id="program-undo" hidden>恢复这份原文</button>
+                  </div>
+                </div>
+                <div id="program-side">
+                  <div class="batch-actions">
+                    <button type="button" class="primary" id="program-check">一起编译</button>
+                    <button type="button" id="program-stop" hidden>停止编译</button>
+                    <button type="button" id="program-zip" hidden>下载整组副本</button>
+                  </div>
+                  <p id="program-status" role="status" aria-atomic="true"></p>
+                  <div id="program-issues"></div>
+                </div>
+              </div>
+            </section>
+            <div class="batch-body" id="independent-panel">
               <div class="batch-select">
                 <div id="batch-list" role="group" aria-label="按选择顺序排列的文件"></div>
                 <div class="batch-actions">
@@ -133,13 +164,14 @@
                 <option value="condition">判断正数还是非零</option>
                 <option value="index">数组下标越界</option>
                 <option value="batch">批量检查 · 三份独立练习</option>
+                <option id="entry-together" value="together" hidden>一起编译 · 入口和函数</option>
               </select><button type="button" id="entry-clear">清空</button></div>
             </div>
             <aside class="entry-notes" aria-label="编译范围">
               <h3>可以检查什么？</h3>
-              <p id="entry-info">每份 UTF-8 文件最多 200 行、64 KiB。用仓颉 1.0.5 逐份编译，不合并成工程。</p>
+              <p id="entry-info">每份 UTF-8 文件最多 200 行、64 KiB。每份有 main 可逐份检查。同一包的多个文件共用 main 时可一起编译。</p>
               <h3>检查后怎么做？</h3>
-              <p id="entry-review-hint" hidden>没准备代码？从输入框下方选一个示例。想看多份结果，可以选「批量检查」。</p>
+              <p id="entry-review-hint" hidden>没准备代码？从输入框下方选一个示例。文件互相调用时，试试「一起编译」。</p>
               <p>点报错行号定位，核对建议后修改副本。原文件不会改变。</p>
               <p>只有你点「运行并验证」后才会运行。自己的程序没有预设答案。</p>
             </aside>
@@ -284,7 +316,7 @@
       <!-- library-start --><section id="library" class="app-page" data-page-view aria-labelledby="lib-title">
         <header class="lib-heading">
           <div>
-            <p class="eyebrow">CJDIAG　/　v0.13.0</p>
+            <p class="eyebrow">CJDIAG　/　v0.14.0</p>
             <h1 id="lib-title">把查错功能用到自己的工程</h1>
             <p>用 cjdiag 给仓颉单文件查错、解释原因，再编译修改后的副本。可独立离线使用，无需模型。</p>
           </div>
@@ -300,11 +332,11 @@
             <h2 id="lib-step-title">开始前，准备仓颉 SDK 1.0.5</h2>
             <div class="lib-task" id="lib-exercise">
               <label for="lib-sample">选择要体验的功能</label>
-              <select id="lib-sample"><option value="singlefile">单条建议</option><option value="review">多轮修复</option><option value="decisions">由用户选择</option><option value="arguments">填写参数</option></select>
+              <select id="lib-sample"><option value="singlefile">单条建议</option><option value="review">多轮修复</option><option value="decisions">由用户选择</option><option value="arguments">填写参数</option><option value="together">一起编译两个文件</option></select>
             </div>
             <div data-lib-section="starter">
-              <p class="lib-note">四个工程已配好本地依赖，完整解压后可以断网构建。</p>
-              <a class="lib-download" id="lib-download" download="cjdiag-starter-0.13.0.zip" hidden>下载示例工程　↓</a>
+              <p class="lib-note">五个工程已配好本地依赖，完整解压后可以断网构建。</p>
+              <a class="lib-download" id="lib-download" download="cjdiag-starter-0.14.0.zip" hidden>下载示例工程　↓</a>
               <small id="lib-available" role="status">正在检查本机示例包…</small>
               <ol>
                 <li>解压到英文路径，打开 <code id="lib-folder">cjdiag-starter/singlefile</code> 文件夹。</li>
@@ -326,7 +358,7 @@
                 <li>按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>，输入 <code>cjdiag</code>，选「打开示例并检查」。</li>
                 <li>选「输出数字还是单词」，再选「输出文字 three」，查看左右差异。</li>
               </ol>
-              <a href="https://gitcode.com/A72316/cjdiag/blob/vscode-v0.2.0/docs/vscode.md" target="_blank" rel="noopener noreferrer">查看扩展构建说明 ↗</a>
+              <a href="https://gitcode.com/A72316/cjdiag/blob/vscode-v0.2.1/docs/vscode.md" target="_blank" rel="noopener noreferrer">查看扩展构建说明 ↗</a>
             </div>
             <div id="lib-terminal">
               <div class="lib-caption"><label for="lib-os">终端</label>
@@ -355,15 +387,17 @@
         </div>
         <p id="lib-message" role="status" aria-live="polite"></p>
         <details class="lib-batch">
-          <summary>怎样一次检查多份独立程序？</summary>
-          <p>选择 2 至 8 个各自有 <code>main()</code> 的文件。先核对内容再编译，逐份查看改法、参数或需要你决定的选项。只试用功能可点下方「先试三份练习」。</p>
-          <p>开发者可下载独立的仓颉工程。解压到英文路径，按 README.md 构建。已含 cjdiag 0.13.0 源码和三份练习，只需完整的仓颉 SDK 1.0.5。</p>
+          <summary>怎样一次检查多个文件？</summary>
+          <p><strong>独立练习</strong>每份都有 <code>main()</code>。选 2 至 8 份文件，逐份查错，再单独修改。</p>
+          <p><strong>同一个程序</strong>共用一个 <code>main()</code>。把同一包里的 2 至 8 份文件一起传给 <code>checkTogether([entry, math])</code>，可从调用点查看另一份文件的声明。</p>
+          <p>下方工程含 cjdiag 0.14.0、三份独立练习和两份互相引用的文件。解压到英文路径，按 README.md 用仓颉 SDK 1.0.5 构建。</p>
           <div class="batch-entry-actions">
             <button type="button" id="lib-batch-try" data-batch-demo>先试三份练习 →</button>
-            <a class="lib-download" id="lib-batch-download" download="cjdiag-batch-0.2.0.zip" hidden>下载批量检查工程 ↓</a>
+            <button type="button" id="lib-together-try" data-together-demo>试试跨文件查错 →</button>
+            <a class="lib-download" id="lib-batch-download" download="cjdiag-batch-0.3.0.zip" hidden>下载批量检查工程 ↓</a>
           </div>
           <p id="lib-batch-state" role="status"></p>
-          <p>从 <code>src/main.cj</code> 的 <code>checkOne</code> 看如何用 <code>checkSource(source).original</code> 读诊断。再看 <code>src/next_step.cj</code>，了解怎样显示下一步。<a href="https://gitcode.com/A72316/cjdiag/blob/batch-v0.2.0/examples/batch/README.md" target="_blank" rel="noopener noreferrer">在 GitCode 看说明 ↗</a></p>
+          <p>从 <code>src/main.cj</code> 的 <code>checkOne</code> 看如何用 <code>checkSource(source).original</code> 读诊断。看 <code>src/together.cj</code> 了解怎样把同一程序的文件一起编译。<a href="https://gitcode.com/A72316/cjdiag/blob/batch-v0.3.0/examples/batch/README.md" target="_blank" rel="noopener noreferrer">在 GitCode 看说明 ↗</a></p>
         </details>
         <div class="lib-end"><p>只检查可信的 UTF-8 单文件，最大 64 KiB。复编不执行被检查的程序。</p>
           <a href="https://gitcode.com/A72316/cjdiag" target="_blank" rel="noopener noreferrer">GitCode 主仓 ↗</a>
