@@ -6,6 +6,7 @@ import { resolve, join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { NativeBridge, EXAMPLE_IDS, runNative } from './native-bridge.mjs';
 import { canCapture, captureLimit, captureSource } from './local-source.mjs';
+import {readStarter,starterName} from './cjdiag-release.mjs';
 import { openCjdiag } from './cjdiag-service.mjs';
 import { localEnvironment } from './local-process.mjs';
 import { createStudentWorkspace } from './student-trial.mjs';
@@ -36,6 +37,9 @@ const routes = new Map([
   ...['phosphor-MIT.txt', 'jetbrains-mono-OFL.txt', 'rough-MIT.txt', 'mega-doodles-CC-BY-SA-4.0.txt'].map(name =>
     [`/assets/licenses/${name}`, [`web/assets/licenses/${name}`, 'text/plain; charset=utf-8']]),
   ['/app.mjs', ['web/app.mjs', 'text/javascript; charset=utf-8']],
+  ['/library.mjs', ['web/library.mjs','text/javascript; charset=utf-8']],
+  ['/library-programs.mjs', ['web/library-programs.mjs','text/javascript; charset=utf-8']],
+  ['/library.css', ['web/library.css','text/css; charset=utf-8']],
   ['/research.mjs', ['web/research.mjs','text/javascript; charset=utf-8']],
   ['/research.css', ['web/research.css','text/css; charset=utf-8']],
   ['/signature-reference.mjs', ['web/signature-reference.mjs', 'text/javascript; charset=utf-8']],
@@ -88,6 +92,7 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
   const ownSource=()=>signatures && canCapture(localCheckService);
   const supported={get sourceCapture(){return ownSource();},signatureHints:signatures,cjdiag:cjdiag?.health ?? {available:false}};
   let signatureService, reportSignatures;
+  const showLibrary=!studentTrial || offlineDemo;
   const showResearch=Boolean(bridge && !studentTrial && !previewTheme);
   let researchRead;
   let storageExporting = false, storageScanning = false, activeWrites = 0;
@@ -354,6 +359,17 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, {...headers, Allow: 'GET, HEAD'}).end(); return; }
     const path = req.url?.split('?')[0];
+    if (!showLibrary && ['/library','/downloads/cjdiag-starter.zip'].includes(path)) {
+      res.writeHead(404,headers).end('Not found');return;
+    }
+    if (path==='/downloads/cjdiag-starter.zip') {
+      let data;
+      try {data=await readStarter(join(root,'target','debug',starterName));}
+      catch {res.writeHead(404,headers).end('Example project unavailable');return;}
+      res.writeHead(200,{...headers,'Content-Type':'application/zip','Content-Length':data.length,
+        'Content-Disposition':'attachment; filename="'+starterName+'"'});
+      res.end(req.method==='HEAD'?undefined:data);return;
+    }
     if (path==='/research' && !showResearch) {res.writeHead(404,headers).end('Not found');return;}
     const route = activeRoutes.get(path);
     if (!route) { res.writeHead(404, headers).end('Not found'); return; }
@@ -361,6 +377,7 @@ export function makeServer({bridge = null, cjdiagService = null, revisionStore =
       let body = await readFile(resolve(root, route[0]));
       const page = pageRoutes.get(path);
       if (page) body = body.toString('utf8').replace(/(<body\b[^>]*\bdata-page=")[^"]*(")/, `$1${page.path.slice(1)}$2`);
+      if (page && !showLibrary) body=body.replace(/<!-- library-start -->[\s\S]*?<!-- library-end -->/g,'');
       if (page && !showResearch) body=body.replace(/<!-- research-nav -->[\s\S]*?<!-- end-research-nav -->/,'')
         .replace(/<!-- research-page -->[\s\S]*?<!-- end-research-page -->/,'');
       if (page && studentTrial && !offlineDemo) body=body.replace(/<option value="api_slice">[^<]*<\/option>/,'');

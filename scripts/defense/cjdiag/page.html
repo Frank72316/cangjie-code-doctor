@@ -92,7 +92,11 @@
   <section id="use" hidden>
     <div class="eyebrow">MIT 许可　/　仓颉 SDK 1.0.5</div>
     <h1>在自己的仓颉项目中使用</h1>
-    <p class="lead">只依赖仓颉标准库。首次从 GitCode 下载后可在本地检查，无需 Doctor 服务或模型密钥。</p>
+    <p class="lead">有仓颉 SDK 1.0.5 就能试。先下载配好依赖的三个源码工程，或按下方步骤接入已有工程。</p>
+    <div class="starter">
+      <button type="button" class="cta" id="starter">下载示例工程 ↓</button>
+      <span>ZIP · 234 KiB · 含库源码与 MIT 许可，断网可用。完整解压后进入 <code id="folder"></code>，从第 3 步开始。</span>
+    </div>
     <div class="access">
       <article>
         <h2>1　添加 CJPM 依赖</h2>
@@ -103,13 +107,14 @@
         <div class="switch" role="group" aria-label="接入目的">
           <button id="useChoice" aria-pressed="true">让用户选改法</button>
           <button id="useReview" aria-pressed="false">检查多轮修改</button>
+          <button id="useSingle" aria-pressed="false">只看一条建议</button>
         </div>
         <p id="explanation"></p>
-        <p>保留 <code>src/main.cj</code> 原有的包名，把包名以下的内容换成这段代码。文件里只留一个 <code>main</code>。</p>
+        <p>在测试工程里，保留 <code>src/main.cj</code> 的包名，用以下代码替换空的 <code>main</code>。</p>
         <button class="text" data-select-code="code">选中示例代码</button>
         <pre class="code" id="code"></pre>
         <h2>3　运行这个示例</h2>
-        <p>配置完整的仓颉 SDK 1.0.5 后，在工程根目录执行 <code>cjpm run</code>。示例会编译要检查的代码，显示建议的源码，不执行这段被检查的代码。</p>
+        <p>在已加载 SDK 的终端中执行 <code>cjpm build --skip-script</code>。构建成功后，Windows PowerShell 运行 <code>.\target\release\bin\main.exe</code>，Linux 运行 <code>./target/release/bin/main</code>。示例仅编译待检查的程序。</p>
         <p id="meaning"></p>
         <pre class="code" id="expected"></pre>
         <div id="selected" role="status" aria-live="polite"></div>

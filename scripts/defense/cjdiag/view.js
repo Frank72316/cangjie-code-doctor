@@ -178,46 +178,26 @@ by('which').onchange=sample;
 by('filter').onchange=filter;
 filter();
 text('dep','cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v'+current.library+'" }');
-const reviewCode=`import cjdiag.compiler.*
-
-main() {
-    let source = "main() {\\n    let count： Int64 = three\\n    count += 1\\n    println(count)\\n}\\n"
-    let report = reviewSource(source)
-    println(report.toText(diff: true))
-    println(report.state)
-    if (let Some(copy) <- report.verifiedCopy(source)) {
-        println(copy)
-    }
-}`;
-const choiceCode=`import cjdiag.compiler.*
-
-main() {
-    let source = "main() { println（three） }"
-    let report = reviewSource(source)
-    for (item in report.choices) {
-        println(item.kind + "  " + item.title + "  →  " + item.after)
-    }
-    // 本例任务明确要求显示单词。实际应用需从用户选择中取得此项。
-    if (let Some(checked) <- report.choose(source, "print_text")) {
-        if (let Some(copy) <- checked.verifiedCopy(source)) {
-            println(copy)
-        }
-    }
-}`;
-function showExample(decision){
-  by('useChoice').setAttribute('aria-pressed',String(decision));
-  by('useReview').setAttribute('aria-pressed',String(!decision));
-  text('explanation',decision?'输入同时有全角括号和未声明的 three。先修标点，再列出改法。本例要求打印单词，所以明确传入 print_text。实际接入时，请使用用户选中的选项。':
-    '示例把全角冒号换成英文冒号，再将 let 改成 var、three 改成 3。每轮都在临时副本上重新编译。');
-  text('code',decision?choiceCode:reviewCode);
-  text('meaning',decision?'预期打印的前两行是备选项，最后一行是经过复编的源码。':'应当看到 verified 和下列代码。完整输出还包括各轮的变动。');
-  text('expected',decision?'print_number  输出数字 3  →  3\nprint_text  输出文字 three  →  "three"\nmain() { println("three") }':
-    'verified\nmain() {\n    var count: Int64 = 3\n    count += 1\n    println(count)\n}');
+const starter=data.starter;
+by('starter').onclick=()=>{
+  const bytes=Uint8Array.from(atob(starter.archive),c=>c.charCodeAt(0));
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
+  download(starter.name,url);
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+};
+const exampleButtons={useChoice:'decisions',useReview:'review',useSingle:'singlefile'};
+function showExample(id){
+  const value=starter.programs[id];
+  for(const [button,key] of Object.entries(exampleButtons))by(button).setAttribute('aria-pressed',String(id===key));
+  text('folder','cjdiag-starter/'+id);
+  text('explanation',value.note);
+  text('code',value.source.replace(/^package [a-z]+\n\n/,''));
+  text('meaning',value.explain+' 关键输出如下。');
+  text('expected',value.expected);
   text('selected','');
 }
-by('useChoice').onclick=()=>showExample(true);
-by('useReview').onclick=()=>showExample(false);
-showExample(true);
+for(const [button,key] of Object.entries(exampleButtons))by(button).onclick=()=>showExample(key);
+showExample('decisions');
 for(const button of document.querySelectorAll('[data-select-code]')){
   const label=button.textContent;
   const idle=()=>{button.textContent=label;};
@@ -249,6 +229,7 @@ for(const [label,name,content] of [
 }
 for(const [label,url] of [
   ['GitCode 主仓','https://gitcode.com/A72316/cjdiag'],
+  ['编辑器扩展','https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/adapters/vscode/README.md'],
   ['Doctor 接入','https://gitcode.com/A72316/cangjie-code-doctor/blob/main/docs/cjdiag.md'],
   ['库测试','https://github.com/Frank72316/cjdiag/actions/runs/52516838272'],
   ['工作台复核记录','https://github.com/Frank72316/cangjie-code-doctor/actions/workflows/cjdiag.yml']

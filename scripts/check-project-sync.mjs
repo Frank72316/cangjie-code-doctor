@@ -4,7 +4,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {resolve, join} from 'node:path';
-import {release} from './cjdiag-release.mjs';
+import {release,editorRelease} from './cjdiag-release.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lib = resolve(process.argv[2] ?? join(root, '..', 'cjdiag'));
@@ -29,7 +29,11 @@ async function project(name, path) {
     assert.equal(await git(path,'rev-parse','refs/tags/'+pinned+'^{commit}'),release.commit,'Pinned tag');
     await git(path,'merge-base','--is-ancestor',release.commit,commit);
     const local=(await git(path,'tag','--points-at',commit)).split('\n').filter(t=>/^v\d+\.\d+\.\d+$/.test(t));
-    tags.push(...new Set([pinned,...local]));
+    assert.match(editorRelease.tag,/^vscode-v\d+\.\d+\.\d+$/);
+    assert.match(editorRelease.commit,/^[a-f0-9]{40}$/);
+    assert.equal(await git(path,'rev-parse','refs/tags/'+editorRelease.tag+'^{commit}'),editorRelease.commit,'Editor tag');
+    await git(path,'merge-base','--is-ancestor',editorRelease.commit,commit);
+    tags.push(...new Set([pinned,editorRelease.tag,...local]));
   }
   const endpoints = await Promise.all(platforms.map(async ([platform, base]) => {
     const url = base + name;
@@ -42,12 +46,12 @@ async function project(name, path) {
     for (const tag of tags) {
       const ref = 'refs/tags/' + tag;
       assert.equal(remote[ref], await git(path, 'rev-parse', ref), platform + ' ' + tag);
-      const target=tag==='v'+release.version?release.commit:commit;
+      const target=tag===editorRelease.tag?editorRelease.commit:tag==='v'+release.version?release.commit:commit;
       assert.equal(remote[ref + '^{}'] ?? remote[ref], target, platform + ' ' + tag + ' commit');
     }
     return {platform, url, main: remote.HEAD, tags};
   }));
-  const pinned=name==='cjdiag'?{dependency:{version:release.version,commit:release.commit}}:{};
+  const pinned=name==='cjdiag'?{dependency:{version:release.version,commit:release.commit},editor:editorRelease}:{};
   return {name, commit, committedAt, logBlob, ...pinned, endpoints};
 }
 

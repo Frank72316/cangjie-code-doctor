@@ -89,6 +89,10 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 3. 核对改成了 println("three")，点“采用这 1 处修改”。原文件不会被改动。
 4. 确认示例可信后点“运行并验证”，输出应为 three。若改选“输出数字 3”，输出应为 3。
 
+把查错功能接入自己的工程
+侧栏打开“开源库接入”，点“下载示例工程”。用仓颉 SDK 1.0.5 可以断网构建。
+想直接在 VS Code 里检查，可另装 cjdiag 离线扩展。工作台本身不需要另装 SDK 或扩展。
+
 再试两轮修复
 1. 点“检查我的代码”，清空输入框后选“多处报错 · 计数器”。
 2. 点“只编译这份副本”。在源码下点“预览修复”，核对 2 轮共 6 处修改。
@@ -414,9 +418,9 @@ def stage(folder, node, sdk, license_file, library=None):
             copy(ROOT / f'examples/{name}.cj', f'app/examples/{name}.cj')
     # Package only the checked executable, receipt and MIT license, never the build tree.
     subprocess.run([node, '--input-type=module', '-e',
-        "import {installedBridge} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());"],
+        "import {installedBridge,readStarter} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());await readStarter();"],
         cwd=ROOT, check=True)
-    for rel in ['target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
+    for rel in ['target/debug/cjdiag-starter-0.12.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
                 'target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
                 'data/docs/cangjie-1.0.5.json', 'data/docs/COPYRIGHT.txt', 'data/docs/LICENSE-CC-BY-4.0.txt']:
         copy(ROOT / rel, 'app/' + rel)

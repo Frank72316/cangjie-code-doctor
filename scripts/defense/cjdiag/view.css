@@ -79,6 +79,8 @@ select{min-width:0;max-width:100%;font-size:15px}
 #action{margin-top:10px;color:var(--muted)}
 #messages{font-size:14px}
 .access{grid-template-columns:1.4fr 1fr;gap:35px}
+.starter{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--ink);background:var(--soft);padding:16px 20px;margin:0 0 26px;border:1px solid var(--rule)}
+.starter span{flex:1 1 345px;min-width:0;overflow-wrap:anywhere}
 .access h2{font-size:23px}
 .access pre{font-size:15px;margin:13px 0}
 .ledger{background:#edf3e7}

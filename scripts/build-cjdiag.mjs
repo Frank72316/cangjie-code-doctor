@@ -7,7 +7,8 @@ import {copyFile, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile} from 
 import {tmpdir} from 'node:os';
 import {basename, dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {exeName, hashFile, installedBridge, release} from './cjdiag-release.mjs';
+import {exeName, hashFile, installedBridge, release, starterName, starterHash, readStarter} from './cjdiag-release.mjs';
+import {assembleStarter} from './make-cjdiag-starter.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const run = (file, args, cwd) => execFileSync(file, args, {
@@ -59,7 +60,7 @@ export async function withBridge(library,fn) {
     run('cjpm',['build','--skip-script'],cwd);
     const executable = join(cwd,'target','release','bin',process.platform === 'win32' ? 'main.exe' : 'main');
     assert.equal(run(executable,['--version'],cwd).trim(),release.version,'Unexpected bridge version');
-    return await fn({cwd,executable,adapter:adapter.digest,license:snapshot.values.get('LICENSE')});
+    return await fn({cwd,executable,sourceDir:library,adapter:adapter.digest,license:snapshot.values.get('LICENSE')});
   } finally {
     assert.ok(dirname(scratch) === base && /^doctor-cjdiag-[A-Za-z0-9]{6}$/.test(basename(scratch)));
     await rm(scratch,{recursive:true,force:true,maxRetries:3});
@@ -73,11 +74,12 @@ async function install(args) {
     'Usage: node scripts/build-cjdiag.mjs [../cjdiag | --from-gitcode | --if-available]');
   if (auto) {
     const existing = await installedBridge(root).catch(()=>null);
-    if (existing && existing.info.adapter === (await files(join(root,'scripts','cjdiag-bridge'),false)).digest) return;
+    if (existing && existing.info.adapter === (await files(join(root,'scripts','cjdiag-bridge'),false)).digest &&
+        await readStarter(join(existing.dir,starterName)).then(()=>true).catch(()=>false)) return;
   }
   const library = args[0] === '--from-gitcode' ? args[0] : resolve(args[0] ?? join(root,'..','cjdiag'));
   if (auto && !await lstat(join(library,'cjpm.toml')).then(s=>s.isFile()).catch(()=>false)) return;
-  await withBridge(library, async ({executable,adapter,license})=>{
+  await withBridge(library, async ({executable,adapter,license,sourceDir})=>{
     const dir = join(root,'target','debug');
     await mkdir(dir,{recursive:true});
     const executableDigest = await hashFile(executable);
@@ -85,6 +87,15 @@ async function install(args) {
     await writeFile(join(dir,'cjdiag-LICENSE.txt'),license);
     await writeFile(join(dir,'cjdiag-bridge.json'),JSON.stringify({...release,adapter,executableDigest},null,2)+'\n');
     await installedBridge(root);
+    try {
+      const pack=await assembleStarter(sourceDir);
+      assert.equal(pack.sha256,starterHash,'Starter sources differ from the pinned release');
+      await writeFile(join(dir,starterName),pack.bytes);
+      await readStarter(join(dir,starterName));
+    }catch(error){
+      if(!auto)throw error;
+      console.warn('cjdiag 示例工程暂不可用，已保留本地诊断。');
+    }
     console.log('Doctor + cjdiag '+release.version+' ready. No student program was compiled or run.');
   });
 }

@@ -2,6 +2,8 @@
 
 [GitCode 主仓库](https://gitcode.com/A72316/cangjie-code-doctor) · [GitHub 同步副本](https://github.com/Frank72316/cangjie-code-doctor) · [独立仓颉库 cjdiag](https://gitcode.com/A72316/cjdiag) 使用 MIT 许可。接入自己的仓颉项目只需要仓颉 SDK 1.0.5，可从 [reviewSource 的最小示例](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/examples/review/src/main.cj) 开始。已有仓颉编译器 JSON 时，也能直接分析。库离线工作，无需模型或工作台。
 
+**把查错功能接入自己的工程**　在工作台左侧打开「开源库接入 → 先跑个示例 → 下载示例工程」。三个工程含库源码与本地依赖，可用 SDK 1.0.5 断网构建。已有工程可直接复制依赖和代码。用 VS Code 可另装离线扩展。见[接入步骤和预期输出](docs/cjdiag.md#从工作台接入自己的工程)。
+
 **先用工作台试一次**　编译诊断 → 检查我的代码 → 填入报错示例 → 输出数字还是单词 → 只编译这份副本。点「选择输出内容」，试把 `println(three)` 改成 `println("three")`。核对后采用这 1 处修改，运行应显示 `three`。改选数字则显示 `3`。还有[条件判断与数组越界示例](docs/cjdiag.md#同一个报错有多种改法)。
 
 **体验多轮修复**　从空白输入框选择「多处报错 · 计数器」 → 只编译这份副本 → 预览修复。先看第一轮如何区分代码标点和中文内容，再看第二轮为何要把 `let count： Int64 = three` 改为 `var count: Int64 = 3`。点「采用这 6 处修改」才改编辑框，可以整次撤销。单独点「运行并验证」才会运行自己信任的代码。详见[逐步说明](docs/cjdiag.md#一次核对多轮修改)。

@@ -1,0 +1,95 @@
+/* The copper tool chest is drawn with CSS. No external assets or fonts. */
+.lib-crate {
+  box-sizing:border-box;display:inline-grid;place-items:center;flex:none;background:#253629;
+  width:35px;height:35px;border:2px solid #63705d;box-shadow:inset 2px 2px #18271c;
+}
+.lib-crate i {
+  display:block;position:relative;box-sizing:border-box;width:24px;height:21px;
+  background:linear-gradient(#fed180 0 13%,#df9944 13% 33%,#5c381c 33% 48%,#c27b32 48% 80%,#9f5525 80%);
+  border:2px solid #231c13;box-shadow:inset 2px 0 #f4bf63,inset -2px 0 #754521,0 2px #10180e;
+}
+.lib-crate i::after {
+  content:"";position:absolute;left:6px;top:5px;width:4px;height:5px;background:#fff4b4;
+  border:2px solid #523c1c;box-shadow:inset 0 -2px #b7c6c6;
+}
+.nav-item.active .lib-crate {border-color:#adc98a;}
+body[data-page="library"] #library {display:block;}
+#library {--lib-ink:#23362b;--lib-note:#50604d;--lib-border:#b4bfaa;color:var(--lib-ink);line-height:1.7;overflow-wrap:anywhere;}
+#library [hidden] {display:none!important;}
+#library .lib-heading {display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 22px;}
+#library .lib-heading .lib-crate {transform:scale(1.75);margin-right:20px;image-rendering:pixelated;}
+#library :is(h1,h2,h3,p,ol,pre) {margin:0;}
+#library h1 {margin:6px 0 9px;font-size:clamp(25px,2.45vw,38px);line-height:1.35;}
+#library h2 {font-size:clamp(18px,1.52vw,23px);line-height:1.45;margin-bottom:12px;}
+#library h3 {font-size:16px;}
+#library p {color:var(--lib-note);font-size:15px;line-height:1.7;}
+#library .eyebrow {font:bold 12px/1.55 Consolas,monospace;color:#5d754e;letter-spacing:1.5px;}
+#library :is(code,kbd,pre) {font:14px/1.55 Consolas,"Cascadia Mono","Microsoft YaHei",monospace;letter-spacing:normal;}
+#library :is(code,kbd) {padding:1px 4px;background:#e8ecdf;color:#2c4b32;}
+#library kbd {border:1px solid #a2ac97;border-bottom-width:2px;}
+#library pre {white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;padding:14px 16px;}
+#library a {text-underline-offset:4px;color:#3d6327;font-weight:bold;}
+#library :is(button,select,a) {border-radius:0;}
+#library button {border-image:none;border:1px solid #9ca990;box-shadow:0 2px #859178;min-height:34px;background:#f7faef;color:#2e4924;font-size:14px;padding:5px 12px;line-height:1.4;}
+#library button:hover {background:#ebf5d8;border-color:#5c7849;filter:none;}
+#library :is(a,button):active {transform:translateY(2px);box-shadow:none;}
+#library :is(button,select,a):focus-visible {outline:3px solid #467ad0;outline-offset:4px;}
+#library .lib-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px;}
+#library .lib-tabs button {padding:12px 6px;font-size:16px;font-weight:bold;min-height:48px;border-width:2px;background:#fbfcf7;}
+#library .lib-tabs button:hover {background:#f2f8df;}
+#library .lib-tabs button[aria-pressed="true"] {color:#fff;background:#405c39;border-color:#243c23;box-shadow:inset 0 3px #769268,0 2px #243c23;}
+#library .lib-grid {display:grid;grid-template-columns:minmax(288px,.76fr) minmax(0,1.24fr);gap:20px;align-items:start;}
+#library .lib-grid>section {min-width:0;padding:clamp(17px,1.75vw,27px);border:2px solid var(--lib-border);background:#fcfdf7;box-shadow:3px 4px 0 #30422315;}
+#library .lib-grid .lib-steps {background:#f3f6e9;}
+#library label {display:block;font-size:15px;font-weight:bold;line-height:1.55;}
+#library select {min-height:40px;max-width:100%;padding:6px 9px;color:var(--lib-ink);font-size:15px;background:#fff;border:1px solid #97a889;}
+#library :is(.lib-task,[data-lib-section]) select {width:100%;margin:6px 0 14px;}
+#library .lib-note {margin-bottom:12px;}
+#library .lib-download {display:block;text-align:center;text-decoration:none;padding:10px;background:#a4df67;color:#213f11;border:2px solid #4d772b;box-shadow:inset 3px 3px #cdfc95,inset -3px -3px #75b53f,0 3px #4d772b;}
+#library .lib-download:hover {background:#b5eb83;}
+#library #lib-available {display:block;margin:10px 0;color:#576a50;font-size:13px;}
+#library ol {list-style:none;padding:0;counter-reset:lib;}
+#library li {position:relative;padding-left:34px;counter-increment:lib;font-size:15px;margin:14px 0;}
+#library li::before {content:counter(lib);position:absolute;top:1px;left:0;min-width:24px;height:24px;font:bold 14px/24px Consolas,monospace;text-align:center;background:#d9e8c7;color:#2b4926;}
+#library #lib-terminal {margin-top:20px;padding-top:17px;border-top:1px dashed #a7b69a;}
+#library .lib-caption {display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;font-weight:bold;font-size:14px;}
+#library #lib-terminal select {min-height:35px;font-size:14px;}
+#library :is(#lib-commands,#lib-dep) {background:#e1e8d9;color:#223427;margin:12px 0;padding:12px;font-size:14px;}
+#library .lib-help {margin-top:18px;font-size:14px;}
+#library .lib-help summary {color:#3f602b;cursor:pointer;font-weight:bold;}
+#library .lib-help p {font-size:14px;margin-top:9px;}
+#library #lib-preview-title {margin:7px 0 5px;}
+#library .lib-input {background:#1e3028;color:#ecf6e7;margin:16px 0;}
+#library .lib-input .lib-caption {border-bottom:1px solid #516352;color:#d6eca8;padding:9px 16px;}
+#library .lib-input button {background:#344c3d;color:#f4faed;border-color:#859f7e;box-shadow:none;}
+#library .lib-input button:hover {background:#4a684a;}
+#library .lib-output {background:#eaf2db;border-left:4px solid #5a8044;padding:13px 16px;}
+#library .lib-output pre {padding:8px 0;font-size:14px;color:#254926;}
+#library .lib-output p {font-size:14px;}
+#library .lib-end {display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding:20px 0;}
+#library #lib-message:not(:empty) {position:fixed;right:20px;bottom:20px;z-index:5;max-width:calc(100% - 40px);background:#22372b;color:#fff;padding:12px 18px;box-shadow:3px 4px #1a2a2159;pointer-events:none;}
+@media (max-width:1100px) and (min-width:900px),(max-width:840px) {
+  #library .lib-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:899px) {
+  .sidebar .lib-crate {width:25px;height:25px;}
+  .sidebar .lib-crate i {transform:scale(.8);margin-left:-2px;}
+}
+@media (min-width:591px) and (max-width:899px) {
+  .sidebar #workspace-links:has(a[href="/library"]):has(a[href="/research"]) {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .sidebar #workspace-links:has(a[href="/library"]) a[href="/ai"] {grid-column:auto;}
+}
+@media (max-width:700px) {
+  .sidebar #workspace-links:has(a[href="/library"]):not(:has(a[href="/research"])) {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .sidebar #workspace-links:has(a[href="/library"]):not(:has(a[href="/research"])) a[href="/ai"] {grid-column:auto;}
+}
+@media (max-width:590px) {
+  .sidebar #workspace-links:has(a[href="/library"]):has(a[href="/research"]) a[href="/ai"] {grid-column:1/-1;}
+  #library .lib-heading .lib-crate {display:none;}
+  #library .lib-grid>section {padding:15px;}
+  #library .lib-tabs {gap:5px;margin-bottom:16px;}
+  #library .lib-tabs button {font-size:14px;padding:8px 3px;white-space:normal;text-wrap:balance;}
+  #library pre {font-size:13px;padding:12px;}
+  #library .lib-input .lib-caption {padding:9px 12px;}
+  #library #lib-message:not(:empty) {left:20px;}
+}

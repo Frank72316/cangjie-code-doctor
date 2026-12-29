@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto';
 import {readFile, writeFile, stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {validateCheckTrail} from '../../../web/check-trail.mjs';
-import {release} from '../../cjdiag-release.mjs';
+import {release,readStarter,starterName} from '../../cjdiag-release.mjs';
+import {programs} from '../../../web/library-programs.mjs';
 
 export const hash=value=>createHash('sha256').update(value).digest('hex');
 const keys=['02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous',
@@ -128,5 +129,8 @@ export async function reviewData(folder,report,run){
   assert.equal(choices.selections,44);
   assert.equal(choices.selections,Object.values(choices.cases).flat().length);
   assert.equal(choices.withheld.length,19);
-  return {shots,array,samples,current,before,matrix,reviews,choices,receipt};
+  // Only this checked, source-only package downloaded by the browser test is embedded.
+  const kit=await readStarter(join(folder,starterName));
+  const starter={name:starterName,archive:kit.toString('base64'),programs};
+  return {shots,array,samples,current,before,matrix,reviews,choices,receipt,starter};
 }

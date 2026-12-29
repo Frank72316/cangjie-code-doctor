@@ -4,6 +4,7 @@ export const PAGE_ROUTES = Object.freeze([
   {path:'/diagnostics', id:'workspace', label:'编译诊断', title:'编译诊断工作台'},
   {path:'/documents', id:'document-evidence', label:'文档依据', title:'官方文档依据'},
   {path:'/verify', id:'verification-page', label:'进阶容器测试', title:'进阶容器测试'},
+  {path:'/library', id:'library', label:'开源库接入', title:'接入离线仓颉库 cjdiag'},
   {path:'/ai', id:'ai-assistant', label:'AI 助手', title:'AI 助手与连接设置'},
   {path:'/records', id:'evidence', label:'记录与报告', title:'记录与报告'},
   {path:'/research', id:'research', label:'实验复核', title:'文档检索与修复实验'},
@@ -23,8 +24,10 @@ export function initNavigation() {
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus();}
   });
-  const byPath = new Map(PAGE_ROUTES.map(route => [route.path, route]));
-  const byHash = new Map(PAGE_ROUTES.map(route => [`#${route.id}`, route]));
+  // A restricted session may remove a section, including the old hash target.
+  const visibleRoutes=PAGE_ROUTES.filter(route=>document.getElementById(route.id));
+  const byPath = new Map(visibleRoutes.map(route => [route.path, route]));
+  const byHash = new Map(visibleRoutes.map(route => [`#${route.id}`, route]));
   const resolveRoute = value => {
     let url;
     try { url = new URL(value, window.location.href); } catch { return null; }

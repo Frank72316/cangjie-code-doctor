@@ -2,6 +2,48 @@
 
 [cjdiag 主仓库](https://gitcode.com/A72316/cjdiag)提供可复用的仓颉静态库。Doctor 保留工作台、实验记录和评测功能。接入点是一个可单独运行的仓颉项目 [doctor_bridge](../scripts/cjdiag-bridge/src/main.cj)，通过 CJPM 路径依赖导入库。原有工作台和已经用于研究的 JS 排序实现仍可独立复现。
 
+## 从工作台接入自己的工程
+
+打开侧栏「开源库接入」。这里可以下载源码、复制示例或了解编辑器用法。直接打开该页不需要读取任务历史、提交诊断或连接模型。最初的学生试用入口不提供这页。
+
+### 先跑个示例
+
+1. 在正式工作台或 Windows 离线工作台里点「先跑个示例 → 下载示例工程」。完整解压 `cjdiag-starter-0.12.0.zip`，保留同级的 `cjdiag` 目录。示例包约 234 KiB，只含源码、清单、说明及 MIT 许可。
+2. 使用完整的仓颉 SDK 1.0.5。在 `cjdiag-starter/singlefile` 目录打开已加载 SDK 的终端，执行 `cjpm build --skip-script`。构建成功后，Windows PowerShell 执行 `.\target\release\bin\main.exe`，Linux 执行 `./target/release/bin/main`。不需要启动 Doctor 或联网。Windows 建议解压到英文路径。
+3. 在另外两个目录重复同样两步。运行的是自己信任的示例检查工具，它不会执行送检的字符串。
+
+| 目录 | 导入后的用法 | 核对什么 |
+| --- | --- | --- |
+| `singlefile` | `checkSource(code, verify: true)` | 开头是故意保留的错误，随后看到 `three → 3` 和 `compile_passed`。 |
+| `review` | `reviewSource(source)` | `verified 2/3` 代表用了两轮，再看 `var count: Int64 = 3`。 |
+| `decisions` | `report.choices` 和 `report.choose` | 列出数字与文字。示例明确选了文字，得到 `println("three")`。 |
+
+后两个例子最后都故意改变一次原文。`stale=true` 说明库拒绝套用过期的结果。在自己的工具里，应重新检查最新原文。只有确实知道要输出什么时才选择相应选项。
+
+### 接入已有工程
+
+建议先新建一个空的可执行工程，或在副本里测试。在 `cjpm.toml` 已有的 `[dependencies]` 下，只添加下列一种依赖。
+
+```toml
+cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.12.0" }
+```
+
+离线时，把示例包里的 `cjdiag` 目录放在工程旁边，改用下行。
+
+```toml
+cjdiag = { path = "../cjdiag" }
+```
+
+在「接入已有工程」选择功能并复制代码。保留原工程 `src/main.cj` 开头的包名，替换测试用的空 `main`。页面在此模式自动去掉示例的 `package` 行。先检查运行结果，再将所需调用放入自己的程序。编译器按可信单文件检查，项目依赖和运行行为需要结合原工程另行验证。
+
+### 在 VS Code 里用
+
+Windows x64 桌面端可使用[离线扩展 0.1.0](https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/adapters/vscode/README.md)。这是另行安装的 VSIX，内含编译组件。装好后按 Ctrl+Shift+P，选「cjdiag: 打开示例并检查」和「输出数字还是单词」，查看两种改法。可在只读对照之后打开新副本。详见[从扩展标签构建并验收](https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/docs/vscode.md)。仓颉工程直接依赖的库版本仍是 v0.12.0。
+
+### 材料重建与复验
+
+在 Doctor 根目录运行 `node scripts/build-cjdiag.mjs --from-gitcode`，构建时核对库提交、源文件、三个示例及归档摘要。站点只提供固定版本，通过检查后才显示下载按钮。缺失或校验不通过时，仍可查看源码示例和接入方式。使用 Node.js 22.2 以上、Python 3.10 和仓颉 SDK 1.0.5，可运行 `node scripts/check-cjdiag-starter.mjs`。也可把页面下载的 ZIP 路径作为唯一参数，按摘要校验后在临时目录重建三个示例并按顺序核对关键输出。
+
 ## 在工作台看效果
 
 在 Doctor 仓库根目录构建一次。任选一种来源，不需要把第三方库复制进 Doctor。
@@ -200,7 +242,7 @@ Windows 可把 `python3` 换为 `py -3.10`，输出文件不能已存在。工�
 
 ## 离线演示页
 
-这份演示页固定复核 v0.9.0 与 v0.12.0。直接打开生成的 HTML，先看「多轮修复」的三张实测图，再选「选择输出」对照 `println(three)` 的两种输出。「判断条件」和「数组下标」也有运行结果。在「30 例复核」里，选 11 号查看编译器的两条原始诊断与实际补上的冒号。点截图可放大或下载，切换步骤可用左右键。「接入与复现」包含可复制的仓颉示例、预期结果和可下载的五组复核材料。页面离线读取实测材料，不编译程序。只有主动点击外部复核链接才需要联网。
+这份演示页固定复核 v0.9.0 与 v0.12.0。直接打开生成的 HTML，先看「多轮修复」的三张实测图，再选「选择输出」对照 `println(three)` 的两种输出。「判断条件」和「数组下标」也有运行结果。在「30 例复核」里，选 11 号查看编译器的两条原始诊断与实际补上的冒号。点截图可放大或下载，切换步骤可用左右键。「接入与复现」内嵌可直接下载的三个 CJPM 工程、逐项对照的示例与预期输出，以及可下载的五组复核材料。重建时只接受从工作台实际下载且与指定 SHA-256 一致的示例归档。页面离线读取实测材料，不编译程序。只有主动点击外部复核链接才需要联网。
 
 ### 重建这份记录
 

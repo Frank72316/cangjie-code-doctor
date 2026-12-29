@@ -1,0 +1,100 @@
+// Build a small, offline, source-only CJPM kit. No working directory, git
+// history, compiler input or runtime data are traversed by the download route.
+import assert from 'node:assert/strict';
+import {lstat,readFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import {crc32} from 'node:zlib';
+import {release} from './cjdiag-release.mjs';
+import {programs} from '../web/library-programs.mjs';
+
+const instructions=`开始使用 cjdiag 0.12.0
+
+本目录有三个相互独立的 CJPM 工程和随附的开源库。使用完整的仓颉 SDK 1.0.5。
+先解压整个目录。Windows 请使用英文路径，例如 D:\\cj\\cjdiag-starter。
+不需要 Doctor 服务、网络、API Key 或额外的第三方依赖。
+
+一、运行第一个例子
+在 singlefile 目录打开已加载 SDK 环境的终端，执行
+  cjpm build --skip-script
+  Windows PowerShell    .\\target\\release\\bin\\main.exe
+  Linux                 ./target/release/bin/main
+这个例子会显示 three → 3 和 compile_passed。
+“编译未通过”说的是送检的错误程序。最后的 compile_passed 是建议副本通过复编。
+运行的是检查工具，不会执行被检查的程序。
+
+二、换一个例子
+在 review 目录执行相同的命令，看两轮修复，末尾会有 verified 2/3 和 stale=true。
+在 decisions 目录执行相同的命令，先看两个候选，再看选择输出文字后得到的 println("three")。
+stale=true 表示原文被改过以后，旧结果不再可用。
+每个工程的主要代码在 src/main.cj。更换可信的示例输入时，请保留字符串转义。
+
+三、在自己的仓颉工程中使用
+把新工程放到与 singlefile 同级的位置。在 cjpm.toml 已有的 [dependencies] 下添加一行
+  cjdiag = { path = "../cjdiag" }
+保留 src/main.cj 的 package 行，在其下导入 import cjdiag.compiler.*，参考 singlefile/src/main.cj。
+只检查可信的单文件，最大 64 KiB。建议复编最多 3 轮、合计 8 处。
+编译通过不代表运行结果正确，请单独核对输出。
+
+主仓  https://gitcode.com/A72316/cjdiag
+版本  v0.12.0
+许可  cjdiag/LICENSE
+`;
+
+// ZIP32, stored entries, no directories, attributes or optional fields. Use
+// the release commit time for every entry so the bytes are reproducible.
+function archive(files){
+  const local=[],central=[];
+  let position=0;
+  for(const [key,value] of files){
+    assert.match(key,/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-z0-9]+)?$/);
+    const name=Buffer.from('cjdiag-starter/'+key),data=Buffer.from(value);
+    const a=Buffer.alloc(30),b=Buffer.alloc(46);
+    a.writeUInt32LE(0x04034b50,0);a.writeUInt16LE(20,4);a.writeUInt16LE(0x800,6);
+    // DOS timestamps round 20:04:59 on 2026-12-29 down to an even second.
+    a.writeUInt16LE((20<<11)|(4<<5)|29,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
+    a.writeUInt32LE(crc32(data),14);a.writeUInt32LE(data.length,18);a.writeUInt32LE(data.length,22);
+    a.writeUInt16LE(name.length,26);
+    b.writeUInt32LE(0x02014b50,0);b.writeUInt16LE(20,4);
+    a.copy(b,6,4,30);b.writeUInt32LE(position,42);
+    local.push(a,name,data);central.push(b,name);
+    position+=a.length+name.length+data.length;
+    assert.ok(position<2*1024*1024);
+  }
+  const toc=Buffer.concat(central),end=Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50,0);
+  end.writeUInt16LE(files.size,8);end.writeUInt16LE(files.size,10);
+  end.writeUInt32LE(toc.length,12);end.writeUInt32LE(position,16);
+  return Buffer.concat([...local,toc,end]);
+}
+
+export async function assembleStarter(library){
+  const files=new Map([['README.txt','\uFEFF'+instructions]]);
+  async function text(file){
+    const full=join(library,file),info=await lstat(full);
+    assert.ok(info.isFile() && info.size>0 && info.size<=262144,file);
+    return (await readFile(full,'utf8')).replaceAll('\r\n','\n');
+  }
+  const src=['cjpm.toml','LICENSE'];
+  for(const dir of ['src','src/compiler']){
+    assert.ok((await lstat(join(library,dir))).isDirectory());
+    for(const name of (await readdir(join(library,dir))).sort()){
+      if(/^[a-z0-9_]+\.cj$/.test(name) && !name.endsWith('_test.cj'))src.push(dir+'/'+name);
+    }
+  }
+  for(const name of src)files.set('cjdiag/'+name,await text(name));
+  assert.ok(files.get('cjdiag/cjpm.toml').includes('version = "'+release.version+'"'));
+  for(const [name,program] of Object.entries(programs)){
+    assert.match(name,/^(singlefile|review|decisions)$/);
+    assert.ok((await lstat(join(library,'examples',name))).isDirectory());
+    assert.ok((await lstat(join(library,'examples',name,'src'))).isDirectory());
+    const toml=await text('examples/'+name+'/cjpm.toml');
+    assert.ok(toml.includes('path = "../.."'));
+    files.set(name+'/cjpm.toml',toml.replace('path = "../.."','path = "../cjdiag"'));
+    const code=await text('examples/'+name+'/src/main.cj');
+    assert.equal(code.trim(),program.source,'Example drift: '+name);
+    files.set(name+'/src/main.cj',code);
+  }
+  const bytes=archive(files);
+  return {bytes,sha256:createHash('sha256').update(bytes).digest('hex'),count:files.size};
+}

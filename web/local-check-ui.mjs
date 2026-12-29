@@ -108,6 +108,8 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
   }
   function render() {
     const c = context();
+    for(const button of $('local-check-history').querySelectorAll('.history-resume'))
+      button.disabled=busy || c.loading;
     const example = exerciseFor(c.record,c.source.name,c.health.localCheck?.examples);
     if (previousBase !== c.record) {
       previousBase = c.record;
@@ -391,26 +393,35 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     second.addEventListener('change',compare);
     compare();
   }
+  function resetHistory(){
+    // A row can restore an entire editor state. Never leave an older list
+    // clickable during a refresh, or let a closed panel accept a late read.
+    ++historyTicket;
+    ++pairTicket;
+    $('local-check-history').replaceChildren();
+    compareArea.replaceChildren();
+  }
   async function history(){
+    resetHistory();
+    if(!historyPanel.open)return;
     const area=$('local-check-history');
     if (!context().health.token) {
       compareArea.textContent='连接本机工作台后可对比运行记录。';
       return;
     }
-    const ticket=++historyTicket;
-    ++pairTicket;
+    const ticket=historyTicket;
     compareArea.textContent='正在读取运行记录…';
     try {
       const res = await fetch('/api/local-checks',{headers:{'X-Doctor-Token':context().health.token}});
       if (!res.ok) throw Error('读取失败');
       const data=await res.json();
-      if (ticket!==historyTicket) return;
-      area.replaceChildren();
-      if (historyPanel.open) renderPicker(data.comparable ?? data.checks.filter(c=>canCompareRun(c.status)));
+      if (ticket!==historyTicket || !historyPanel.open) return;
+      renderPicker(data.comparable ?? data.checks.filter(c=>canCompareRun(c.status)));
       for (const item of data.checks) {
         const row=el('div','','local-history-row');
         const actions=el('div','','local-check-actions');
         const resume=el('button','继续修改','history-resume');
+        resume.disabled=busy || context().loading;
         const notice=el('p','','history-warning');
         notice.hidden=true;
         notice.setAttribute('role','status');
@@ -421,7 +432,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
             if (busy) throw Error('请等当前验证完成再载入。');
             await onResume(()=>loadChecked(item),()=>ticket===historyTicket && row.isConnected && historyPanel.open && !busy);
           } catch(e) { notice.hidden=false; notice.textContent=e.message; }
-          finally { resume.disabled=false; }
+          finally { resume.disabled=busy || context().loading; }
         });
         const b=el('button','下载验证报告');
         b.addEventListener('click',async()=>{
@@ -449,7 +460,7 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
   }
   historyPanel.addEventListener('toggle',()=>{
     if (historyPanel.open) history();
-    else { ++pairTicket; compareArea.replaceChildren(); }
+    else resetHistory();
   });
   $('toggle-prior').addEventListener('click', () => {
     expanded = !expanded; updatePrior(true);

@@ -169,7 +169,10 @@ try {
   assert.deepEqual((await get('/api/revisions')).revisions,[]);
   assert.equal((await fetch(new URL('/research',url))).status,404);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
-  if(demo && process.argv.includes('--choices-only')) {
+  if(demo && process.argv.includes('--library-only')) {
+    const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');
+    await testLibrary(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo && process.argv.includes('--choices-only')) {
     const {testChoicesBrowser}=await import('./test-cjdiag-choices-browser.mjs');
     await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   } else if(demo && process.argv.includes('--review-only')) {
@@ -193,6 +196,8 @@ try {
       await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');
+      await testLibrary(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       if(process.env.DOCTOR_SCREENSHOTS){
         const {recordReview}=await import('./defense/cjdiag/data.mjs');
         await recordReview(process.env.DOCTOR_SCREENSHOTS,health.cjdiag.version);
@@ -373,8 +378,21 @@ async function testRecovery(browser,url) {
         await copyFile(from,resolve(process.env.DOCTOR_SCREENSHOTS,name));
     }
   } finally { await page.context().setOffline(false); }
-  await page.reload();
-  await openHistory();
+  await page.reload({waitUntil:'networkidle'});
+  // While the new list is in transit, a prior hidden row must not be actionable.
+  await nav('records');
+  let listRead,continueList;
+  const reading=new Promise(done=>{listRead=done;});
+  const releaseList=new Promise(done=>{continueList=done;});
+  await page.route('**/api/local-checks',async route=>{
+    listRead();await releaseList;await route.continue();
+  },{times:1});
+  try{
+    if(await q('#local-history').evaluate(e=>e.open))await click('#local-history > summary');
+    await click('#local-history > summary');
+    await Promise.race([reading,new Promise((_,reject)=>setTimeout(()=>reject(Error('history fetch missing')),6000).unref())]);
+    assert.equal(await q('.history-resume:enabled').count(),0,'Old history visible while the new list is pending');
+  }finally{continueList();}
   await resume(d);
   assert.equal(await q('#local-custom').isChecked(),true);
   assert.equal(await q('#local-stdin').inputValue(),'一\n二\n');

@@ -4,6 +4,8 @@ import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {hash} from './defense/cjdiag/data.mjs';
+import {starterHash,starterName} from './cjdiag-release.mjs';
+import {programs} from '../web/library-programs.mjs';
 
 const {chromium}=createRequire(import.meta.url)(process.env.DOCTOR_PLAYWRIGHT||'playwright');
 assert.equal(process.argv.length,3,'Use a freshly built cjdiag review HTML');
@@ -73,6 +75,15 @@ try{
     await q('[data-select-code="'+name+'"]').click();
     assert.equal(await page.evaluate(()=>window.getSelection().toString()),await q('#'+name).textContent());
   };
+  const kit=await capture(q('#starter'));
+  assert.equal(kit.name,starterName);
+  assert.equal(hash(kit.bytes),starterHash);
+  for(const [button,key] of [['useSingle','singlefile'],['useReview','review'],['useChoice','decisions']]){
+    await q('#'+button).click();
+    assert.equal(await q('#folder').textContent(),'cjdiag-starter/'+key);
+    assert.equal(await q('#code').textContent(),programs[key].source.replace(/^package [a-z]+\n\n/,''));
+    assert.equal(await q('#expected').textContent(),programs[key].expected);
+  }
   await selectText('dep');
   assert.ok((await q('#dep').innerText()).includes('tag = "v'+current.library+'"'));
   assert.match(await q('#code').textContent(),/report\.choose\(source, "print_text"\)/);
@@ -109,5 +120,5 @@ try{
   }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
-  console.log('PASS offline review: 24 original PNGs, 30 records, 5 filters, 5 data downloads, 6 screen widths, 0 external requests.');
+  console.log('PASS offline review: 24 original PNGs, 30 records, 5 filters, 5 data downloads, 1 source ZIP, 3 exact examples, 6 screen widths, 0 external requests.');
 }finally{await browser.close();}

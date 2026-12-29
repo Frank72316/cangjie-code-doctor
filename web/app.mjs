@@ -1,5 +1,6 @@
 import { readRecord, compileView, sourceIsCurrent, validateSource, lineRange, MAX_REPORT_BYTES, MAX_SOURCE_BYTES } from './report.mjs';
 import { validateTask, taskLabel } from './task.mjs';
+import {initLibrary} from './library.mjs';
 import { initResearch } from './research.mjs';
 import { initRepairUI } from './cjdiag-review-ui.mjs';
 import { initEditNotice } from './cjdiag-edits.mjs';
@@ -911,6 +912,7 @@ sourceEntry=initSourceEntry({
     guide.closest('aside').scrollIntoView({block:'center'});
   }
 });
+initLibrary();
 const navigation = initNavigation();
 initResearch({download});
 const editNotice=initEditNotice({editor:$('source'),notice:$('cjdiag-notice'),getBase:()=>record});
@@ -937,10 +939,10 @@ verificationUI = initVerificationUI({getHealth:() => health, refreshHealth:() =>
   onActivityChange:active => { if (active) health.busy = true; refreshSource(); }});
 initStorageUI({getHealth:() => health, download});
 const reviewUI=initEvidenceReviewUI({download});
-// A direct visit to the read-only experiment should not open a sample,
+// A direct visit to research or the library guide should not open a sample,
 // request explanations, or load personal workspace history in the background.
 function startWorkspace(){
-  if(document.body.dataset.page==='research')return;
+  if(['research','library'].includes(document.body.dataset.page))return;
   document.removeEventListener('doctor-page',startWorkspace);
   loadCase(document.body.hasAttribute('data-offline-demo')?'api_slice':'type_mismatch');
   refreshHealth().then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));
