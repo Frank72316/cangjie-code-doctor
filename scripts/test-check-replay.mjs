@@ -74,11 +74,11 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
   assert.equal(await readFile(file,'utf8'),source);
   const double='main() { let n: Int64 = three; let ok: Bool = False; println(n); println(ok) }\n';
   await writeFile(file,double);
-  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/共试改 2 处[\s\S]*建议副本已重新编译通过/);
+  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/试改 2 处[\s\S]*建议副本已重新编译通过/);
   assert.equal(await readFile(file,'utf8'),double);
   const conflict='main() { let a=HashSet<Int64>(); let b=ArrayList<Int64>(); println(a.size+b.size) }\n';
   await writeFile(file,conflict);
-  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/多条建议涉及同一位置.*未合并或再次编译/);
+  assert.match(check(' "%DOCTOR_CLI_INPUT%"',1),/多个改法会动到同一位置/);
   assert.equal(await readFile(file,'utf8'),conflict);
   await writeFile(file,source.replace('three','3'));
   assert.match(check(' "%DOCTOR_CLI_INPUT%"',0),/编译通过。运行结果仍需单独验证/);
@@ -87,12 +87,16 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
   if(kit) {
     const examples=join(packed,'示例');
     const fixtures=[
-      [/共试改 2 处/,/\+\s+let count: Int64 = 3/,/\+\s+let ok: Bool = true/],
+      [/试改 2 处/,/\+\s+let count: Int64 = 3/,/\+\s+let ok: Bool = true/],
       [/形参名和类型之间缺少冒号/,/\+\s+func twice\(n: Int64\)/],
       [/字符串缺少结束引号/,/\+\s+println\("你好，仓颉！"\)/],
       [/three → 3/,/\+\s+println\(square\(3\)\)/],
-      [/three/,/未取得可直接复查/],
-      [/编译通过。运行结果仍需单独验证/]
+      [/three/,/需要你判断原意/],
+      [/编译通过。运行结果仍需单独验证/],
+      [/第 2 轮/,/试改 6 处/,/\+\s+var count: Int64 = 3/],
+      [/第 3 轮/,/println\(add\(3, 2\)\)/],
+      [/第 2 轮/,/数量\.toString\(\)/],
+      [/有效下标是 0 到 2/,/第 1 行/]
     ];
     const names=(await readdir(examples)).sort();
     assert.equal(names.length,fixtures.length);
@@ -101,22 +105,24 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       const original=await readFile(input,'utf8');
       const output=check(' "%DOCTOR_CLI_INPUT%"',index===5?0:1,input);
       for(const part of fixtures[index]) assert.match(output,part,output);
-      assert.equal(output.includes('建议副本已重新编译通过'),index<4,output);
+      assert.equal(output.includes('建议副本已重新编译通过'),[0,1,2,3,6,7,8].includes(index),output);
       assert.equal(await readFile(input,'utf8'),original,name);
     }
     // Build only the kit's reviewed starter project using a full developer SDK.
     const starter=join(sessionRoot,'starter');
     await cp(join(packed,'starter'),starter,{recursive:true});
-    const cwd=join(starter,'demo');
-    assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
-    const opts={env:localEnvironment(),cwd,windowsHide:true,timeout:150000,encoding:'utf8'};
-    const build=spawnSync('cjpm',['build','--skip-script'],opts);
-    assert.equal(build.status,0,[build.error,build.stdout,build.stderr].join('\n'));
-    const trial=spawnSync(join(cwd,'target/release/bin/main.exe'),[],opts);
-    assert.equal(trial.status,0,[trial.error,trial.stdout,trial.stderr].join('\n'));
-    assert.match(trial.stdout,/three → 3[\s\S]*compile_passed/);
+    for(const [name,pattern] of [['demo',/three → 3[\s\S]*compile_passed/],['review',/verified 2\/3[\s\S]*stale=true/]]) {
+      const cwd=join(starter,name);
+      assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
+      const opts={env:localEnvironment(),cwd,windowsHide:true,timeout:150000,encoding:'utf8'};
+      const build=spawnSync('cjpm',['build','--skip-script'],opts);
+      assert.equal(build.status,0,[build.error,build.stdout,build.stderr].join('\n'));
+      const trial=spawnSync(join(cwd,'target/release/bin/main.exe'),[],opts);
+      assert.equal(trial.status,0,[trial.error,trial.stdout,trial.stderr].join('\n'));
+      assert.match(trial.stdout,pattern);
+    }
     await verifyPackage(packed);
-    console.log('PASS standalone kit, all 6 examples, line previews, unchanged files and local CJPM dependency.');
+    console.log('PASS standalone kit, all 10 examples, multi-round previews, unchanged files and both CJPM consumers.');
   }
 }
 if(kit) process.exit(0);
@@ -150,7 +156,10 @@ try {
   assert.deepEqual((await get('/api/revisions')).revisions,[]);
   assert.equal((await fetch(new URL('/research',url))).status,404);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
-  if(demo && process.argv.includes('--source-entry-only')) {
+  if(demo && process.argv.includes('--review-only')) {
+    const {testRepairBrowser}=await import('./test-cjdiag-rounds-browser.mjs');
+    await testRepairBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo && process.argv.includes('--source-entry-only')) {
     const {testSourceEntry}=await import('./test-source-entry.mjs');
     await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   } else if(demo) {
@@ -162,6 +171,8 @@ try {
     if(process.env.DOCTOR_TEST_CJDIAG==='1'){
       const {testCjdiagBrowser}=await import('./test-cjdiag-browser.mjs');
       await testCjdiagBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testRepairBrowser}=await import('./test-cjdiag-rounds-browser.mjs');
+      await testRepairBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       if(process.env.DOCTOR_SCREENSHOTS){

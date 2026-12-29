@@ -38,8 +38,9 @@ export function initNavigation() {
     if(document.body.dataset.page!==route.path.slice(1))document.getElementById('feedback').hidden=true;
     document.querySelectorAll('.action-menu[open]').forEach(menu => { menu.open = false; });
     document.body.dataset.page = route.path.slice(1);
-    document.dispatchEvent(new CustomEvent('doctor-page',{detail:route.path}));
     for (const page of document.querySelectorAll('[data-page-view]')) page.hidden = page.id !== route.id;
+    // Page listeners enable actions according to the newly visible workspace.
+    document.dispatchEvent(new CustomEvent('doctor-page',{detail:route.path}));
     for (const link of document.querySelectorAll('.nav-item[data-route]')) {
       const active = resolveRoute(link.href) === route;
       link.classList.toggle('active', active);

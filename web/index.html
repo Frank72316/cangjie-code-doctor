@@ -79,12 +79,13 @@
             <div class="entry-box">
               <div class="entry-file"><span id="entry-name" dir="auto">main.cj</span><button type="button" id="entry-pick">选择 .cj 文件</button></div>
               <textarea id="entry-text" aria-label="要检查的仓颉源码" aria-describedby="entry-lead entry-info" autocapitalize="off" spellcheck="false" autocomplete="off" wrap="off" rows="10" placeholder="在这里粘贴包含 main 的完整程序"></textarea>
-              <div class="entry-meta"><span id="entry-size">0 行</span><button type="button" id="entry-clear">清空</button></div>
+              <div class="entry-meta"><span id="entry-size">0 行</span><button type="button" id="entry-demo" hidden>填入多处报错示例</button><button type="button" id="entry-clear">清空</button></div>
             </div>
             <aside class="entry-notes" aria-label="编译范围">
               <h3>可以检查什么？</h3>
               <p id="entry-info">单个 UTF-8 文件，最多 200 行、64 KiB。使用仓颉 1.0.5，不读取项目里的其他文件。</p>
               <h3>检查后怎么做？</h3>
+              <p id="entry-review-hint" hidden>想一次看多处改法？编译后点代码下的「预览修复」。核对差异后再决定是否采用。</p>
               <p>点报错行号定位，核对建议后修改副本。原文件不会改变。</p>
               <p>只有你点「运行并验证」后才会运行。自己的程序没有预设答案。</p>
             </aside>
@@ -101,6 +102,15 @@
             <div class="filebar"><div class="file-tab"><span class="file-icon" aria-hidden="true">CJ</span><span id="filename">载入中…</span></div><span id="source-state" class="tag">记录原文</span></div>
             <div class="editor-wrap"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="source" aria-label="仓颉源码副本" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
             <div class="editor-footer"><div><span class="editor-dot" aria-hidden="true"></span><span id="line-count">0 行 / 200 行</span><span class="encoding">UTF-8</span></div><span>仅编辑副本</span></div>
+            <section class="repair-strip" id="repair-strip" aria-label="本地修复预览" hidden>
+              <div class="repair-launch">
+                <button type="button" id="repair-start" aria-controls="repair-panel" aria-expanded="false" aria-describedby="repair-caption">预览修复</button>
+                <span id="repair-caption">只编译可信代码的临时副本，不运行</span>
+                <button type="button" id="repair-stop" hidden>取消</button>
+              </div>
+              <div id="repair-progress" role="status" aria-live="polite" hidden></div>
+              <div id="repair-panel" tabindex="-1" role="region" aria-label="修复预览结果" hidden></div>
+            </section>
             <div id="cjdiag-notice" class="cjdiag-notice" role="status" hidden></div>
             <section class="local-check" aria-labelledby="local-title">
               <div class="local-title-row"><h3 id="local-title">本机运行与验证</h3><span id="local-run-state" class="run-state" role="status"></span></div><p id="local-task"></p>

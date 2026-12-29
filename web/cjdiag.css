@@ -54,3 +54,62 @@
 }
 #local-result .check-diagnosis:has(.cjdiag-proposal) .local-check-actions button:hover { color:#21381b; background:#e5eed8; }
 #local-result .check-diagnosis:has(.cjdiag-proposal) .local-check-actions { margin-top:8px; }
+
+/* Local compilation preview. Keep it visually separate from running the program. */
+.repair-strip:not([hidden]) {
+  display:grid; min-width:0; gap:10px; padding:12px 18px; border-block:1px solid #b9c9a9;
+  color:#33472d; background:#eef4e6; scroll-margin-block:90px;
+}
+.repair-launch,.repair-summary,.repair-actions,.cjdiag-mark-row {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.repair-launch span,.repair-actions span,.repair-summary span,#repair-progress,
+#repair-panel .repair-foot { color:#485942; font-size:13px; line-height:1.6; }
+#repair-start,#repair-stop,#entry-demo { min-height:34px; padding:6px 13px; font-size:14px; }
+#repair-start { background:#fcfff7; color:#35572b; border:1px solid #69845a; font-weight:700; }
+#repair-start:hover:not(:disabled),#entry-demo:hover { background:#ddedce; }
+#repair-stop { margin-inline-start:auto; }
+#repair-panel:not([hidden]) { min-width:0; background:#fffffa; border:1px solid #acb99e; padding:14px; }
+#repair-panel:focus-visible { outline:2px solid #628344; outline-offset:2px; }
+#repair-panel .repair-summary { justify-content:space-between; gap:6px; }
+#repair-panel .repair-summary h3 { font-size:18px; font-weight:700; line-height:1.4; color:#81462a; margin:0; }
+#repair-panel:is([data-state="verified"],[data-state="already_passed"]) .repair-summary h3 { color:#31582b; }
+.repair-summary span { font-weight:700; padding:2px 7px; background:#eef1e8; }
+#repair-panel p,.cjdiag-mark-group p { margin:6px 0; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.repair-next { margin:8px 0; padding:10px; background:#fff3df; color:#704323; border-left:3px solid #b86a36; }
+.repair-next strong { font-size:15px; }
+.repair-step { border-top:1px dashed #a8b69b; margin-top:10px; padding-top:8px; }
+#repair-panel h4 { margin:0 0 5px; font-size:14px; color:#3b5035; }
+.repair-lines { margin:5px 0; display:grid; grid-template-columns:52px minmax(0,1fr); gap:1px; }
+.repair-lines code,.cjdiag-mark-row code {
+  font:14px/1.6 var(--mono,monospace); white-space:pre-wrap; overflow-wrap:anywhere; tab-size:3; padding:4px 8px;
+}
+.repair-line-no { grid-row:span 2; font-size:12px; color:#566349; align-self:center; }
+.repair-side { font-size:12px; margin-inline-end:8px; user-select:none; }
+.repair-before { background:#faece2; color:#783e26; }
+.repair-after { background:#e5f1d9; color:#2f5126; }
+.repair-lines mark { color:inherit; border-bottom:1px solid currentColor; font-weight:700; }
+.repair-before mark { background:#f4ceaf; }
+.repair-after mark { background:#c5e5a2; }
+.repair-step summary,.cjdiag-mark-details summary { font-size:13px; color:#405b34; cursor:pointer; padding:6px 0; }
+.repair-actions { margin-top:10px; padding-top:12px; border-top:1px solid #bfceb0; }
+#repair-apply { font-size:15px; }
+.cjdiag-mark-group { border-left:4px solid #a5603a; padding:14px; background:#f7f7ef; overflow-wrap:anywhere; }
+.cjdiag-mark-group h3 { margin:0; font-size:17px; color:#5d3f28; }
+.cjdiag-mark-group .cjdiag-mark-row { gap:6px; padding:4px 0; flex-wrap:nowrap; }
+.cjdiag-mark-row code { min-width:0; color:#36432b; }
+.cjdiag-mark-row button { flex:none; font-size:13px; min-height:30px; padding:3px 8px; }
+.cjdiag-mark-tip { color:#35582e; font-weight:600; }
+#diagnostics .cjdiag-mark-details { padding:4px; }
+#diagnostics .cjdiag-mark-details>.diagnostic { margin-top:12px; }
+.entry-meta:has(#entry-demo:not([hidden])) { flex-wrap:wrap; gap:8px; }
+@media(max-width:540px) {
+  .repair-strip:not([hidden]) { padding:10px; }
+  .repair-launch span { flex:1 1 135px; }
+  #repair-panel:not([hidden]) { padding:10px; }
+  .repair-lines { grid-template-columns:minmax(0,1fr); }
+  .repair-line-no { grid-row:auto; }
+  .repair-lines code { font-size:13px; }
+  .repair-actions { display:grid; gap:5px; }
+  .cjdiag-mark-row code { font-size:13px; }
+}

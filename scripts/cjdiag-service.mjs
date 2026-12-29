@@ -61,6 +61,15 @@ function validate(data,record,view) {
       data.diagnosticCount!==view.diagnostics.length || !Array.isArray(data.issues) ||
       data.issues.length!==view.diagnostics.length || !data.issues.every(sameIssue) || !Array.isArray(data.evidence))
     throw unavailable();
+  const plan=data.repairPlan;
+  const suggested=data.issues.filter(x=>x.severity==='error' && x.suggestion).length;
+  if (!plan || !['none','ready','overlap','stale','limit_exceeded','incomplete','too_large'].includes(plan.state) ||
+      !Number.isSafeInteger(plan.count) || !Number.isSafeInteger(plan.covered) ||
+      (plan.state==='ready'
+        ? data.status!=='compile_failed' || plan.count<1 || plan.count>8 ||
+          plan.count>plan.covered || plan.covered!==suggested
+        : plan.count!==0 || plan.covered!==0 || (plan.state==='none' && suggested!==0)))
+    throw unavailable();
   return {...data,sourceSha256:record.source.sha256,...(record.checkId ? {checkId:record.checkId} : {})};
 }
 

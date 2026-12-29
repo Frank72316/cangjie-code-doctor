@@ -27,12 +27,12 @@ try{
     return {name:item.suggestedFilename(),bytes:await readFile(await item.path())};
   };
   await page.goto(pathToFileURL(process.argv[2]).href);
-  const {current,before,samples,matrix,receipt}=JSON.parse(await q('#data').textContent());
-  assert.equal(await q('#topics button').count(),5);
-  const shotKeys=['09-new-error','12-verified','07-types','24-parameter','36-ambiguous','30-param-colon','22-own-diagnostic','23-own-output'];
+  const {current,before,samples,matrix,reviews,receipt}=JSON.parse(await q('#data').textContent());
+  assert.equal(await q('#topics button').count(),6);
+  const shotKeys=['02-locate','03-review','07-counter-output','09-new-error','12-verified','07-types','24-parameter','36-ambiguous','30-param-colon','22-own-diagnostic','23-own-output'];
   for(const [idx,key] of shotKeys.entries()){
     if(idx)await page.keyboard.press('ArrowRight');
-    assert.ok((await q('#step').innerText()).startsWith(String(idx+1).padStart(2,'0')+' / 08'));
+    assert.ok((await q('#step').innerText()).startsWith(String(idx+1).padStart(2,'0')+' / '+String(shotKeys.length).padStart(2,'0')));
     await q('#picture').evaluate(img=>img.decode());
     await fit();
     const shot=await capture(q('#download'));
@@ -67,7 +67,10 @@ try{
     if(item.error)assert.ok((await q('#messages').textContent()).includes(item.error.raw[0].message));
   }
   await tab('use');
-  const expected=[{samples,current,before},matrix,receipt];
+  const expected=[{samples,current,before},matrix,reviews,receipt];
+  assert.equal(await q('#exports button').count(),expected.length);
+  assert.match(await q('#code').textContent(),/reviewSource\(source\)/);
+  assert.ok((await q('#dep').textContent()).includes('v'+current.library));
   for(const [i,btn] of (await q('#exports button').all()).entries()){
     const file=await capture(btn);
     assert.deepEqual(JSON.parse(file.bytes),expected[i]);
@@ -90,5 +93,5 @@ try{
   }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
-  console.log('PASS offline review: 12 original PNGs, 30 records, 5 filters, 3 downloads, 6 screen widths, 0 external requests.');
+  console.log('PASS offline review: 15 original PNGs, 30 records, 5 filters, 4 data downloads, 6 screen widths, 0 external requests.');
 }finally{await browser.close();}

@@ -7,7 +7,7 @@ const defaultName='main.cj';
 
 // Keep the previous record, tests and edits intact until we have a verified
 // compiler response for exactly the displayed draft. No upload on file choice.
-export function initSourceEntry({context,allowReplace,accept,refreshHealth,activate}){
+export function initSourceEntry({context,allowReplace,accept,refreshHealth,activate,onVisibility=()=>{}}){
   const panel=$('source-entry'),editor=$('entry-text'),status=$('entry-status'),open=$('open-source-entry');
   const submit=$('entry-compile');
   let name=defaultName,serial=0,reading=false,pending=null,notice='',error=false,invalidFile=false;
@@ -35,6 +35,10 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     try{if(text)validateOwnFile(name,text);}catch(e){problem=e.message;}
     $('entry-name').textContent=name;
     $('entry-size').textContent=count+' / 200 行 · '+(bytes(text)/1024).toFixed(1)+' / 64 KiB';
+    const demo=$('entry-demo');
+    demo.hidden=!health.cjdiag?.available || !enabled() || Boolean(text) || invalidFile;
+    demo.disabled=locked;
+    $('entry-review-hint').hidden=!health.cjdiag?.available || !enabled();
     $('entry-clear').disabled=locked || !text;
     $('entry-pick').disabled=locked;
     $('entry-back').disabled=Boolean(pending);
@@ -59,6 +63,7 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     panel.hidden=true;
     reading=false;
     $('workspace').removeAttribute('data-entering-source');
+    onVisibility();
     refresh();
   }
   function reset(){
@@ -139,6 +144,14 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
   });
   open.addEventListener('click',show);
   $('entry-pick').addEventListener('click',()=>$('source-file').click());
+  $('entry-demo').addEventListener('click',()=>{
+    if(editor.value || reading || pending || !visible() || !enabled() || $('entry-demo').hidden)return;
+    name='counter.cj';
+    editor.value='main() {\n    let count： Int64 = three\n    count += 1\n    println（“你好，仓颉！”）\n    println(count)\n}';
+    editor.dispatchEvent(new Event('input',{bubbles:true}));
+    message('先点「只编译这份副本」，再点代码下方的「预览修复」。');
+    submit.focus({preventScroll:true});
+  });
   $('entry-clear').addEventListener('click',()=>{reset();editor.focus();});
   $('entry-back').addEventListener('click',()=>{
     if(pending)return;

@@ -1,5 +1,5 @@
 import {compileView} from './report.mjs';
-import {sourceSpan,renderEdit,renderClues} from './cjdiag-edits.mjs';
+import {sourceSpan,renderEdit,renderClues,editPreview} from './cjdiag-edits.mjs';
 
 const el=(tag,text,cls='')=>{
   const n=document.createElement(tag);
@@ -29,6 +29,54 @@ export function matchesRecord(data,record,version) {
   const view=compileView(record);
   return data.status===view.status && data.issues.length===view.diagnostics.length &&
     data.issues.every((item,i)=>item && key(item)===key(view.diagnostics[i]));
+}
+
+// One string typed with an IME can produce a diagnostic for each symbol,
+// including the punctuation inside the intended text. Keep every original
+// card and every location button available behind the grouped view.
+function groupMarks(hosts,items,data,text){
+  if(items.length<2 || items.length!==hosts.length || data.repairPlan?.state!=='ready' ||
+      !items.every(i=>i.matched && i.severity==='error' && i.code?.startsWith('lex_')))return;
+  const plans=items.map(i=>editPreview(text,i));
+  const quotes=plans.filter((p,i)=>p && items[i].suggestion.kind==='string_quotes');
+  for(const [i,item] of items.entries()){
+    if(plans[i] && ['input_symbol','string_quotes'].includes(item.suggestion.kind))continue;
+    const at=sourceSpan(text,item.range,item.line);
+    if(item.suggestion || !at || !quotes.some(q=>q.start<at.start && q.end>=at.end))return;
+  }
+  const parent=hosts[0].parentNode;
+  if(!parent || !hosts.every(h=>h.parentNode===parent))return;
+  const intro=el('div','','cjdiag-mark-group');
+  intro.append(el('h3','代码里混入了全角标点'));
+  intro.append(el('p',items.length+' 条提示，合并为 '+data.repairPlan.count+' 处修改。'+
+    (quotes.length?'只换字符串两端的引号，保留里面的中文标点。':'检查代码中的全角符号。')));
+  const seen=new Set();
+  for(const [i,plan] of plans.entries()){
+    if(!plan || seen.has(plan.start))continue;
+    seen.add(plan.start);
+    const row=el('div','','cjdiag-mark-row');
+    const btn=el('button','第 '+plan.line+' 行');
+    btn.type='button';
+    btn.addEventListener('click',()=>hosts[i].querySelector('[data-location]')?.click());
+    const label={':':'冒号',',':'逗号',';':'分号','(':'左圆括号',')':'右圆括号',
+      '[':'左方括号',']':'右方括号','{':'左花括号','}':'右花括号','=':'等号','.':'点号'};
+    const hint=items[i].suggestion.kind==='string_quotes'?'引号 → 英文双引号 " "':
+      plan.after===' '?'全角空格 → 普通空格':label[plan.after]+' → 英文 '+plan.after;
+    row.append(btn,el('code',hint));
+    intro.append(row);
+  }
+  if(!document.getElementById('repair-strip').hidden){
+    intro.append(el('p','点代码下的「预览修复」，继续检查改完标点后的报错。','cjdiag-mark-tip'));
+  }
+  const list=el('details','','cjdiag-mark-details');
+  list.append(el('summary','逐条查看建议与编译器原文（'+items.length+'）'));
+  parent.insertBefore(intro,hosts[0]);
+  parent.insertBefore(list,hosts[0]);
+  list.append(...hosts);
+  return ()=>{
+    if(list.parentNode===parent)list.replaceWith(...hosts);
+    intro.remove();
+  };
 }
 
 function enrich(host,issue,d,data,local,text,active,edits,locate) {
@@ -105,6 +153,10 @@ export function initCjdiag({context,request=fetch,edits=null,locate=()=>{}}) {
           const source=target.source.text.replace(/\r\n?/g,'\n');
           const undo=enrich(host,items[at],view.diagnostics[at],data,local,source,active,edits,locate);
           if(undo)restore.push(undo);
+        }
+        if(!local){
+          const ungroup=groupMarks(hosts,items,data,target.source.text.replace(/\r\n?/g,'\n'));
+          if(ungroup)restore.push(ungroup);
         }
       }).catch(()=>{}); // Independent of compilation, editing and document search.
   }

@@ -925,3 +925,11 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 库 `09c087701e949ea2d9f60e7f80ee8f42d7748e97` 于 00:09:57 提交，按 GitCode、GitHub 顺序推送并核对两个 main。00:10:12 创建的[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52135424573)已经成功，包含 Linux 原生测试、8 个示例、原有回归和新增格式复核。包含编辑器示例的本地源码归档 SHA-256 为 `c191cad0f2e8234e761b315fcb9bd1fa22e2558220fb2bc5271e818ee089d34f`。平台精确上传完成时间未留存。
 
 本节所在工作台提交使用额外的测试脚本，CI 要求补充提交与原发行版的仓颉源码和示例一致。正式依赖仍指向 `71503759454eed68f0e2190726aa12a86b251621`，未覆盖发行标签。页面持续使用已验证的同一份库实现。
+
+## 2026-12-29 · 编辑器复核与多轮修复发布
+
+库 `09c087701e949ea2d9f60e7f80ee8f42d7748e97` 于 2026-12-28 00:09:57 提交，加入编辑器坐标参考实现和格式变体检查。00:10:12 创建的[库检查](https://github.com/Frank72316/cjdiag/actions/runs/52135424573)已成功。工作台 `663f2caebb1607d3607833989f6ab9a17cbb59f0` 于同日 00:14:17 提交，复核库的编辑器坐标。00:14:31 创建的[工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52135970700)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52135970665)均成功。两项目均已分别核对 GitCode 主仓库和 GitHub 同步仓库 main 一致。以上为北京时间，Actions 均由 push 触发。精确上传完成时间未留存。
+
+2026-12-29 北京时间 19:18:18 提交的库 `c1148e519e7a28815a7c2dc118b6d16959a1f77e` 已按顺序推送并核对 GitCode 与 GitHub main。19:18:38 创建的 [push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52509302384)失败。原生测试、示例和 188 例已通过。独立的多轮检查步骤未加载 SDK 环境，构建检查器找不到 `cjpm`，后续格式检查被跳过。未在该提交打标签。服务器精确上传时间未留存。
+
+2026-12-29 北京时间 19:22:17 提交库 `a2c82720b18ad126252b459b00825cacd596dd9a`，为独立检查步骤加载 SDK 环境。两个平台 main 均已核对。[19:22:33 创建的 push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52509938815)通过。两平台均已核对附注标签 `v0.11.0` 指向本次提交。GitCode 标签的独立导入复验通过。服务器精确上传完成时间未留存。

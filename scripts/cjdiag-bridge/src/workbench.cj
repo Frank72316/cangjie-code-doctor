@@ -29,5 +29,13 @@ func explainInput(): Unit {
     let source = decodeField(fields[1], 65536)
     let raw = decodeField(fields[2], 1048576)
     let exitCode: Int64 = if (fields[0] == "1") { 1 } else { 0 }
-    println(diagnose(source, "input.cj", raw, exitCode).toJson())
+    let view = diagnose(source, "input.cj", raw, exitCode)
+    let plan = planRepairs(view, source)
+    let report = view.toJson()
+    // Keep the existing Analysis wire fields. The editor independently
+    // rebuilds the exact edits and checks these counts before recompiling.
+    if (!report.endsWith("}")) { throw Exception("Invalid analysis report") }
+    let summary = ",\"repairPlan\":{\"state\":\"${plan.state}\",\"count\":${plan.edits.size}," +
+        "\"covered\":${plan.covered}}}"
+    println(report[0..report.size - 1] + summary)
 }

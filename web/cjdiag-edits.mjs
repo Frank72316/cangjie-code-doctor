@@ -25,6 +25,10 @@ export function sourceSpan(text,range,line){
 // Plain replacements stay on one line. Insertions require additional source
 // evidence. A single standard import is the only permitted extra line.
 const kinds=Object.freeze({
+  input_symbol:['lex_illegal_unicode','lex_unknown_start_of_token','lex_expected_digit'],
+  string_quotes:['lex_unknown_start_of_token','lex_illegal_unicode'],
+  string_join:'sema_invalid_binary_expr',
+  array_count:['sema_no_match_operator_function_call','sema_invalid_access_control','sema_undeclared_identifier'],
   parameter_colon:'parse_expected_right_delimiter',local_colon:'parse_expected_one_of_type_or_initializer',
   return_colon:'parse_missing_body',argument_comma:'parse_expected_right_delimiter',
   array_comma:'parse_expected_right_delimiter',close_quote:'lex_unterminated_single_line_string',
@@ -40,6 +44,39 @@ const kinds=Object.freeze({
   close_delimiter:'parse_expected_right_delimiter',collection_import:'sema_undeclared_identifier'
 });
 const word=/^[\p{L}_][\p{L}\p{N}_]*$/u;
+const markMap=new Map(Object.entries({
+  '：':':','，':',','；':';','（':'(','）':')','［':'[','］':']',
+  '｛':'{','｝':'}','＝':'=','。':'.','．':'.','　':' '
+}));
+function accepts(kind,code) {
+  if(!Object.hasOwn(kinds,kind))return false;
+  const expected=kinds[kind];
+  if(Array.isArray(expected))return expected.includes(code);
+  return !code || code===expected || (kind==='collection_import' && code==='sema_undeclared_type_name');
+}
+function matchesNewEdit(text,issue,patch) {
+  const {kind,before,after}=issue.suggestion;
+  const report=sourceSpan(text,issue.range,issue.line);
+  if(!report || issue.severity!=='error' || !issue.code || !patch)return false;
+  if(kind==='string_join'){
+    if(text[report.start]!=='+' || !word.test(before) || after!==before+'.toString()')return false;
+    const at=report.start;
+    return (patch.end<=at && /^[ \t]*$/.test(text.slice(patch.end,at))) ||
+      (patch.start>at && /^[ \t]*$/.test(text.slice(at+1,patch.start)));
+  }
+  if(report.start!==patch.start)return false;
+  if(kind==='input_symbol')return report.end===patch.end && markMap.get(before)===after;
+  if(kind==='array_count'){
+    const name=after.slice(0,-5);
+    if(!word.test(name) || after!==name+'.size')return false;
+    if(issue.code==='sema_undeclared_identifier')return ['len('+name+')','length('+name+')'].includes(before);
+    return before===name+(issue.code==='sema_invalid_access_control'?'.len':'.len()');
+  }
+  const content=before.slice(1,-1);
+  return kind==='string_quotes' && report.end===patch.start+1 && before.length>=2 &&
+    ['“”','＂＂'].includes(before[0]+before.at(-1)) && after==='"'+content+'"' &&
+    !/["\\$“”＂]|\/\/|\/\*|\*\//u.test(content);
+}
 function shape({kind,before,after}){
   switch(kind) {
     case 'builtin_type':return /^(?:U?Int(?:8|16|32|64)|Bool|String)$/.test(after) && word.test(before) &&
@@ -114,8 +151,7 @@ function insertionAt(text,issue) {
 
 export function editPreview(text,issue) {
   const edit=issue?.suggestion;
-  if(!edit || !Object.hasOwn(kinds,edit.kind) || (issue.code && issue.code!==kinds[edit.kind] &&
-      !(edit.kind==='collection_import' && issue.code==='sema_undeclared_type_name')))return null;
+  if(!edit || !accepts(edit.kind,issue.code))return null;
   const {before}=edit;
   let {after}=edit;
   let line=issue.line;
@@ -126,6 +162,9 @@ export function editPreview(text,issue) {
     const checked=insertionAt(text,issue);
     if(!checked)return null;
     ({line,after}=checked);
+  }else if(['input_symbol','string_quotes','array_count','string_join'].includes(edit.kind)){
+    if(!part(before) || !part(after) || before===after ||
+        !matchesNewEdit(text,issue,sourceSpan(text,edit.range,line)))return null;
   }else if(!part(before) || !part(after) || before===after || !shape(edit))return null;
   if(['similar_member','named_argument','condition_parentheses','escaped_keyword','builtin_type','output_name'].includes(edit.kind)){
     const report=sourceSpan(text,issue.range,issue.line),patch=sourceSpan(text,edit.range,line);
@@ -165,34 +204,49 @@ export function initEditNotice({editor,notice,getBase}) {
   function refresh(){
     if(saved && (saved.base!==getBase() || editor.value!==saved.changed))clear();
   }
-  function apply(issue,source){
-    if(editor.value!==source || editor.readOnly || editor.disabled || !getBase())return;
-    const preview=editPreview(source,issue);
-    if(!preview)return;
+  function commit(source,preview,batch=0){
+    if(!preview || editor.value!==source || editor.readOnly || editor.disabled || !getBase())return false;
     const {start,end,after,changed}=preview;
-    const base=getBase();
-    editor.setRangeText(after,start,end,'select');
+    const base=getBase(),selection=[editor.selectionStart,editor.selectionEnd],top=editor.scrollTop;
+    editor.setRangeText(after,start,end,batch?'preserve':'select');
+    if(batch){
+      const where=lineRange(changed,preview.line);
+      if(where)editor.setSelectionRange(where.start,where.end);
+    }
     editor.dispatchEvent(new Event('input',{bubbles:true}));
-    if(editor.value!==changed || getBase()!==base)return;
+    if(editor.value!==changed || getBase()!==base)return false;
     const transaction={base,changed};
     saved=transaction;
-    const undo=el('button','撤销建议','cjdiag-undo');
+    const undo=el('button',batch?'撤销整次修复':'撤销建议','cjdiag-undo');
     undo.type='button';
     undo.addEventListener('click',()=>{
-      if(saved!==transaction || editor.value!==changed || getBase()!==base)return;
-      editor.setRangeText(preview.before,start,start+after.length,'select');
+      if(saved!==transaction || editor.value!==changed || getBase()!==base || editor.disabled || editor.readOnly)return;
+      if(batch){
+        editor.setRangeText(source,0,changed.length,'preserve');
+        editor.setSelectionRange(...selection);
+        editor.scrollTop=top;
+      }else editor.setRangeText(preview.before,start,start+after.length,'select');
       editor.dispatchEvent(new Event('input',{bubbles:true}));
       editor.focus({preventScroll:true});
     });
     const canRun=!document.getElementById('local-check-run').disabled;
-    notice.replaceChildren(el('span','第 '+preview.line+' 行已改在副本里。'+
+    const note=batch?'已在副本中采用 '+batch+' 处修改，尚未运行。':'第 '+preview.line+' 行已改在副本里。';
+    notice.replaceChildren(el('span',note+
       (canRun?'下一步，点下方「运行并验证」。':'尚未验证，请检查本机运行条件。')),undo);
     notice.hidden=false;
     editor.focus({preventScroll:true});
     editor.scrollTop=Math.max(0,(preview.line-3)*25);
     notice.scrollIntoView({block:'center'});
+    return true;
   }
-  return {apply,refresh};
+  function apply(issue,source){return commit(source,editPreview(source,issue));}
+  function applyReview(source,report){
+    if(report?.state!=='verified' || !Number.isSafeInteger(report.count) || report.count<1 || report.count>8 ||
+       !report.candidate || report.candidate===source || !report.steps?.length)return false;
+    const changed=report.candidate;
+    return commit(source,{start:0,end:source.length,after:changed,changed,line:report.steps[0].changes[0].line},report.count);
+  }
+  return {apply,applyReview,refresh};
 }
 
 export function renderEdit(body,issue,text,active,apply){
@@ -212,7 +266,8 @@ export function renderEdit(body,issue,text,active,apply){
     if(importing && key==='before')code.append(preview.suffix);
     else if(importing)code.append(el('mark',preview.after.trimEnd()),'\n',preview.suffix);
     else {
-      const mark=el('mark',preview[key]||'▏');
+      const space=issue.suggestion.kind==='input_symbol' && preview.after===' ';
+      const mark=el('mark',space?(key==='before'?'全角空格':'普通空格'):preview[key]||'▏');
       if(!preview[key])mark.setAttribute('aria-label','插入位置');
       code.append(preview.prefix,mark,preview.suffix);
     }

@@ -8,7 +8,7 @@ import {validateCheckTrail} from '../../../web/check-trail.mjs';
 import {release} from '../../cjdiag-release.mjs';
 
 export const hash=value=>createHash('sha256').update(value).digest('hex');
-const keys=['07-types','09-new-error','12-verified','24-parameter','36-ambiguous','30-param-colon',
+const keys=['02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous','30-param-colon',
   '22-own-diagnostic','23-own-output','01-diagnostic','02-parameters','03-extra','04-correct'];
 const load=async(path,bytes=2_000_000)=>{
   const info=await stat(path);
@@ -56,7 +56,7 @@ export function checkCourse(current,before,run){
   assert.deepEqual(run.result,current);
   assert.equal(current.commit,release.commit);
   assert.equal(current.library,release.version);
-  assert.equal(current.library,'0.10.0','This comparison was designed for 0.10.0');
+  assert.equal(current.library,'0.11.0','Inspect the original reports again when updating this comparison.');
   assert.equal(before.library,'0.9.0');
   assert.equal(before.catalogSha256,current.catalogSha256);
   assert.deepEqual([current.executed,before.executed],[false,false]);
@@ -105,9 +105,16 @@ export async function reviewData(folder,report,run){
   const receipt=JSON.parse(await load(join(folder,'cjdiag-captures.json')));
   assert.deepEqual(receipt,{version:release.version,commit:release.commit,checksums});
   const course=async v=>JSON.parse(await readFile(new URL('../../../docs/cjdiag/course-'+v+'.json',import.meta.url)));
-  const current=await course('0.10.0'),before=await course('0.9.0');
+  const current=await course(release.version),before=await course('0.9.0');
   const samples=checkCourse(current,before,run);
   const matrix=JSON.parse(await load(report));
   checkMatrix(matrix);
-  return {shots,array,samples,current,before,matrix,receipt};
+  const reviews=JSON.parse(await readFile(new URL('../../../docs/cjdiag/reviews-'+release.version+'.json',import.meta.url)));
+  assert.equal(reviews.scope,'developer regression, no program executed');
+  assert.deepEqual(reviews.compiler,matrix.compiler);
+  assert.equal(reviews.cases.length,54);
+  assert.equal(hash(JSON.stringify(reviews.cases)),'824d38928e90487be4357b929ce1f902dde8a4b12f66a7828e1d95c1daa370c1');
+  assert.deepEqual(reviews.counts,{verified:26,needs_input:22,already_passed:2,round_limit:1,limit_exceeded:1,incomplete:1,overlap:1});
+  assert.deepEqual(reviews.counts,reviews.cases.reduce((acc,r)=>{acc[r.state]=(acc[r.state]||0)+1;return acc;},{}));
+  return {shots,array,samples,current,before,matrix,reviews,receipt};
 }

@@ -1,6 +1,7 @@
 import { readRecord, compileView, sourceIsCurrent, validateSource, lineRange, MAX_REPORT_BYTES, MAX_SOURCE_BYTES } from './report.mjs';
 import { validateTask, taskLabel } from './task.mjs';
 import { initResearch } from './research.mjs';
+import { initRepairUI } from './cjdiag-review-ui.mjs';
 import { initEditNotice } from './cjdiag-edits.mjs';
 import { initSourceEntry } from './source-entry.mjs';
 import { ownProgram } from './source-capture.mjs';
@@ -47,6 +48,7 @@ let revisionListRequest = 0;
 let verificationUI = null;
 let localCheckUI = null;
 let sourceEntry = null;
+let repairUI = null;
 let aiUI = null;
 function feedback(message = '') { $('feedback').textContent = message; $('feedback').hidden = !message; }
 function element(tag, text, className) { const e = document.createElement(tag); e.textContent = text; if (className) e.className = className; return e; }
@@ -245,6 +247,7 @@ function documentTarget() {
 function refreshDocumentControls() {
   signatureUI.refresh();
   cjdiagUI.refresh();
+  repairUI?.refresh();
   const sameSource = current(), target = documentTarget();
   if (activeDocumentTarget !== target) {
     activeDocumentTarget = target;
@@ -266,7 +269,8 @@ function refreshDocumentControls() {
     : '编辑副本后，可在“查看修改并保存”中选择附带原诊断依据。检索在本机完成。';
   const ready = health.available && health.token && target && !compiling && !health.busy && !loadingSample;
   $('compile-example').disabled = !health.available || !canRecompileSample() || !sameSource || compiling || health.busy || retrievingDocuments || loadingSample;
-  $('refresh-health').disabled = compiling || health.busy || retrievingDocuments;
+  $('refresh-health').disabled = compiling || health.busy || retrievingDocuments || repairUI?.pending();
+  if(repairUI?.pending())$('compile-example').disabled=true;
   $('retrieve-documents').disabled = !ready || retrievingDocuments;
   $('load-document-history').disabled = !health.token || !target || retrievingDocuments || loadingSample || compiling;
   for(const button of $('document-history-list').querySelectorAll('button'))button.disabled=$('load-document-history').disabled;
@@ -420,7 +424,9 @@ function refreshBeginnerGuide() {
     const passed=compileView(record).status==='compile_passed';
     title=passed?'你的程序编译通过了':'看看你的程序哪里出错';
     detail=passed?'只编译了临时副本，尚未运行。若有警告，也可以点行号查看。':
-      '点击报错行号定位。核对改法后点「应用到副本」，或直接在源码框修改。';
+      health.cjdiag?.available && health.sourceCapture
+        ? '点代码下的「预览修复」查看多处改法，或点报错行号逐条修改。预览只编译，不运行。'
+        : '点击报错行号定位，对照提示在源码副本中修改。';
   } else if (selectedCase==='api_slice') {
     title='取中间两个成绩'; detail='需要逐行输出 81 和 94。对照第 3 行的参数说明，想想第二个数代表位置还是长度。';
   } else if (documentEvidence) {
@@ -870,7 +876,7 @@ $('compile-example').addEventListener('click', async () => {
 localCheckUI = initLocalCheckUI({
   context:() => ({
     health, record, source:{name:currentName,text:$('source').value}, changed:record && !current(),
-    saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision
+    saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision || repairUI?.pending()
   }),
   onReview:item=>{
     navigation.navigate('/records');
@@ -892,8 +898,8 @@ localCheckUI = initLocalCheckUI({
 });
 sourceEntry=initSourceEntry({
   context:()=>({health,record,ticket:loading,editor:$('source').value,
-    busy:compiling||loadingSample||savingRevision||retrievingDocuments}),
-  refreshHealth,allowReplace:allowSourceReplacement,activate:()=>navigation.navigate('/diagnostics'),
+    busy:compiling||loadingSample||savingRevision||retrievingDocuments||repairUI?.pending()}),
+  refreshHealth,allowReplace:allowSourceReplacement,onVisibility:()=>repairUI?.refresh(),activate:()=>navigation.navigate('/diagnostics'),
   accept:result=>{
     ++loading;
     selectedCase=null;
@@ -907,10 +913,18 @@ sourceEntry=initSourceEntry({
 });
 const navigation = initNavigation();
 initResearch({download});
+const editNotice=initEditNotice({editor:$('source'),notice:$('cjdiag-notice'),getBase:()=>record});
 const cjdiagUI=initCjdiag({
   context:()=>({target:loadingSample || compiling ? null:documentTarget(),token:health.token,health:health.cjdiag}),
-  edits:initEditNotice({editor:$('source'),notice:$('cjdiag-notice'),getBase:()=>record}),
+  edits:editNotice,
   locate:(line,span,source)=>{if($('source').value===source)focusSourceLine(line,null,span);}
+});
+repairUI=initRepairUI({
+  editor:$('source'),edits:editNotice,onBusy:refreshSource,
+  context:()=>({record,ticket:loading,name:currentName,original:current(),eligible:ownProgram(record)||Boolean(selectedCase),
+    loading:loadingSample||compiling,capture:health.sourceCapture,token:health.token,
+    version:health.cjdiag?.available?health.cjdiag.version:null,
+    busy:health.busy||savingRevision||retrievingDocuments||!$('local-check-cancel').hidden})
 });
 const signatureUI=initSignatureHints({
   context:()=>({record,current:current() && !loadingSample,token:health.token,enabled:health.signatureHints}),

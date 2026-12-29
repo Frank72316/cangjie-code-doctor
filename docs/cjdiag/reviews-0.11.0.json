@@ -1,0 +1,462 @@
+{
+  "compiler": [
+    "Cangjie Compiler: 1.0.5 (cjnative)",
+    "Target: x86_64-w64-mingw32"
+  ],
+  "scope": "developer regression, no program executed",
+  "counts": {
+    "verified": 26,
+    "round_limit": 1,
+    "limit_exceeded": 1,
+    "needs_input": 22,
+    "overlap": 1,
+    "incomplete": 1,
+    "already_passed": 2
+  },
+  "cases": [
+    {
+      "case": "two_stages",
+      "state": "verified",
+      "changes": [
+        4,
+        2
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "local_then_mutation",
+      "state": "verified",
+      "changes": [
+        1,
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "array_then_property",
+      "state": "verified",
+      "changes": [
+        3,
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "identifier_offsets",
+      "state": "verified",
+      "changes": [
+        1,
+        2
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "three_stages",
+      "state": "verified",
+      "changes": [
+        2,
+        1,
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "fourth_not_attempted",
+      "state": "round_limit",
+      "changes": [
+        2,
+        1,
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "ninth_not_attempted",
+      "state": "limit_exceeded",
+      "changes": [
+        8
+      ],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "ambiguous_after_round",
+      "state": "needs_input",
+      "changes": [
+        2
+      ],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "array_comma",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "colon",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "narrow_quotes",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "symmetric_quotes",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "empty_quotes",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "inner_brackets",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "punctuation_in_comment",
+      "state": "verified",
+      "changes": [
+        2
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "different_parens",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "declaration",
+      "state": "verified",
+      "changes": [
+        5
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "member_dot",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "brackets",
+      "state": "verified",
+      "changes": [
+        3
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "indent",
+      "state": "verified",
+      "changes": [
+        2
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "bom_crlf",
+      "state": "verified",
+      "changes": [
+        2
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "join_right",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "join_left",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "join_bool",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "join_two_names",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "len_builtin",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "length_builtin",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "len_field",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "len_method",
+      "state": "verified",
+      "changes": [
+        1
+      ],
+      "originalExit": 1,
+      "finalExit": 0
+    },
+    {
+      "case": "string_has_other_units",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "len_extra_argument",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "len_comment",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "len_custom",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "len_mutable",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "bounds",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "empty_array",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "negative_index",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "too_large",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "negative_unsigned",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "ambiguous_print",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "ambiguous_equal",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "decimal_comma",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "decimal_dot",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "ambiguous_bracket",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "unpaired",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "interpolation",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "ambiguous_escape",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "compound",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "calculation",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "arithmetic",
+      "state": "needs_input",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "overlap_imports",
+      "state": "overlap",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "compiler_limit",
+      "state": "incomplete",
+      "changes": [],
+      "originalExit": 1,
+      "finalExit": 1
+    },
+    {
+      "case": "literal",
+      "state": "already_passed",
+      "changes": [],
+      "originalExit": 0,
+      "finalExit": 0
+    },
+    {
+      "case": "comment",
+      "state": "already_passed",
+      "changes": [],
+      "originalExit": 0,
+      "finalExit": 0
+    }
+  ]
+}

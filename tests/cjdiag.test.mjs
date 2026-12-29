@@ -21,6 +21,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const fixture=async id=>JSON.parse(await readFile(join(root,'tests/fixtures',id+'.json')));
 const packet=record=>({
   schemaVersion:1,libraryVersion:release.version,status:'compile_failed',exitCode:1,parseState:'complete',
+  repairPlan:{state:'none',count:0,covered:0},
   diagnosticCount:1,evidence:[],issues:compileView(record).diagnostics.map(d=>({
     code:d.code,line:d.line,column:d.column,severity:d.severity,matched:true,identifier:'',title:'title',reason:'why',action:'step',range:null
   }))
@@ -114,7 +115,8 @@ test('interruptions, invalid output and disagreeing evidence do not replace raw 
   const record=await fixture('api_slice');
   const good=packet(record);
   for(const out of [{...ok(''),reason:'timeout'}, {...ok('{}'),exitCode:1},ok('not json'),
-    ...[{libraryVersion:'old'},{status:'compile_passed'},{diagnosticCount:10},{issues:[{...good.issues[0],line:1}]}]
+    ...[{repairPlan:null},{repairPlan:{state:'ready',count:1,covered:1}},{repairPlan:{state:'none',count:2,covered:0}},
+      {libraryVersion:'old'},{status:'compile_passed'},{diagnosticCount:10},{issues:[{...good.issues[0],line:1}]}]
       .map(diff=>ok(JSON.stringify({...good,...diff})))]) {
     await assert.rejects((await fake(()=>out)).explain({record}),{status:503});
   }
