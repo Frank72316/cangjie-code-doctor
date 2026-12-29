@@ -4,7 +4,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {resolve, join} from 'node:path';
-import {release,editorRelease} from './cjdiag-release.mjs';
+import {release,editorRelease,batchRelease} from './cjdiag-release.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lib = resolve(process.argv[2] ?? join(root, '..', 'cjdiag'));
@@ -33,7 +33,14 @@ async function project(name, path) {
     assert.match(editorRelease.commit,/^[a-f0-9]{40}$/);
     assert.equal(await git(path,'rev-parse','refs/tags/'+editorRelease.tag+'^{commit}'),editorRelease.commit,'Editor tag');
     await git(path,'merge-base','--is-ancestor',editorRelease.commit,commit);
-    tags.push(...new Set([pinned,editorRelease.tag,...local]));
+    assert.match(batchRelease.tag,/^batch-v\d+\.\d+\.\d+$/);
+    assert.match(batchRelease.commit,/^[a-f0-9]{40}$/);
+    assert.equal(await git(path,'rev-parse','refs/tags/'+batchRelease.tag+'^{commit}'),batchRelease.commit,'Batch consumer tag');
+    await git(path,'merge-base','--is-ancestor',batchRelease.commit,commit);
+    for(const part of ['src','cjpm.toml','LICENSE']){
+      assert.equal(await git(path,'rev-parse',batchRelease.commit+':'+part),await git(path,'rev-parse',release.commit+':'+part));
+    }
+    tags.push(...new Set([pinned,editorRelease.tag,batchRelease.tag,...local]));
   }
   const endpoints = await Promise.all(platforms.map(async ([platform, base]) => {
     const url = base + name;
@@ -46,12 +53,13 @@ async function project(name, path) {
     for (const tag of tags) {
       const ref = 'refs/tags/' + tag;
       assert.equal(remote[ref], await git(path, 'rev-parse', ref), platform + ' ' + tag);
-      const target=tag===editorRelease.tag?editorRelease.commit:tag==='v'+release.version?release.commit:commit;
+      const target=tag===batchRelease.tag?batchRelease.commit:tag===editorRelease.tag?editorRelease.commit:
+        tag==='v'+release.version?release.commit:commit;
       assert.equal(remote[ref + '^{}'] ?? remote[ref], target, platform + ' ' + tag + ' commit');
     }
     return {platform, url, main: remote.HEAD, tags};
   }));
-  const pinned=name==='cjdiag'?{dependency:{version:release.version,commit:release.commit},editor:editorRelease}:{};
+  const pinned=name==='cjdiag'?{dependency:{version:release.version,commit:release.commit},editor:editorRelease,batch:batchRelease}:{};
   return {name, commit, committedAt, logBlob, ...pinned, endpoints};
 }
 

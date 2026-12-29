@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {makeServer} from '../scripts/preview.mjs';
-import {readStarter,release,starterHash,starterName,editorRelease} from '../scripts/cjdiag-release.mjs';
+import {readStarter,release,starterHash,starterName,editorRelease,batchRelease} from '../scripts/cjdiag-release.mjs';
 import {programs} from '../web/library-programs.mjs';
 import {createHash} from 'node:crypto';
 
@@ -25,6 +25,13 @@ test('library route, fixed examples and both versioned installation paths are re
   assert.match(page,/class="nav-item" href="\/library"/);
   assert.ok(page.includes('download="'+starterName+'"'));
   assert.ok(page.includes('/blob/'+editorRelease.tag+'/docs/vscode.md'));
+  assert.ok(page.includes('/blob/'+batchRelease.tag+'/examples/batch/README.md'));
+  assert.match(batchRelease.commit,/^[a-f0-9]{40}$/);
+  for(const asset of ['source-batch','batch-panel','batch-copies','batch-report']){
+    const response=await get('/'+asset+'.mjs');
+    assert.equal(response.status,200);
+    assert.match(response.headers.get('content-type'),/javascript/);
+  }
   const js=await (await get('/library.mjs')).text();
   assert.ok(js.includes('git = "'+release.origin+'", tag = "v'+release.version+'"'));
   assert.ok(js.includes('path = "../cjdiag"'));

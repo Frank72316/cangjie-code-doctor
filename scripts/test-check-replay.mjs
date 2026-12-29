@@ -56,6 +56,9 @@ const {SystemRoot,TEMP,TMP,USERPROFILE,ComSpec}=process.env;
 const packageEnv={SystemRoot,TEMP,TMP,USERPROFILE,ComSpec,LOCALAPPDATA:sessionRoot,DOCTOR_SESSION_PIPE:'1',
   Path:join(SystemRoot,'System32'),PATHEXT:'.COM;.EXE;.BAT;.CMD',WINDIR:SystemRoot};
 if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
+  const {testBatchKit}=await import('./test-batch-kit.mjs');
+  await testBatchKit({packed,packageEnv,sessionRoot,ComSpec});
+  if(process.argv.includes('--batch-kit-only')){await verifyPackage(packed);process.exit(0);}
   // Check what a new user gets with no SDK on PATH, under a Chinese file name.
   const file=join(sessionRoot,'计数 & 练习 1.cj');
   const source='main() {\r\n    let count: Int64 = three\r\n    println(count)\r\n}\r\n';
@@ -129,7 +132,8 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
     await cp(join(packed,'starter'),starter,{recursive:true});
     for(const [name,pattern] of [['demo',/three → 3[\s\S]*compile_passed/],['review',/verified 2\/3[\s\S]*stale=true/],
       ['decisions',/print_number[\s\S]*println\("three"\)[\s\S]*stale=true/],
-      ['arguments',/第 2 个参数 b[\s\S]*add\(2, 3\)[\s\S]*invalid=true stale=true/]]) {
+      ['arguments',/第 2 个参数 b[\s\S]*add\(2, 3\)[\s\S]*invalid=true stale=true/],
+      ['batch',/cjdiag-batch --demo/]]) {
       const cwd=join(starter,name);
       assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
       const opts={env:localEnvironment(),cwd,windowsHide:true,timeout:150000,encoding:'utf8'};
@@ -140,7 +144,7 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       assert.match(trial.stdout,pattern);
     }
     await verifyPackage(packed);
-    console.log('PASS standalone kit, all 13 examples, four explicit choices, two typed arguments, cancellation, unchanged files and four CJPM consumers.');
+    console.log('PASS standalone kit, all 13 examples, four explicit choices, two typed arguments, cancellation, unchanged files and five CJPM consumers.');
   }
 }
 if(kit) process.exit(0);
@@ -177,6 +181,9 @@ try {
   if(demo && process.argv.includes('--library-only')) {
     const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');
     await testLibrary(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo && process.argv.includes('--batch-only')) {
+    const {testBatchBrowser}=await import('./test-source-batch.mjs');
+    await testBatchBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   } else if(demo && process.argv.includes('--argument-only')) {
     const {testArgumentBrowser}=await import('./test-cjdiag-argument-browser.mjs');
     await testArgumentBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
@@ -204,6 +211,8 @@ try {
       await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testArgumentBrowser}=await import('./test-cjdiag-argument-browser.mjs');
       await testArgumentBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testBatchBrowser}=await import('./test-source-batch.mjs');
+      await testBatchBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');

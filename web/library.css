@@ -93,3 +93,8 @@ body[data-page="library"] #library {display:block;}
   #library .lib-input .lib-caption {padding:9px 12px;}
   #library #lib-message:not(:empty) {left:20px;}
 }
+
+#library .lib-batch { margin-block:16px 2px; padding:14px 18px; border:1px solid #bdc9af; background:#f5f8ed; color:#314929; overflow-wrap:anywhere; }
+#library .lib-batch summary { font-size:16px; font-weight:700; cursor:pointer; }
+#library .lib-batch p { line-height:1.75; margin:9px 0; }
+#library .lib-batch button { margin:6px 0 4px; font-size:15px; white-space:normal; }

@@ -12,6 +12,8 @@ export const release = Object.freeze({
 });
 // The extension is released independently. Doctor links to the guide but does not load the VSIX.
 export const editorRelease = Object.freeze({tag:'vscode-v0.2.0',commit:'370938a2e34ad98966a5ddb970fc96112645b056'});
+// Separate application of the same cjdiag API. No change to the library pin.
+export const batchRelease = Object.freeze({tag:'batch-v0.1.0',commit:'6f28ef63ec18865c491961993f9dfdae9668d824'});
 export const exeName = 'cjdiag-bridge' + (process.platform === 'win32' ? '.exe' : '');
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 

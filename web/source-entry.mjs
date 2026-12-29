@@ -1,5 +1,6 @@
-import {MAX_SOURCE_BYTES} from './report.mjs';
-import {validateOwnFile,sourceSnapshot,readSourceResult,ownProgram} from './source-capture.mjs';
+import {validateOwnFile,ownProgram} from './source-capture.mjs';
+import {readBatch,readOwnInput,compileInput,examples} from './source-batch.mjs';
+import {initBatchPanel} from './batch-panel.mjs';
 
 const $=id=>document.getElementById(id);
 const bytes=text=>new TextEncoder().encode(text).length;
@@ -7,27 +8,38 @@ const defaultName='main.cj';
 
 // Keep the previous record, tests and edits intact until we have a verified
 // compiler response for exactly the displayed draft. No upload on file choice.
-export function initSourceEntry({context,allowReplace,accept,refreshHealth,activate,onVisibility=()=>{}}){
+export function initSourceEntry({context,allowReplace,accept,refreshHealth,activate,download,onVisibility=()=>{}}){
   const panel=$('source-entry'),editor=$('entry-text'),status=$('entry-status'),open=$('open-source-entry');
-  const submit=$('entry-compile');
+  const submit=$('entry-compile'),demoActions=document.querySelectorAll('[data-batch-demo]');
   let name=defaultName,serial=0,reading=false,pending=null,notice='',error=false,invalidFile=false;
   const enabled=()=>Boolean(context().health.sourceCapture && context().health.token);
   const visible=()=>!panel.hidden;
+  const batch=initBatchPanel({context,enabled,visible,accept,allowReplace,download,refreshHealth,refreshEntry:refresh,close});
   function message(text='',failed=false){
     notice=text;error=failed;
     refresh();
   }
   function refresh(){
     const {health,busy,record}=context();
-    open.hidden=!enabled();
+    $('source-file').multiple=enabled();
+    open.hidden=!enabled() && !batch.active();
     open.disabled=Boolean(busy||health.busy);
     $('tutorial-own').hidden=open.hidden;
     $('tutorial-own').disabled=open.disabled;
-    open.textContent=ownProgram(record)?'检查另一份代码':'检查我的代码';
+    $('tutorial-multiple').hidden=open.hidden;
+    for(const action of demoActions){
+      action.hidden=open.hidden;
+      action.disabled=open.disabled || reading || Boolean(pending);
+      action.textContent=batch.active()?'返回本批文件 →':'先试三份练习 →';
+    }
+    open.textContent=batch.active()?'返回批量检查（'+batch.size()+'）':ownProgram(record)?'检查另一份代码':'检查我的代码';
     $('compile-example').hidden=ownProgram(record);
     $('sample-select').options[0].textContent=ownProgram(record)?'我的程序':'当前载入的记录';
-    $('import-source-hint').textContent=enabled()?'导入后先核对内容，确认后只编译副本。':'仅导入自己信任的源码。运行前请先核对副本。';
+    $('import-source').textContent=batch.active()?'返回本批文件':enabled()?'导入 .cj 文件（可多选）':'导入 .cj 文件';
+    $('import-source-hint').textContent=batch.active()?'请先结束本批，再选择其他文件。':enabled()?'导入后先核对内容，确认后只编译副本。':'仅导入自己信任的源码。运行前请先核对副本。';
     if(!visible())return;
+    batch.refresh();
+    if(batch.active())return;
     const locked=reading || Boolean(pending);
     const text=editor.value;
     const count=text?text.split('\n').length:0;
@@ -56,9 +68,10 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     $('workspace').setAttribute('data-entering-source','');
     refresh();
     panel.scrollIntoView({block:'start'});
-    editor.focus({preventScroll:true});
+    if(!batch.active())editor.focus({preventScroll:true});
   }
   function close(){
+    batch.hideWarning();
     ++serial;
     panel.hidden=true;
     reading=false;
@@ -73,17 +86,32 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     editor.value='';
     message();
   }
-  async function loadFile(file){
-    if(pending || reading)return;
+  async function loadFiles(files,demo=false){
+    if(pending || reading || !enabled() || batch.active())return;
     show();
     const ticket=++serial;
     reading=true;
     message();
     try{
-      if(file.size>MAX_SOURCE_BYTES)throw Error('文件超过 64 KiB，请选择小一些的单文件。');
-      const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      const rows=await readBatch(files);
+      if(ticket!==serial || !visible())return;
+      if(!enabled())throw Error('编译环境已变化。请检查后重新选择文件。');
+      batch.set(rows,demo);
+    }catch(e){
+      if(ticket===serial){notice=e.message;error=true;}
+    }finally{
+      if(ticket===serial){reading=false;refresh();}
+    }
+  }
+  async function loadFile(file){
+    if(pending || reading || batch.active())return;
+    show();
+    const ticket=++serial;
+    reading=true;
+    message();
+    try{
+      const raw=await readOwnInput(file);
       if(ticket!==serial)return;
-      validateOwnFile(file.name,raw);
       editor.value=raw;
       invalidFile=false;
       name=file.name;
@@ -99,20 +127,13 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
   }
   async function check(){
     refresh();
-    if(submit.disabled || !visible() || !allowReplace())return;
+    if(submit.disabled || !visible() || batch.active() || !allowReplace())return;
     const ticket=++serial,controller=new AbortController();
     const original=context(),text=editor.value,file=name;
     pending=controller;
     message();
     try{
-      const source=await sourceSnapshot(file,text);
-      if(ticket!==serial || controller.signal.aborted)return;
-      const response=await fetch('/api/local-sources',{method:'POST',
-        headers:{'Content-Type':'application/json','X-Doctor-Token':original.health.token},
-        body:JSON.stringify({source,confirmed:true}),signal:controller.signal});
-      const data=await response.json();
-      if(!response.ok)throw Error(data.error||'编译未完成，请检查本机环境。');
-      const result=await readSourceResult(data,source);
+      const result=await compileInput(file,text,original.health.token,controller.signal);
       const now=context();
       if(ticket!==serial || controller.signal.aborted)return;
       if(editor.value!==text || name!==file || now.record!==original.record || now.editor!==original.editor ||
@@ -139,6 +160,7 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
   document.addEventListener('doctor-page',event=>{
     if(visible() && event.detail!=='/diagnostics'){
       pending?.abort();
+      batch.stop();
       close();
     }
   });
@@ -151,11 +173,28 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     condition:['condition.cj','main() {\n    let n = -2\n    if (n) {\n        println("进入分支")\n    } else {\n        println("跳过分支")\n    }\n}'],
     index:['scores.cj','main() {\n    let scores = [52, 81, 94, 66]\n    println(scores[4])\n}']
   };
+  function tryBatch(){
+    if(batch.active()){show();return;}
+    return loadFiles(examples.map(([file,text])=>new File([text],file,{type:'text/plain'})),true);
+  }
+  for(const action of demoActions)action.addEventListener('click',async()=>{
+    const before=serial;
+    await activate();
+    if(before!==serial || $('workspace').hidden || visible())return;
+    if(!enabled() && !batch.active()){
+      $('feedback').textContent='批量检查需要本机仓颉编译器。请打开环境详情，或使用附带编译器的 Windows 离线包。';
+      $('feedback').hidden=false;
+      return;
+    }
+    tryBatch();
+  });
   $('entry-demo').addEventListener('change',event=>{
     const key=event.target.value;
     event.target.value='';
-    if(!Object.hasOwn(starter,key) || editor.value || reading || pending || !visible() ||
+    if(editor.value || reading || pending || !visible() || batch.active() ||
        !enabled() || $('entry-demo').hidden)return;
+    if(key==='batch')return tryBatch();
+    if(!Object.hasOwn(starter,key))return;
     [name,editor.value]=starter[key];
     editor.dispatchEvent(new Event('input',{bubbles:true}));
     message(key==='argument'?'先点「只编译这份副本」，再点「填写参数 b」。题目要算 2 + 3，请填 3。':
@@ -165,7 +204,7 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
   });
   $('entry-clear').addEventListener('click',()=>{reset();editor.focus();});
   $('entry-back').addEventListener('click',()=>{
-    if(pending)return;
+    if(pending || batch.pending())return;
     close();
     open.focus();
   });
@@ -182,5 +221,5 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
     message();
   });
   submit.addEventListener('click',check);
-  return {refresh,loadFile,visible,enabled};
+  return {refresh,loadFile,loadFiles,visible,enabled,guidance:batch.guidance,hasUnexported:batch.hasUnexported,choose:()=>batch.active()?show():$('source-file').click()};
 }

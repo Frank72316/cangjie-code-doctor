@@ -96,6 +96,15 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 4. 点“撤回这次修改，重新填写参数”，改填 3，复编并采用。再运行，实际输出应为 5。
 演示只运行自己的可信示例。修改、复编和运行是分开的操作。
 
+一次检查多份独立练习
+1. 点“检查我的代码”，在下方示例里选“批量检查 · 三份独立练习”，也可以直接多选 2 至 8 个可信文件。
+2. 核对预览后点“逐份编译”。示例中 1 份通过、2 份报错。选第 3 份，点“打开诊断并修复”。
+3. 练习目标是算出 2 + 3。点“填写参数 b”，填 3，复编，核对后采用。再点“返回批量检查”和“复查并更新这一项”。
+4. 通过数现在是 2。打开第 2 份，按提示把 three 改成数字 3，复查后应有 3 份编译通过。
+5. 下载检查报告可打印前后对照。汇总 JSON 只含最近的检查结果。二者均没有文件名或代码。
+6. 需要代码时单独下载已复查副本，ZIP 中每份按序号命名。结束本批或刷新页面前先保存。
+这一步只编译，不运行。请在每份程序里另行核对输出。文件相互引用的项目请使用原工程构建。
+
 把查错功能接入自己的工程
 侧栏打开“开源库接入”，点“下载示例工程”。用仓颉 SDK 1.0.5 可以断网构建。
 想直接在 VS Code 里检查，可另装 cjdiag 离线扩展。工作台本身不需要另装 SDK 或扩展。
@@ -197,6 +206,72 @@ if not defined src type "%~dp0app\cli\next.txt"
 if not "%DOCTOR_SESSION_PIPE%"=="1" pause
 exit /b %rc%
 """
+
+
+BATCH_NAME = '批量检查.cmd'
+BATCH_GUIDE = r"""批量检查多份练习
+双击「批量检查.cmd」先看三份样例。第一份通过，第二份第 2 行有未声明的名字，第三份第 3 行少传参数。
+也可以把 1 到 8 个可信的 .cj 文件一并拖到「批量检查.cmd」。每份都是独立程序，不会组成多文件工程。
+只编译、不运行、不改原文件。按编号找到有问题的文件，再单独拖到「离线查错.cmd」看改法。
+从 PowerShell 运行 .\批量检查.cmd --json "D:\作业\一.cj" "D:\作业\二.cj" 可获取不含文件名或源码的汇总。
+退出码 0 为全部编译通过，1 为存在编译报错，2 为文件或环境问题。内置示例故意有报错。
+
+"""
+
+
+def batch_launcher():
+    # Do not pass the raw command line through call, delayed expansion, or a
+    # second shell. Accept only fixed switches. Quote each absolute path.
+    lines = [r"""@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+set "mode="
+if /i "%~1"=="--json" (
+  set "mode=--json"
+  shift /1
+)
+if not "%~9"=="" goto count_error
+set "count=0"
+""".rstrip()]
+    for i in range(1, 9):
+        lines += [
+            f'if not "%~{i}"=="" (',
+            f'  if not "%count%"=="{i-1}" goto count_error',
+            f'  set "src{i}=%~f{i}"',
+            f'  set "count={i}"',
+            ')',
+        ]
+    lines += [r"""if not exist "%~dp0app\cli\cjdiag-batch.exe" goto missing
+if not exist "%~dp0app\cli\cjdiag-batch.exe.manifest" goto missing
+if not exist "%~dp0app\sdk\bin\cjc.exe" goto missing
+pushd "%~dp0app" || exit /b 2
+set "CANGJIE_HOME=%CD%\sdk"
+set "CANGJIE_PATH="
+set "CANGJIE_STDX_PATH="
+set "PATH=%CANGJIE_HOME%\runtime\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\bin;%CANGJIE_HOME%\third_party\llvm\bin;%SystemRoot%\System32;%SystemRoot%"
+if not defined mode type "cli\batch.txt"
+goto run%count%"""]
+    for i in range(9):
+        args = ' '.join(f'"%src{j}%"' for j in range(1, i+1)) if i else '--demo'
+        lines += [f':run{i}', r'"cli\cjdiag-batch.exe" %mode% ' + args, 'set "rc=%errorlevel%"', 'goto done']
+    lines += [r""":done
+popd
+if not defined mode if not "%DOCTOR_SESSION_PIPE%"=="1" pause
+exit /b %rc%
+:count_error
+if defined mode (
+  echo {"schemaVersion":1,"executed":false,"error":"file_count"}
+) else (
+  type "%~dp0app\cli\batch-count.txt"
+  if not "%DOCTOR_SESSION_PIPE%"=="1" pause
+)
+exit /b 2
+:missing
+echo Missing files. Please extract the entire ZIP archive. 1>&2
+if not defined mode if not "%DOCTOR_SESSION_PIPE%"=="1" pause
+exit /b 2
+"""]
+    return '\n'.join(lines)
 
 
 def stage_sdk(copy, sdk):
@@ -326,8 +401,58 @@ def stage_kit(folder, library, sdk):
     demo.mkdir()
     for name, text in KIT_EXAMPLES.items():
         (demo / name).write_text(text, encoding='utf-8', newline='\n')
-    (folder / '00_先读我.txt').write_text(KIT_README.format(**receipt), encoding='utf-8-sig', newline='\r\n')
-    (folder / 'starter/接入说明.txt').write_text(STARTER_README.format(**receipt), encoding='utf-8-sig', newline='\r\n')
+    (folder / '00_先读我.txt').write_text(KIT_README.format(**receipt) + '\n' + BATCH_GUIDE, encoding='utf-8-sig', newline='\r\n')
+    (folder / 'starter/接入说明.txt').write_text(STARTER_README.format(**receipt) + '\n在 batch 下运行 cjpm build --skip-script。按 batch/README.md 查看多份独立练习的结果。\n', encoding='utf-8-sig', newline='\r\n')
+
+
+def attach_batch(folder, stage, sdk, env, git, receipt, only):
+    """Build the optional consumer with precisely the library previously verified."""
+    import json
+    manifest = (ROOT / 'scripts/cjdiag-release.mjs').read_text(encoding='utf-8')
+    pinned = re.search(r"batchRelease = Object\.freeze\(\{tag:'(batch-v[0-9.]+)',commit:'([a-f0-9]{40})'", manifest)
+    require(pinned, 'Missing pinned batch consumer')
+    tag, ref = pinned.groups()
+    require(git('rev-parse', 'refs/tags/' + tag + '^{commit}').decode().strip() == ref,
+            'Batch tag differs from the pinned example')
+    for path in ('src', 'cjpm.toml', 'LICENSE'):
+        require(git('rev-parse', ref + ':' + path) == git('rev-parse', receipt['commit'] + ':' + path),
+                'Batch consumer uses another library')
+    work = stage / 'examples/batch'
+    files = ['cjpm.toml', 'src/main.cj', 'cjdiag-batch.exe.manifest', 'README.md',
+             'samples/ok.cj', 'samples/count.cj', 'samples/add.cj']
+    for name in files:
+        data = git('cat-file', 'blob', ref + ':examples/batch/' + name)
+        dest = work / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        if only:
+            kit = folder / 'starter/batch' / name
+            kit.parent.mkdir(parents=True, exist_ok=True)
+            if name == 'cjpm.toml':
+                require(data.count(b'path = "../.."') == 1, 'Batch dependency layout changed')
+                data = data.replace(b'path = "../.."', b'path = "../cjdiag"')
+            kit.write_bytes(data)
+    subprocess.run([sdk / 'tools/bin/cjpm.exe', 'build', '--skip-script'], cwd=work, check=True, timeout=180, env=env)
+    target = folder / 'app/cli'
+    exe = target / 'cjdiag-batch.exe'
+    shutil.copyfile(work / 'target/release/bin/main.exe', exe)
+    shutil.copyfile(work / 'cjdiag-batch.exe.manifest', target / 'cjdiag-batch.exe.manifest')
+    # Only compile the fixed, reviewed samples. None of their outputs are run.
+    demo = subprocess.run([exe, '--json', '--demo'], timeout=100, cwd=target, env=env,
+                          stdin=subprocess.DEVNULL, capture_output=True, check=False)
+    require(demo.returncode == 1 and not demo.stderr, 'Batch consumer check failed')
+    info = json.loads(demo.stdout)
+    require(info['libraryVersion'] == receipt['version'] and info['executed'] is False and
+            [i['firstErrorLine'] for i in info['items']] == [0, 2, 3] and
+            [info['passed'], info['failed'], info['unchecked']] == [1, 2, 0], 'Batch sample results differ')
+    meta = dict(library=receipt['commit'], libraryVersion=receipt['version'], example=ref, tag=tag, sha256=digest(exe))
+    (target / 'batch-build.json').write_text(json.dumps(meta, indent=2) + '\n', encoding='utf-8')
+    (target / 'batch.txt').write_text(
+        '仓颉批量检查    1 至 8 份可信的独立程序    仅编译副本，不执行程序。\n'
+        '不传文件时显示三份内置示例。按编号选择报错文件，单独拖到「离线查错.cmd」看建议。\n\n',
+        encoding='utf-8', newline='\r\n')
+    (target / 'batch-count.txt').write_text('每次请拖入 1 至 8 份独立练习。没有检查任何文件。\n', encoding='utf-8', newline='\r\n')
+    (folder / BATCH_NAME).write_text(batch_launcher(), encoding='ascii', newline='\r\n')
 
 
 def attach_cli(folder, library, sdk, receipt=None):
@@ -386,6 +511,7 @@ def attach_cli(folder, library, sdk, receipt=None):
         require(version == receipt['version'], 'Wrong CLI release')
         metadata = dict(version=version, commit=ref, sha256=digest(exe))
         (target / 'build.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+        attach_batch(folder, stage, sdk, env, git, receipt, only)
     for key, message in CLI_TEXT.items():
         (target / (key + '.txt')).write_text(message + '\n', encoding='utf-8', newline='\r\n')
     (folder / CLI_NAME).write_text(CLI_LAUNCHER, encoding='ascii', newline='\r\n')
@@ -451,7 +577,7 @@ def stage(folder, node, sdk, license_file, library=None):
     write(TRIAL, launcher('--student-trial', '学生试用'))
     if library:
         attach_cli(folder, library, sdk)
-    guide = GUIDE.replace('“启动工作台.cmd”', CLI_GUIDE + '“启动工作台.cmd”', 1) if library else GUIDE
+    guide = GUIDE.replace('“启动工作台.cmd”', CLI_GUIDE + BATCH_GUIDE + '“启动工作台.cmd”', 1) if library else GUIDE
     write('00_先读我.txt', guide, 'utf-8-sig')
 
 

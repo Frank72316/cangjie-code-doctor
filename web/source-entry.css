@@ -1,6 +1,8 @@
 /* Custom single-file work. While drafting, the previous exercise, its
    diagnostics and its expected output are all kept off screen. */
-#workspace[data-entering-source] > :is(.beginner-guide,.practice-inline,.diagnosis-toolbar,.workspace,.intro) { display:none !important; }
+#workspace[data-entering-source] > :is(.beginner-guide,.practice-inline,.diagnosis-toolbar,.workspace,.intro,.scope-note),
+#workspace[data-entering-source] #compile-guidance,
+body[data-page="diagnostics"]:has(#workspace[data-entering-source]) .journey-nav { display:none !important; }
 #workspace .diagnosis-toolbar { flex-wrap:wrap; }
 #usage-guide #tutorial-own {
   color:#385530; background:transparent; box-shadow:none; border:0; padding:3px 0; font-weight:650;
@@ -41,4 +43,66 @@
   #source-entry .entry-actions { gap:8px; }
   #source-entry .entry-lead { margin-bottom:14px; }
   #source-entry .entry-file { padding-inline:9px; }
+}
+
+/* A batch has a single selected file, independent of the single-file draft. */
+#source-entry [hidden],
+#source-entry[data-batch] > :is(.entry-body,.entry-actions,.entry-lead) { display:none !important; }
+#source-batch { min-width:0; margin-top:14px; }
+#source-batch .batch-top,#source-batch .batch-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#source-batch .batch-top { justify-content:space-between; padding:0 0 12px; }
+#source-batch #batch-summary { font-size:17px; line-height:1.6; }
+#source-batch #batch-end { min-height:32px; font-size:14px; padding:3px 10px; }
+#source-batch #batch-exit { padding:14px; margin:0 0 12px; border-left:4px solid #a35c34; background:#fff1d8; }
+#source-batch #batch-warning { margin:0 0 10px; color:#613718; }
+#source-batch #batch-exit button { padding:7px 12px; min-height:40px; margin:0 8px 5px 0; font-size:14px; }
+#source-batch #batch-discard { color:#8d3517; }
+#source-batch .batch-body { display:grid; grid-template-columns:minmax(296px,0.9fr) minmax(0,1.55fr); gap:22px; align-items:start; }
+#source-batch .batch-select { min-width:0; }
+#batch-list { display:grid; gap:7px; }
+#batch-list button { width:100%; min-height:54px; min-width:0; border:1px solid #bbc7ad; border-left:4px solid transparent; background:#fbfcf5; color:#253927;
+  display:grid; grid-template-columns:24px minmax(0,1fr) auto; justify-items:start; align-items:center; gap:10px; padding:10px 12px; font-weight:600;
+  box-shadow:none; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.45; font-size:15px; }
+#batch-list button[aria-pressed="true"] { border-color:#567344; border-left-color:#476331; background:#e1eed0; }
+#batch-list button:hover { border-color:#688353; }
+#batch-list .batch-id { font-size:13px; color:#53654a; font-family:var(--mono,monospace); }
+#batch-list .batch-file { max-width:100%; min-width:0; }
+#batch-list .batch-badge { color:#485849; font-size:13px; font-weight:600; }
+#batch-list [data-state="compile_passed"] .batch-badge { color:#2b6528; }
+#batch-list :is([data-state="compile_failed"],[data-state="input_error"],[data-state="tool_error"]) .batch-badge { color:#953e23; }
+#source-batch .batch-actions { margin:18px 0 0; }
+#source-batch .batch-actions button,#source-batch .batch-detail button { white-space:normal; min-height:42px; max-width:100%; }
+#source-batch #batch-copy-hint { color:#345129; font-size:14px; margin:10px 0 0; font-weight:600; }
+#source-batch #batch-caption { margin:12px 0 0; font-size:14px; }
+#source-batch #batch-name { max-width:100%; overflow-wrap:anywhere; }
+#source-batch #batch-code { position:relative; margin:0; white-space:pre; padding:12px 0; color:#1e3028; background:#fffef9; border-block:1px solid #bfccb2;
+  font:15px/1.75 var(--mono,monospace); tab-size:4; max-width:100%; min-height:142px; max-height:310px; overflow:auto; }
+#batch-code > span { display:block; min-width:100%; width:max-content; min-height:1.75em; padding-right:12px; }
+#batch-code > span::before { display:inline-block; width:3em; margin-right:1em; content:attr(data-line); color:#65735f; text-align:right; user-select:none; }
+#batch-code > .batch-error-line { background:#fbe9d9; box-shadow:inset 4px 0 #a34d29; }
+#batch-code > .batch-error-line::before { color:#93401f; font-weight:700; }
+#source-batch .batch-detail { padding:16px; overflow-wrap:anywhere; }
+#source-batch #batch-heading { font-size:17px; line-height:1.5; }
+#source-batch #batch-tip { font-size:14px; margin:5px 0 12px; }
+#source-batch #batch-status { font-size:14px; padding:10px 14px; background:#eaf0e0; border-left:3px solid #76945a; margin:18px 0 0; overflow-wrap:anywhere; }
+#source-entry #entry-demo { max-width:100%; min-width:0; }
+@media (max-width:1000px){
+  #source-batch .batch-body { grid-template-columns:minmax(0,1fr); gap:14px; }
+  #batch-list button { min-height:46px; }
+  #source-batch .batch-actions { margin-top:12px; }
+}
+@media (max-width:510px){
+  #source-batch .batch-top { gap:6px; }
+  #batch-list button { grid-template-columns:20px minmax(0,1fr) fit-content(44%); gap:2px 6px; padding:7px 8px; }
+  #batch-list .batch-badge { justify-self:end; text-align:right; }
+  #source-batch .batch-top { align-items:center; }
+  #source-batch #batch-end { background:transparent; padding-inline:0; border:0; box-shadow:none; text-decoration:underline; }
+  #source-batch .batch-actions button { font-size:14px; min-height:38px; padding:7px 10px; }
+  #source-batch #batch-code { min-height:116px; max-height:220px; }
+  #source-batch .batch-detail { padding:12px; }
+  #source-batch #batch-code { font-size:13px; }
+  #batch-code > span::before { width:2.2em; margin-right:.75em; }
+  #source-batch #batch-summary { font-size:14px; }
+  #source-batch .batch-detail button { width:100%; padding-inline:8px; }
+  #source-batch .batch-actions { gap:8px; }
 }

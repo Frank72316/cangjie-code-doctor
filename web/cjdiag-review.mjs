@@ -6,6 +6,7 @@ import {editPreview} from './cjdiag-edits.mjs';
 import {optionsForEditor} from './cjdiag-choices.mjs';
 import {argumentPrompt} from './cjdiag-argument.mjs';
 import {matchesRecord} from './cjdiag.mjs';
+import {batchStart} from './source-batch.mjs';
 
 export const MAX_ROUNDS=3, MAX_EDITS=8;
 
@@ -150,7 +151,8 @@ export async function reviewConfirmedSource(options) {
   for(let round=0;round<=MAX_ROUNDS;round++){
     signal?.throwIfAborted();
     progress(round,count);
-    const checked=await compileCopy(options,source,signal);
+    const initial=round===0?batchStart(options):null;
+    const checked=initial?{state:'failed',report:initial}:await compileCopy(options,source,signal);
     signal?.throwIfAborted();
     if(checked.state==='passed')return {...finish(round?'verified':'already_passed'),warnings:checked.warnings};
     if(checked.state!=='failed')return finish(checked.state);

@@ -49,6 +49,7 @@ let revisionListRequest = 0;
 let verificationUI = null;
 let localCheckUI = null;
 let sourceEntry = null;
+let workspaceReady=Promise.resolve();
 let repairUI = null;
 let aiUI = null;
 function feedback(message = '') { $('feedback').textContent = message; $('feedback').hidden = !message; }
@@ -407,10 +408,13 @@ function refreshBeginnerGuide() {
   let title, detail;
   $('located-next').hidden = true;
   const liveGuide = localCheckUI?.guidance();
+  const batchGuide = sourceEntry?.guidance();
   if (loadingSample || !record) {
     title = '先选择一个样例'; detail = '建议从“类型不匹配”开始。样例载入后，会同时显示代码和已有报错。';
   } else if (liveGuide) {
     [title, detail] = liveGuide;
+  } else if (batchGuide && locatedLine===null && !documentEvidence && !compiling && !health.busy) {
+    [title,detail] = batchGuide;
   } else if (savedCurrent()) {
     title = '当前副本已保存'; detail = health.localCheck?.available
       ? '保存不会运行程序。点击“运行并验证”查看实际输出。'
@@ -468,9 +472,12 @@ function refreshSource() {
   $('cancel-compile').hidden = !compiling;
   $('sample-select').disabled = compiling || loadingSample;
   $('restore').hidden = !record || current();
+  $('scope-example').hidden=!selectedCase || ownProgram(record);
   $('compile-guidance').textContent = loadingSample ? '正在载入样例…' :
     !record ? '尚未载入诊断，请从上方选择一个样例重试。' :
-    !current() ? '副本已修改。请点击代码框下“运行并验证”；上方按钮只重新编译原始样例。' :
+    !current() ? (ownProgram(record) || !selectedCase ?
+      '副本已修改。要核对输出，请在代码框下选择「运行并验证」。':
+      '副本已修改。「重新编译原始样例」只检查原文，核对副本输出请用「运行并验证」。') :
     ownProgram(record) ? '已用本机仓颉编译这份副本，原文件未改变。自己的程序不使用练习答案。' :
     !selectedCase ? '当前为导入或历史记录。要发起新编译，请从上方选择审核样例。' :
     selectedCase === 'scope_example' ? '已载入编译器记录。打开「文档依据」，点击「检索文档」，看看第 6 行可以用哪一个余票数。' :
@@ -582,10 +589,15 @@ $('source').addEventListener('input', () => {
 });
 $('source').addEventListener('scroll', () => { $('line-numbers').scrollTop = $('source').scrollTop; });
 $('restore').addEventListener('click', () => { if (record && allowSourceReplacement()) { ++loading; loadingSample = false; selectSample(selectedCase); currentName = record.source.name; $('source').value = record.source.text; savedRevision = null; refreshSource(); feedback('已恢复原诊断对应的源码副本；已保存修改仍保留在记录与报告页。'); } });
-$('import-source').addEventListener('click', () => $('source-file').click());
+$('import-source').addEventListener('click', () => sourceEntry.choose());
 $('import-record').addEventListener('click', () => $('record-file').click());
 $('source-file').addEventListener('change', async event => {
-  const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+  const files = Array.from(event.target.files); event.target.value = ''; if (!files.length) return;
+  if (files.length>1) {
+    if(sourceEntry.enabled())return sourceEntry.loadFiles(files);
+    return feedback('当前环境仅支持导入单个文件，没有载入新内容。');
+  }
+  const [file]=files;
   if(sourceEntry.enabled() || sourceEntry.visible())return sourceEntry.loadFile(file);
   if (!allowSourceReplacement()) return;
   resetDocumentEvidence(true); refreshDocumentControls();
@@ -657,7 +669,9 @@ async function saveCurrentRevision() {
 $('save-revision').addEventListener('click', saveCurrentRevision);
 $('refresh-revisions').addEventListener('click', refreshRevisions);
 window.addEventListener('beforeunload', event => {
-  if (record && !current() && !savedCurrent()) { event.preventDefault(); event.returnValue = ''; }
+  if ((record && !current() && !savedCurrent()) || sourceEntry?.hasUnexported()) {
+    event.preventDefault(); event.returnValue = '';
+  }
 });
 function lookupDiagnostic() {
   navigation.navigate('/documents');
@@ -899,9 +913,10 @@ localCheckUI = initLocalCheckUI({
   saveRevision:saveCurrentRevision, refreshHealth:() => refreshHealth(), download
 });
 sourceEntry=initSourceEntry({
-  context:()=>({health,record,ticket:loading,editor:$('source').value,
+  download,
+  context:()=>({health,record,ticket:loading,name:currentName,editor:$('source').value,
     busy:compiling||loadingSample||savingRevision||retrievingDocuments||repairUI?.pending()}),
-  refreshHealth,allowReplace:allowSourceReplacement,onVisibility:()=>repairUI?.refresh(),activate:()=>navigation.navigate('/diagnostics'),
+  refreshHealth,allowReplace:allowSourceReplacement,onVisibility:()=>{repairUI?.refresh();refreshBeginnerGuide();},activate:()=>{navigation.navigate('/diagnostics');return workspaceReady;},
   accept:result=>{
     ++loading;
     selectedCase=null;
@@ -945,8 +960,10 @@ const reviewUI=initEvidenceReviewUI({download});
 function startWorkspace(){
   if(['research','library'].includes(document.body.dataset.page))return;
   document.removeEventListener('doctor-page',startWorkspace);
-  loadCase(document.body.hasAttribute('data-offline-demo')?'api_slice':'type_mismatch');
-  refreshHealth().then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));
+  const initial=loadCase(document.body.hasAttribute('data-offline-demo')?'api_slice':'type_mismatch');
+  const ready=refreshHealth();
+  workspaceReady=Promise.all([initial,ready]);
+  ready.then(() => Promise.all([aiUI.loadStatus(),refreshHistory(), refreshRevisions(), verificationUI.refresh(), localCheckUI.history()]));
 }
 document.addEventListener('doctor-page',startWorkspace);
 startWorkspace();

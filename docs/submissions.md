@@ -949,3 +949,15 @@ Doctor 提交 `430a402423406b42975896939b09e11e5e8571fa` 于 2026-12-29 北京�
 cjdiag 提交 `370938a2e34ad98966a5ddb970fc96112645b056` 于 2026-12-29 北京时间 21:10:53 实现显式填写参数、CLI 和编辑器接入。先推送 GitCode 主仓，再同步 GitHub，两个 main 均核对到该提交。[21:11:14 创建的 Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52527820087)通过。北京时间 21:19:21 创建库标签 `v0.13.0`，21:19:49 创建扩展标签 `vscode-v0.2.0`，均为附注标签，两端均已核对。未留存精确上传完成时间。
 
 包含本节的提交接入上述版本。在 Windows x64 上生成并实际解压检查的工作台 ZIP 摘要为 `0a09d978ed94b7ec6a9383320f676bbbf353db91ba54da978caa18420e38ae53`。独立 CLI 试用 ZIP 为 `f452b2c5a1100a8cee0b4bb4b26170d454d5a49db4857b0707e9f3446cdbb8a9`。离线源码示例包为 `83430b3783a36b961de144381b65e8da17e0f0d819a59dc19211dd222597bee0`。此处均为本批文件的 SHA-256，不承诺每次重新编译的二进制相同。
+
+Doctor 提交 `36d43d86c0dd61679863cc93b7168504df3609a0` 于 2026-12-29 北京时间 21:27:36 接入 cjdiag 0.13.0，支持填写最后一个参数、预览差异和验证不符后回退重填。先推 GitCode，后同步 GitHub。北京时间 21:27:58 创建的 [Doctor 主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52530706594)与[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52530706898)均已通过。21:28:01 核对四个 main、库与扩展标签及共同进度文件。未留存服务器精确上传完成时间。
+
+cjdiag 提交 `6f28ef63ec18865c491961993f9dfdae9668d824` 于 2026-12-29 北京时间 21:44:22 增加独立的批量检查工程、离线导出与回归检查。先推送 GitCode 主仓，再同步 GitHub。两个 main 已核对。[21:44:46 创建的 Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52533617692)通过。北京时间 21:52:43 创建附注标签 `batch-v0.1.0`，两端对象和指向均已核对。库仍为 `v0.13.0`，VS Code 扩展仍为 `vscode-v0.2.0`。精确上传完成时间未留存。
+
+包含本段的提交接入批量检查、单项复查、无源码报告、复查副本导出、免安装启动与离线图解。实测交付包 SHA-256 如下。不同构建时间的压缩包可能有不同摘要。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| Windows x64 工作台与批量检查 | `d48ac3ab4397ca59e52a4672f7e00a9e803b2e506a844e7c7c51d142fcb3c626` |
+| Windows x64 独立查错与批量检查 | `3b7915b73acc643975c9982ebd10072891f882f18ccd20cbfe8732045ff73d2e` |
+| 独立批量检查仓颉工程 | `ab40cb195f7980a7fe9bdf26ef82a7fc45b76274cbe3b4d7eb84e198edd250ae` |
