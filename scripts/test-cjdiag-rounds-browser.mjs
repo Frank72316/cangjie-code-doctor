@@ -30,7 +30,7 @@ export async function testRepairBrowser(browser,url,folder){
     await page.goto(url);
     await q('#open-source-entry').waitFor();
     await click('#open-source-entry');
-    await click('#entry-demo');
+    await q('#entry-demo').selectOption('counter');
     const original=await q('#entry-text').inputValue();
     assert.match(original,/count： Int64 = three/);
     assert.equal(count('local-sources'),0);
@@ -71,6 +71,17 @@ export async function testRepairBrowser(browser,url,folder){
     assert.equal(await text.inputValue(),unsure);
     assert.match(await panel.innerText(),/println\(3\)[\s\S]*println\("three"\)/);
     await shot('06-stopped','#repair-strip');
+    const chooseText='#repair-panel [data-option="print_text"]';
+    const initial=count('local-sources');
+    await click(chooseText);
+    await q(accept).waitFor();
+    assert.match(await panel.innerText(),/2 轮 · 3 处/);
+    assert.equal(count('local-sources'),initial+1);
+    assert.equal(await text.inputValue(),unsure);
+    await click('#repair-panel .repair-other');
+    await q(chooseText).waitFor();
+    assert.equal(await q(accept).count(),0);
+    assert.equal(count('local-sources'),initial+1);
     await click(start);
     assert.equal(await panel.isVisible(),false);
     await text.fill('main() { println(3) }');
@@ -93,7 +104,7 @@ export async function testRepairBrowser(browser,url,folder){
 
     // Delay an actual compiler response. The editor must win every race,
     // including explicit cancellation and leaving the current page.
-    const delayOnce=async (kind,action)=>{
+    const delayOnce=async (kind,action,trigger=start)=>{
       assert.equal(await q(start).isVisible(),true,kind+' start hidden');
       assert.equal(await q(start).isEnabled(),true,kind+' start disabled');
       let notify,release,timer;
@@ -108,7 +119,7 @@ export async function testRepairBrowser(browser,url,folder){
           await hold;
           await route.fulfill({response}).catch(()=>{});
         },{times:1});
-        await Promise.all([q(start).click({timeout:3500}),started]);
+        await Promise.all([q(trigger).click({timeout:3500}),started]);
         assert.equal(await q('#repair-stop').isVisible(),true);
         await action();
       }finally{clearTimeout(timer);release();}
@@ -122,6 +133,11 @@ export async function testRepairBrowser(browser,url,folder){
     await click('.nav-item[href="/diagnostics"]');
     assert.equal(await text.inputValue(),unsure);
     const after='main() { println("新内容") }';
+    await preview('needs_input',2);
+    await delayOnce('choice edited',()=>text.fill(after),chooseText);
+    await preview('already_passed',1);
+    assert.equal(await text.inputValue(),after);
+    await text.fill(unsure);
     await delayOnce('edit',()=>text.fill(after));
     await preview('already_passed',1);
     assert.equal(await text.inputValue(),after);

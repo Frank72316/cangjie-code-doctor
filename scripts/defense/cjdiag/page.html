@@ -9,7 +9,7 @@
 </head>
 <body>
 <header><div class="wrap head">
-  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.11.0</small></div>
+  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.12.0</small></div>
   <nav aria-label="查看内容">
     <button data-tab="demo" aria-current="page">诊断演示</button>
     <button data-tab="output">输出验证</button>
@@ -71,7 +71,7 @@
     <div class="numbers">
       <div><span>有针对性的中文解释</span><strong>17 → 19</strong></div>
       <div><span>有改法且复编通过</span><strong>6 → 10</strong></div>
-      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.11.0</p>
+      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.12.0</p>
     </div>
     <div class="row choices">
       <label for="filter">查看</label>
@@ -87,7 +87,7 @@
         <p id="findingReason"></p><p id="action"></p><details id="raw"><summary>编译器原文</summary><pre id="messages"></pre></details>
       </article>
     </div>
-    <p class="note">本页仅看首条错误。与 0.10.0 相比，30 例处理结果不变。多轮修复另用 54 例检查。复查没有运行这 30 个程序，也没有测量学生学习效果。</p>
+    <p class="note">本页仅看首条错误。与 0.10.0、0.11.0 相比，30 例的首条错误处理结果不变。多轮修复和可选改法另做检查。复查没有运行这 30 个程序，也没有测量学生学习效果。</p>
   </section>
   <section id="use" hidden>
     <div class="eyebrow">MIT 许可　/　仓颉 SDK 1.0.5</div>
@@ -97,15 +97,29 @@
       <article>
         <h2>1　添加 CJPM 依赖</h2>
         <p>在项目 <code>cjpm.toml</code> 已有的 <code>[dependencies]</code> 下添加这一行。</p>
+        <button class="text" data-select-code="dep">选中依赖配置</button>
         <pre class="code" id="dep"></pre>
-        <h2>2　检查一段可信源码</h2>
-        <p>保留 <code>src/main.cj</code> 原来的包名，在它下方放入示例。</p>
+        <h2>2　选择一个例子</h2>
+        <div class="switch" role="group" aria-label="接入目的">
+          <button id="useChoice" aria-pressed="true">让用户选改法</button>
+          <button id="useReview" aria-pressed="false">检查多轮修改</button>
+        </div>
+        <p id="explanation"></p>
+        <p>保留 <code>src/main.cj</code> 原有的包名，把包名以下的内容换成这段代码。文件里只留一个 <code>main</code>。</p>
+        <button class="text" data-select-code="code">选中示例代码</button>
         <pre class="code" id="code"></pre>
-        <p>配置完整的仓颉 SDK 后，在项目根目录执行 <code>cjpm run</code>。示例先把全角冒号改成英文冒号，再将 <code>let</code> 改成 <code>var</code>、<code>three</code> 改成 <code>3</code>。第 2 轮复编通过，返回 <code>verified</code>。</p>
+        <h2>3　运行这个示例</h2>
+        <p>配置完整的仓颉 SDK 1.0.5 后，在工程根目录执行 <code>cjpm run</code>。示例会编译要检查的代码，显示建议的源码，不执行这段被检查的代码。</p>
+        <p id="meaning"></p>
+        <pre class="code" id="expected"></pre>
+        <div id="selected" role="status" aria-live="polite"></div>
         <p class="note">适用于可信的 UTF-8 单文件，最多 64 KiB。不会改写原文件或执行被检查的程序。已有编译器 JSON 时可直接调用 <code>cjdiag.diagnose</code>。</p>
       </article>
       <article class="ledger">
         <div class="eyebrow">开发回归　/　与课程 30 例分开</div>
+        <h2>同一处错误有几种改法？</h2>
+        <div class="tally"><strong>44</strong><span>在 18 份输入中逐项选择，共得到 44 份符合预期的源码，全部独立复编通过。</span></div>
+        <div class="tally"><strong>19</strong><span>另有 19 份对照，包括同名声明、循环与计算下标，均未给出选择菜单。</span></div>
         <h2>54 个多轮检查用例</h2>
         <div class="tally"><strong>26</strong><span>建议副本通过编译，其中 5 个需要多轮。</span></div>
         <div class="tally"><strong>28</strong><span>22 个需确认原意，2 个原本就能编译，4 个因冲突、诊断不全或达到上限停止。</span></div>

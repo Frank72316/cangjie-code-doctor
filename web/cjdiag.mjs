@@ -1,3 +1,4 @@
+import {optionsForEditor} from './cjdiag-choices.mjs';
 import {compileView} from './report.mjs';
 import {sourceSpan,renderEdit,renderClues,editPreview} from './cjdiag-edits.mjs';
 
@@ -79,7 +80,7 @@ function groupMarks(hosts,items,data,text){
   };
 }
 
-function enrich(host,issue,d,data,local,text,active,edits,locate) {
+function enrich(host,issue,d,data,local,text,active,edits,locate,showOptions) {
   const nodes=Array.from(host.childNodes);
   const actions=host.querySelector(local?'.local-check-actions':'.diagnostic-top');
   if(!actions || !issue.matched) return;
@@ -98,6 +99,17 @@ function enrich(host,issue,d,data,local,text,active,edits,locate) {
   } else if(!proposed && (!clues || issue.clues?.some(c=>['previous_definition','opening_delimiter','similar_local','return_type'].includes(c.kind)))
       && !evidence && issue.action && issue.action!==issue.reason) {
     body.append(el('p',issue.action,'cjdiag-action'));
+  }
+  if(!proposed && showOptions){
+    const options=optionsForEditor(text,data);
+    if(options.length){
+      const name=options[0].kind.startsWith('print_')?'选择输出内容':options[0].kind.startsWith('if_')?'选择判断条件':'选择数组位置';
+      const pick=el('button',name+' →','cjdiag-pick');
+      pick.type='button';
+      pick.setAttribute('aria-controls','repair-panel');
+      pick.addEventListener('click',()=>{if(active())showOptions();});
+      body.append(pick);
+    }
   }
   const more=el('details','','cjdiag-raw');
   const toggle=el('summary','编译器原文');
@@ -118,7 +130,7 @@ function enrich(host,issue,d,data,local,text,active,edits,locate) {
 
 // One request per record, including when switching between the original
 // example and a failed re-check. Never associate an old answer by line alone.
-export function initCjdiag({context,request=fetch,edits=null,locate=()=>{}}) {
+export function initCjdiag({context,request=fetch,edits=null,locate=()=>{},choices=null}) {
   let target,token,version,controller,restore=[],items=[];
   const live=()=>context().target===target && context().token===token;
   function refresh() {
@@ -151,7 +163,9 @@ export function initCjdiag({context,request=fetch,edits=null,locate=()=>{}}) {
           if(!host || at<0 || !items[at])continue;
           const active=()=>pending===controller && live();
           const source=target.source.text.replace(/\r\n?/g,'\n');
-          const undo=enrich(host,items[at],view.diagnostics[at],data,local,source,active,edits,locate);
+          const record=target;
+          const pick=choices && context().decisions?()=>choices(record,data):null;
+          const undo=enrich(host,items[at],view.diagnostics[at],data,local,source,active,edits,locate,pick);
           if(undo)restore.push(undo);
         }
         if(!local){

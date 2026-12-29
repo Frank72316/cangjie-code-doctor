@@ -1,0 +1,504 @@
+{
+  "kind": "cjdiag-course-compile-only",
+  "catalogSha256": "c9acfc9a7db092687ddc730f9df19b4fb258fd5037b6ca6abc6753d207c00c75",
+  "library": "0.12.0",
+  "commit": "cf9aa74df027cd07b65aacb889198c2e60c9286c",
+  "sdk": "1.0.5",
+  "executed": false,
+  "scope": "retrospective on known programs, first error only, no output or learning inference",
+  "summary": {
+    "total": 30,
+    "compileErrors": 19,
+    "firstRuleMatched": 19,
+    "previews": 10,
+    "recompiled": 10,
+    "alreadyCompiled": 11,
+    "knownWrongOutputs": 5
+  },
+  "rows": [
+    {
+      "id": "type_mismatch",
+      "split": "development",
+      "category": "type",
+      "sourceSha256": "59cb8d96def152e2c5e358ddeb7137426328b8b5652f36a6c8dc684ff2a53534",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_mismatched_types"
+      ],
+      "matched": true,
+      "clues": [
+        "type_annotation"
+      ],
+      "edit": {
+        "kind": "integer_text",
+        "line": 2,
+        "before": "\"three\"",
+        "after": "3",
+        "changedSha256": "b1ec085bde63c6e64f59a7974ecedb640d2fe54149c4acdf4f376490b633d5d9"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "undefined_name",
+      "split": "development",
+      "category": "scope-or-api",
+      "sourceSha256": "3a26df5460afd866ab9c6d13c60c13c596eda4a088036cc8c17a366aa703bddb",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_undeclared_identifier"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "argument_count",
+      "split": "development",
+      "category": "scope-or-api",
+      "sourceSha256": "5e6612766b92804ebb6313a2b5a5c58e10cecb23b2539856ee8e5c71130810f5",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_wrong_number_of_arguments"
+      ],
+      "matched": true,
+      "clues": [
+        "local_parameters"
+      ],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "hello",
+      "split": "development",
+      "category": "correct",
+      "sourceSha256": "65fb68627ad591876357224b12af8618e2c5af3997c0e8bbbf9e4322f6d79845",
+      "initial": "passes-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "dev_string_quote",
+      "split": "development",
+      "category": "syntax",
+      "sourceSha256": "60f25708ec21110899cff7e09b5f7ec546fce6bb008c15b39077e33210af8f2d",
+      "initial": "compile-error",
+      "diagnostics": [
+        "lex_unterminated_single_line_string"
+      ],
+      "matched": true,
+      "clues": [
+        "opening_quote"
+      ],
+      "edit": {
+        "kind": "close_quote",
+        "line": 2,
+        "before": "",
+        "after": "\"",
+        "changedSha256": "cb0b3469df80db1212c148c079274bf5aaeb0767833521e36a93d568f598a51d"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "dev_dangling_else",
+      "split": "development",
+      "category": "syntax",
+      "sourceSha256": "4ba6419e4bafbf92eed1ef791429ad6b93625159724c417e46348b1ce1385595",
+      "initial": "compile-error",
+      "diagnostics": [
+        "parse_expected_expr_or_decl_in"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "dev_immutable",
+      "split": "development",
+      "category": "type",
+      "sourceSha256": "caab976d347d2264bb4c4fb947d8b57f2901d4af60beec95ea0fe999ebfcec59",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_cannot_assign_to_immutable"
+      ],
+      "matched": true,
+      "clues": [
+        "immutable_binding"
+      ],
+      "edit": {
+        "kind": "mutable_binding",
+        "line": 2,
+        "before": "let",
+        "after": "var",
+        "changedSha256": "da9c2cd707db027867d45ace9fbf63d03c0faf897067b2fb7dbac21c8372cc3d"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "dev_compare_bool",
+      "split": "development",
+      "category": "type",
+      "sourceSha256": "764eb1e781464894b21a721bb82911a1207f4a9e4a16a1203f9832a3c66b2cf9",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_mismatched_types"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "dev_rectangle",
+      "split": "development",
+      "category": "logic",
+      "sourceSha256": "bd00a0393bddf47ff3ff74a2d128d37a5daeecdaf0f6f0d450d05ee63f5adc86",
+      "initial": "fails-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "dev_square",
+      "split": "development",
+      "category": "correct",
+      "sourceSha256": "6c4a8638015016d44ee6fe7ad5620bbfdcacd9e952fd44367d0b5d627d6e4517",
+      "initial": "passes-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_parameter_colon",
+      "split": "evaluation",
+      "category": "syntax",
+      "sourceSha256": "fa40b85fe53d7c7201b5fb3de26bc8de097fe1391606f2ec48c80b7012afff66",
+      "initial": "compile-error",
+      "diagnostics": [
+        "parse_expected_right_delimiter",
+        "parse_expected_character"
+      ],
+      "matched": true,
+      "clues": [
+        "separator_after"
+      ],
+      "edit": {
+        "kind": "parameter_colon",
+        "line": 1,
+        "before": "",
+        "after": ":",
+        "changedSha256": "d980f3c53c12162844f754829c4dec0a295c6f3ca3bfa1291607ef2455085aa1"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_argument_separator",
+      "split": "evaluation",
+      "category": "syntax",
+      "sourceSha256": "e66ee06dbdd2583b444d5b3740418d30c1c44e8a038e45af36773f7939a91789",
+      "initial": "compile-error",
+      "diagnostics": [
+        "parse_expected_right_delimiter",
+        "parse_expected_character"
+      ],
+      "matched": true,
+      "clues": [
+        "separator_after"
+      ],
+      "edit": {
+        "kind": "argument_comma",
+        "line": 3,
+        "before": "",
+        "after": ",",
+        "changedSha256": "d0f5d7a12b8168ac4f07cd5e7b5b7d0ec1eed01dcac65b38e8a5b9b8f0c04deb"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_array_delimiter",
+      "split": "evaluation",
+      "category": "syntax",
+      "sourceSha256": "59574e8ef5973c928e9c1fd56274910991deb347923c0b9f4763365138e5d49b",
+      "initial": "compile-error",
+      "diagnostics": [
+        "parse_expected_right_delimiter"
+      ],
+      "matched": true,
+      "clues": [
+        "opening_delimiter"
+      ],
+      "edit": {
+        "kind": "close_delimiter",
+        "line": 2,
+        "before": "",
+        "after": "]",
+        "changedSha256": "16a0743918e7c02542ca6ec04e5ad4161741705d05247d3078f5a864916f0dcc"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_block_end",
+      "split": "evaluation",
+      "category": "syntax",
+      "sourceSha256": "3548f96a6b365c7e73dfbf81875541744d99571f17e29d15237a7fc8512b82e2",
+      "initial": "compile-error",
+      "diagnostics": [
+        "parse_expected_right_delimiter"
+      ],
+      "matched": true,
+      "clues": [
+        "opening_delimiter"
+      ],
+      "edit": {
+        "kind": "close_delimiter",
+        "line": 6,
+        "before": "",
+        "after": " }",
+        "changedSha256": "4111382fc3a327771665b0f47de32848f45c495c01654940484930eb3b4ee216"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_return_type",
+      "split": "evaluation",
+      "category": "type",
+      "sourceSha256": "0fc4d0595c1e930f0506914302947e08778e00a06518598bff6efd289b7062dc",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_mismatched_types"
+      ],
+      "matched": true,
+      "clues": [
+        "return_type"
+      ],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_bool_arithmetic",
+      "split": "evaluation",
+      "category": "type",
+      "sourceSha256": "17d1d5b75eb94620ad2eab678f401d569c24aea9ea22ba783e1bbd25f50f0508",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_invalid_binary_expr"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_condition_type",
+      "split": "evaluation",
+      "category": "type",
+      "sourceSha256": "d176a7520aabe26ce9d479c6a9ecde8d0f0061e3575e42f255f385d83b072f78",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_mismatched_types"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_array_element",
+      "split": "evaluation",
+      "category": "type",
+      "sourceSha256": "942630eae4b866ff523ae10b20c8b8a383231ae6474f1da2394920cf2d83b0db",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_mismatched_types"
+      ],
+      "matched": true,
+      "clues": [
+        "array_element_type"
+      ],
+      "edit": {
+        "kind": "integer_text",
+        "line": 2,
+        "before": "\"2\"",
+        "after": "2",
+        "changedSha256": "c0ee39b8e6a37fe9ca391b020608e56637b4972628dea58b2da930597b4f06ce"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_unknown_function",
+      "split": "evaluation",
+      "category": "scope-or-api",
+      "sourceSha256": "1a960ed0613453881c6b2ec7f8ac508ff28b5a9885c5e89cfc76795f2ca43f0e",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_undeclared_identifier"
+      ],
+      "matched": true,
+      "clues": [
+        "similar_function"
+      ],
+      "edit": {
+        "kind": "similar_function",
+        "line": 3,
+        "before": "cubed",
+        "after": "cube",
+        "changedSha256": "e69f6ae0270f7741c3609122ca804e4eb81cc20b1f284ba483d693b8fc6b9350"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_block_scope",
+      "split": "evaluation",
+      "category": "scope-or-api",
+      "sourceSha256": "b79e9cafc3a22e7369aca1680fead0090c8d9500566ea9859fdb37f9458fa47d",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_undeclared_identifier"
+      ],
+      "matched": true,
+      "clues": [
+        "closed_block"
+      ],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_unknown_member",
+      "split": "evaluation",
+      "category": "scope-or-api",
+      "sourceSha256": "69252bdbd5655970f77de949a8d337904ccce830261497ecb87c49896afc9a23",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_not_member_of"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": {
+        "kind": "array_length",
+        "line": 3,
+        "before": "length()",
+        "after": "size",
+        "changedSha256": "ed31d907b3e64ef903831ee74d772a026c9eebc15e2328869233f83d770a272a"
+      },
+      "recompiled": "compile_passed"
+    },
+    {
+      "id": "eval_loop_scope",
+      "split": "evaluation",
+      "category": "scope-or-api",
+      "sourceSha256": "b48a570f05270ad51696e251d086b1de93628fba7e42e4a5bdfe1c38da794122",
+      "initial": "compile-error",
+      "diagnostics": [
+        "sema_invalid_loop_control"
+      ],
+      "matched": true,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_maximum",
+      "split": "evaluation",
+      "category": "logic",
+      "sourceSha256": "54c5b0c5929f5f9aa66871aebb0dc3f6ade14ee594041e948b2247ed7883fadf",
+      "initial": "fails-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_absolute",
+      "split": "evaluation",
+      "category": "logic",
+      "sourceSha256": "515977e2da2f51d6ef488745a85bfcd3f279642327c310bbfd39cf7873e92199",
+      "initial": "fails-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_accumulation",
+      "split": "evaluation",
+      "category": "logic",
+      "sourceSha256": "e44f0f8393c509f92ed2281374df7d9d6b7e1b79e13b9feee891144edad75c06",
+      "initial": "fails-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_leap_year",
+      "split": "evaluation",
+      "category": "logic",
+      "sourceSha256": "ce671fb767522fc7991c546f83e3faea184c9ec8cb658f441cc6ebb078a565cd",
+      "initial": "fails-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_clamp",
+      "split": "evaluation",
+      "category": "correct",
+      "sourceSha256": "a59ddf7251d8a65396b28216effedb97d16284d4f85c83fffa0c8e42ab3509a4",
+      "initial": "passes-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_gcd",
+      "split": "evaluation",
+      "category": "correct",
+      "sourceSha256": "6a9a76b3170093aadbc60e43dfd0a64d523d979a19f8118c08401636b6f781d6",
+      "initial": "passes-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_even",
+      "split": "evaluation",
+      "category": "correct",
+      "sourceSha256": "bf1fc4dc2af87ae27f3f7428f22943ee0673f870bf77d98e8be0fd2ebaeb41c9",
+      "initial": "passes-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    },
+    {
+      "id": "eval_array_sum",
+      "split": "evaluation",
+      "category": "correct",
+      "sourceSha256": "9533e2d50fcbeb8e3ed42f01ba8137a5a105c088279fd8b667ba85f4d997d681",
+      "initial": "passes-public-tests",
+      "diagnostics": [],
+      "matched": false,
+      "clues": [],
+      "edit": null,
+      "recompiled": null
+    }
+  ]
+}

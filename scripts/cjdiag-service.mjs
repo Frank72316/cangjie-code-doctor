@@ -53,6 +53,21 @@ async function readInput(input, checks) {
 function validate(data,record,view) {
   const sameIssue = (issue,i)=>{
     const d=view.diagnostics[i];
+    if(issue && Object.hasOwn(issue,'choices')){
+      const keys=new Set();
+      if(data.issues.length!==1 || data.status!=='compile_failed' || data.parseState!=='complete' ||
+         data.repairPlan?.state!=='none' || issue.suggestion!==null || issue.severity!=='error' ||
+         !issue.matched || !Array.isArray(issue.choices) || !issue.choices.length || issue.choices.length>6)return false;
+      for(const item of issue.choices){
+        if(!item || !['kind','title','reason','before','after'].every(k=>typeof item[k]==='string' &&
+            item[k].length>0 && item[k].length<=150) || keys.has(item.kind) ||
+            !/^(?:print_(?:number|text|bool)|if_(?:positive|nonzero|zero|negative)|index_[0-5])$/.test(item.kind) ||
+            !['start','end'].every(k=>item.range?.[k]?.line===d.line-1 &&
+              Number.isSafeInteger(item.range[k].character) && item.range[k].character>=0) ||
+            item.range.end.character<=item.range.start.character)return false;
+        keys.add(item.kind);
+      }
+    }
     return issue && ['code','severity','line','column'].every(k=>d[k]===issue[k]) &&
       ['identifier','title','reason','action'].every(k=>typeof issue[k]==='string') && typeof issue.matched==='boolean';
   };

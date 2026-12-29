@@ -8,7 +8,9 @@ import {validateCheckTrail} from '../../../web/check-trail.mjs';
 import {release} from '../../cjdiag-release.mjs';
 
 export const hash=value=>createHash('sha256').update(value).digest('hex');
-const keys=['02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous','30-param-colon',
+const keys=['02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous',
+  '42-options-output','43-chosen','44-print_text','44-print_number','42-options-condition','44-if_positive','44-if_nonzero','42-options-index','44-index_1',
+  '30-param-colon',
   '22-own-diagnostic','23-own-output','01-diagnostic','02-parameters','03-extra','04-correct'];
 const load=async(path,bytes=2_000_000)=>{
   const info=await stat(path);
@@ -56,7 +58,7 @@ export function checkCourse(current,before,run){
   assert.deepEqual(run.result,current);
   assert.equal(current.commit,release.commit);
   assert.equal(current.library,release.version);
-  assert.equal(current.library,'0.11.0','Inspect the original reports again when updating this comparison.');
+  assert.equal(current.library,'0.12.0','Inspect the original reports again when updating this comparison.');
   assert.equal(before.library,'0.9.0');
   assert.equal(before.catalogSha256,current.catalogSha256);
   assert.deepEqual([current.executed,before.executed],[false,false]);
@@ -116,5 +118,15 @@ export async function reviewData(folder,report,run){
   assert.equal(hash(JSON.stringify(reviews.cases)),'824d38928e90487be4357b929ce1f902dde8a4b12f66a7828e1d95c1daa370c1');
   assert.deepEqual(reviews.counts,{verified:26,needs_input:22,already_passed:2,round_limit:1,limit_exceeded:1,incomplete:1,overlap:1});
   assert.deepEqual(reviews.counts,reviews.cases.reduce((acc,r)=>{acc[r.state]=(acc[r.state]||0)+1;return acc;},{}));
-  return {shots,array,samples,current,before,matrix,reviews,receipt};
+  const choices=JSON.parse(await readFile(new URL('../../../docs/cjdiag/choices-'+release.version+'.json',import.meta.url)));
+  assert.equal(choices.library,current.library);
+  assert.equal(choices.scope,reviews.scope);
+  assert.deepEqual(choices.compiler,matrix.compiler);
+  assert.equal(hash(JSON.stringify(choices.cases)),'5ce97c384fb08edb421e7506b2c734baa5776dda0949ae8de1d03195fd4cfa4c');
+  assert.equal(hash(JSON.stringify(choices.withheld)),'cf986b3608a4afc596bf5f7467beab25d83aafae203c4baa22621aaabb7d45ab');
+  assert.equal(Object.keys(choices.cases).length,18);
+  assert.equal(choices.selections,44);
+  assert.equal(choices.selections,Object.values(choices.cases).flat().length);
+  assert.equal(choices.withheld.length,19);
+  return {shots,array,samples,current,before,matrix,reviews,choices,receipt};
 }

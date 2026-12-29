@@ -26,4 +26,4 @@ const parts={
 };
 const html=page.replace(/\{\{([A-Z]+)\}\}/g,(_,key)=>{assert.ok(Object.hasOwn(parts,key));return parts[key];});
 await writeFile(resolve(out),html,{flag:'wx'});
-console.log('Built offline review for cjdiag '+data.current.library+', '+Object.keys(data.shots).length+' images, '+data.samples.length+' course records and '+data.matrix.rows.length+' single-edit checks, '+data.reviews.cases.length+' multi-round checks.');
+console.log('Built offline review for cjdiag '+data.current.library+', '+Object.keys(data.shots).length+' images, '+data.samples.length+' course records and '+data.matrix.rows.length+' single-edit checks, '+data.reviews.cases.length+' multi-round checks, '+data.choices.selections+' explicit choices.');

@@ -60,10 +60,10 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
   const file=join(sessionRoot,'计数 & 练习 1.cj');
   const source='main() {\r\n    let count: Int64 = three\r\n    println(count)\r\n}\r\n';
   await writeFile(file,source,{flag:'wx'});
-  const check=(args,expected,input=file)=>{
+  const check=(args,expected,input=file,answer='\r\n')=>{
     const p=spawnSync(ComSpec,['/d','/c','离线查错.cmd'+args],{
       cwd:packed,env:{...packageEnv,DOCTOR_CLI_INPUT:input},windowsHide:true,windowsVerbatimArguments:true,
-      encoding:'utf8',timeout:110000,stdio:['ignore','pipe','pipe']
+      input:answer,encoding:'utf8',timeout:110000,stdio:['pipe','pipe','pipe']
     });
     assert.equal(p.status,expected,[p.error,p.stderr,p.stdout].join('\n'));
     assert.equal(p.stderr,'');
@@ -91,12 +91,14 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       [/形参名和类型之间缺少冒号/,/\+\s+func twice\(n: Int64\)/],
       [/字符串缺少结束引号/,/\+\s+println\("你好，仓颉！"\)/],
       [/three → 3/,/\+\s+println\(square\(3\)\)/],
-      [/three/,/需要你判断原意/],
+      [/three/,/\[1\]\s+输出数字 3/,/输出文字 three/,/已保留原文/],
       [/编译通过。运行结果仍需单独验证/],
       [/第 2 轮/,/试改 6 处/,/\+\s+var count: Int64 = 3/],
       [/第 3 轮/,/println\(add\(3, 2\)\)/],
       [/第 2 轮/,/数量\.toString\(\)/],
-      [/有效下标是 0 到 2/,/第 1 行/]
+      [/有效下标是 0 到 2/,/第 1 行/,/取第 2 项/,/已保留原文/],
+      [/只在正数时进入/,/只在非零时进入/,/已保留原文/],
+      [/输出布尔值 true/,/输出文字 True/,/已保留原文/]
     ];
     const names=(await readdir(examples)).sort();
     assert.equal(names.length,fixtures.length);
@@ -108,10 +110,21 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       assert.equal(output.includes('建议副本已重新编译通过'),[0,1,2,3,6,7,8].includes(index),output);
       assert.equal(await readFile(input,'utf8'),original,name);
     }
+    for(const [n,answer,kind,edit] of [[5,2,'print_text','println("three")'],[10,2,'index_1','println(a[1])'],
+      [11,2,'if_nonzero','if (n != 0)'],[12,1,'print_bool','println(true)']]){
+      const file=join(examples,names[n-1]);
+      const original=await readFile(file);
+      const output=check(' "%DOCTOR_CLI_INPUT%"',1,file,answer+'\r\n');
+      assert.ok(output.includes('已按你的选择复编  '+kind),output);
+      assert.ok(output.includes(edit) && output.includes('建议副本已重新编译通过'),output);
+      assert.deepEqual(await readFile(file),original);
+    }
+    assert.match(check(' "%DOCTOR_CLI_INPUT%"',2,join(examples,names[4]),'9\r\n'),/请输入列表里的一个编号/);
     // Build only the kit's reviewed starter project using a full developer SDK.
     const starter=join(sessionRoot,'starter');
     await cp(join(packed,'starter'),starter,{recursive:true});
-    for(const [name,pattern] of [['demo',/three → 3[\s\S]*compile_passed/],['review',/verified 2\/3[\s\S]*stale=true/]]) {
+    for(const [name,pattern] of [['demo',/three → 3[\s\S]*compile_passed/],['review',/verified 2\/3[\s\S]*stale=true/],
+      ['decisions',/print_number[\s\S]*println\("three"\)[\s\S]*stale=true/]]) {
       const cwd=join(starter,name);
       assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
       const opts={env:localEnvironment(),cwd,windowsHide:true,timeout:150000,encoding:'utf8'};
@@ -122,7 +135,7 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       assert.match(trial.stdout,pattern);
     }
     await verifyPackage(packed);
-    console.log('PASS standalone kit, all 10 examples, multi-round previews, unchanged files and both CJPM consumers.');
+    console.log('PASS standalone kit, all 12 examples, four explicit choices, cancellation, unchanged files and three CJPM consumers.');
   }
 }
 if(kit) process.exit(0);
@@ -156,7 +169,10 @@ try {
   assert.deepEqual((await get('/api/revisions')).revisions,[]);
   assert.equal((await fetch(new URL('/research',url))).status,404);
   browser=await chromium.launch({headless:true,executablePath:process.env.DOCTOR_CHROME || undefined});
-  if(demo && process.argv.includes('--review-only')) {
+  if(demo && process.argv.includes('--choices-only')) {
+    const {testChoicesBrowser}=await import('./test-cjdiag-choices-browser.mjs');
+    await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo && process.argv.includes('--review-only')) {
     const {testRepairBrowser}=await import('./test-cjdiag-rounds-browser.mjs');
     await testRepairBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   } else if(demo && process.argv.includes('--source-entry-only')) {
@@ -173,6 +189,8 @@ try {
       await testCjdiagBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testRepairBrowser}=await import('./test-cjdiag-rounds-browser.mjs');
       await testRepairBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testChoicesBrowser}=await import('./test-cjdiag-choices-browser.mjs');
+      await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       if(process.env.DOCTOR_SCREENSHOTS){

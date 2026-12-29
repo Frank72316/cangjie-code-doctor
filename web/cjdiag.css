@@ -113,3 +113,37 @@
   .repair-actions { display:grid; gap:5px; }
   .cjdiag-mark-row code { font-size:13px; }
 }
+
+/* A local intent check is a choice of one meaning, never a bulk edit. */
+#entry-demo {
+  width:auto; max-width:100%; min-width:0; border:1px solid #70845e;
+  background:#f9fcf4; color:#34562c; font-weight:600; cursor:pointer;
+}
+.cjdiag-copy .cjdiag-pick {
+  display:inline-flex; width:auto; min-height:36px; margin:4px 0 8px;
+  padding:6px 11px; font-size:14px; color:#28481f;
+  background:#e4f3d4; border:1px solid #78925f; font-weight:700;
+}
+#repair-panel .repair-choices {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));
+  gap:10px; padding:6px 0;
+}
+#repair-panel .repair-choices[data-layout="indices"] { grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); }
+#repair-panel .repair-option {
+  display:flex; align-items:flex-start; justify-content:flex-start; flex-direction:column; gap:4px;
+  min-width:0; line-height:1.5; font-size:14px; padding:10px 12px; text-align:left;
+  background:#f2f7ec; color:#2c4426; border:1px solid #90a77f; box-shadow:0 2px #abbc9d;
+}
+#repair-panel .repair-option:hover:not(:disabled),.cjdiag-copy .cjdiag-pick:hover:not(:disabled) {
+  background:#e5f4d4; border-color:#557740;
+}
+#repair-panel .repair-option code { font-family:Consolas,"Cascadia Mono",monospace; white-space:pre-wrap; overflow-wrap:anywhere; color:#264c22; max-width:100%; }
+#repair-panel .repair-option strong { overflow-wrap:anywhere; max-width:100%; font-size:15px; }
+#repair-panel .repair-option small { font-size:13px; color:#415439; }
+.repair-manual { display:flex; margin-top:8px; align-items:center; gap:6px; flex-wrap:wrap; color:#536048; font-size:13px; }
+.repair-manual button,#repair-panel .repair-other { box-shadow:none; border:0; color:#36572c; font-size:14px; min-height:32px; padding:4px; text-decoration:underline; text-underline-offset:3px; background:none; }
+#repair-panel .repair-other { margin-left:auto; }
+@media (max-width:499px) {
+  #repair-panel .repair-option { padding:9px; }
+  #repair-panel .repair-other { margin-left:0; }
+}

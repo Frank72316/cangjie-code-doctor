@@ -200,9 +200,19 @@ export async function testCjdiagBrowser(browser,url,output) {
     assert.equal(await empty.locator('.cjdiag-apply').count(),0);
     assert.equal(await edit.inputValue(),ambiguous);
     await shot('36-ambiguous','#local-result .check-diagnosis');
+    const previous=posts.length;
+    await empty.locator('.cjdiag-pick').click();
+    await q('#repair-panel [data-option="print_text"]').click();
+    await q('#repair-apply').waitFor();
+    assert.deepEqual(posts.slice(previous),['/api/local-sources']);
+    assert.equal(await edit.inputValue(),ambiguous);
+    await click('#repair-apply');
+    assert.equal(await edit.inputValue(),ambiguous.replace('three','"three"'));
+    await click('.cjdiag-undo');
+    assert.equal(await edit.inputValue(),ambiguous);
     assert.equal(posts.filter(p=>p==='/api/local-checks').length,4+cases.length);
     assert.ok(!posts.some(p=>p.includes('/ai/')));
     assert.deepEqual(errors,[]);
-    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, '+cases.length+' additional proposals applied and undone. Ambiguous output deliberately left unchanged.');
+    console.log('PASS cjdiag: range preview, undo, scope, typo, compiler original, mobile, checked three -> 3, explicit run printed 3, assignment linked to the correct declaration, '+cases.length+' additional proposals applied and undone. User picked the word following a failed check, then undid it.');
   } finally {await context.close();}
 }

@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: a2c82720b18ad126252b459b00825cacd596dd9a
+          ref: cf9aa74df027cd07b65aacb889198c2e60c9286c
           fetch-depth: 1
           path: ci-cjdiag
           persist-credentials: false
@@ -53,6 +53,12 @@ jobs:
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
           python3 ci-cjdiag/scripts/check-review.py --interop "$RUNNER_TEMP/reviews.json"
           node scripts/check-cjdiag-rounds.mjs "$RUNNER_TEMP/reviews.json"
+      - name: Check explicit choices against independent compiler captures
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          python3 ci-cjdiag/scripts/check-choices.py --interop "$RUNNER_TEMP/choices.json"
+          node scripts/check-cjdiag-choices.mjs "$RUNNER_TEMP/choices.json"
       - name: Replay Unicode and BOM layouts through the workbench
         shell: bash
         run: |

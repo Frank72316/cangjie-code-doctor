@@ -79,13 +79,19 @@
             <div class="entry-box">
               <div class="entry-file"><span id="entry-name" dir="auto">main.cj</span><button type="button" id="entry-pick">选择 .cj 文件</button></div>
               <textarea id="entry-text" aria-label="要检查的仓颉源码" aria-describedby="entry-lead entry-info" autocapitalize="off" spellcheck="false" autocomplete="off" wrap="off" rows="10" placeholder="在这里粘贴包含 main 的完整程序"></textarea>
-              <div class="entry-meta"><span id="entry-size">0 行</span><button type="button" id="entry-demo" hidden>填入多处报错示例</button><button type="button" id="entry-clear">清空</button></div>
+              <div class="entry-meta"><span id="entry-size">0 行</span><select id="entry-demo" aria-label="填入报错示例" hidden>
+                <option value="">填入报错示例…</option>
+                <option value="counter">多处报错 · 计数器</option>
+                <option value="output">输出数字还是单词</option>
+                <option value="condition">判断正数还是非零</option>
+                <option value="index">数组下标越界</option>
+              </select><button type="button" id="entry-clear">清空</button></div>
             </div>
             <aside class="entry-notes" aria-label="编译范围">
               <h3>可以检查什么？</h3>
               <p id="entry-info">单个 UTF-8 文件，最多 200 行、64 KiB。使用仓颉 1.0.5，不读取项目里的其他文件。</p>
               <h3>检查后怎么做？</h3>
-              <p id="entry-review-hint" hidden>想一次看多处改法？编译后点代码下的「预览修复」。核对差异后再决定是否采用。</p>
+              <p id="entry-review-hint" hidden>没准备代码？可从输入框下方选一个报错示例。编译后看提示，或点「预览修复」逐行核对。</p>
               <p>点报错行号定位，核对建议后修改副本。原文件不会改变。</p>
               <p>只有你点「运行并验证」后才会运行。自己的程序没有预设答案。</p>
             </aside>

@@ -933,3 +933,9 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 2026-12-29 北京时间 19:18:18 提交的库 `c1148e519e7a28815a7c2dc118b6d16959a1f77e` 已按顺序推送并核对 GitCode 与 GitHub main。19:18:38 创建的 [push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52509302384)失败。原生测试、示例和 188 例已通过。独立的多轮检查步骤未加载 SDK 环境，构建检查器找不到 `cjpm`，后续格式检查被跳过。未在该提交打标签。服务器精确上传时间未留存。
 
 2026-12-29 北京时间 19:22:17 提交库 `a2c82720b18ad126252b459b00825cacd596dd9a`，为独立检查步骤加载 SDK 环境。两个平台 main 均已核对。[19:22:33 创建的 push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52509938815)通过。两平台均已核对附注标签 `v0.11.0` 指向本次提交。GitCode 标签的独立导入复验通过。服务器精确上传完成时间未留存。
+
+工作台提交 `23b516e3e893dedc75bea72e99d44c886e1261a0` 于 2026-12-29 北京时间 19:40:04 接入 v0.11.0，多轮预览、逐轮差异、工作台撤销、打包复查和离线演示通过本地检查。已按顺序推送并核对 GitCode 与 GitHub main。19:40:25 创建的 [push 工作台检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52512820284)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52512820283)均成功。两项目 main、库标签与共同进度文件通过四仓检查。精确上传完成时间未留存。
+
+库提交 `fe2d00542aa6275808eaf751186507c5e4962998` 于 2026-12-29 北京时间 19:54:50 记录选择含义、复编及编辑器接入。GitCode 主仓和 GitHub 镜像的 main 均已核对。[19:55:11 创建的 push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52515167790)通过。这里记录的是提交与检查创建时间，精确上传完成时间未留存。
+
+2026-12-29 北京时间 20:04:59，库提交 `cf9aa74df027cd07b65aacb889198c2e60c9286c` 增加命令行编号选择。首轮 GitCode 推送遇到 TLS 握手失败，正常重试后 GitCode 与 GitHub main 均核对一致。[20:05:37 创建的 push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52516838272)通过。20:12:40 建立附注标签 `v0.12.0`，两平台均核对到该提交。工作台已从 GitCode 单独拉取并构建，课程 30 例首条错误复查通过。以上为提交、检查创建和本地打标签的时间，平台精确上传完成时间未留存。

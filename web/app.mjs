@@ -915,13 +915,15 @@ const navigation = initNavigation();
 initResearch({download});
 const editNotice=initEditNotice({editor:$('source'),notice:$('cjdiag-notice'),getBase:()=>record});
 const cjdiagUI=initCjdiag({
-  context:()=>({target:loadingSample || compiling ? null:documentTarget(),token:health.token,health:health.cjdiag}),
+  context:()=>({target:loadingSample || compiling ? null:documentTarget(),token:health.token,health:health.cjdiag,
+    decisions:health.sourceCapture && (ownProgram(record)||Boolean(selectedCase))}),
   edits:editNotice,
+  choices:(target,report)=>repairUI?.openChoices(target,report),
   locate:(line,span,source)=>{if($('source').value===source)focusSourceLine(line,null,span);}
 });
 repairUI=initRepairUI({
   editor:$('source'),edits:editNotice,onBusy:refreshSource,
-  context:()=>({record,ticket:loading,name:currentName,original:current(),eligible:ownProgram(record)||Boolean(selectedCase),
+  context:()=>({record,target:documentTarget(),ticket:loading,name:currentName,original:current(),eligible:ownProgram(record)||Boolean(selectedCase),
     loading:loadingSample||compiling,capture:health.sourceCapture,token:health.token,
     version:health.cjdiag?.available?health.cjdiag.version:null,
     busy:health.busy||savingRevision||retrievingDocuments||!$('local-check-cancel').hidden})

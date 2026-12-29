@@ -83,8 +83,14 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 核对内容后点“只编译这份副本”。修改后再点“运行并验证”才会执行。没有预设答案。
 只接收 UTF-8 单文件，最多 200 行、64 KiB。
 
-第一次用，试试两轮修复
-1. 点“检查我的代码”，在空白输入框下选“填入多处报错示例”。
+第一次用，先让程序显示英文单词 three
+1. 在“编译诊断”点“检查我的代码”。从空白输入框下方的“填入报错示例”选“输出数字还是单词”。
+2. 点“只编译这份副本”。看到 three 未声明时，点“选择输出内容”，选“输出文字 three”。
+3. 核对改成了 println("three")，点“采用这 1 处修改”。原文件不会被改动。
+4. 确认示例可信后点“运行并验证”，输出应为 three。若改选“输出数字 3”，输出应为 3。
+
+再试两轮修复
+1. 点“检查我的代码”，清空输入框后选“多处报错 · 计数器”。
 2. 点“只编译这份副本”。在源码下点“预览修复”，核对 2 轮共 6 处修改。
 3. 点“采用这 6 处修改”。可以整次撤销。确认这份示例后，点“运行并验证”。
 4. 预期第一行显示“你好，仓颉！”，第二行是 4。编译通过和运行结果需要分别核对。
@@ -122,6 +128,8 @@ CLI_GUIDE = r"""“离线查错.cmd”只检查一个文件，不打开浏览器
 先双击试一次。第一轮修复全角标点，第二轮才会看见变量和初值问题。
 查自己的文件时，把一个可信的 .cj 文件拖到“离线查错.cmd”上，或在终端执行
 .\离线查错.cmd "D:\作业\练习 1.cj"
+若看到多个编号，请按题目要求输入一项再按回车。输入 0 或直接回车会保留原文。
+例如 println(three) 可按 1 试编数字 3，按 2 试编文字 "three"。若想使用变量，请自己核对声明。
 它只启动本机编译器，检查一个 UTF-8 单文件（最多 64 KiB）。最多复编 3 轮、合计试改 8 处。遇到冲突时请逐处核对。
 它不改写原文件、不运行产物，不替你判断程序是否符合题意。请自己确认并保存修改。
 要查 CJPM 工程、使用额外依赖或检查陌生代码时，请改用合适的构建或隔离环境。
@@ -165,7 +173,7 @@ set "CANGJIE_STDX_PATH="
 set "PATH=%CANGJIE_HOME%\runtime\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\lib\windows_x86_64_cjnative;%CANGJIE_HOME%\bin;%CANGJIE_HOME%\third_party\llvm\bin;%SystemRoot%\System32;%SystemRoot%"
 if defined src (
   type "cli\file.txt"
-  "cli\cjdiag.exe" --review --diff "%src%"
+  "cli\cjdiag.exe" --review --diff --ask "%src%"
 ) else (
   type "cli\demo.txt"
   "cli\cjdiag.exe" --review --diff --demo
@@ -204,6 +212,8 @@ KIT_EXAMPLES = {
     '08_三轮修复.cj': 'func add(x Int64, y: Int64): Int64 { x + y }\nmain() { println（add(three, 2)） }\n',
     '09_保留中文标点.cj': 'main() { let 数量： Int64 = three; println("数量：" + 数量) }\n',
     '10_数组下标越界.cj': 'main() { let a = [1,2,3]; println(a[3]) }\n',
+    '11_正数还是非零.cj': 'main() {\n    let n = -2\n    if (n) {\n        println("进入分支")\n    } else {\n        println("跳过分支")\n    }\n}\n',
+    '12_布尔值还是文字.cj': 'main() {\n    println(True)\n}\n',
     '06_已经能编译.cj': 'main() {\n    let count: Int64 = 3\n    println(count)\n}\n',
 }
 
@@ -224,12 +234,17 @@ KIT_README = """cjdiag  {version}    仓颉单文件离线查错工具    Window
 02    编译器先说括号问题，库结合另一条错误定位到冒号
 03    中文输出语句漏写结束引号
 04    第 3 行传参时出现报错，回到第 1 行核对形参类型
-05    输出数字还是文字，先看题意。库不会替你决定
+05    输入 1 试改成数字 3，输入 2 试改成单词 "three"，按回车确认。直接回车保留原文
 06    已经能编译。工具没有执行代码，也没有判定计算结果
 07    中文标点和计数器，两轮复查共 6 处
 08    第一轮改括号，第二轮补冒号，第三轮核对参数类型
 09    把数字转换为字符串后再拼接，保留要打印的中文冒号
-10    数组越界，解释有效下标，不猜测应该取哪一个元素
+10    数组越界，请选要取第几项。比如选第 2 项，程序会试用下标 1
+11    n 的值是 -2。只在正数时进入和只在非零时进入，运行结果会不同
+12    想打印布尔值 true，还是原样显示文字 True
+
+看到编号时，选一项按回车即可复编。输入 0 或直接回车取消。大多数报错无需选择。
+注意，菜单的编号从 1 开始，仓颉数组下标从 0 开始。
 
 仅检查可信的单文件、UTF-8 编码、不超过 64 KiB。不运行生成的程序，不处理陌生源码或多文件工程。
 工具最多复编 3 轮、试改 8 处，遇到矛盾会停止。退出码 0 表示原文能编译，1 表示原文报错，2 表示检查工具或输入问题。
@@ -245,13 +260,18 @@ GitHub 镜像 https://github.com/Frank72316/cjdiag
 
 STARTER_README = r"""把 cjdiag 导入自己的仓颉工程
 
-demo 是单次复编示例，review 是多轮复查示例，cjdiag 是库源码。依赖使用相对路径，开发时也能离线构建。
+demo 是单次复编示例，review 展示逐轮复查，decisions 展示按用户选择复编，cjdiag 是库源码。依赖使用相对路径，开发时也能离线构建。
 请安装配置完整的仓颉 SDK 1.0.5。把 starter 整个目录复制到英文路径，例如 D:\cj\starter。
 在 demo 下执行 cjpm build --skip-script，Windows 运行 .\target\release\bin\main.exe。
 例子会显示 three → 3 和 compile_passed。目的是演示复编，不会运行被检查的代码。
 
 进入 review 目录，按同样方式构建和运行。看到 verified 2/3 和 stale=true，代表两轮通过且过期原文被拒绝。
 多轮接口使用 reviewSource(code)。只有 report.verifiedCopy(当前全文) 返回候选时才可交给用户核对。
+
+进入 decisions 目录，按同样方式构建和运行。例子要求输出单词，所以用 print_text。
+会看到输出数字和输出文字两种选择、println("three") 和 stale=true。
+实际接入请列出 report.choices，让用户决定，再用 report.choose(当前全文, 选项名)。
+详见 cjdiag/docs/choices.md。不要默认选择第一项。
 
 自己的项目放在 demo 旁边即可。找到项目 cjpm.toml 里已有的 [dependencies]，添加一行
 cjdiag = {{ path = "../cjdiag" }}
@@ -327,14 +347,14 @@ def attach_cli(folder, library, sdk, receipt=None):
                 file = project / 'cjdiag' / name
                 file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_bytes(blob(name))
-            for example, name in [('singlefile', 'demo'), ('review', 'review')]:
+            for example, name in [('singlefile', 'demo'), ('review', 'review'), ('decisions', 'decisions')]:
                 relative = 'examples/' + example
                 (project / name / 'src').mkdir(parents=True)
                 (project / name / 'src/main.cj').write_bytes(blob(relative + '/src/main.cj'))
                 sample = blob(relative + '/cjpm.toml').decode().replace('path = "../.."','path = "../cjdiag"')
                 require('path = "../cjdiag"' in sample, 'Example layout changed')
                 (project / name / 'cjpm.toml').write_text(sample, encoding='utf-8', newline='\n')
-            for doc in ['docs/review.md', 'docs/compiler.md', 'docs/clues.md', 'adapters/README.md', 'adapters/editor.mjs']:
+            for doc in ['docs/review.md', 'docs/choices.md', 'docs/compiler.md', 'docs/clues.md', 'adapters/README.md', 'adapters/editor.mjs']:
                 path = project / 'cjdiag' / doc
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(blob(doc))

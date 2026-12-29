@@ -144,12 +144,21 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
   });
   open.addEventListener('click',show);
   $('entry-pick').addEventListener('click',()=>$('source-file').click());
-  $('entry-demo').addEventListener('click',()=>{
-    if(editor.value || reading || pending || !visible() || !enabled() || $('entry-demo').hidden)return;
-    name='counter.cj';
-    editor.value='main() {\n    let count： Int64 = three\n    count += 1\n    println（“你好，仓颉！”）\n    println(count)\n}';
+  const starter={
+    counter:['counter.cj','main() {\n    let count： Int64 = three\n    count += 1\n    println（“你好，仓颉！”）\n    println(count)\n}'],
+    output:['word.cj','main() {\n    println(three)\n}'],
+    condition:['condition.cj','main() {\n    let n = -2\n    if (n) {\n        println("进入分支")\n    } else {\n        println("跳过分支")\n    }\n}'],
+    index:['scores.cj','main() {\n    let scores = [52, 81, 94, 66]\n    println(scores[4])\n}']
+  };
+  $('entry-demo').addEventListener('change',event=>{
+    const key=event.target.value;
+    event.target.value='';
+    if(!Object.hasOwn(starter,key) || editor.value || reading || pending || !visible() ||
+       !enabled() || $('entry-demo').hidden)return;
+    [name,editor.value]=starter[key];
     editor.dispatchEvent(new Event('input',{bubbles:true}));
-    message('先点「只编译这份副本」，再点代码下方的「预览修复」。');
+    message(key==='counter'?'先点「只编译这份副本」，再点代码下方的「预览修复」。':
+      '先点「只编译这份副本」，再到报错卡片上选择你想要的写法。');
     submit.focus({preventScroll:true});
   });
   $('entry-clear').addEventListener('click',()=>{reset();editor.focus();});
