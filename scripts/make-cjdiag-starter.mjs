@@ -8,9 +8,9 @@ import {crc32} from 'node:zlib';
 import {release} from './cjdiag-release.mjs';
 import {programs} from '../web/library-programs.mjs';
 
-const instructions=`开始使用 cjdiag 0.12.0
+const instructions=`开始使用 cjdiag 0.13.0
 
-本目录有三个相互独立的 CJPM 工程和随附的开源库。使用完整的仓颉 SDK 1.0.5。
+本目录有四个相互独立的 CJPM 工程和随附的开源库。使用完整的仓颉 SDK 1.0.5。
 先解压整个目录。Windows 请使用英文路径，例如 D:\\cj\\cjdiag-starter。
 不需要 Doctor 服务、网络、API Key 或额外的第三方依赖。
 
@@ -26,6 +26,8 @@ const instructions=`开始使用 cjdiag 0.12.0
 二、换一个例子
 在 review 目录执行相同的命令，看两轮修复，末尾会有 verified 2/3 和 stale=true。
 在 decisions 目录执行相同的命令，先看两个候选，再看选择输出文字后得到的 println("three")。
+在 arguments 目录执行相同的命令，查看如何提问、填入 3 和复编 add(2, 3)。
+invalid=true 表示程序拒绝了一项不符合类型的输入。
 stale=true 表示原文被改过以后，旧结果不再可用。
 每个工程的主要代码在 src/main.cj。更换可信的示例输入时，请保留字符串转义。
 
@@ -37,7 +39,7 @@ stale=true 表示原文被改过以后，旧结果不再可用。
 编译通过不代表运行结果正确，请单独核对输出。
 
 主仓  https://gitcode.com/A72316/cjdiag
-版本  v0.12.0
+版本  v0.13.0
 许可  cjdiag/LICENSE
 `;
 
@@ -51,8 +53,8 @@ function archive(files){
     const name=Buffer.from('cjdiag-starter/'+key),data=Buffer.from(value);
     const a=Buffer.alloc(30),b=Buffer.alloc(46);
     a.writeUInt32LE(0x04034b50,0);a.writeUInt16LE(20,4);a.writeUInt16LE(0x800,6);
-    // DOS timestamps round 20:04:59 on 2026-12-29 down to an even second.
-    a.writeUInt16LE((20<<11)|(4<<5)|29,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
+    // DOS timestamps round 21:10:53 on 2026-12-29 down to an even second.
+    a.writeUInt16LE((21<<11)|(10<<5)|26,10);a.writeUInt16LE((46<<9)|(12<<5)|29,12);
     a.writeUInt32LE(crc32(data),14);a.writeUInt32LE(data.length,18);a.writeUInt32LE(data.length,22);
     a.writeUInt16LE(name.length,26);
     b.writeUInt32LE(0x02014b50,0);b.writeUInt16LE(20,4);
@@ -85,7 +87,7 @@ export async function assembleStarter(library){
   for(const name of src)files.set('cjdiag/'+name,await text(name));
   assert.ok(files.get('cjdiag/cjpm.toml').includes('version = "'+release.version+'"'));
   for(const [name,program] of Object.entries(programs)){
-    assert.match(name,/^(singlefile|review|decisions)$/);
+    assert.match(name,/^(singlefile|review|decisions|arguments)$/);
     assert.ok((await lstat(join(library,'examples',name))).isDirectory());
     assert.ok((await lstat(join(library,'examples',name,'src'))).isDirectory());
     const toml=await text('examples/'+name+'/cjpm.toml');

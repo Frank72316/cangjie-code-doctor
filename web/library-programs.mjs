@@ -1,4 +1,4 @@
-// Kept identical to the three checked CJPM consumers by make-cjdiag-starter.
+// Kept identical to the four checked CJPM consumers by make-cjdiag-starter.
 export const programs = Object.freeze({
   "singlefile": {
     "shortName": "单条建议",
@@ -23,5 +23,13 @@ export const programs = Object.freeze({
     "source": "package decisions\n\nimport cjdiag.compiler.*\n\nmain() {\n    let source = \"main() { println（three） }\"\n    let report = reviewSource(source)\n    for (item in report.choices) {\n        println(item.kind + \"  \" + item.title + \"  →  \" + item.after)\n    }\n    // Our example explicitly asks for the word, not the number.\n    // In an editor, get this key from the user's actual selection.\n    if (let Some(checked) <- report.choose(source, \"print_text\")) {\n        if (let Some(copy) <- checked.verifiedCopy(source)) {\n            println(copy)\n        }\n    }\n    let stale = report.choose(source + \" \", \"print_text\").isNone()\n    println(\"stale=${stale}\")\n}",
     "expected": "print_number  输出数字 3  →  3\nprint_text  输出文字 three  →  \"three\"\nmain() { println(\"three\") }\nstale=true",
     "explain": "前两行列出可选写法，第三行是复编后的源码。这里没有运行被检查的程序。"
+  },
+  "arguments": {
+    "shortName": "填写参数",
+    "name": "少传一个加数，应该填什么？",
+    "note": "第一个加数是 2。题目要求计算 2 + 3，所以示例填入 3。接入时先让使用者确认参数顺序，再读取输入。",
+    "source": "package arguments\n\nimport cjdiag.compiler.*\n\nmain() {\n    let source = \"func add(a: Int64, b: Int64): Int64 { a + b }\\nmain() { println(add(2)) }\"\n    let report = reviewSource(source)\n    if (let Some(prompt) <- report.argument) {\n        println(prompt.question)\n        // This example explicitly asks for 2 + 3. In your app, ask the user.\n        if (let Some(checked) <- report.supply(source, \"3\")) {\n            if (let Some(copy) <- checked.verifiedCopy(source)) {\n                println(copy)\n            }\n        }\n    }\n    let invalid = report.supply(source, \"3 + 4\").isNone()\n    let stale = report.supply(source + \" \", \"3\").isNone()\n    println(\"invalid=${invalid} stale=${stale}\")\n}",
+    "expected": "若前面的实参顺序正确，add 的第 2 个参数 b（Int64）要填什么？\nfunc add(a: Int64, b: Int64): Int64 { a + b }\nmain() { println(add(2, 3)) }\ninvalid=true stale=true",
+    "explain": "复编通过后显示修改后的源码。invalid 和 stale 都为 true，说明表达式和原文变化后的旧回答都被拒绝。程序还没有运行。"
   }
 });

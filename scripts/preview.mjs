@@ -46,6 +46,7 @@ const routes = new Map([
   ['/source-capture.mjs', ['web/source-capture.mjs', 'text/javascript; charset=utf-8']],
   ['/source-entry.mjs', ['web/source-entry.mjs', 'text/javascript; charset=utf-8']],
   ['/source-entry.css', ['web/source-entry.css', 'text/css; charset=utf-8']],
+  ['/cjdiag-argument.mjs', ['web/cjdiag-argument.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag-choices.mjs', ['web/cjdiag-choices.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag-review.mjs', ['web/cjdiag-review.mjs', 'text/javascript; charset=utf-8']],
   ['/cjdiag-review-ui.mjs', ['web/cjdiag-review-ui.mjs', 'text/javascript; charset=utf-8']],

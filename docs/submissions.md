@@ -943,3 +943,9 @@ Doctor `b37d30ba71fbafd4feb5fbf73c2a9480cd5bd6e5` 于北京时间 22:13:09 提�
 Doctor 提交 `635e917e89fafdbbb8301e2c16ec1d845aaf52bd` 于 2026-12-29 北京时间 20:16:51 接入 v0.12.0，提供显式选择、离线包与可导出实测记录。GitCode、GitHub main 均已精确核对。20:17:13 创建的 [Doctor 主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52518755888)和[接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52518755904)均通过。20:17:25 完成两项目、四个远端、库正式标签和共同记录的核查。未留存精确上传完成时间。
 
 cjdiag 提交 `8ad3e1a9a1473cd60a282c5680de7857725319b4` 于 2026-12-29 北京时间 20:32:57 增加离线编辑器扩展。GitCode、GitHub main 已核对一致。[20:33:17 创建的 push 检查](https://github.com/Frank72316/cjdiag/actions/runs/52521445092)通过。北京时间 20:40:34 创建独立的附注标签 `vscode-v0.1.0`，两端均已核对到上述提交，未移动已有 `v0.12.0`。未留存平台精确上传完成时间。
+
+Doctor 提交 `430a402423406b42975896939b09e11e5e8571fa` 于 2026-12-29 北京时间 20:51:42 增加开源库独立入口和离线工程包，并修正慢速加载时仍能点击上一份历史记录的问题。GitCode 主仓与 GitHub 同步副本均已核对。20:52:10 创建的 [Doctor 主检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52524588445)和[库接入检查](https://github.com/Frank72316/cangjie-code-doctor/actions/runs/52524588624)通过。20:52:17 完成四个远端、库与扩展标签和共同进度记录核查。未留存平台精确上传完成时间。
+
+cjdiag 提交 `370938a2e34ad98966a5ddb970fc96112645b056` 于 2026-12-29 北京时间 21:10:53 实现显式填写参数、CLI 和编辑器接入。先推送 GitCode 主仓，再同步 GitHub，两个 main 均核对到该提交。[21:11:14 创建的 Linux 检查](https://github.com/Frank72316/cjdiag/actions/runs/52527820087)通过。北京时间 21:19:21 创建库标签 `v0.13.0`，21:19:49 创建扩展标签 `vscode-v0.2.0`，均为附注标签，两端均已核对。未留存精确上传完成时间。
+
+包含本节的提交接入上述版本。在 Windows x64 上生成并实际解压检查的工作台 ZIP 摘要为 `0a09d978ed94b7ec6a9383320f676bbbf353db91ba54da978caa18420e38ae53`。独立 CLI 试用 ZIP 为 `f452b2c5a1100a8cee0b4bb4b26170d454d5a49db4857b0707e9f3446cdbb8a9`。离线源码示例包为 `83430b3783a36b961de144381b65e8da17e0f0d819a59dc19211dd222597bee0`。此处均为本批文件的 SHA-256，不承诺每次重新编译的二进制相同。

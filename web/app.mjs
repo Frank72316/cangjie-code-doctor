@@ -875,6 +875,7 @@ $('compile-example').addEventListener('click', async () => {
   finally { compiling = false; compileController = null; refreshSource(); await refreshHistory(); }
 });
 localCheckUI = initLocalCheckUI({
+  retryOption:source=>repairUI?.retryOption(source),
   context:() => ({
     health, record, source:{name:currentName,text:$('source').value}, changed:record && !current(),
     saved:savedCurrent(), savedId:savedCurrent() ? savedRevision.revisionId : null, loading:loadingSample || savingRevision || repairUI?.pending()

@@ -58,7 +58,7 @@
         <details class="guide-disclosure"><summary><strong>练习结束后，再了解其他功能</strong><span>查文档、运行测试、打开已有报告</span></summary><div class="practice-extra">
           <h3>想知道为什么报错？</h3><p>点击“查找文档依据”会自动检索。修改后如果编译失败，点结果里的“查这次报错的文档”，就能看到新报错的解读。</p>
           <h3>想测试自己的输入？</h3><p>代码框下勾选“自定义输入或期望输出”，再运行。取消“对比期望输出”时，只展示实际结果。多个公开测试的容器验证保留在“进阶容器测试”页，属于进阶功能，不是入门必经步骤。</p>
-          <!-- library-start --><h3>想在自己的工程里使用诊断库？</h3><p>在<a href="/library" data-route>开源库接入</a>下载三个配好依赖的仓颉工程，或查看 VS Code 用法。</p><!-- library-end -->
+          <!-- library-start --><h3>想在自己的工程里使用诊断库？</h3><p>在<a href="/library" data-route>开源库接入</a>下载四个配好依赖的仓颉工程，或查看 VS Code 用法。</p><!-- library-end -->
           <h3>别人给了你报告文件？</h3><p>去“记录与报告”，在“已有报告回看”里选择修改或验证 JSON、材料包。它只是回看历史结果，不运行程序。没有这类文件也不影响上面的入门练习。</p>
         </div></details>
         <div class="tutorial-hero practice-decoration"><div class="tutorial-welcome"><span class="tutorial-kicker">DOCTOR / 你的程序诊断手记</span><h2>先完成一次小练习，<br>再探索其他功能。</h2><p>这个工作台帮你看报错、改副本、保存依据，再检查修改结果。入门练习不需要 API Key。</p></div><figure class="sketch-scene" aria-label="手绘编程工作台插画"><img src="/assets/sketch/hero-desk.svg" width="600" height="400" alt="手绘电脑、代码便签、书本和铅笔"><figcaption>一条报错，也是一条线索。</figcaption></figure></div>
@@ -86,6 +86,7 @@
                 <option value="">填入报错示例…</option>
                 <option value="counter">多处报错 · 计数器</option>
                 <option value="output">输出数字还是单词</option>
+                <option value="argument">少传参数 · 算出 2 + 3</option>
                 <option value="condition">判断正数还是非零</option>
                 <option value="index">数组下标越界</option>
               </select><button type="button" id="entry-clear">清空</button></div>
@@ -239,7 +240,7 @@
       <!-- library-start --><section id="library" class="app-page" data-page-view aria-labelledby="lib-title">
         <header class="lib-heading">
           <div>
-            <p class="eyebrow">CJDIAG　/　v0.12.0</p>
+            <p class="eyebrow">CJDIAG　/　v0.13.0</p>
             <h1 id="lib-title">把查错功能用到自己的工程</h1>
             <p>用 cjdiag 给仓颉单文件查错、解释原因，再编译修改后的副本。可独立离线使用，无需模型。</p>
           </div>
@@ -255,11 +256,11 @@
             <h2 id="lib-step-title">开始前，准备仓颉 SDK 1.0.5</h2>
             <div class="lib-task" id="lib-exercise">
               <label for="lib-sample">选择要体验的功能</label>
-              <select id="lib-sample"><option value="singlefile">单条建议</option><option value="review">多轮修复</option><option value="decisions">由用户选择</option></select>
+              <select id="lib-sample"><option value="singlefile">单条建议</option><option value="review">多轮修复</option><option value="decisions">由用户选择</option><option value="arguments">填写参数</option></select>
             </div>
             <div data-lib-section="starter">
-              <p class="lib-note">三个工程已配好本地依赖，完整解压后可以断网构建。</p>
-              <a class="lib-download" id="lib-download" download="cjdiag-starter-0.12.0.zip" hidden>下载示例工程　↓</a>
+              <p class="lib-note">四个工程已配好本地依赖，完整解压后可以断网构建。</p>
+              <a class="lib-download" id="lib-download" download="cjdiag-starter-0.13.0.zip" hidden>下载示例工程　↓</a>
               <small id="lib-available" role="status">正在检查本机示例包…</small>
               <ol>
                 <li>解压到英文路径，打开 <code id="lib-folder">cjdiag-starter/singlefile</code> 文件夹。</li>
@@ -275,13 +276,13 @@
               <p>先在可执行工程的副本里试用。在 <code>[dependencies]</code> 下添加上面一行。保留 <code>src/main.cj</code> 的包名，用示例替换空的 <code>main</code>。</p>
             </div>
             <div data-lib-section="editor" hidden>
-              <p class="lib-note">离线扩展 v0.1.0 带编译组件，适用于 Windows x64 的本机窗口。</p>
+              <p class="lib-note">离线扩展 v0.2.0 带编译组件，适用于 Windows x64 的本机窗口。</p>
               <ol>
                 <li>在 VS Code「扩展」页点右上角“…” →「从 VSIX 安装」，选择可信的 cjdiag 安装包。</li>
                 <li>按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>，输入 <code>cjdiag</code>，选「打开示例并检查」。</li>
                 <li>选「输出数字还是单词」，再选「输出文字 three」，查看左右差异。</li>
               </ol>
-              <a href="https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/docs/vscode.md" target="_blank" rel="noopener noreferrer">查看扩展构建说明 ↗</a>
+              <a href="https://gitcode.com/A72316/cjdiag/blob/vscode-v0.2.0/docs/vscode.md" target="_blank" rel="noopener noreferrer">查看扩展构建说明 ↗</a>
             </div>
             <div id="lib-terminal">
               <div class="lib-caption"><label for="lib-os">终端</label>

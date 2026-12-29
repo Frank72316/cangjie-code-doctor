@@ -30,7 +30,7 @@ test('library route, fixed examples and both versioned installation paths are re
   assert.ok(js.includes('path = "../cjdiag"'));
   assert.equal((await get('/library.css')).status,200);
   assert.equal((await get('/library-programs.mjs')).status,200);
-  assert.deepEqual(Object.keys(programs),['singlefile','review','decisions']);
+  assert.deepEqual(Object.keys(programs),['singlefile','review','decisions','arguments']);
   for(const [id,p] of Object.entries(programs)){
     assert.ok(page.includes('value="'+id+'"'));
     assert.ok(p.source.startsWith('package '+id+'\n\nimport cjdiag.compiler.*'));
@@ -58,7 +58,7 @@ test('missing, truncated, same-length substituted and non-file packages are reje
   await assert.rejects(readStarter(dir),/不完整/);
   await writeFile(bad,'wrong');
   await assert.rejects(readStarter(bad),/不完整/);
-  await writeFile(bad,Buffer.alloc(239165));
+  await writeFile(bad,Buffer.alloc(250442));
   await assert.rejects(readStarter(bad),/版本不一致/);
 });
 
@@ -69,7 +69,7 @@ test('offline demo serves exactly the digest-checked example bytes and no HEAD b
   const head=await get(endpoint,'HEAD');
   assert.equal(head.status,200);
   assert.equal(head.headers.get('content-type'),'application/zip');
-  assert.equal(head.headers.get('content-length'),'239165');
+  assert.equal(head.headers.get('content-length'),'250442');
   assert.equal(head.headers.get('content-disposition'),'attachment; filename="'+starterName+'"');
   assert.equal(await head.text(),'');
   const file=await get(endpoint);

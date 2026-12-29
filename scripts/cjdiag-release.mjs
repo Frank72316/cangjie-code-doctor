@@ -5,13 +5,13 @@ import {lstat,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 export const release = Object.freeze({
-  version:'0.12.0',
-  commit:'cf9aa74df027cd07b65aacb889198c2e60c9286c',
-  sourceDigest:'bad08132600553764e2fb24f6bba33f2190e9b8f98d7df59681bb0a5abdda557',
+  version:'0.13.0',
+  commit:'370938a2e34ad98966a5ddb970fc96112645b056',
+  sourceDigest:'15537dae4b49b85a731680ebe5bc607505df2ce9a0ce03d8c0c8d6a83d75dc3c',
   origin:'https://gitcode.com/A72316/cjdiag.git'
 });
 // The extension is released independently. Doctor links to the guide but does not load the VSIX.
-export const editorRelease = Object.freeze({tag:'vscode-v0.1.0',commit:'8ad3e1a9a1473cd60a282c5680de7857725319b4'});
+export const editorRelease = Object.freeze({tag:'vscode-v0.2.0',commit:'370938a2e34ad98966a5ddb970fc96112645b056'});
 export const exeName = 'cjdiag-bridge' + (process.platform === 'win32' ? '.exe' : '');
 export const hashFile = async path => createHash('sha256').update(await readFile(path)).digest('hex');
 
@@ -24,13 +24,13 @@ export async function installedBridge(root) {
   return {dir, executable, info};
 }
 
-// This is the exact, deterministic source-only archive built from v0.12.0.
+// This is the exact, deterministic source-only archive built from v0.13.0.
 // The HTTP route never accepts a path or version from a request.
-export const starterName='cjdiag-starter-0.12.0.zip';
-export const starterHash='7f15501b305d8023a06b5638446f62cd1db9fc00189157a8703cebf54eaf42ab';
+export const starterName='cjdiag-starter-0.13.0.zip';
+export const starterHash='83430b3783a36b961de144381b65e8da17e0f0d819a59dc19211dd222597bee0';
 export async function readStarter(file=join(process.cwd(),'target','debug',starterName)){
   const info=await lstat(file);
-  if(!info.isFile() || info.size!==239165)throw Error('cjdiag 示例工程缺失或不完整。');
+  if(!info.isFile() || info.size!==250442)throw Error('cjdiag 示例工程缺失或不完整。');
   const data=await readFile(file);
   if(createHash('sha256').update(data).digest('hex')!==starterHash)throw Error('cjdiag 示例工程版本不一致。');
   return data;

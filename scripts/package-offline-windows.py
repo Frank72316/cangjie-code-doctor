@@ -89,6 +89,13 @@ GUIDE = r"""仓颉 Doctor　｜　Windows x64 离线版
 3. 核对改成了 println("three")，点“采用这 1 处修改”。原文件不会被改动。
 4. 确认示例可信后点“运行并验证”，输出应为 three。若改选“输出数字 3”，输出应为 3。
 
+再试一遍，算出 2 + 3
+1. 从“填入报错示例”选“少传参数 · 算出 2 + 3”。编译后点“填写参数 b”。
+2. 先填 0，点“填好并复编”，确认改为 add(2, 0) 再采用。
+3. 在自定义验证里填写期望输出 5，保留末尾换行并运行。实际输出是 2。
+4. 点“撤回这次修改，重新填写参数”，改填 3，复编并采用。再运行，实际输出应为 5。
+演示只运行自己的可信示例。修改、复编和运行是分开的操作。
+
 把查错功能接入自己的工程
 侧栏打开“开源库接入”，点“下载示例工程”。用仓颉 SDK 1.0.5 可以断网构建。
 想直接在 VS Code 里检查，可另装 cjdiag 离线扩展。工作台本身不需要另装 SDK 或扩展。
@@ -218,6 +225,7 @@ KIT_EXAMPLES = {
     '10_数组下标越界.cj': 'main() { let a = [1,2,3]; println(a[3]) }\n',
     '11_正数还是非零.cj': 'main() {\n    let n = -2\n    if (n) {\n        println("进入分支")\n    } else {\n        println("跳过分支")\n    }\n}\n',
     '12_布尔值还是文字.cj': 'main() {\n    println(True)\n}\n',
+    '13_填写缺少的参数.cj': 'func add(a: Int64, b: Int64): Int64 { a + b }\nmain() {\n    // 目标是算出 2 + 3\n    println(add(2))\n}\n',
     '06_已经能编译.cj': 'main() {\n    let count: Int64 = 3\n    println(count)\n}\n',
 }
 
@@ -246,15 +254,16 @@ KIT_README = """cjdiag  {version}    仓颉单文件离线查错工具    Window
 10    数组越界，请选要取第几项。比如选第 2 项，程序会试用下标 1
 11    n 的值是 -2。只在正数时进入和只在非零时进入，运行结果会不同
 12    想打印布尔值 true，还是原样显示文字 True
+13    目标是 2 + 3，核对 add 的两个参数后输入 3，查看 add(2, 3)。填参数时 0 代表整数零，留空才取消
 
-看到编号时，选一项按回车即可复编。输入 0 或直接回车取消。大多数报错无需选择。
+在编号菜单中，选一项按回车即可复编。菜单中输入 0 或直接回车取消。大多数报错无需选择。
 注意，菜单的编号从 1 开始，仓颉数组下标从 0 开始。
 
 仅检查可信的单文件、UTF-8 编码、不超过 64 KiB。不运行生成的程序，不处理陌生源码或多文件工程。
 工具最多复编 3 轮、试改 8 处，遇到矛盾会停止。退出码 0 表示原文能编译，1 表示原文报错，2 表示检查工具或输入问题。
 
 如果你是开发者
-这里有一个已配好本地依赖的示范项目，请看 starter 目录。使用命令行查错不需要打开它。
+这里有四个已配好本地依赖的示范项目，请看 starter 目录。使用命令行查错不需要打开它。
 仓颉库与命令行按 MIT 授权，见 starter/cjdiag/LICENSE。随附 SDK 1.0.5 的编译所需组件，
 其许可与第三方说明在 app/sdk 下。SDK 组件保留原始文件。本包不含完整开发工具。
 GitCode 主仓 https://gitcode.com/A72316/cjdiag
@@ -264,7 +273,7 @@ GitHub 镜像 https://github.com/Frank72316/cjdiag
 
 STARTER_README = r"""把 cjdiag 导入自己的仓颉工程
 
-demo 是单次复编示例，review 展示逐轮复查，decisions 展示按用户选择复编，cjdiag 是库源码。依赖使用相对路径，开发时也能离线构建。
+demo 是单次复编示例，review 展示逐轮复查，decisions 展示按用户选择复编，arguments 展示询问缺少的参数，cjdiag 是库源码。依赖使用相对路径，开发时也能离线构建。
 请安装配置完整的仓颉 SDK 1.0.5。把 starter 整个目录复制到英文路径，例如 D:\cj\starter。
 在 demo 下执行 cjpm build --skip-script，Windows 运行 .\target\release\bin\main.exe。
 例子会显示 three → 3 和 compile_passed。目的是演示复编，不会运行被检查的代码。
@@ -276,6 +285,9 @@ demo 是单次复编示例，review 展示逐轮复查，decisions 展示按用�
 会看到输出数字和输出文字两种选择、println("three") 和 stale=true。
 实际接入请列出 report.choices，让用户决定，再用 report.choose(当前全文, 选项名)。
 详见 cjdiag/docs/choices.md。不要默认选择第一项。
+
+进入 arguments 目录，按同样方式构建和运行。程序会展示如何询问缺少的参数、填入 3 和复编 add(2, 3)。
+接入时展示 report.argument 的问题，确认顺序后调用 report.supply(当前全文, 用户输入)。不代填。详见 cjdiag/docs/arguments.md。
 
 自己的项目放在 demo 旁边即可。找到项目 cjpm.toml 里已有的 [dependencies]，添加一行
 cjdiag = {{ path = "../cjdiag" }}
@@ -351,14 +363,14 @@ def attach_cli(folder, library, sdk, receipt=None):
                 file = project / 'cjdiag' / name
                 file.parent.mkdir(parents=True, exist_ok=True)
                 file.write_bytes(blob(name))
-            for example, name in [('singlefile', 'demo'), ('review', 'review'), ('decisions', 'decisions')]:
+            for example, name in [('singlefile', 'demo'), ('review', 'review'), ('decisions', 'decisions'), ('arguments', 'arguments')]:
                 relative = 'examples/' + example
                 (project / name / 'src').mkdir(parents=True)
                 (project / name / 'src/main.cj').write_bytes(blob(relative + '/src/main.cj'))
                 sample = blob(relative + '/cjpm.toml').decode().replace('path = "../.."','path = "../cjdiag"')
                 require('path = "../cjdiag"' in sample, 'Example layout changed')
                 (project / name / 'cjpm.toml').write_text(sample, encoding='utf-8', newline='\n')
-            for doc in ['docs/review.md', 'docs/choices.md', 'docs/compiler.md', 'docs/clues.md', 'adapters/README.md', 'adapters/editor.mjs']:
+            for doc in ['docs/review.md', 'docs/choices.md', 'docs/arguments.md', 'docs/compiler.md', 'docs/clues.md', 'adapters/README.md', 'adapters/editor.mjs', 'adapters/argument.mjs']:
                 path = project / 'cjdiag' / doc
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(blob(doc))
@@ -420,7 +432,7 @@ def stage(folder, node, sdk, license_file, library=None):
     subprocess.run([node, '--input-type=module', '-e',
         "import {installedBridge,readStarter} from './scripts/cjdiag-release.mjs';await installedBridge(process.cwd());await readStarter();"],
         cwd=ROOT, check=True)
-    for rel in ['target/debug/cjdiag-starter-0.12.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
+    for rel in ['target/debug/cjdiag-starter-0.13.0.zip', 'target/debug/cjdiag-bridge.exe', 'target/debug/cjdiag-bridge.json', 'target/debug/cjdiag-LICENSE.txt',
                 'target/debug/doctor.exe', 'data/cases/catalog.json', 'data/docs/manifest.json',
                 'data/docs/cangjie-1.0.5.json', 'data/docs/COPYRIGHT.txt', 'data/docs/LICENSE-CC-BY-4.0.txt']:
         copy(ROOT / rel, 'app/' + rel)

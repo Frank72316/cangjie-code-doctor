@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Frank72316/cjdiag
-          ref: cf9aa74df027cd07b65aacb889198c2e60c9286c
+          ref: 370938a2e34ad98966a5ddb970fc96112645b056
           fetch-depth: 1
           path: ci-cjdiag
           persist-credentials: false
@@ -61,6 +61,13 @@ jobs:
           source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
           python3 ci-cjdiag/scripts/check-choices.py --interop "$RUNNER_TEMP/choices.json"
           node scripts/check-cjdiag-choices.mjs "$RUNNER_TEMP/choices.json"
+      - name: Verify requests for missing arguments against independent cjc captures
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/sdk/cangjie/envsetup.sh"
+          cmp web/cjdiag-argument.mjs ci-cjdiag/adapters/argument.mjs
+          python3 ci-cjdiag/scripts/check-arguments.py --interop "$RUNNER_TEMP/arguments.json"
+          node scripts/check-cjdiag-arguments.mjs "$RUNNER_TEMP/arguments.json"
       - name: Replay Unicode and BOM layouts through the workbench
         shell: bash
         run: |

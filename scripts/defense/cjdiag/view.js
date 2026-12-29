@@ -2,10 +2,10 @@
 const by=id=>document.getElementById(id);
 const text=(id,value)=>{by(id).textContent=value;};
 const data=JSON.parse(by('data').textContent);
-const {shots,array,samples,current,before,matrix,reviews,choices}=data;
+const {shots,array,samples,current,before,matrix,reviews,choices,answers}=data;
 const pad=n=>String(n).padStart(2,'0');
 const create=(tag,label)=>{const el=document.createElement(tag);el.textContent=label;return el;};
-const topicNames=['多轮修复','计数练习','跨行传参','选择输出','判断条件','数组下标','缺少冒号','导入文件'];
+const topicNames=['多轮修复','计数练习','跨行传参','选择输出','判断条件','数组下标','缺少冒号','导入文件','填写参数'];
 // The text guides a reading of real screenshots. The page never runs code.
 const steps=[
   [0,'02-locate','7 条提示，先看 4 处标点',
@@ -87,7 +87,31 @@ const steps=[
   [7,'23-own-output','只展示这一次的真实输出',
     'main() {\n    let scores = [81, 94]\n    println(scores.|size|)\n}',
     '确认后运行程序，得到 2。数组中确实有两个元素，但工作台没有收到用户的预期输出。',
-    '工作台记录“已运行”和输出，不会自行替用户判断题目是否完成。']
+    '工作台记录“已运行”和输出，不会自行替用户判断题目是否完成。'],
+  [8,'61-argument','两个加数只写了一个',
+    'func add(a: Int64, b: Int64): Int64 { a + b }\nmain() {\n    // 目标是算出 2 + 3\n    println(|add(2)|)\n}',
+    '编译器在第 4 行提示参数个数不对。cjdiag 找到同一文件第 1 行的函数声明，说明 add 需要两个 Int64。',
+    '只有使用者知道 2 放在哪个位置。先确认它是第一个加数，再点“填写参数 b”。'],
+  [8,'62-zero','先用 0 检查一个容易误判的情况',
+    'println(add(2|, 0|))',
+    '这里故意填入 0。它在整数的合法范围内，表达式可以编译。代码框里的原文仍然保持不变。',
+    '确认差异后采用这处修改。把期望输出填成 5，保留末尾换行，点“运行并验证”。'],
+  [8,'64-output-2','程序运行正常，答案却错了',
+    'println(add(2, 0))  // 实际输出 |2|，期望 5',
+    '编译通过，运行也没有异常，但结果与题目要求不同。程序是否满足预期还要看这次执行的输出。',
+    '点“撤回这次修改，重新填写参数”。工作台会回到刚才的填空，保留期望输出和第一次运行记录。'],
+  [8,'62-fill','把第二个加数改成 3',
+    'println(add(2|, 3|))',
+    '在输入框填 3，绿色标记展示准备插入的内容。变量、表达式、超出类型范围的数值都不会当作整数提交。',
+    '点“填好并复编”。如果题目要求改变第一个加数，应返回编辑框自己修改。'],
+  [8,'63-preview','复编通过后，先看具体改了哪里',
+    'println(add(2|, 3|))',
+    '只改变第 4 行调用，函数声明和计算公式都没变。临时副本通过编译，当前仍可以重新填值。',
+    '点“采用这 1 处修改”，再点“运行并验证”。两次运行使用同一份题目，期望输出保持为 5。'],
+  [8,'65-output-5','这次输出与预期一致',
+    'println(add(2, 3))  // 实际输出 |5|，期望 5',
+    '工作台比较实际与期望输出，这一次两者相同。两个候选都通过编译，运行对照才区分出正确的填写。',
+    '这里只验证了这一次调用。用“接入与复现”里的填写参数示例，可以在自己的程序里使用相同的离线接口。'],
 ];
 let position=0,largeKey='';
 const showTab=id=>{
@@ -185,7 +209,7 @@ by('starter').onclick=()=>{
   download(starter.name,url);
   setTimeout(()=>URL.revokeObjectURL(url),15000);
 };
-const exampleButtons={useChoice:'decisions',useReview:'review',useSingle:'singlefile'};
+const exampleButtons={useArgument:'arguments',useChoice:'decisions',useReview:'review',useSingle:'singlefile'};
 function showExample(id){
   const value=starter.programs[id];
   for(const [button,key] of Object.entries(exampleButtons))by(button).setAttribute('aria-pressed',String(id===key));
@@ -217,7 +241,7 @@ for(const button of document.querySelectorAll('[data-select-code]')){
 }
 for(const [label,name,content] of [
   ['30 例原文与解释','cases',{samples,current,before}],['188 例单处修改','regression',matrix],
-  ['54 例多轮检查','reviews',reviews],['44 种选择','choices',choices],['截图摘要','captures',data.receipt]
+  ['54 例多轮检查','reviews',reviews],['44 种选择','choices',choices],['16 份填参副本','arguments',answers],['截图摘要','captures',data.receipt]
 ]){
   const btn=create('button',label+' ↓');btn.className='text';
   btn.onclick=()=>{
@@ -229,7 +253,7 @@ for(const [label,name,content] of [
 }
 for(const [label,url] of [
   ['GitCode 主仓','https://gitcode.com/A72316/cjdiag'],
-  ['编辑器扩展','https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/adapters/vscode/README.md'],
+  ['编辑器扩展','https://gitcode.com/A72316/cjdiag/blob/vscode-v0.2.0/adapters/vscode/README.md'],
   ['Doctor 接入','https://gitcode.com/A72316/cangjie-code-doctor/blob/main/docs/cjdiag.md'],
   ['库测试','https://github.com/Frank72316/cjdiag/actions/runs/52516838272'],
   ['工作台复核记录','https://github.com/Frank72316/cangjie-code-doctor/actions/workflows/cjdiag.yml']

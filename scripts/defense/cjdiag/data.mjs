@@ -11,6 +11,7 @@ import {programs} from '../../../web/library-programs.mjs';
 export const hash=value=>createHash('sha256').update(value).digest('hex');
 const keys=['02-locate','03-review','07-counter-output','07-types','09-new-error','12-verified','24-parameter','36-ambiguous',
   '42-options-output','43-chosen','44-print_text','44-print_number','42-options-condition','44-if_positive','44-if_nonzero','42-options-index','44-index_1',
+  '61-argument','62-zero','64-output-2','62-fill','63-preview','65-output-5',
   '30-param-colon',
   '22-own-diagnostic','23-own-output','01-diagnostic','02-parameters','03-extra','04-correct'];
 const load=async(path,bytes=2_000_000)=>{
@@ -59,7 +60,7 @@ export function checkCourse(current,before,run){
   assert.deepEqual(run.result,current);
   assert.equal(current.commit,release.commit);
   assert.equal(current.library,release.version);
-  assert.equal(current.library,'0.12.0','Inspect the original reports again when updating this comparison.');
+  assert.equal(current.library,'0.13.0','Inspect the original reports again when updating this comparison.');
   assert.equal(before.library,'0.9.0');
   assert.equal(before.catalogSha256,current.catalogSha256);
   assert.deepEqual([current.executed,before.executed],[false,false]);
@@ -129,8 +130,15 @@ export async function reviewData(folder,report,run){
   assert.equal(choices.selections,44);
   assert.equal(choices.selections,Object.values(choices.cases).flat().length);
   assert.equal(choices.withheld.length,19);
+  const answers=JSON.parse(await readFile(new URL('../../../docs/cjdiag/arguments-'+release.version+'.json',import.meta.url)));
+  assert.equal(answers.library,current.library);
+  assert.equal(answers.scope,reviews.scope);
+  assert.deepEqual(answers.compiler,matrix.compiler);
+  assert.equal(hash(JSON.stringify(answers.verified)),'026b36d2666f08a458b0318ad4020a1d0a049e08c9344ef33fdaa7096a660751');
+  assert.equal(hash(JSON.stringify(answers.withheld)),'86db7205f44b431b18c10f617e8c40e2e7afc1c30095fb904e8c6493b241f80f');
+  assert.deepEqual([answers.verified.length,answers.withheld.length,answers.invalid,answers.cancelled],[16,26,23,4]);
   // Only this checked, source-only package downloaded by the browser test is embedded.
   const kit=await readStarter(join(folder,starterName));
   const starter={name:starterName,archive:kit.toString('base64'),programs};
-  return {shots,array,samples,current,before,matrix,reviews,choices,receipt,starter};
+  return {shots,array,samples,current,before,matrix,reviews,choices,answers,receipt,starter};
 }

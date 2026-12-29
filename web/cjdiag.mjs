@@ -1,3 +1,4 @@
+import {argumentPrompt} from './cjdiag-argument.mjs';
 import {optionsForEditor} from './cjdiag-choices.mjs';
 import {compileView} from './report.mjs';
 import {sourceSpan,renderEdit,renderClues,editPreview} from './cjdiag-edits.mjs';
@@ -102,8 +103,9 @@ function enrich(host,issue,d,data,local,text,active,edits,locate,showOptions) {
   }
   if(!proposed && showOptions){
     const options=optionsForEditor(text,data);
-    if(options.length){
-      const name=options[0].kind.startsWith('print_')?'选择输出内容':options[0].kind.startsWith('if_')?'选择判断条件':'选择数组位置';
+    const argument=argumentPrompt(text,text,data);
+    if(options.length || argument){
+      const name=argument?'填写参数 '+argument.parameter:options[0].kind.startsWith('print_')?'选择输出内容':options[0].kind.startsWith('if_')?'选择判断条件':'选择数组位置';
       const pick=el('button',name+' →','cjdiag-pick');
       pick.type='button';
       pick.setAttribute('aria-controls','repair-panel');

@@ -4,6 +4,7 @@ import {compileView,validateSource} from './report.mjs';
 import {sourceSnapshot,readSourceResult} from './source-capture.mjs';
 import {editPreview} from './cjdiag-edits.mjs';
 import {optionsForEditor} from './cjdiag-choices.mjs';
+import {argumentPrompt} from './cjdiag-argument.mjs';
 import {matchesRecord} from './cjdiag.mjs';
 
 export const MAX_ROUNDS=3, MAX_EDITS=8;
@@ -90,24 +91,40 @@ function pause(options,report,source,steps,count) {
   const last=report.issues.find(x=>x.severity==='error')??null;
   const stopped={state:'needs_input',steps,count,last,candidate:null};
   const choices=optionsForEditor(source,report);
-  if(!choices.length)return stopped;
+  const argument=argumentPrompt(source,source,report);
+  if(!choices.length && !argument)return stopped;
   if(steps.length>=MAX_ROUNDS)return {...stopped,state:'round_limit'};
   if(count>=MAX_EDITS)return {...stopped,state:'limit_exceeded'};
   const original=options.text;
   // Capture the exact snapshot privately. Only a verified final result may
   // supply a complete string for adoption by the editor.
-  return {...stopped,choices,async choose(current,key,signal){
+  const prompt=argument?{argument,snippet(value){
+    const edit=argument.edit(source,value);
+    const row=source.split('\n')[argument.callLine-1];
+    const offset=last.argument.insertion.character;
+    const line=argument.callLine===1 && row.startsWith('\uFEFF')?row.slice(1):row;
+    return {before:line.slice(0,offset),insert:edit?.after??(argument.ordinal===1?'□':', □'),
+      after:line.slice(offset),valid:Boolean(edit)};
+  }}:{choices};
+  return {...stopped,...prompt,async choose(current,key,signal){
     signal?.throwIfAborted();
     if(current!==original)throw Error('代码已经变化，请重新检查。');
-    const selected=choices.find(c=>c.kind===key);
-    if(!selected)throw Error('请从当前给出的改法中选择。');
+    let selected;
+    if(argument){
+      const edit=key?.kind==='supply_argument' && argument.edit(source,key.value);
+      if(!edit)throw Error('请核对参数类型和填写的值。');
+      selected={...edit,line:argument.callLine};
+    }else {
+      selected=choices.find(c=>c.kind===key);
+      if(!selected)throw Error('请从当前给出的改法中选择。');
+    }
     const {start,end,after}=selected;
     const candidate=source.slice(0,start)+after+source.slice(end);
     if(candidate===original)throw Error('改法与原文相同，已停止复编。');
     const checked=await compileCopy(options,candidate,signal);
     signal?.throwIfAborted();
     const state=checked.state==='passed'?'verified':checked.state==='failed'?'needs_input':checked.state;
-    return {state,selected:key,steps:[...steps,{changes:[selected],selected:key}],count:count+1,
+    return {state,selected:selected.kind,steps:[...steps,{changes:[selected],selected:selected.kind}],count:count+1,
       last:checked.report?.issues.find(x=>x.severity==='error')??null,
       warnings:checked.warnings,candidate:state==='verified'?candidate:null};
   }};
@@ -121,7 +138,7 @@ export function fromConfirmedRecord(options,record,report) {
      record.source.text.replace(/\r\n?/g,'\n')!==options.text ||
      planForEditor(options.text,report).state!=='needs_input')return null;
   const result=pause(options,report,options.text,[],0);
-  return result.choices?.length?result:null;
+  return result.choices?.length || result.argument?result:null;
 }
 
 // Call only from the explicit, compile-only preview action for trusted code.

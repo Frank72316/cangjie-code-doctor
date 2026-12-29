@@ -8,14 +8,15 @@
 
 ### 先跑个示例
 
-1. 在正式工作台或 Windows 离线工作台里点「先跑个示例 → 下载示例工程」。完整解压 `cjdiag-starter-0.12.0.zip`，保留同级的 `cjdiag` 目录。示例包约 234 KiB，只含源码、清单、说明及 MIT 许可。
+1. 在正式工作台或 Windows 离线工作台里点「先跑个示例 → 下载示例工程」。完整解压 `cjdiag-starter-0.13.0.zip`，保留同级的 `cjdiag` 目录。示例包约 245 KiB，只含源码、清单、说明及 MIT 许可。
 2. 使用完整的仓颉 SDK 1.0.5。在 `cjdiag-starter/singlefile` 目录打开已加载 SDK 的终端，执行 `cjpm build --skip-script`。构建成功后，Windows PowerShell 执行 `.\target\release\bin\main.exe`，Linux 执行 `./target/release/bin/main`。不需要启动 Doctor 或联网。Windows 建议解压到英文路径。
-3. 在另外两个目录重复同样两步。运行的是自己信任的示例检查工具，它不会执行送检的字符串。
+3. 在另外三个目录重复同样两步。运行的是自己信任的示例检查工具，它不会执行送检的字符串。
 
 | 目录 | 导入后的用法 | 核对什么 |
 | --- | --- | --- |
 | `singlefile` | `checkSource(code, verify: true)` | 开头是故意保留的错误，随后看到 `three → 3` 和 `compile_passed`。 |
 | `review` | `reviewSource(source)` | `verified 2/3` 代表用了两轮，再看 `var count: Int64 = 3`。 |
+| `arguments` | `report.argument` 和 `report.supply` | 查明缺少的形参，填 `3` 后看 `add(2, 3)`。再次填写无效值或改动原文都会被拒绝。 |
 | `decisions` | `report.choices` 和 `report.choose` | 列出数字与文字。示例明确选了文字，得到 `println("three")`。 |
 
 后两个例子最后都故意改变一次原文。`stale=true` 说明库拒绝套用过期的结果。在自己的工具里，应重新检查最新原文。只有确实知道要输出什么时才选择相应选项。
@@ -25,10 +26,10 @@
 建议先新建一个空的可执行工程，或在副本里测试。在 `cjpm.toml` 已有的 `[dependencies]` 下，只添加下列一种依赖。
 
 ```toml
-cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.12.0" }
+cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.13.0" }
 ```
 
-离线时，把示例包里的 `cjdiag` 目录放在工程旁边，改用下行。
+离线时，把示例包里的 `cjdiag` 目录放在工程旁边，改用下行。首次联网拉取中断后，如果 CJPM 报缓存目录缺少 `cjpm.toml`，也可以用这个本地依赖继续。不需要清空整台机器的缓存。同一个工程只保留一种依赖写法。
 
 ```toml
 cjdiag = { path = "../cjdiag" }
@@ -38,11 +39,11 @@ cjdiag = { path = "../cjdiag" }
 
 ### 在 VS Code 里用
 
-Windows x64 桌面端可使用[离线扩展 0.1.0](https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/adapters/vscode/README.md)。这是另行安装的 VSIX，内含编译组件。装好后按 Ctrl+Shift+P，选「cjdiag: 打开示例并检查」和「输出数字还是单词」，查看两种改法。可在只读对照之后打开新副本。详见[从扩展标签构建并验收](https://gitcode.com/A72316/cjdiag/blob/vscode-v0.1.0/docs/vscode.md)。仓颉工程直接依赖的库版本仍是 v0.12.0。
+Windows x64 桌面端可使用[离线扩展 0.2.0](https://gitcode.com/A72316/cjdiag/blob/vscode-v0.2.0/adapters/vscode/README.md)。这是另行安装的 VSIX，内含编译组件。装好后按 Ctrl+Shift+P，选「cjdiag: 打开示例并检查」和「输出数字还是单词」，查看两种改法。可在只读对照之后打开新副本。详见[从扩展标签构建并验收](https://gitcode.com/A72316/cjdiag/blob/vscode-v0.2.0/docs/vscode.md)。也可选「缺少一个参数」，填写后查看差异。仓颉工程直接依赖的库版本是 v0.13.0。
 
 ### 材料重建与复验
 
-在 Doctor 根目录运行 `node scripts/build-cjdiag.mjs --from-gitcode`，构建时核对库提交、源文件、三个示例及归档摘要。站点只提供固定版本，通过检查后才显示下载按钮。缺失或校验不通过时，仍可查看源码示例和接入方式。使用 Node.js 22.2 以上、Python 3.10 和仓颉 SDK 1.0.5，可运行 `node scripts/check-cjdiag-starter.mjs`。也可把页面下载的 ZIP 路径作为唯一参数，按摘要校验后在临时目录重建三个示例并按顺序核对关键输出。
+在 Doctor 根目录运行 `node scripts/build-cjdiag.mjs --from-gitcode`，构建时核对库提交、源文件、四个示例及归档摘要。站点只提供固定版本，通过检查后才显示下载按钮。缺失或校验不通过时，仍可查看源码示例和接入方式。使用 Node.js 22.2 以上、Python 3.10 和仓颉 SDK 1.0.5，可运行 `node scripts/check-cjdiag-starter.mjs`。也可把页面下载的 ZIP 路径作为唯一参数，按摘要校验后在临时目录重建四个示例并按顺序核对关键输出。
 
 ## 在工作台看效果
 
@@ -54,7 +55,7 @@ Windows x64 桌面端可使用[离线扩展 0.1.0](https://gitcode.com/A72316/cj
 | 库在其他目录 | `node scripts/build-cjdiag.mjs /path/to/cjdiag` |
 | 只有 Doctor，允许从 GitCode 获取一次 | `node scripts/build-cjdiag.mjs --from-gitcode` |
 
-[版本清单](../scripts/cjdiag-release.mjs)固定 v0.12.0 的提交、源码和许可证摘要。联网方式同时验证标签指向的提交。临时目录只复制生产源码和清单，执行 `cjpm build --skip-script`，直接检查产物退出状态。工作台启动时检查安装回执和可执行文件，缺失或不符时仍可阅读原始诊断。校验用于发现版本错配，使用者仍需选择可信的 SDK、源码和本机文件。构建的桥接程序和回执不进入 Git。
+[版本清单](../scripts/cjdiag-release.mjs)固定 v0.13.0 的提交、源码和许可证摘要。联网方式同时验证标签指向的提交。临时目录只复制生产源码和清单，执行 `cjpm build --skip-script`，直接检查产物退出状态。工作台启动时检查安装回执和可执行文件，缺失或不符时仍可阅读原始诊断。校验用于发现版本错配，使用者仍需选择可信的 SDK、源码和本机文件。构建的桥接程序和回执不进入 Git。
 
 Windows 执行 `./scripts/preview.ps1`，进入「编译诊断」。启动脚本只会尝试本地相邻的固定版，不会自行下载。若使用已打包的 Windows 离线版，解压后选「启动工作台.cmd」。另一个「启动学生试用.cmd」入口保持旧试用条件。
 
@@ -80,6 +81,19 @@ main() {
 
 选文件、粘贴和取消都不会改写原件。网页调用 `/api/local-sources`，只接受使用者确认的名称、正文和摘要，不能指定命令、编译参数或本机路径。原来按编号编译审核样例的入口不变。初次编译成功仅表示产生了编译产物，没有运行或验证题意。运行仍然只面向明确确认的修改副本。学生试用入口保留原试用条件。
 
+### 少传一个参数时，怎样验证答案
+
+在「检查我的代码」的空白输入框下，选「少传参数 · 算出 2 + 3」。第 1 行声明了两个加数，第 4 行却只写了 `add(2)`。
+
+1. 点「只编译这份副本」，再点报错卡中的「填写参数 b」。确认 2 是第一个加数。如果漏的是前面的值，点「保留原文，自己改」。
+2. 先试填 `0`。预览会突出显示新增的 `, 0`。点「填好并复编」，检查差异后再采用。这时可一次撤销，还没有运行。
+3. 在自定义验证中填期望输出 `5`，保留末尾换行。确认程序可信后点「运行并验证」，可看到实际输出 `2`。
+4. 点「撤回这次修改，重新填写参数」，改填 `3`。复编并采用后再运行。这次实际输出 `5`，与预期一致。两份运行记录都保留。手动改了原文、切换任务、改变测试条件或载入历史记录时，不能把旧填写应用到别的版本。
+
+这两次编译都通过。判断有没有算对，要看程序在本次输入下的实际输出。库负责提问和复编，运行由工作台在使用者确认后单独完成。
+
+**能填哪些值**　先核对同文件的函数声明和调用位置。在只少一个参数、已有值能匹配前面的简单参数时，工作台才提问。填写整数时会核对有符号和无符号范围。布尔值用下拉框选择，不默认填入。普通文字不加双引号，长度最多 96 个 UTF-8 字节。复杂表达式、重载、跨文件函数和缺少多个参数请自行核对。见 [cjdiag 填参接口与边界](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/docs/arguments.md)。
+
 ### 同一个报错有多种改法
 
 从「编译诊断」打开「检查我的代码」。在空白输入框下的「填入报错示例」中选一项，点「只编译这份副本」。看到下表中的选择入口后，先想清楚题目要的结果。
@@ -94,7 +108,7 @@ main() {
 
 库会结合声明、报错范围与可选改法检查是否应当展示选择。只对单条已定位错误开放。遇到多条错误可以先点「预览修复」。例如 `println（three）` 要先修标点，第二轮选含义。用户选择同样计入 3 轮、8 处限制。切换任务、编辑原文或取消复编后，过期结果不会更新编辑框。
 
-库使用者可直接看[独立选择示例](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/docs/choices.md)。工作台只将复编通过且与原文快照对应的副本交给用户。有人机选择的示例按开发验收统计，不归入自动修改数量，也不计为课程试用。
+库使用者可直接看[独立选择示例](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/docs/choices.md)。工作台只将复编通过且与原文快照对应的副本交给用户。有人机选择的示例按开发验收统计，不归入自动修改数量，也不计为课程试用。
 
 ### 一次核对多轮修改
 
@@ -106,7 +120,7 @@ main() {
 
 每轮由工作台在新的临时目录调用编译器，再用库的 `planRepairs` 合并建议。网页按源码、报错、列号和原字符独立核对，最多复编 3 轮、8 处。只有最终副本编译通过才允许整批采用。取消、切换页面或修改原文会使旧的预览失效。遇到需要判断原意、报错不完整或修改重叠等情况时，保留原文并说明停下来的原因。通过编译仍可能输出错误。
 
-第三方项目无需启动工作台，可用 [reviewSource](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/docs/review.md) 一次得到完整过程。独立 CLI 用 `--review --diff`，编辑器插件可读取 `--review --json`。网页只在正式工作台和本地离线演示中开放预览，不改变原试用条件。
+第三方项目无需启动工作台，可用 [reviewSource](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/docs/review.md) 一次得到完整过程。独立 CLI 用 `--review --diff`，编辑器插件可读取 `--review --json`。网页只在正式工作台和本地离线演示中开放预览，不改变原试用条件。
 
 ### 如何理解修改建议
 
@@ -121,13 +135,13 @@ func square(n: Int64): Int64 { n * n }
 main() { println(square(three)) }
 ```
 
-Doctor 的解释桥只构建 cjdiag 顶层纯解析包，使用 Doctor 负责的采集记录。独立 CLI 从同一版本的 Git 对象构建，另包含 [cjdiag.compiler](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/docs/compiler.md)。它接受可信的单文件正文并可按轮复编建议副本。需要嵌入其他项目时，两个入口可分开使用。
+Doctor 的解释桥只构建 cjdiag 顶层纯解析包，使用 Doctor 负责的采集记录。独立 CLI 从同一版本的 Git 对象构建，另包含 [cjdiag.compiler](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/docs/compiler.md)。它接受可信的单文件正文并可按轮复编建议副本。需要嵌入其他项目时，两个入口可分开使用。
 
 新增两类插入。缺少括号时先核对对应的左括号，竖线标示建议补入的位置。集合类型未导入时先核对错误指向的名称，在 main 之前预览完整导入行，保留原有代码。另支持成员拼写、条件括号、命名参数和关键字转义。每条建议均可单独撤销。
 
-Windows 离线包可把一个可信的单文件拖到「离线查错.cmd」。工具使用 [修改计划](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/docs/plan.md)逐轮核对，最多复编 3 轮、合并 8 处建议。两个不同的插入落在同一点时停止。编译通过也需要另行检查程序输出。
+Windows 离线包可把一个可信的单文件拖到「离线查错.cmd」。工具使用 [修改计划](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/docs/plan.md)逐轮核对，最多复编 3 轮、合并 8 处建议。两个不同的插入落在同一点时停止。编译通过也需要另行检查程序输出。
 
-类型、拼写、赋值、数组、条件等规则与 188 个开发回归程序见[库的说明](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/docs/clues.md)。只想使用 SDK 检查一份可信的 `.cj` 文件时，可以单独使用库的[命令行示例](https://gitcode.com/A72316/cjdiag/blob/v0.12.0/examples/cli/README.md)。它只编译临时副本，不运行程序。
+类型、拼写、赋值、数组、条件等规则与 188 个开发回归程序见[库的说明](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/docs/clues.md)。只想使用 SDK 检查一份可信的 `.cj` 文件时，可以单独使用库的[命令行示例](https://gitcode.com/A72316/cjdiag/blob/v0.13.0/examples/cli/README.md)。它只编译临时副本，不运行程序。
 
 ### 哪些内容来自库
 
@@ -208,8 +222,9 @@ Windows x64 离线包可同时提供独立命令和工作台。将整个 ZIP 解
 | [cjdiag 0.10.0](cjdiag/course-0.10.0.json) | 19 | 19 | 10 | 10 |
 | [cjdiag 0.11.0](cjdiag/course-0.11.0.json) | 19 | 19 | 10 | 10 |
 | [cjdiag 0.12.0](cjdiag/course-0.12.0.json) | 19 | 19 | 10 | 10 |
+| [cjdiag 0.13.0](cjdiag/course-0.13.0.json) | 19 | 19 | 10 | 10 |
 
-0.12.0、0.11.0 与 0.10.0 的首条错误处理记录一致。相比 0.9.0，原有 6 份副本的摘要不变，新增 4 份分别补齐输出字符串的引号、形参声明的冒号、调用实参的逗号和显式数组中的数字文本。另 9 道仍需人来判断，例如 `add(2)` 缺少的第二个参数是什么，或 `if (n)` 想区分正数还是非零。库会给出具体检查位置或不同写法的含义。
+0.13.0、0.12.0、0.11.0 与 0.10.0 的首条错误处理记录一致。相比 0.9.0，原有 6 份副本的摘要不变，新增 4 份分别补齐输出字符串的引号、形参声明的冒号、调用实参的逗号和显式数组中的数字文本。另 9 道仍需人来判断，例如 `add(2)` 缺少的第二个参数是什么，或 `if (n)` 想区分正数还是非零。新版本可以请使用者填一个值或选择含义。这一轮复核不代替人作答，所以首条自动修改数保持不变。
 
 另 11 个程序原本就能通过编译。其中有 5 个在既有公开测试上输出不符，这来自原目录的分类，本次没有执行。它们不计入 19 个错误，也不当作修复。首条规则命中仅表示有对应的说明。样例此前已经公开，开发期间见过。此处为工程回归，不能据此估计对陌生题目的效果，也不并入 48 题模型实验。
 
@@ -221,7 +236,7 @@ Windows x64 离线包可同时提供独立命令和工作台。将整个 ZIP 解
 
 ## 复查编辑器坐标
 
-仓颉依赖为 v0.12.0，包含此前库的 [09c0877](https://gitcode.com/A72316/cjdiag/tree/09c087701e949ea2d9f60e7f80ee8f42d7748e97/adapters) 提供的浏览器接入示例和一组源码格式检查。首次复核时，外部 Python 脚本将带文件标记的首行行内偏移误作绝对位置。检查了 `quantity: Int64` 的真实插入位置，仓颉库与工作台原有行为符合预期。维护者在相邻库目录取 v0.12.0，先构建 Doctor 诊断桥，再运行以下命令。
+仓颉依赖为 v0.13.0，包含此前库的 [09c0877](https://gitcode.com/A72316/cjdiag/tree/09c087701e949ea2d9f60e7f80ee8f42d7748e97/adapters) 提供的浏览器接入示例和一组源码格式检查。首次复核时，外部 Python 脚本将带文件标记的首行行内偏移误作绝对位置。检查了 `quantity: Int64` 的真实插入位置，仓颉库与工作台原有行为符合预期。维护者在相邻库目录取 v0.13.0，先构建 Doctor 诊断桥，再运行以下命令。
 
 ```sh
 python3 ../cjdiag/scripts/check-layout.py --interop ../layout-inputs.json
@@ -232,17 +247,21 @@ Windows 可把 `python3` 换为 `py -3.10`，输出文件不能已存在。工�
 
 ## 复核多轮修复
 
-在可信库目录运行 `python3 scripts/check-review.py --interop ../rounds-inputs.json --report ../rounds-report.json`。在已构建诊断桥的 Doctor 目录运行 `node scripts/check-cjdiag-rounds.mjs ../rounds-inputs.json`。网页使用真实编译记录独立重放每一步，不向模型请求建议。可对照 [54 个开发用例的状态和改动数](cjdiag/reviews-0.12.0.json)。其中 26 个最终取得可编译的副本，2 个原本能编译，22 个需要确认原意，4 个遇到冲突、诊断不完整或达到限制。专门为新功能手写的输入不能用于推算陌生程序的修复率。
+在可信库目录运行 `python3 scripts/check-review.py --interop ../rounds-inputs.json --report ../rounds-report.json`。在已构建诊断桥的 Doctor 目录运行 `node scripts/check-cjdiag-rounds.mjs ../rounds-inputs.json`。网页使用真实编译记录独立重放每一步，不向模型请求建议。可对照 [54 个开发用例的状态和改动数](cjdiag/reviews-0.13.0.json)。其中 26 个最终取得可编译的副本，2 个原本能编译，22 个需要确认原意，4 个遇到冲突、诊断不完整或达到限制。专门为新功能手写的输入不能用于推算陌生程序的修复率。
 
 ## 复核需要用户选择的改法
 
-在库根目录运行 `python3 scripts/check-choices.py --interop ../choice-inputs.json --report ../choice-report.json`。随后在已构建解释桥的 Doctor 根目录运行 `node scripts/check-cjdiag-choices.mjs ../choice-inputs.json`。脚本核对 18 组可选输入、44 个选项对应的完整源码与 19 个不应出现选择的对照，另查过期文本及无效选项不会发出复编请求。参见[选项与对照清单](cjdiag/choices-0.12.0.json)。
+在库根目录运行 `python3 scripts/check-choices.py --interop ../choice-inputs.json --report ../choice-report.json`。随后在已构建解释桥的 Doctor 根目录运行 `node scripts/check-cjdiag-choices.mjs ../choice-inputs.json`。脚本核对 18 组可选输入、44 个选项对应的完整源码与 19 个不应出现选择的对照，另查过期文本及无效选项不会发出复编请求。参见[选项与对照清单](cjdiag/choices-0.13.0.json)。
 
 用已就绪的本地演示和 Playwright 运行 `node scripts/test-check-replay.mjs --offline-demo --choices-only`，可复查选择、改选、手改、撤销和上表五个实际输出。仅运行脚本里已经核对过全文的固定练习。
 
+### 复核填写参数
+
+在库根目录运行 `python3 scripts/check-arguments.py --interop ../arguments.json --report ../argument-report.json`。在 Doctor 根目录运行 `node scripts/check-cjdiag-arguments.mjs ../arguments.json`。核对 [16 份候选和 26 份对照](cjdiag/arguments-0.13.0.json)，检查填写内容、位置与旧记录保护。库的测试还拒绝了 23 个无效值，确认 4 次取消不修改原文。浏览器复验命令为 `node scripts/test-check-replay.mjs --offline-demo --argument-only`。只运行审核过的 2 + 0 和 2 + 3 两份程序。
+
 ## 离线演示页
 
-这份演示页固定复核 v0.9.0 与 v0.12.0。直接打开生成的 HTML，先看「多轮修复」的三张实测图，再选「选择输出」对照 `println(three)` 的两种输出。「判断条件」和「数组下标」也有运行结果。在「30 例复核」里，选 11 号查看编译器的两条原始诊断与实际补上的冒号。点截图可放大或下载，切换步骤可用左右键。「接入与复现」内嵌可直接下载的三个 CJPM 工程、逐项对照的示例与预期输出，以及可下载的五组复核材料。重建时只接受从工作台实际下载且与指定 SHA-256 一致的示例归档。页面离线读取实测材料，不编译程序。只有主动点击外部复核链接才需要联网。
+这份演示页固定复核 v0.9.0 与 v0.13.0。直接打开生成的 HTML，先看「多轮修复」的三张实测图，再选「选择输出」对照 `println(three)` 的两种输出。点「填写参数」，比较 2 + 0 和 2 + 3 的真实输出。「判断条件」和「数组下标」也有运行结果。在「30 例复核」里，选 11 号查看编译器的两条原始诊断与实际补上的冒号。点截图可放大或下载，切换步骤可用左右键。「接入与复现」内嵌可直接下载的四个 CJPM 工程、逐项对照的示例与预期输出，以及可下载的六组复核材料。重建时只接受从工作台实际下载且与指定 SHA-256 一致的示例归档。页面离线读取实测材料，不编译程序。只有主动点击外部复核链接才需要联网。
 
 ### 重建这份记录
 
@@ -260,7 +279,7 @@ node scripts/build-cjdiag-review.mjs --captures $dest --details "$dest/course.js
 node scripts/test-cjdiag-review.mjs "$dest/review.html"
 ```
 
-若测试已打包的工作台，第一条命令仍用于本地课程复核，录图的 `--offline-demo` 后另加 `--package <解压后的DoctorTrial>`。截图目录包含本次浏览器测试的输出。构建只嵌入固定的 24 张图，逐张核查摘要，检查两次切片的运行记录，逐题对照已存版本和本次记录，核对开发例子的顺序与内容。不扫描历史目录。清单用于发现材料混用，不能证明任意外部文件来源可信。测试 HTML 时只打开自己从可信材料生成的文件。
+若测试已打包的工作台，第一条命令仍用于本地课程复核，录图的 `--offline-demo` 后另加 `--package <解压后的DoctorTrial>`。截图目录包含本次浏览器测试的输出。构建只嵌入固定的 30 张图，逐张核查摘要，检查两次切片的运行记录，逐题对照已存版本和本次记录，核对开发例子的顺序与内容。不扫描历史目录。清单用于发现材料混用，不能证明任意外部文件来源可信。测试 HTML 时只打开自己从可信材料生成的文件。
 
 ## 复核检索与修复的区别
 

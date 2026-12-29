@@ -3,6 +3,7 @@
 import {isDeepStrictEqual} from 'node:util';
 import {readRecord, compileView} from '../web/report.mjs';
 import {localDiagnosticRecord} from '../web/local-check.mjs';
+import {argumentPrompt} from '../web/cjdiag-argument.mjs';
 import {runLocalProcess} from './local-process.mjs';
 import {installedBridge, release} from './cjdiag-release.mjs';
 
@@ -85,6 +86,14 @@ function validate(data,record,view) {
           plan.count>plan.covered || plan.covered!==suggested
         : plan.count!==0 || plan.covered!==0 || (plan.state==='none' && suggested!==0)))
     throw unavailable();
+  // Keep the diagnostic if the editor cannot validate an optional input prompt.
+  // Only a single unambiguous request may open a value field.
+  if(data.issues.some(issue=>Object.hasOwn(issue,'argument'))){
+    const text=record.source.text.replace(/\r\n?/g,'\n');
+    if(plan.state!=='none' || !data.issues[0].matched || !argumentPrompt(text,text,data)){
+      for(const issue of data.issues)delete issue.argument;
+    }
+  }
   return {...data,sourceSha256:record.source.sha256,...(record.checkId ? {checkId:record.checkId} : {})};
 }
 

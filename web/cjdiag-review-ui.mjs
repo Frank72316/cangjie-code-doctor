@@ -108,22 +108,95 @@ function showChoices(panel,result,select,manual){
   panel.append(manualRow);
 }
 
+// Explain the same bounds as the checked literal adapter without narrowing
+// 64-bit values to JavaScript Number. Only the adapter can approve a draft.
+function argumentError(type,value){
+  if(type==='String'){
+    const size=new TextEncoder().encode(value).length;
+    if(size>96)return '已输入 '+size+' 个 UTF-8 字节，最多 96 个。请缩短文字。';
+    if(value.includes('"'))return '直接填文字即可，预览会自动加双引号。';
+    return '请去掉前后空格、转义符和特殊字符，或回到源码手动填写。';
+  }
+  if(type==='Bool')return '请选择 true 或 false。';
+  const [,u,width]=type.match(/^(U?)Int(8|16|32|64)$/);
+  const limit=1n<<BigInt(Number(width)-(u?0:1));
+  if(!/^-?(0|[1-9][0-9]*)$/.test(value) || value==='-0')
+    return '请只填一个十进制整数。去掉算式和多余的前导零。';
+  return type+' 可填 '+(u?0n:-limit)+' 到 '+(limit-1n)+'。若值在范围内，请检查源码是否超过 64 KiB。';
+}
+
+function showArgument(panel,result,select,manual){
+  const {argument:q}=result;
+  const group=el('div','','repair-argument');
+  const boolean=q.typeName==='Bool';
+  const field=el(boolean?'select':'input');
+  if(boolean){
+    for(const [value,title] of [['','请选择…'],['true','true · 真'],['false','false · 假']]){
+      const option=el('option',title);
+      option.value=value;field.append(option);
+    }
+  }else field.type='text';
+  field.id='repair-value';field.autocomplete='off';field.spellcheck=false;
+  field.setAttribute('autocapitalize','off');
+  field.setAttribute('aria-describedby','repair-value-hint repair-value-error');
+  const label=el('label','第 '+q.ordinal+' 个参数 · '+q.parameter+'（'+q.typeName+'）');
+  label.htmlFor=field.id;
+  const hint=el('small',q.hint+' 只复编临时副本。');
+  hint.id='repair-value-hint';
+  const problem=el('small','','repair-value-error');
+  problem.id='repair-value-error';problem.setAttribute('role','status');
+  const send=el('button','填好并复编','primary');
+  send.id='repair-supply';send.type='button';
+  const row=el('div','','repair-fill');
+  row.append(field,send);
+  const preview=el('code','','repair-sample');
+  const renderValue=()=>{
+    const draft=result.snippet(field.value);
+    const invalid=Boolean(field.value) && !draft.valid;
+    field.setAttribute('aria-invalid',String(invalid));
+    send.dataset.ready=String(draft.valid);
+    send.disabled=!draft.valid || field.disabled;
+    problem.hidden=!invalid;
+    problem.textContent=invalid?argumentError(q.typeName,field.value):'';
+    preview.replaceChildren(draft.before,el('mark',draft.insert),draft.after);
+  };
+  const submit=()=>{if(!send.disabled)select({kind:'supply_argument',value:field.value});};
+  const keep=el('button','保留原文，自己改');
+  keep.type='button';keep.id='repair-manual';
+  keep.addEventListener('click',()=>manual(q.callLine));
+  field.addEventListener('input',renderValue);
+  field.addEventListener('keydown',event=>{
+    if(event.isComposing || event.keyCode===229)return;
+    if(!boolean && event.key==='Enter'){event.preventDefault();submit();}
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();keep.click();}
+  });
+  send.addEventListener('click',submit);
+  const extra=el('div','','repair-manual');
+  if(q.ordinal>1)extra.append(el('span','如果缺的是前面的值，请自己调整顺序。'));
+  extra.append(keep);
+  group.append(preview,label,row,hint,problem,extra);
+  panel.append(group);
+  renderValue();
+}
+
 function render(panel,source,result,{adopt,select,manual,back}){
   const {state,count,steps,last,warnings}=result;
   const verified=state==='verified',clean=state==='already_passed';
-  const question=result.choices?.length;
-  const title=question?choiceTitle(result.choices):verified?'建议副本已编译通过':clean?'当前代码已编译通过':'修复暂停，仍有报错';
+  const q=result.argument;
+  const question=q || result.choices?.length;
+  const title=q?'给 '+q.functionName+' 补一个参数':question?choiceTitle(result.choices):verified?'建议副本已编译通过':clean?'当前代码已编译通过':'修复暂停，仍有报错';
   const head=el('div','','repair-summary');
   head.append(el('h3',title));
   if(count)head.append(el('span',steps.length+' 轮 · '+count+' 处'));
   panel.dataset.state=state;
   panel.replaceChildren(head);
-  const summary=el('p',question?'第 '+last.line+' 行 · '+last.reason+' 选一项只会复编临时副本。':verified?'核对下面的差异。采用后只改编辑框，原文件不变。':
+  const summary=el('p',q?'第 '+q.declarationLine+' 行声明，第 '+q.callLine+' 行调用。'+(q.ordinal>1?'先确认已填参数的顺序。':'请按题目要求填值。'):question?'第 '+last.line+' 行 · '+last.reason+' 选一项只会复编临时副本。':verified?'核对下面的差异。采用后只改编辑框，原文件不变。':
     clean?'不用修改。编译通过后还需核对实际输出。':
     (stopReasons[state]||'检查没有完成。')+' 编辑框没有改动。','repair-summary-text');
   if(warnings)summary.append(' 另有 '+warnings+' 条编译警告。');
   panel.append(summary);
-  if(question)showChoices(panel,result,select,manual);
+  if(q)showArgument(panel,result,select,manual);
+  else if(question)showChoices(panel,result,select,manual);
   if(!question && last && !verified && !clean){
     const next=el('div','','repair-next');
     next.append(el('strong',(steps.length?'最后一轮副本':'当前代码')+' · 第 '+last.line+' 行 · '+last.title),
@@ -145,7 +218,7 @@ function render(panel,source,result,{adopt,select,manual,back}){
     panel.append(el('p','以上仅是临时尝试。请对照原代码逐项处理，未完成的改动不会整批应用。','repair-foot'));
   }
   if(result.selected){
-    const other=el('button','换一种改法','repair-other');
+    const other=el('button',result.selected==='supply_argument'?'重新填写参数':'换一种改法','repair-other');
     other.type='button';
     other.addEventListener('click',back);
     (panel.querySelector('.repair-actions')||panel).append(other);
@@ -155,7 +228,7 @@ function render(panel,source,result,{adopt,select,manual,back}){
 export function initRepairUI({editor,context,edits,onBusy,request=fetch}) {
   const strip=$('repair-strip'),panel=$('repair-panel'),start=$('repair-start'),cancel=$('repair-stop');
   const caption=$('repair-caption'),progress=$('repair-progress');
-  let active=null, pending=null;
+  let active=null, pending=null, retry=null;
   function available(now){
     return Boolean(now.eligible && now.record && now.token && now.version && now.capture &&
       !editor.disabled && !editor.readOnly && !now.loading && !$('workspace').hidden && $('source-entry').hidden);
@@ -187,19 +260,58 @@ export function initRepairUI({editor,context,edits,onBusy,request=fetch}) {
     start.disabled=Boolean(pending || (!active && (now.busy || !editor.value.trim())));
     caption.textContent=pending?'正在本机编译，不运行程序':active?'仅供核对 · 原文件不变':'只编译可信代码的临时副本，不运行';
     cancel.hidden=!pending;
-    for(const btn of panel.querySelectorAll('button'))btn.disabled=Boolean(pending || now.busy);
+    for(const ctrl of panel.querySelectorAll('button,input,select'))ctrl.disabled=Boolean(pending || now.busy || ctrl.dataset.ready==='false');
   }
   function focusPanel(){
-    panel.focus({preventScroll:true});
-    panel.scrollIntoView({block:'nearest'});
+    const field=panel.querySelector('#repair-value');
+    (field||panel).focus({preventScroll:true});
+    (field?.closest('.repair-argument')||panel).scrollIntoView({block:field?'center':'nearest'});
+  }
+  // One in-memory transaction only. A previous result may offer to go
+  // back, never apply a new value or change a saved revision on its own.
+  function retryOption(source){
+    const entry=retry;
+    const same=()=>{
+      const now=context();
+      return entry && entry===retry && source===entry.candidate && editor.value===source &&
+        entry.record===now.record && entry.ticket===now.ticket && entry.name===now.name &&
+        entry.version===now.version && entry.token===now.token && now.eligible && now.capture;
+    };
+    if(!same())return null;
+    const label=entry.menu.argument?'撤回这次修改，重新填写参数':'撤回这次修改，重新选择';
+    return {label,back(){
+      const now=context();
+      if(!same() || now.busy || !available(now) || pending)return;
+      // This exact source was in the editor before adoption. Revert the
+      // whole preview, including earlier rounds, and leave history intact.
+      editor.setRangeText(entry.text,0,source.length,'preserve');
+      editor.dispatchEvent(new Event('input',{bubbles:true}));
+      const restored=context();
+      // The input handler advances the document ticket on every edit, including this undo.
+      if(restored.record!==entry.record || restored.token!==entry.token || restored.version!==entry.version ||
+         restored.name!==entry.name || editor.value!==entry.text || !available(restored))return;
+      const task={...restored,text:entry.text};
+      active=task;
+      show(task,entry.menu);
+      refresh();focusPanel();
+    }};
   }
   function show(task,result){
     if(!current(task))return;
-    if(result.choices)task.menu=result;
+    if(result.choices || result.argument)task.menu=result;
     const ready=()=>!pending && current(task) && !context().busy && task.result===result;
     task.result=result;
     render(panel,task.text,result,{
-      adopt:()=>{if(ready())edits.applyReview(task.text,result);},
+      adopt:()=>{
+        if(!ready())return;
+        const saved=result.selected && task.menu && {text:task.text,record:task.record,ticket:task.ticket,
+          candidate:result.candidate,name:task.name,token:task.token,version:task.version,menu:task.menu};
+        if(edits.applyReview(task.text,result)){
+          const now=context();
+          retry=saved && saved.record===now.record && saved.name===now.name && saved.candidate===editor.value
+            ? {...saved,ticket:now.ticket}:null;
+        }
+      },
       select:key=>{if(ready())execute(task,key);},
       back:()=>{
         if(!ready() || !task.menu)return;
@@ -230,7 +342,7 @@ export function initRepairUI({editor,context,edits,onBusy,request=fetch}) {
     try{
       let result;
       if(key!==null){
-        progress.textContent='正在复编你选的写法，编辑框还没有改动…';
+        progress.textContent=task.menu.argument?'正在复编填好参数的副本…':'正在复编你选的写法，编辑框还没有改动…';
         progress.hidden=false;
         result=await task.menu.choose(editor.value,key,controller.signal);
       }else{
@@ -285,10 +397,11 @@ export function initRepairUI({editor,context,edits,onBusy,request=fetch}) {
   });
   start.addEventListener('click',run);
   const invalidate=()=>{clear();refresh();};
-  editor.addEventListener('input',invalidate);
+  const discard=()=>{retry=null;invalidate();};
+  editor.addEventListener('input',discard);
   for(const id of ['local-check-run','open-source-entry','tutorial-own','import-source','restore','compile-example']){
-    $(id).addEventListener('click',invalidate);
+    $(id).addEventListener('click',id==='local-check-run'?invalidate:discard);
   }
-  document.addEventListener('doctor-page',invalidate);
-  return {refresh,openChoices,pending:()=>Boolean(pending)};
+  document.addEventListener('doctor-page',discard);
+  return {refresh,openChoices,retryOption,pending:()=>Boolean(pending)};
 }

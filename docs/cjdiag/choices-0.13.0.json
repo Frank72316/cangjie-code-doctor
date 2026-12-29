@@ -1,0 +1,112 @@
+{
+  "compiler": [
+    "Cangjie Compiler: 1.0.5 (cjnative)",
+    "Target: x86_64-w64-mingw32"
+  ],
+  "library": "0.13.0",
+  "scope": "developer regression, no program executed",
+  "cases": {
+    "number_or_word": [
+      "print_number",
+      "print_text"
+    ],
+    "zero": [
+      "print_number",
+      "print_text"
+    ],
+    "two_digits": [
+      "print_number",
+      "print_text"
+    ],
+    "chinese": [
+      "print_number",
+      "print_text"
+    ],
+    "emoji_crlf": [
+      "print_number",
+      "print_text"
+    ],
+    "bom": [
+      "print_number",
+      "print_text"
+    ],
+    "after_punctuation": [
+      "print_number",
+      "print_text"
+    ],
+    "bool": [
+      "print_bool",
+      "print_text"
+    ],
+    "upper_false": [
+      "print_bool",
+      "print_text"
+    ],
+    "plain_name": [
+      "print_text"
+    ],
+    "ordinary_chinese": [
+      "print_text"
+    ],
+    "if_integer": [
+      "if_positive",
+      "if_nonzero",
+      "if_zero",
+      "if_negative"
+    ],
+    "if_chinese": [
+      "if_positive",
+      "if_nonzero",
+      "if_zero",
+      "if_negative"
+    ],
+    "off_by_one": [
+      "index_0",
+      "index_1",
+      "index_2",
+      "index_3"
+    ],
+    "negative": [
+      "index_0",
+      "index_1",
+      "index_2"
+    ],
+    "single": [
+      "index_0"
+    ],
+    "chinese_array": [
+      "index_0",
+      "index_1"
+    ],
+    "six_indices": [
+      "index_0",
+      "index_1",
+      "index_2",
+      "index_3",
+      "index_4",
+      "index_5"
+    ]
+  },
+  "selections": 44,
+  "withheld": [
+    "nearby_binding",
+    "closed_scope",
+    "later_declaration",
+    "custom_print",
+    "imported",
+    "unrelated_function",
+    "several_errors",
+    "typed",
+    "expression",
+    "loop",
+    "nested_condition",
+    "non_integer",
+    "index_variable",
+    "index_math",
+    "index_large_set",
+    "index_strings",
+    "index_split_minus",
+    "index_different_scope",
+    "index_empty"
+  ]
+}

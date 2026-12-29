@@ -147,6 +147,7 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
   const starter={
     counter:['counter.cj','main() {\n    let count： Int64 = three\n    count += 1\n    println（“你好，仓颉！”）\n    println(count)\n}'],
     output:['word.cj','main() {\n    println(three)\n}'],
+    argument:['add.cj','func add(a: Int64, b: Int64): Int64 { a + b }\nmain() {\n    // 目标是算出 2 + 3\n    println(add(2))\n}'],
     condition:['condition.cj','main() {\n    let n = -2\n    if (n) {\n        println("进入分支")\n    } else {\n        println("跳过分支")\n    }\n}'],
     index:['scores.cj','main() {\n    let scores = [52, 81, 94, 66]\n    println(scores[4])\n}']
   };
@@ -157,7 +158,8 @@ export function initSourceEntry({context,allowReplace,accept,refreshHealth,activ
        !enabled() || $('entry-demo').hidden)return;
     [name,editor.value]=starter[key];
     editor.dispatchEvent(new Event('input',{bubbles:true}));
-    message(key==='counter'?'先点「只编译这份副本」，再点代码下方的「预览修复」。':
+    message(key==='argument'?'先点「只编译这份副本」，再点「填写参数 b」。题目要算 2 + 3，请填 3。':
+      key==='counter'?'先点「只编译这份副本」，再点代码下方的「预览修复」。':
       '先点「只编译这份副本」，再到报错卡片上选择你想要的写法。');
     submit.focus({preventScroll:true});
   });

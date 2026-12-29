@@ -56,7 +56,7 @@ function describeResult(r, custom) {
     case 'output_mismatch': return localOutputDiff(r.run.stdout,r.test.expectedStdout).message;
   }
 }
-export function initLocalCheckUI({context, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords, onResume, onPastDocuments, onReview}) {
+export function initLocalCheckUI({context, retryOption, saveRevision, refreshHealth, download, onStateChange, onLookup, onLocate, onRecords, onResume, onPastDocuments, onReview}) {
   let busy = false, controller = null, previousBase = null, recoveryTimer = null;
   let lastOutput = null, historyTicket = 0, previous = null;
   // Keep a pointer only for this editing path. Switching the original record
@@ -170,6 +170,12 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
     $('local-stale').hidden = !stale;
     $('local-stale').textContent = stale;
     $('local-result').hidden = Boolean(stale);
+    const retry=$('retry-repair');
+    if(retry){
+      retry.hidden=!active || historical || Boolean(stale) || attempt.status!=='output_mismatch' ||
+        !retryOption?.(attempt.source.text);
+      retry.disabled=busy || c.loading || c.health.busy;
+    }
     updatePrior(active);
     guide = !active ? null : stale ? ['当前版本尚未验证',stale] : attempt.guide;
   }
@@ -222,6 +228,17 @@ export function initLocalCheckUI({context, saveRevision, refreshHealth, download
       reminder.append(el('strong',heading),el('p',hint));
       verdict.append(reminder);
     } else verdict.append(el('p',hint));
+    if(r.status==='output_mismatch' && !request.restored && !staleReason(context(),request)){
+      const option=retryOption?.(request.source.text);
+      if(option){
+        const retry=el('button',option.label,'repair-retry');
+        retry.id='retry-repair';retry.type='button';
+        retry.addEventListener('click',()=>{
+          if(attempt===request && !busy && !staleReason(context(),request))option.back();
+        });
+        verdict.append(retry);
+      }
+    }
     area.append(verdict);
     const compiled = r.compile.exitCode === 0 && !r.compile.reason && !r.compile.signal;
     const runState = !r.run ? '未运行' : r.run.reason || r.run.signal ? '未完成' : r.run.exitCode === 0 ? '正常结束' : '异常退出';

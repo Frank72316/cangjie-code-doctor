@@ -172,3 +172,74 @@ test('only an explicit current choice can compile, and an interrupted response c
   assert.equal(record.source.text,word);
   assert.equal(paused.candidate,null);
 });
+
+function missing(typeName='UInt8',call='pick()'){
+  const text='func pick(n: '+typeName+'): '+typeName+' { n } main(){println('+call+')}';
+  const open=text.lastIndexOf('pick(')+4,close=text.lastIndexOf(')')-1;
+  const issue={code:'sema_wrong_number_of_arguments',line:1,column:open+1,severity:'error',
+    matched:true,suggestion:null,range:{...span(open,close+1),fromHint:true},
+    clues:[{kind:'local_parameters',name:'pick',range:span(5,9)}],
+    argument:{functionName:'pick',parameter:'n',typeName,ordinal:1,
+      declaration:{line:0,character:10},insertion:{line:0,character:close}}};
+  const report={...analysis(issue),repairPlan:{state:'none',count:0,covered:0},libraryVersion:options.version};
+  return {text,report};
+}
+
+test('a valid final argument requires one current answer and one successful compile',async()=>{
+  const {text,report}=missing();
+  const source=await sourceSnapshot(options.name,text);
+  const original=response(source,1,report.issues),calls=[];
+  report.sourceSha256=source.sha256;
+  const local={...options,text,request:async(url,{body})=>{
+    const data=JSON.parse(body);
+    assert.equal(url,'/api/local-sources');
+    assert.equal(data.confirmed,true);
+    calls.push(data.source.text);
+    return Response.json(response(data.source,0));
+  }};
+  const ask=fromConfirmedRecord(local,original,report);
+  assert.equal(ask.argument.typeName,'UInt8');
+  assert.equal(ask.choices,undefined);
+  assert.equal(ask.snippet('0').insert,'0');
+  assert.equal(ask.snippet('255').valid,true);
+  assert.equal(ask.candidate,null);
+  assert.deepEqual(calls,[]);
+  for(const value of [undefined,null,0,'','-1','+1','01',' 5','2+3','256','1\n','n','1.5','0); println(1)']){
+    assert.equal(ask.snippet(value).valid,false);
+    await assert.rejects(ask.choose(text,{kind:'supply_argument',value}),/填写/);
+  }
+  const answer={kind:'supply_argument',value:'0'};
+  await assert.rejects(ask.choose(text+' ',answer),/变化/);
+  await assert.rejects(ask.choose(text,answer,AbortSignal.abort()),{name:'AbortError'});
+  assert.deepEqual(calls,[]);
+  const result=await ask.choose(text,answer);
+  assert.equal(result.state,'verified');
+  assert.deepEqual(calls,[text.replace('pick()','pick(0)')]);
+  assert.equal(result.candidate,calls[0]);
+  assert.equal(result.steps[0].selected,'supply_argument');
+  assert.equal(original.source.text,text);
+  const never=fromConfirmedRecord({...local,request:async()=>Response.json(response(source,0))},original,report);
+  await assert.rejects(never.choose(text,answer),/不一致/);
+});
+
+test('argument metadata must identify the actual declaration and insertion, with no alternate menu',async()=>{
+  const {text,report}=missing('String');
+  const source=await sourceSnapshot(options.name,text);
+  const record=response(source,1,report.issues);
+  report.sourceSha256=source.sha256;
+  const opt={...options,text};
+  const ask=fromConfirmedRecord(opt,record,report);
+  assert.equal(ask.snippet('仓颉').insert,'"仓颉"');
+  assert.equal(ask.snippet('🍊'.repeat(24)).valid,true);
+  assert.equal(ask.snippet('🍊'.repeat(25)).valid,false);
+  for(const value of ['"名字"','a\\b','$a','a\u200bb','\u202e','x\n','x '])assert.equal(ask.snippet(value).valid,false);
+  for(const change of [
+    i=>i.argument.declaration.character++,i=>i.argument.insertion.character--,i=>i.argument.ordinal++,
+    i=>i.argument.typeName='Bool',i=>i.argument.parameter='a',i=>i.argument.functionName='another',
+    i=>i.clues=[],i=>i.choices=[],i=>i.range.fromHint=false,i=>i.suggestion={}
+  ]){
+    const copy=structuredClone(report);
+    change(copy.issues[0]);
+    assert.equal(fromConfirmedRecord(opt,record,copy),null,String(change));
+  }
+});

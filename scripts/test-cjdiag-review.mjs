@@ -29,11 +29,12 @@ try{
     return {name:item.suggestedFilename(),bytes:await readFile(await item.path())};
   };
   await page.goto(pathToFileURL(process.argv[2]).href);
-  const {current,before,samples,matrix,reviews,choices,receipt}=JSON.parse(await q('#data').textContent());
-  assert.equal(await q('#topics button').count(),8);
+  const {current,before,samples,matrix,reviews,choices,answers,receipt}=JSON.parse(await q('#data').textContent());
+  assert.equal(await q('#topics button').count(),9);
   const shotKeys=['02-locate','03-review','07-counter-output','09-new-error','12-verified','07-types','24-parameter','36-ambiguous',
     '42-options-output','43-chosen','44-print_text','44-print_number','42-options-condition','44-if_positive','44-if_nonzero','42-options-index','44-index_1',
-    '30-param-colon','22-own-diagnostic','23-own-output'];
+    '30-param-colon','22-own-diagnostic','23-own-output',
+    '61-argument','62-zero','64-output-2','62-fill','63-preview','65-output-5'];
   for(const [idx,key] of shotKeys.entries()){
     if(idx)await page.keyboard.press('ArrowRight');
     assert.ok((await q('#step').innerText()).startsWith(String(idx+1).padStart(2,'0')+' / '+String(shotKeys.length).padStart(2,'0')));
@@ -78,7 +79,7 @@ try{
   const kit=await capture(q('#starter'));
   assert.equal(kit.name,starterName);
   assert.equal(hash(kit.bytes),starterHash);
-  for(const [button,key] of [['useSingle','singlefile'],['useReview','review'],['useChoice','decisions']]){
+  for(const [button,key] of [['useSingle','singlefile'],['useReview','review'],['useArgument','arguments'],['useChoice','decisions']]){
     await q('#'+button).click();
     assert.equal(await q('#folder').textContent(),'cjdiag-starter/'+key);
     assert.equal(await q('#code').textContent(),programs[key].source.replace(/^package [a-z]+\n\n/,''));
@@ -94,7 +95,7 @@ try{
   await selectText('code');
   await q('#useChoice').click();
   assert.equal(await q('#useChoice').getAttribute('aria-pressed'),'true');
-  const expected=[{samples,current,before},matrix,reviews,choices,receipt];
+  const expected=[{samples,current,before},matrix,reviews,choices,answers,receipt];
   assert.equal(await q('#exports button').count(),expected.length);
   assert.match(await q('#code').textContent(),/reviewSource\(source\)/);
   assert.ok((await q('#dep').textContent()).includes('v'+current.library));
@@ -120,5 +121,5 @@ try{
   }
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
-  console.log('PASS offline review: 24 original PNGs, 30 records, 5 filters, 5 data downloads, 1 source ZIP, 3 exact examples, 6 screen widths, 0 external requests.');
+  console.log('PASS offline review: 30 original PNGs, 30 records, 5 filters, 6 data downloads, 1 source ZIP, 4 exact examples, 6 screen widths, 0 external requests.');
 }finally{await browser.close();}

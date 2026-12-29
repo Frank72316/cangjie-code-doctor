@@ -9,7 +9,7 @@
 </head>
 <body>
 <header><div class="wrap head">
-  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.12.0</small></div>
+  <div class="wordmark"><span class="mark" aria-hidden="true">&gt;_</span>cjdiag <small>v0.13.0</small></div>
   <nav aria-label="查看内容">
     <button data-tab="demo" aria-current="page">诊断演示</button>
     <button data-tab="output">输出验证</button>
@@ -71,7 +71,7 @@
     <div class="numbers">
       <div><span>有针对性的中文解释</span><strong>17 → 19</strong></div>
       <div><span>有改法且复编通过</span><strong>6 → 10</strong></div>
-      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.12.0</p>
+      <p>同一份原文，仓颉 SDK 1.0.5<br>比较 cjdiag 0.9.0 与 0.13.0</p>
     </div>
     <div class="row choices">
       <label for="filter">查看</label>
@@ -92,10 +92,10 @@
   <section id="use" hidden>
     <div class="eyebrow">MIT 许可　/　仓颉 SDK 1.0.5</div>
     <h1>在自己的仓颉项目中使用</h1>
-    <p class="lead">有仓颉 SDK 1.0.5 就能试。先下载配好依赖的三个源码工程，或按下方步骤接入已有工程。</p>
+    <p class="lead">有仓颉 SDK 1.0.5 就能试。先下载配好依赖的四个源码工程，或按下方步骤接入已有工程。</p>
     <div class="starter">
       <button type="button" class="cta" id="starter">下载示例工程 ↓</button>
-      <span>ZIP · 234 KiB · 含库源码与 MIT 许可，断网可用。完整解压后进入 <code id="folder"></code>，从第 3 步开始。</span>
+      <span>ZIP · 245 KiB · 含库源码与 MIT 许可，断网可用。完整解压后进入 <code id="folder"></code>，从第 3 步开始。</span>
     </div>
     <div class="access">
       <article>
@@ -106,6 +106,7 @@
         <h2>2　选择一个例子</h2>
         <div class="switch" role="group" aria-label="接入目的">
           <button id="useChoice" aria-pressed="true">让用户选改法</button>
+          <button id="useArgument" aria-pressed="false">填写缺少的参数</button>
           <button id="useReview" aria-pressed="false">检查多轮修改</button>
           <button id="useSingle" aria-pressed="false">只看一条建议</button>
         </div>
@@ -125,6 +126,9 @@
         <h2>同一处错误有几种改法？</h2>
         <div class="tally"><strong>44</strong><span>在 18 份输入中逐项选择，共得到 44 份符合预期的源码，全部独立复编通过。</span></div>
         <div class="tally"><strong>19</strong><span>另有 19 份对照，包括同名声明、循环与计算下标，均未给出选择菜单。</span></div>
+        <h2>填写最后一个参数</h2>
+        <div class="tally"><strong>16</strong><span>按要求补值后通过独立复编，包含整数边界、布尔值、中文和全角标点。</span></div>
+        <div class="tally"><strong>26</strong><span>有歧义或不适合填写时不提问。另有 23 个无效值被拒绝，4 次取消未修改原文。</span></div>
         <h2>54 个多轮检查用例</h2>
         <div class="tally"><strong>26</strong><span>建议副本通过编译，其中 5 个需要多轮。</span></div>
         <div class="tally"><strong>28</strong><span>22 个需确认原意，2 个原本就能编译，4 个因冲突、诊断不全或达到上限停止。</span></div>

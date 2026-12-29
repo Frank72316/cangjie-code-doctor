@@ -147,3 +147,20 @@
   #repair-panel .repair-option { padding:9px; }
   #repair-panel .repair-other { margin-left:0; }
 }
+
+/* Keep the call and insertion point visible while entering a value. */
+#repair-panel .repair-argument { display:grid; gap:6px; min-width:0; grid-template-columns:minmax(0,1fr); }
+#repair-panel .repair-sample {
+  background:#f2f6eb; border-left:3px solid #62894a; padding:8px 10px; overflow-wrap:anywhere;
+  white-space:pre-wrap; font:15px/1.6 var(--mono,monospace); color:#233e24; tab-size:3;
+}
+.repair-sample mark { background:#c6eaa5; color:#23491b; font-weight:700; border-bottom:1px solid currentColor; }
+#repair-panel .repair-argument label { margin:3px 0 0; font-size:14px; font-weight:700; }
+.repair-fill { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; }
+#repair-panel #repair-value { flex:1 1 12rem; min-width:0; width:100%; padding:8px; font:16px var(--mono,monospace); }
+#repair-value[aria-invalid="true"] { border-color:#aa492d; }
+#repair-panel .repair-argument small { font-size:13px; color:#48553c; overflow-wrap:anywhere; }
+#repair-panel .repair-argument .repair-value-error { color:#91371e; }
+#repair-panel .repair-argument .repair-manual { margin:0; }
+
+#local-result .repair-retry { margin-top:10px; background:#f3fae8; color:#354f25; padding:6px 12px; font-size:14px; max-width:100%; white-space:normal; }

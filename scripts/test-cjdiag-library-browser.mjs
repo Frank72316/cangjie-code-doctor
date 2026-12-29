@@ -51,13 +51,14 @@ export async function testLibrary(browser,url,folder){
       assert.equal(await q('#lib-results').textContent(),p.expected);
       assert.equal(await q('#lib-folder').textContent(),'cjdiag-starter/'+key);
       await copy('lib-code');
+      if(key==='arguments')await shot('55-arguments');
     }
     assert.equal(await q('#lib-commands').textContent(),'cjpm build --skip-script\n.\\target\\release\\bin\\main.exe');
     await q('#lib-os').selectOption('linux');
     assert.equal(await q('#lib-commands').textContent(),'cjpm build --skip-script\n./target/release/bin/main');
     await copy('lib-commands');
     await select('project');
-    assert.equal(await q('#lib-dep').textContent(),'cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.12.0" }');
+    assert.equal(await q('#lib-dep').textContent(),'cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.13.0" }');
     await copy('lib-dep');
     await q('#lib-origin').selectOption('path');
     assert.equal(await q('#lib-dep').textContent(),'cjdiag = { path = "../cjdiag" }');
@@ -98,6 +99,6 @@ export async function testLibrary(browser,url,folder){
     await page.goBack();
     await q('#lib-download').waitFor();
     assert.deepEqual(errors,[]);
-    console.log('PASS library page: 3 consumers, clipboard and fallback, 8 widths, SHA-256 matched, no writes.');
+    console.log('PASS library page: 4 consumers, clipboard and fallback, 8 widths, SHA-256 matched, no writes.');
   }finally{await context.close();}
 }

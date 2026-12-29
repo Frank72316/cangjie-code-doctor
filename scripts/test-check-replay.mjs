@@ -98,7 +98,8 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       [/第 2 轮/,/数量\.toString\(\)/],
       [/有效下标是 0 到 2/,/第 1 行/,/取第 2 项/,/已保留原文/],
       [/只在正数时进入/,/只在非零时进入/,/已保留原文/],
-      [/输出布尔值 true/,/输出文字 True/,/已保留原文/]
+      [/输出布尔值 true/,/输出文字 True/,/已保留原文/],
+      [/第 2 个参数 b/,/未填写，已保留原文/]
     ];
     const names=(await readdir(examples)).sort();
     assert.equal(names.length,fixtures.length);
@@ -111,20 +112,24 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       assert.equal(await readFile(input,'utf8'),original,name);
     }
     for(const [n,answer,kind,edit] of [[5,2,'print_text','println("three")'],[10,2,'index_1','println(a[1])'],
-      [11,2,'if_nonzero','if (n != 0)'],[12,1,'print_bool','println(true)']]){
+      [11,2,'if_nonzero','if (n != 0)'],[12,1,'print_bool','println(true)'],
+      [13,3,'supply_argument','println(add(2, 3))'],[13,0,'supply_argument','println(add(2, 0))']]){
       const file=join(examples,names[n-1]);
       const original=await readFile(file);
       const output=check(' "%DOCTOR_CLI_INPUT%"',1,file,answer+'\r\n');
-      assert.ok(output.includes('已按你的选择复编  '+kind),output);
+      const title=kind==='supply_argument'?'已按你填写的参数复编。':'已按你的选择复编  '+kind;
+      assert.ok(output.includes(title),output);
       assert.ok(output.includes(edit) && output.includes('建议副本已重新编译通过'),output);
       assert.deepEqual(await readFile(file),original);
     }
     assert.match(check(' "%DOCTOR_CLI_INPUT%"',2,join(examples,names[4]),'9\r\n'),/请输入列表里的一个编号/);
-    // Build only the kit's reviewed starter project using a full developer SDK.
+    assert.match(check(' "%DOCTOR_CLI_INPUT%"',2,join(examples,names[12]),'3+5\r\n'),/填写的值不符合参数类型/);
+    // Build only the kit's reviewed starter projects using a full developer SDK.
     const starter=join(sessionRoot,'starter');
     await cp(join(packed,'starter'),starter,{recursive:true});
     for(const [name,pattern] of [['demo',/three → 3[\s\S]*compile_passed/],['review',/verified 2\/3[\s\S]*stale=true/],
-      ['decisions',/print_number[\s\S]*println\("three"\)[\s\S]*stale=true/]]) {
+      ['decisions',/print_number[\s\S]*println\("three"\)[\s\S]*stale=true/],
+      ['arguments',/第 2 个参数 b[\s\S]*add\(2, 3\)[\s\S]*invalid=true stale=true/]]) {
       const cwd=join(starter,name);
       assert.match(await readFile(join(cwd,'cjpm.toml'),'utf8'),/cjdiag = \{ path = "\.\.\/cjdiag" \}/);
       const opts={env:localEnvironment(),cwd,windowsHide:true,timeout:150000,encoding:'utf8'};
@@ -135,7 +140,7 @@ if (packed && demo && existsSync(join(packed,'离线查错.cmd'))) {
       assert.match(trial.stdout,pattern);
     }
     await verifyPackage(packed);
-    console.log('PASS standalone kit, all 12 examples, four explicit choices, cancellation, unchanged files and three CJPM consumers.');
+    console.log('PASS standalone kit, all 13 examples, four explicit choices, two typed arguments, cancellation, unchanged files and four CJPM consumers.');
   }
 }
 if(kit) process.exit(0);
@@ -172,6 +177,9 @@ try {
   if(demo && process.argv.includes('--library-only')) {
     const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');
     await testLibrary(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+  } else if(demo && process.argv.includes('--argument-only')) {
+    const {testArgumentBrowser}=await import('./test-cjdiag-argument-browser.mjs');
+    await testArgumentBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
   } else if(demo && process.argv.includes('--choices-only')) {
     const {testChoicesBrowser}=await import('./test-cjdiag-choices-browser.mjs');
     await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
@@ -194,6 +202,8 @@ try {
       await testRepairBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testChoicesBrowser}=await import('./test-cjdiag-choices-browser.mjs');
       await testChoicesBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
+      const {testArgumentBrowser}=await import('./test-cjdiag-argument-browser.mjs');
+      await testArgumentBrowser(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testSourceEntry}=await import('./test-source-entry.mjs');
       await testSourceEntry(browser,url,process.env.DOCTOR_SCREENSHOTS||sessionRoot);
       const {testLibrary}=await import('./test-cjdiag-library-browser.mjs');

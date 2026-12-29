@@ -5,7 +5,7 @@ const put=(tag,value)=>{$(tag).textContent=value;};
 const archive='/downloads/cjdiag-starter.zip';
 const modes={starter:'准备仓颉 SDK 1.0.5',project:'在自己的工程中试用',editor:'安装 cjdiag 离线扩展'};
 const windows='.\\target\\release\\bin\\main.exe',linux='./target/release/bin/main';
-const dependency='cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.12.0" }';
+const dependency='cjdiag = { git = "https://gitcode.com/A72316/cjdiag.git", tag = "v0.13.0" }';
 
 export function initLibrary(){
   const page=document.getElementById('library');
@@ -28,7 +28,7 @@ export function initLibrary(){
     $('download').hidden=!checked;
     if(checked)$('download').href=archive;
     else $('download').removeAttribute('href');
-    put('available',checked?'ZIP · 约 234 KiB · 含库源码与 MIT 许可':
+    put('available',checked?'ZIP · 约 245 KiB · 含库源码与 MIT 许可':
       '本机没有可用的示例包。可切到“接入已有工程”，使用 GitCode 依赖。');
   }
   function render(){
